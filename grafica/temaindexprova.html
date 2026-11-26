@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Marco D'Adamo — Developer Code.</title>
+    <title>Marco D'Adamo — Developer Code</title>
     <!-- PWA Manifest Link -->
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0a0b10">
@@ -227,8 +227,20 @@
                 </span>
 
                 <!-- Logo Advice Credit -->
-                <div class="w-full bg-white rounded-xl p-4 mb-5 flex items-center justify-center shadow-inner">
-                    <img src="38828.png" alt="Logo Advice Credit - AWS Code Commit, Developer Repository" class="max-h-28 w-auto object-contain">
+                <div class="w-full bg-white rounded-xl p-4 mb-5 flex items-center justify-center shadow-inner min-h-[112px]">
+                    <!-- Sostituisci il src qui sotto con il percorso del file immagine o il data:image/... -->
+                    <img
+                        id="adviceCreditLogoImg"
+                        src="advice-credit.png"
+                        alt="Logo Advice Credit"
+                        class="max-h-28 w-auto object-contain"
+                        onerror="this.classList.add('hidden'); document.getElementById('adviceCreditLogoFallback').classList.remove('hidden');"
+                    >
+                    <div id="adviceCreditLogoFallback" class="hidden flex flex-col items-center justify-center py-2 px-3 text-slate-900">
+                        <span class="text-xl font-extrabold tracking-tight text-sky-900">ADVICE CREDIT</span>
+                        <span class="text-[10px] font-semibold tracking-wider uppercase text-sky-600 mt-1">AWS Code Commit, Developer Repository</span>
+                        <span class="text-[10px] text-slate-400 mt-1">Imposta il percorso o base64 in <code>src</code></span>
+                    </div>
                 </div>
 
                 <h4 class="text-xl font-bold text-white mb-1">Advice Credit</h4>
