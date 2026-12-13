@@ -1,6 +1,6 @@
 {
-  "versionCode": 3,
-  "versionName": "1.2",
-  "message": "Prova aggiornamento: è disponibile la versione 1.2 di Meteo GeGe.",
+  "versionCode": 4,
+  "versionName": "1.3",
+  "message": "Correzione: l'app mostra sempre la schermata aggiornata, senza la vecchia installazione web app.",
   "downloadUrl": "https://marcodadamo.github.io/meteo-gege/"
 }
