@@ -30,6 +30,56 @@
     }
   })();
 </script>
+<script>
+  /* Pulizia della vecchia web app (PWA): se sul telefono sono rimasti il
+     service worker e le cache della vecchia installazione come web app,
+     li rimuove e ricarica la pagina una sola volta (flag in sessionStorage,
+     niente loop), cosi si vede la schermata nuova con solo l'app Android
+     nativa. Fuori dalla cartella meteo-gege non tocca nulla. */
+  (function(){
+    try{
+      var FLAG="gege_pwa_cleanup_done";
+      if(sessionStorage.getItem(FLAG))return;
+      var removed=false,foundSw=false;
+      function finish(){
+        try{sessionStorage.setItem(FLAG,"1");}catch(e){}
+        if(removed){
+          var url=new URL(location.href);
+          url.searchParams.set("gege_aggiornato","1");
+          location.replace(url.toString());
+        }
+      }
+      var step=Promise.resolve();
+      if("serviceWorker" in navigator&&navigator.serviceWorker.getRegistrations){
+        step=step.then(function(){
+          return navigator.serviceWorker.getRegistrations().then(function(regs){
+            return Promise.all(regs.map(function(reg){
+              var worker=reg.active||reg.waiting||reg.installing;
+              var script=worker?worker.scriptURL:"";
+              if(/\/meteo-gege\//.test(reg.scope||"")||/\/meteo-gege\//.test(script)){
+                foundSw=true;removed=true;
+                return reg.unregister();
+              }
+            }));
+          });
+        }).catch(function(){});
+      }
+      if(window.caches&&caches.keys){
+        step=step.then(function(){
+          return caches.keys().then(function(names){
+            return Promise.all(names.map(function(name){
+              if(foundSw||/meteo|gege/i.test(name)){
+                removed=true;
+                return caches.delete(name);
+              }
+            }));
+          });
+        }).catch(function(){});
+      }
+      step.then(finish,finish);
+    }catch(e){}
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
@@ -157,7 +207,9 @@
   /* app Android nativa con widget: blocco in evidenza blu/giallo */
   .native-app{background:linear-gradient(155deg,#0d7ae0 0%,#0a5fc0 58%,#073f83 100%);
     color:#fff;border-radius:20px;padding:18px;margin:0;box-shadow:var(--shadow)}
-  .native-app h3{margin:0 0 6px;font-size:18px;font-weight:900}
+  .native-app h3{margin:0 0 6px;font-size:18px;font-weight:900;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .version-pill{background:var(--yellow);color:#1c2b00;border-radius:999px;padding:3px 11px;
+    font-size:13px;font-weight:900;white-space:nowrap}
   .native-app p{margin:0 0 14px;font-weight:700;line-height:1.55;font-size:14.5px}
   .apk-btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;
     border:0;border-radius:16px;padding:16px 18px;min-height:60px;background:var(--yellow);
@@ -598,7 +650,7 @@
     <p class="hint">Sul telefono Meteo GeGe si usa con l'app Android nativa: la scarichi da qui,
       la installi e aggiungi il suo widget responsive alla schermata Home.</p>
     <div class="native-app">
-      <h3>App Android nativa con widget</h3>
+      <h3>App Android nativa con widget <span class="version-pill">Versione 1.3</span></h3>
       <p>L'app Android vera di Meteo GeGe, con <b>widget responsive</b> piccolo, medio e grande
         sulla Home, indipendente da Muse: toccando il widget si apre Meteo GeGe.</p>
       <button class="apk-btn js-apk-download" type="button">
