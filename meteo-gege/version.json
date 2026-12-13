@@ -1,6 +1,6 @@
 {
-  "versionCode": 4,
-  "versionName": "1.3",
-  "message": "Correzione: l'app mostra sempre la schermata aggiornata, senza la vecchia installazione web app.",
+  "versionCode": 5,
+  "versionName": "1.4",
+  "message": "Novità: quando c'è un aggiornamento, il messaggio compare anche dentro l'app, oltre alla notifica nella tendina.",
   "downloadUrl": "https://marcodadamo.github.io/meteo-gege/"
 }
