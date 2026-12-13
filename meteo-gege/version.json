@@ -1,6 +1,6 @@
 {
-  "versionCode": 5,
-  "versionName": "1.4",
-  "message": "Novità: quando c'è un aggiornamento, il messaggio compare anche dentro l'app, oltre alla notifica nella tendina.",
+  "versionCode": 6,
+  "versionName": "1.5",
+  "message": "Novità: barra con 5 pulsanti in fondo all'app: Oggi, Giorni, Località, Aggiorna e App.",
   "downloadUrl": "https://marcodadamo.github.io/meteo-gege/"
 }
