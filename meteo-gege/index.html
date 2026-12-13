@@ -491,16 +491,10 @@
   .profile-name{font-size:20px;font-weight:900;line-height:1.2;overflow-wrap:anywhere}
   .profile-email{color:var(--muted);font-weight:800;overflow-wrap:anywhere}
   .profile-places{margin-top:3px;font-weight:800;font-size:14px}
-  .sync-status{margin:14px 0 0;background:var(--sky);border-radius:14px;padding:12px 15px;
+  .local-note{margin:14px 0 0;background:var(--sky);border-radius:14px;padding:12px 15px;
     font-weight:800;font-size:14.5px;line-height:1.55}
   .profile-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
   .profile-actions .btn{min-height:48px;flex:1;min-width:min(200px,100%)}
-  .auth-sql{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
-  .auth-sql summary{font-weight:900;cursor:pointer;padding:6px 0}
-  .auth-sql p{font-weight:700;line-height:1.55;font-size:14.5px}
-  .auth-sql pre{background:var(--bg);border:1px solid var(--line);border-radius:14px;
-    padding:14px;font-size:12.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word;
-    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
   .account-cta{margin-top:16px;background:var(--sky);border-radius:18px;padding:16px;
     display:flex;align-items:center;gap:14px;flex-wrap:wrap}
   .account-cta p{margin:0;flex:1;min-width:min(240px,100%);font-weight:800;line-height:1.5}
@@ -588,13 +582,10 @@
 
   <section class="card" id="account" aria-labelledby="hAccount">
     <h2 id="hAccount">Account Meteo GeGe</h2>
-    <p class="hint">Registrati con email e password: account e profilo sono salvati sul server
-      e li ritrovi anche cambiando telefono. Con l'account si sincronizzano sul server anche
-      le località preferite e quella di apertura. La password non viene mai salvata nell'app.</p>
-    <p class="auth-msg info" id="syncPendingNote" hidden>Salvataggio delle località sul server
-      in attesa di attivazione: registrazione e accesso funzionano già, ma per sincronizzare
-      anche le località va eseguito una sola volta il codice SQL in fondo a questa sezione.
-      Intanto le tue località restano salvate su questo telefono, non perdi nulla.</p>
+    <p class="hint">Registrati con email e password: account e profilo (nome ed email) sono
+      salvati sul server e li ritrovi anche cambiando telefono. Le località restano salvate
+      solo su questo dispositivo: preferite e località di apertura non vengono inviate al
+      server, nemmeno quando sei collegato. La password non viene mai salvata nell'app.</p>
     <p class="auth-msg info" id="authMsg" role="status" aria-live="polite" hidden></p>
 
     <div id="authLoggedOut">
@@ -695,84 +686,21 @@
           <div class="profile-places" id="profilePlaces"></div>
         </div>
       </div>
-      <p class="sync-status" id="syncStatus" role="status" aria-live="polite">
-        Sei collegato al tuo account Meteo GeGe.</p>
+      <p class="local-note" role="status">Sei collegato al tuo account Meteo GeGe.
+        Le località restano salvate solo su questo dispositivo.</p>
       <div class="profile-actions">
-        <button class="btn blue" id="btnSyncNow" type="button">Salva località sul server ora</button>
         <button class="btn soft" id="btnLogout" type="button">Esci</button>
       </div>
     </div>
 
-    <details class="auth-sql">
-      <summary>Attivazione salvataggio località sul server (per Marco)</summary>
-      <p>Registrazione e accesso funzionano già. Per salvare anche le località sul server,
-        una sola volta: apri <b>Supabase → SQL Editor</b>, incolla il codice qui sotto e premi
-        <b>Run</b>. Poi in <b>Authentication → URL Configuration</b> imposta Site URL
-        <b>https://marcodadamo.github.io/meteo-gege/</b> e aggiungi lo stesso indirizzo tra le
-        Redirect URLs, così i link di conferma email e recupero password riportano a Meteo GeGe.</p>
-      <pre id="sqlText">create table if not exists public.user_settings (
-  user_id uuid primary key references auth.users (id) on delete cascade,
-  display_name text,
-  favorite_locations jsonb not null default '[]'::jsonb,
-  default_location jsonb,
-  updated_at timestamptz not null default now()
-);
-
-alter table public.user_settings enable row level security;
-
-drop policy if exists "user_settings_select_own" on public.user_settings;
-create policy "user_settings_select_own"
-  on public.user_settings for select
-  to authenticated
-  using (auth.uid() = user_id);
-
-drop policy if exists "user_settings_insert_own" on public.user_settings;
-create policy "user_settings_insert_own"
-  on public.user_settings for insert
-  to authenticated
-  with check (auth.uid() = user_id);
-
-drop policy if exists "user_settings_update_own" on public.user_settings;
-create policy "user_settings_update_own"
-  on public.user_settings for update
-  to authenticated
-  using (auth.uid() = user_id)
-  with check (auth.uid() = user_id);
-
-drop policy if exists "user_settings_delete_own" on public.user_settings;
-create policy "user_settings_delete_own"
-  on public.user_settings for delete
-  to authenticated
-  using (auth.uid() = user_id);
-
-grant select, insert, update, delete
-  on public.user_settings to authenticated;
-
-create or replace function public.touch_user_settings_updated_at()
-returns trigger
-language plpgsql
-as $$
-begin
-  new.updated_at = now();
-  return new;
-end;
-$$;
-
-drop trigger if exists user_settings_touch_updated_at
-  on public.user_settings;
-create trigger user_settings_touch_updated_at
-  before update on public.user_settings
-  for each row
-  execute function public.touch_user_settings_updated_at();</pre>
-      <button class="btn blue" id="btnCopySql" type="button">Copia il codice SQL</button>
-    </details>
   </section>
 
   <section class="card" aria-labelledby="hPlaces">
     <h2 id="hPlaces">Le tue località</h2>
     <p class="hint">Tocca una località per vedere subito il suo meteo. Con la stella la salvi tra le preferite,
-      con «Imposta come predefinita» scegli quella che si apre per prima. Le scelte restano salvate su questo
-      telefono e, se accedi con il tuo account Meteo GeGe qui sopra, anche sul server.</p>
+      con «Imposta come predefinita» scegli quella che si apre per prima.
+      Le località restano salvate solo su questo dispositivo, anche se accedi con il tuo
+      account Meteo GeGe: non vengono salvate sul server.</p>
     <form class="search" id="searchForm">
       <input id="searchInput" type="search" placeholder="Cerca qualsiasi località… es. Matera" autocomplete="off"
         aria-label="Cerca una località" />
@@ -910,8 +838,8 @@ create trigger user_settings_touch_updated_at
         notifica <b>«Aggiorna applicazione»</b>: toccala per scaricare la nuova versione.</li>
     </ol>
     <div class="account-cta">
-      <p id="accountCtaText">Con l'account Meteo GeGe il profilo è salvato sul server
-        e le tue località si sincronizzano tra telefoni.</p>
+      <p id="accountCtaText">Con l'account Meteo GeGe nome ed email sono salvati sul server.
+        Le località restano salvate solo su questo dispositivo.</p>
       <button class="btn blue" id="btnAccountApp" type="button">Accedi o registrati</button>
     </div>
   </section>
@@ -1194,14 +1122,14 @@ $("btnRefresh").addEventListener("click",load);
 $("btnFav").addEventListener("click",function(){
   if(isFav(current)){favorites=favorites.filter(function(f){return !samePlace(f,current)});}
   else{favorites.push({name:current.name,lat:current.lat,lon:current.lon,admin:current.admin||""});}
-  store("gege_favorites",favorites);renderChips();queueSettingsSync();
+  store("gege_favorites",favorites);renderChips();updateProfilePlaces();
 });
 $("btnDefault").addEventListener("click",function(){
   defaultPlace={name:current.name,lat:current.lat,lon:current.lon,admin:current.admin||""};
-  store("gege_default",defaultPlace);renderChips();queueSettingsSync();
+  store("gege_default",defaultPlace);renderChips();updateProfilePlaces();
   $("banner").hidden=false;
-  $("banner").textContent="Fatto: "+current.name+" è ora la località predefinita e si aprirà per prima"+
-    (authUser?" anche sul tuo account.":" su questo telefono.");
+  $("banner").textContent="Fatto: "+current.name+" è ora la località predefinita e si aprirà per prima "+
+    "su questo dispositivo. Le località restano salvate solo su questo dispositivo.";
 });
 $("btnGeo").addEventListener("click",function(){
   if(!navigator.geolocation){
@@ -1317,24 +1245,20 @@ function downloadNativeApp(btn){
 Array.prototype.forEach.call(document.querySelectorAll(".js-apk-download"),function(b){
   b.addEventListener("click",function(){downloadNativeApp(b);});
 });
-/* ---- Account utente online (Supabase Auth + tabella user_settings) ----
+/* ---- Account utente online (solo Supabase Auth) ----
    Registrazione e accesso veri con email e password: le credenziali le
    gestisce Supabase sul server, nell'app resta solo la sessione (token),
-   mai la password. La chiave qui sotto e quella pubblica "publishable"
-   del progetto di Marco, pensata per stare nel client: i dati di ogni
-   utente sono protetti dalle regole RLS della tabella user_settings
-   (ognuno legge e scrive solo la propria riga). */
+   mai la password. Sul server stanno solo account e profilo (nome ed
+   email): le localita preferite e quella di apertura restano salvate
+   solo in locale su questo dispositivo (localStorage) e non vengono
+   mai inviate a Supabase, nemmeno da collegati. La chiave qui sotto e
+   quella pubblica "publishable" del progetto di Marco, pensata per
+   stare nel client. */
 var SUPABASE_URL="https://zesnqhjuzssaitjegzlb.supabase.co";
 var SUPABASE_KEY="sb_publishable_IeABxglckqzV4uywuhJX8A_QfB3riMl";
 var AUTH_REDIRECT="https://marcodadamo.github.io/meteo-gege/";
 var authSession=store("gege_supabase_session")||null;
 var authUser=authSession&&authSession.user?authSession.user:null;
-var settingsMissing=false;
-var syncTimer=null;
-var MISSING_TABLE_MSG="Accesso riuscito, ma il salvataggio delle località sul server "+
-  "non è ancora attivo: manca la tabella user_settings in Supabase (istruzioni in fondo "+
-  "alla sezione Account). Intanto le tue località restano salvate su questo telefono, "+
-  "non perdi nulla.";
 
 function authMsg(text,kind){
   var el=$("authMsg");
@@ -1397,14 +1321,9 @@ function authErrorText(res,fallback){
   return fallback||"Operazione non riuscita: riprova tra poco.";
 }
 var NET_ERR="Collegamento al server non riuscito: controlla la connessione e riprova.";
-function isMissingTable(res){
-  var d=(res&&res.data)||{};
-  return res&&res.status===404||d.code==="PGRST205"||d.code==="42P01"||
-    /user_settings/.test(String(d.message||""))&&/find|exist|schema/i.test(String(d.message||""));
-}
 function updateProfilePlaces(){
   var effDef=defaultPlace||PREDEFINED[0];
-  $("profilePlaces").textContent="★ Preferite: "+favorites.length+
+  $("profilePlaces").textContent="★ Preferite su questo dispositivo: "+favorites.length+
     " · ⌂ Apertura: "+effDef.name;
 }
 function renderAuth(){
@@ -1416,8 +1335,10 @@ function renderAuth(){
   $("btnAccountTop").textContent=logged?(name.split(" ")[0]||"Profilo"):"Accedi";
   $("btnAccountApp").textContent=logged?"Vai al tuo profilo":"Accedi o registrati";
   $("accountCtaText").textContent=logged
-    ?"Sei collegato come "+name+" al tuo account Meteo GeGe."
-    :"Con l'account Meteo GeGe il profilo è salvato sul server e le tue località si sincronizzano tra telefoni.";
+    ?"Sei collegato come "+name+" al tuo account Meteo GeGe. "+
+      "Le località restano salvate solo su questo dispositivo."
+    :"Con l'account Meteo GeGe nome ed email sono salvati sul server. "+
+      "Le località restano salvate solo su questo dispositivo.";
   if(logged){
     $("profileName").textContent=name||"Utente Meteo GeGe";
     $("profileEmail").textContent=authUser.email||"";
@@ -1477,102 +1398,10 @@ function ensureFreshSession(){
     throw new Error("refresh-failed");
   });
 }
-function fetchSettings(){
-  return ensureFreshSession().then(function(){
-    return sbFetch("/rest/v1/user_settings?select=user_id,display_name,favorite_locations,default_location,updated_at&user_id=eq."+
-      encodeURIComponent(authUser.id),{auth:true});
-  }).then(function(res){
-    if(isMissingTable(res)){settingsMissing=true;return {missing:true};}
-    if(!res.ok)throw new Error("settings-http-"+res.status);
-    settingsMissing=false;
-    return {row:(res.data&&res.data[0])||null};
-  });
-}
-function pushSettings(manual){
-  if(!authUser)return Promise.resolve(false);
-  return ensureFreshSession().then(function(){
-    return sbFetch("/rest/v1/user_settings",{method:"POST",auth:true,
-      prefer:"resolution=merge-duplicates,return=representation",
-      body:{
-        user_id:authUser.id,
-        display_name:displayNameOf(authUser)||null,
-        favorite_locations:favorites,
-        default_location:defaultPlace,
-        updated_at:new Date().toISOString()
-      }});
-  }).then(function(res){
-    if(isMissingTable(res)){
-      settingsMissing=true;$("syncPendingNote").hidden=false;
-      $("syncStatus").textContent=MISSING_TABLE_MSG;
-      if(manual)authMsg(MISSING_TABLE_MSG,"info");
-      return false;
-    }
-    if(!res.ok)throw new Error("push-http-"+res.status);
-    settingsMissing=false;$("syncPendingNote").hidden=true;
-    var now=new Date();
-    $("syncStatus").textContent="Località salvate sul server ✓ alle "+
-      String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0")+
-      ". Le ritrovi accedendo con la stessa email su un altro telefono.";
-    if(manual)authMsg("Fatto: preferite e località di apertura sono salvate sul server.","ok");
-    updateProfilePlaces();
-    return true;
-  }).catch(function(){
-    $("syncStatus").textContent="Non sono riuscito a salvare le località sul server in questo momento: "+
-      "restano salvate su questo telefono e riproverò al prossimo accesso o modifica.";
-    if(manual)authMsg(NET_ERR,"err");
-    return false;
-  });
-}
-function queueSettingsSync(){
-  updateProfilePlaces();
-  if(!authUser)return;
-  clearTimeout(syncTimer);
-  syncTimer=setTimeout(function(){pushSettings(false);},700);
-}
-function afterLoginSync(welcomeMsg){
+function afterLogin(welcomeMsg){
   renderAuth();
+  updateProfilePlaces();
   if(welcomeMsg)authMsg(welcomeMsg,"ok");
-  $("syncStatus").textContent="Controllo le tue località salvate sul server…";
-  fetchSettings().then(function(out){
-    if(out.missing){
-      $("syncPendingNote").hidden=false;
-      $("syncStatus").textContent=MISSING_TABLE_MSG;
-      authMsg(MISSING_TABLE_MSG,"info");
-      return;
-    }
-    $("syncPendingNote").hidden=true;
-    var row=out.row;
-    if(!row){
-      /* primo accesso: salva sul server le localita gia scelte sul telefono */
-      return pushSettings(false);
-    }
-    var serverFavs=Array.isArray(row.favorite_locations)?row.favorite_locations:[];
-    var merged=serverFavs.slice();
-    favorites.forEach(function(f){
-      if(!merged.some(function(m){return samePlace(m,f);}))merged.push(f);
-    });
-    var addedLocal=merged.length>serverFavs.length;
-    favorites=merged;
-    store("gege_favorites",favorites);
-    var serverDef=row.default_location&&row.default_location.name?row.default_location:null;
-    if(serverDef){
-      defaultPlace=serverDef;
-      store("gege_default",defaultPlace);
-      if(!samePlace(current,defaultPlace)){
-        current=defaultPlace;lastData=null;
-        $("placeName").textContent=current.name;
-        $("placeAdmin").textContent=(current.admin?current.admin+" · ":"")+"Italia";
-        load();
-      }
-    }
-    renderChips();updateProfilePlaces();
-    if(addedLocal||(!serverDef&&defaultPlace))return pushSettings(false);
-    $("syncStatus").textContent="Località del tuo account caricate dal server ✓ "+
-      "Preferite e località di apertura sono sincronizzate.";
-  }).catch(function(){
-    $("syncStatus").textContent="Sei collegato, ma non sono riuscito a leggere le località "+
-      "dal server: intanto uso quelle salvate su questo telefono.";
-  });
 }
 
 $("loginForm").addEventListener("submit",function(ev){
@@ -1587,7 +1416,7 @@ $("loginForm").addEventListener("submit",function(ev){
   }).then(function(res){
     $("loginPassword").value="";
     if(res.ok&&saveSession(res.data)){
-      afterLoginSync("Bentornato, "+(displayNameOf(authUser)||"")+"! Sei collegato al tuo account Meteo GeGe.");
+      afterLogin("Bentornato, "+(displayNameOf(authUser)||"")+"! Sei collegato al tuo account Meteo GeGe.");
     }else{
       authMsg(authErrorText(res,"Accesso non riuscito: controlla email e password."),"err");
     }
@@ -1610,7 +1439,7 @@ $("registerForm").addEventListener("submit",function(ev){
     $("regPassword").value="";$("regPassword2").value="";
     var d=res.data||{};
     if(res.ok&&d.access_token&&saveSession(d)){
-      afterLoginSync("Account creato, "+name+"! Sei già collegato al tuo account Meteo GeGe.");
+      afterLogin("Account creato, "+name+"! Sei già collegato al tuo account Meteo GeGe.");
       return;
     }
     if(res.ok&&(d.id||d.user)){
@@ -1663,7 +1492,7 @@ $("recoveryForm").addEventListener("submit",function(ev){
       if(res.data&&res.data.id){authUser=res.data;
         if(authSession){authSession.user=authUser;store("gege_supabase_session",authSession);}}
       $("recoveryForm").hidden=true;
-      afterLoginSync("Nuova password salvata: ora sei collegato al tuo account Meteo GeGe.");
+      afterLogin("Nuova password salvata: ora sei collegato al tuo account Meteo GeGe.");
     }else{
       authMsg(authErrorText(res,"Non sono riuscito a salvare la nuova password: richiedi un nuovo link di recupero."),"err");
     }
@@ -1676,25 +1505,10 @@ $("btnLogout").addEventListener("click",function(){
     return sbFetch("/auth/v1/logout",{method:"POST",auth:true,body:{}});
   }).catch(function(){}).finally(function(){
     clearSession();renderAuth();showAuthTab("login");
-    authMsg("Sei uscito dal tuo account. Le località restano salvate su questo telefono "+
-      "e sul server, pronte per il prossimo accesso.","ok");
+    authMsg("Sei uscito dal tuo account. "+
+      "Le località restano salvate solo su questo dispositivo.","ok");
     btn.disabled=false;
   });
-});
-$("btnSyncNow").addEventListener("click",function(){
-  var btn=this;btn.disabled=true;
-  pushSettings(true).finally(function(){btn.disabled=false;});
-});
-$("btnCopySql").addEventListener("click",function(){
-  var sql=$("sqlText").textContent;
-  function done(){authMsg("Codice SQL copiato: incollalo in Supabase → SQL Editor e premi Run.","ok");}
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(sql).then(done).catch(function(){
-      authMsg("Copia automatica non riuscita: seleziona il codice qui sopra e copialo a mano.","err");
-    });
-  }else{
-    authMsg("Seleziona il codice qui sopra e copialo a mano, poi incollalo in Supabase → SQL Editor.","info");
-  }
 });
 
 /* Ritorno dai link email (conferma registrazione / recupero password):
@@ -1729,7 +1543,7 @@ function consumeAuthHash(){
         authMsg("Imposta la nuova password per il tuo account Meteo GeGe.","info");
         goToAccount();
       }else{
-        afterLoginSync("Email confermata, "+(displayNameOf(authUser)||"")+
+        afterLogin("Email confermata, "+(displayNameOf(authUser)||"")+
           "! Ora sei collegato al tuo account Meteo GeGe.");
       }
     }else{
@@ -1741,30 +1555,18 @@ function consumeAuthHash(){
   });
   return true;
 }
-/* Controlla se la tabella user_settings esiste gia: finche manca, la
-   sezione Account mostra l'avviso di attivazione; dopo l'SQL sparisce. */
-function checkSettingsTable(){
-  sbFetch("/rest/v1/user_settings?select=user_id&limit=1",{}).then(function(res){
-    if(isMissingTable(res)){
-      settingsMissing=true;$("syncPendingNote").hidden=false;
-    }else{
-      settingsMissing=false;$("syncPendingNote").hidden=true;
-    }
-  }).catch(function(){});
-}
 function initAuth(){
   if(document.documentElement.dataset.hatchView==="widget")return;
   renderAuth();
-  checkSettingsTable();
   if(consumeAuthHash())return;
   if(!authSession)return;
   ensureFreshSession().then(function(){
-    if(authUser&&authUser.id){afterLoginSync("");return null;}
+    if(authUser&&authUser.id){afterLogin("");return null;}
     return sbFetch("/auth/v1/user",{auth:true}).then(function(res){
       if(res.ok&&res.data&&res.data.id){
         authUser=res.data;
         if(authSession){authSession.user=authUser;store("gege_supabase_session",authSession);}
-        afterLoginSync("");
+        afterLogin("");
       }else{clearSession();renderAuth();}
     });
   }).catch(function(){
