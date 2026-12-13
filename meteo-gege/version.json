@@ -1,6 +1,6 @@
 {
-  "versionCode": 6,
-  "versionName": "1.5",
-  "message": "Novità: barra con 5 pulsanti in fondo all'app: Oggi, Giorni, Località, Aggiorna e App.",
+  "versionCode": 7,
+  "versionName": "1.6",
+  "message": "Correzione: la barra con i 5 pulsanti in fondo è ora sempre visibile, anche quando si scorre la pagina.",
   "downloadUrl": "https://marcodadamo.github.io/meteo-gege/"
 }
