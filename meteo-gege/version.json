@@ -1,6 +1,6 @@
 {
-  "versionCode": 8,
-  "versionName": "1.7",
-  "message": "Novità: ogni pulsante della barra in fondo apre la sua scheda dedicata: Oggi, Giorni, Località, Aggiorna e App.",
+  "versionCode": 9,
+  "versionName": "1.8",
+  "message": "Correzione: il pulsante Posizione attuale ora chiede e usa il permesso GPS del telefono.",
   "downloadUrl": "https://marcodadamo.github.io/meteo-gege/"
 }
