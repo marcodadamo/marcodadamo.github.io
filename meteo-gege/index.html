@@ -790,7 +790,7 @@
     </div>
     <div class="ways">
       <div class="way">
-        <h3>App Android nativa Meteo GeGe (widget vero, indipendente da Muse) <span class="version-pill">Versione 2.1</span></h3>
+        <h3>App Android nativa Meteo GeGe (widget vero, indipendente da Muse) <span class="version-pill">Versione 2.2</span></h3>
         <p>È l'app Android vera di Meteo GeGe: installandola hai il <b>widget responsive</b>
           piccolo, medio e grande sulla Home, con logo, località, temperatura, prossime ore e
           prossimi giorni, senza passare da Muse. Toccando il widget si apre Meteo GeGe.</p>
@@ -800,8 +800,8 @@
         </button>
         <p class="apk-msg" role="status" aria-live="polite"></p>
         <ol>
-          <li>Scarica il file <b>MeteoGeGe-2.1.apk</b> (versione 2.1, solo per telefoni Android).</li>
-          <li>Tocca proprio il file <b>MeteoGeGe-2.1.apk</b> appena scaricato (non vecchi file
+          <li>Scarica il file <b>MeteoGeGe-2.2.apk</b> (versione 2.2, solo per telefoni Android).</li>
+          <li>Tocca proprio il file <b>MeteoGeGe-2.2.apk</b> appena scaricato (non vecchi file
             MeteoGeGe.apk già presenti nei Download) e consenti l'installazione quando
             Android la chiede (è normale: l'app non viene dal Play Store).</li>
           <li>Vai nella Home, tieni premuto uno spazio vuoto, tocca <b>Widget</b>, cerca
@@ -818,7 +818,7 @@
     <p class="hint">Sul telefono Meteo GeGe si usa con l'app Android nativa: la scarichi da qui,
       la installi e aggiungi il suo widget responsive alla schermata Home.</p>
     <div class="native-app">
-      <h3>App Android nativa con widget <span class="version-pill">Versione 2.1</span></h3>
+      <h3>App Android nativa con widget <span class="version-pill">Versione 2.2</span></h3>
       <p>L'app Android vera di Meteo GeGe, con <b>widget responsive</b> piccolo, medio e grande
         sulla Home, indipendente da Muse: toccando il widget si apre Meteo GeGe.</p>
       <button class="apk-btn js-apk-download" type="button">
@@ -828,8 +828,8 @@
       <p class="apk-msg" role="status" aria-live="polite"></p>
     </div>
     <ol class="steps">
-      <li>Scarica il file <b>MeteoGeGe-2.1.apk</b> (versione 2.1, solo per telefoni Android).</li>
-      <li>Tocca proprio il file <b>MeteoGeGe-2.1.apk</b> appena scaricato (non vecchi file
+      <li>Scarica il file <b>MeteoGeGe-2.2.apk</b> (versione 2.2, solo per telefoni Android).</li>
+      <li>Tocca proprio il file <b>MeteoGeGe-2.2.apk</b> appena scaricato (non vecchi file
         MeteoGeGe.apk già presenti nei Download) e consenti l'installazione quando
         Android la chiede (è normale: l'app non viene dal Play Store).</li>
       <li>Vai in <b>Home &gt; Widget &gt; Meteo GeGe</b>, aggiungi il widget alla schermata Home
@@ -935,6 +935,16 @@ var favorites=store("gege_favorites")||[];
 var defaultPlace=store("gege_default")||null;
 var current=defaultPlace||PREDEFINED[0];
 var lastData=null;
+/* Comunica la localita al widget Android nativo (solo dentro l'app;
+   nel browser il ponte non esiste e non succede nulla). Le localita
+   restano solo su questo dispositivo. */
+function syncWidget(p){
+  try{
+    if(window.MeteoGeGeNative&&window.MeteoGeGeNative.setWidgetLocation&&p){
+      window.MeteoGeGeNative.setWidgetLocation(p.name,p.lat,p.lon);
+    }
+  }catch(e){}
+}
 
 function isFav(p){return favorites.some(function(f){return samePlace(f,p)})}
 function renderChips(){
@@ -1111,7 +1121,7 @@ function load(){
     if(pendingLoad){pendingLoad=false;load();}});
 }
 function selectPlace(p){
-  current=p;lastData=null;
+  current=p;lastData=null;syncWidget(p);
   $("placeName").textContent=p.name;
   $("placeAdmin").textContent=(p.admin?p.admin+" · ":"")+"Italia";
   $("searchResults").innerHTML="";
@@ -1126,7 +1136,7 @@ $("btnFav").addEventListener("click",function(){
 });
 $("btnDefault").addEventListener("click",function(){
   defaultPlace={name:current.name,lat:current.lat,lon:current.lon,admin:current.admin||""};
-  store("gege_default",defaultPlace);renderChips();updateProfilePlaces();
+  store("gege_default",defaultPlace);syncWidget(defaultPlace);renderChips();updateProfilePlaces();
   $("banner").hidden=false;
   $("banner").textContent="Fatto: "+current.name+" è ora la località predefinita e si aprirà per prima "+
     "su questo dispositivo. Le località restano salvate solo su questo dispositivo.";
@@ -1173,11 +1183,11 @@ $("searchForm").addEventListener("submit",function(ev){
 /* download app Android nativa: il file MeteoGeGe.apk.b64 sta nella stessa
    cartella di questa pagina (su GitHub Pages: meteo-gege/MeteoGeGe.apk.b64);
    viene decodificato nel browser e scaricato con la versione nel nome
-   (MeteoGeGe-2.1.apk), cosi non si confonde con download vecchi.
+   (MeteoGeGe-2.2.apk), cosi non si confonde con download vecchi.
    La fetch e sempre anti-cache (cache:"no-store" + parametro ?v= con
    versione e timestamp): senza, il telefono puo riusare dalla cache
    l'APK della versione precedente e l'aggiornamento non avviene. */
-var APK_VERSION="2.1";
+var APK_VERSION="2.2";
 var APK_FILENAME="MeteoGeGe-"+APK_VERSION+".apk";
 var apkDownloading=false;
 function apkSetMsg(text){
@@ -1201,7 +1211,7 @@ function apkFetchB64(){
   });
 }
 function downloadNativeApp(btn){
-  /* Dentro l'app Android (dalla 2.1) il download avviene direttamente
+  /* Dentro l'app Android (dalla 2.2) il download avviene direttamente
      nell'app tramite il bridge nativo, senza browser né sito; nel
      browser normale resta il download del file qui sotto. Le versioni
      precedenti dell'app non hanno downloadAppUpdate e usano il file. */
@@ -1585,6 +1595,7 @@ function initAuth(){
 }
 
 renderChips();
+syncWidget(current);
 load();
 initAuth();
 })();

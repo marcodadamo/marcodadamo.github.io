@@ -1,8 +1,8 @@
 {
-  "versionCode": 12,
-  "versionName": "2.1",
-  "message": "Novità: premendo Aggiorna, l'aggiornamento si scarica direttamente dall'app, senza andare sul sito.",
+  "versionCode": 13,
+  "versionName": "2.2",
+  "message": "Novità: il widget ora segue la località scelta o la posizione dell'app, senza restare fermo sulla vecchia località.",
   "downloadUrl": "https://marcodadamo.github.io/meteo-gege/",
   "apkUrl": "https://marcodadamo.github.io/meteo-gege/MeteoGeGe.apk.b64",
-  "apkFileName": "MeteoGeGe-2.1.apk"
+  "apkFileName": "MeteoGeGe-2.2.apk"
 }
