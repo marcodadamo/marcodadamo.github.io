@@ -5,7 +5,9 @@ giornaliero feriali/weekend, fascia di blocco/notte, pausa totale, PIN
 genitore, limiti per singola app) **sincronizzazione automatica** delle regole sul telefono del figlio e
 generazione del **codice di collegamento PF2** (primo collegamento e
 riserva offline; i vecchi PF1 restano accettati dall'app).
-Include anche il pulsante «Scarica l'app Android figlio».
+Include anche il pulsante pubblico «Scarica l'app Android figlio (APK)»
+(versione 1.4) ben visibile in alto nella pagina, scaricabile anche
+senza login, più lo stesso pulsante nella dashboard genitore.
 
 Indirizzo previsto: https://marcodadamo.github.io/protezione-figli/
 

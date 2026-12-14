@@ -71,6 +71,9 @@ ol.steps li{margin:10px 0}
 code{background:#eef4fa;border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
 footer{text-align:center;color:var(--muted);padding:22px 8px 4px}
 .profile-line{overflow-wrap:anywhere}
+.download-card{border:2px solid var(--blue);background:linear-gradient(180deg,#eaf4ff,#fff)}
+.btn-download-apk{font-size:1.15rem;padding:16px 22px;width:100%}
+@media(min-width:640px){.btn-download-apk{width:auto}}
 </style>
 </head>
 <body>
@@ -85,6 +88,17 @@ footer{text-align:center;color:var(--muted);padding:22px 8px 4px}
 </header>
 
 <div id="msg" class="msg" role="status" aria-live="polite"></div>
+
+<!-- DOWNLOAD APK PUBBLICO (senza login) -->
+<section class="card download-card" id="download-apk-card" aria-labelledby="download-apk-title">
+  <h2 id="download-apk-title">App Android per il telefono del figlio</h2>
+  <p class="muted">Scarica qui l’app <strong>Protezione Figli</strong> da installare sullo smartphone di tuo figlio. <strong>Versione 1.4</strong> — non serve accedere per scaricarla: puoi farlo da questo telefono e passargliela, oppure aprire questa pagina direttamente sul suo telefono.</p>
+  <div class="row">
+    <button type="button" class="btn-download-apk" data-status="apk-status-public">⬇ Scarica l’app Android figlio (APK)</button>
+  </div>
+  <p class="small muted" id="apk-status-public" aria-live="polite"></p>
+  <p class="small muted">Dopo il download tocca il file <strong>ProtezioneFigli-1.4.apk</strong> e installalo. Se Android chiede di consentire l’installazione da questa fonte, è normale per un’app fuori dal Play Store: consenti e continua. Si installa anche sopra una versione precedente, conservando permessi e regole.</p>
+</section>
 
 <!-- ACCOUNT -->
 <section class="card" id="auth-card" aria-labelledby="auth-title">
@@ -325,7 +339,7 @@ grant execute on function public.pf_get_rules(text, text) to anon, authenticated
   <h3>App per il telefono del figlio</h3>
   <p class="muted">Scarica l’app Android da installare sul telefono di tuo figlio. Puoi scaricarla qui e passargliela, oppure aprire questa pagina direttamente sul suo telefono e scaricarla da lì.</p>
   <div class="row">
-    <button type="button" id="btn-download-apk">Scarica l’app Android figlio</button>
+    <button type="button" class="btn-download-apk" data-status="apk-status">⬇ Scarica l’app Android figlio (APK)</button>
   </div>
   <p class="small muted" id="apk-status" aria-live="polite"></p>
 </section>
@@ -342,7 +356,7 @@ grant execute on function public.pf_get_rules(text, text) to anon, authenticated
     <li><strong>Crea il profilo del figlio e le regole:</strong> limite giornaliero (feriali e weekend), fascia di blocco/notte, eventuali limiti per singola app e PIN genitore.</li>
     <li><strong>Attiva la sincronizzazione (una volta sola):</strong> se qui sopra compare il pannello di attivazione, copia il codice SQL e eseguilo in Supabase → SQL Editor, poi tocca «Sincronizza ora».</li>
     <li><strong>Genera il codice di collegamento PF2</strong> per quel figlio e copialo: serve una volta sola per collegare il suo telefono; dopo, le modifiche arrivano da sole.</li>
-    <li><strong>Scarica e installa l’app</strong> «Protezione Figli» sul telefono del figlio con il pulsante «Scarica l’app Android figlio». Android potrebbe chiedere di consentire l’installazione da questa fonte: è normale per un’app scaricata fuori dal Play Store.</li>
+    <li><strong>Scarica e installa l’app</strong> «Protezione Figli» sul telefono del figlio con il pulsante «Scarica l’app Android figlio (APK)» in alto in questa pagina. Android potrebbe chiedere di consentire l’installazione da questa fonte: è normale per un’app scaricata fuori dal Play Store.</li>
     <li><strong>Incolla il codice</strong> nell’app sul telefono del figlio, insieme a lui, e conferma l’attivazione delle regole.</li>
     <li><strong>Concedi i permessi</strong> che l’app chiede sul telefono del figlio: <em>Accesso ai dati di utilizzo</em>, <em>Visualizza sopra altre app</em> e l’esenzione dall’ottimizzazione della <em>batteria</em> (niente Accessibilità: dalla versione 1.1 non la usa più; la 1.2 aggiunge internet solo per scaricare le regole aggiornate). Senza questi permessi il blocco non può funzionare.</li>
     <li><strong>Attiva Device Admin (opzionale ma consigliato):</strong> rende più difficile disinstallare l’app senza il PIN genitore.</li>
@@ -926,8 +940,9 @@ $("btn-copy").addEventListener("click", function(){
 });
 
 /* ---------- Download APK figlio ---------- */
-$("btn-download-apk").addEventListener("click", function(){
-  var btn = $("btn-download-apk"), status = $("apk-status");
+document.querySelectorAll(".btn-download-apk").forEach(function(btn){
+btn.addEventListener("click", function(){
+  var status = $(btn.getAttribute("data-status"));
   btn.disabled = true;
   status.textContent = "Preparazione del download in corso…";
   fetch("ProtezioneFigli.apk.b64?t=" + Date.now(), {cache: "no-store"})
@@ -958,6 +973,7 @@ $("btn-download-apk").addEventListener("click", function(){
       status.textContent = "Download non riuscito: " + e.message + ". Se il file dell’app non è ancora stato pubblicato, riprova più tardi.";
     })
     .then(function(){ btn.disabled = false; });
+});
 });
 
 /* ---------- Installazione PWA + service worker ---------- */
