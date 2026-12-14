@@ -126,6 +126,15 @@ footer{font-weight:650}
 .logo-strip figcaption{font-size:.68rem;color:var(--muted);font-weight:650;margin-top:3px;overflow-wrap:anywhere}
 .logo-strip .app-logo{margin:0 auto}
 @media(max-width:480px){.app-row{grid-template-columns:48px 1fr auto;padding:10px}.app-logo{width:44px;height:44px}.app-edit input{width:64px}.logo{width:72px;height:72px}}
+
+/* Calcolatore giornaliero */
+.calc-total{font-size:1.35rem;font-weight:850;color:var(--navy);margin:10px 0 4px}
+.calc-row{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:10px 13px;margin:8px 0;background:linear-gradient(180deg,#fff,#f6faff)}
+.calc-bar{height:9px;border-radius:99px;background:#e2ecf6;overflow:hidden;margin-top:6px}
+.calc-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#ffc400,#f09a00)}
+.calc-time{font-weight:850;color:var(--navy);text-align:right}
+.calc-pct{color:var(--muted);font-size:.85rem;font-weight:650;text-align:right}
+.app-logo-generic{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#0a5fc0,#063a78);color:#f2b705;font-weight:850;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
 </style>
 </head>
 <body>
@@ -161,7 +170,7 @@ footer{font-weight:650}
 <!-- DOWNLOAD APK PUBBLICO (senza login) -->
 <section class="card download-card" id="download-apk-card" aria-labelledby="download-apk-title">
   <h2 id="download-apk-title">App Android per il telefono del figlio</h2>
-  <p class="muted">Scarica qui l’app <strong>Protezione Figli</strong> da installare sullo smartphone di tuo figlio. <strong>Versione 1.5</strong> — non serve accedere per scaricarla: puoi farlo da questo telefono e passargliela, oppure aprire questa pagina direttamente sul suo telefono.</p>
+  <p class="muted">Scarica qui l’app <strong>Protezione Figli</strong> da installare sullo smartphone di tuo figlio. <strong>Versione 1.5</strong> — con loghi delle app e Calcolatore giornaliero — non serve accedere per scaricarla: puoi farlo da questo telefono e passargliela, oppure aprire questa pagina direttamente sul suo telefono.</p>
   <div class="row">
     <button type="button" class="btn-download-apk" data-status="apk-status-public">⬇ Scarica l’app Android figlio (APK)</button>
   </div>
@@ -396,6 +405,123 @@ grant execute on function public.pf_get_rules(text, text) to anon, authenticated
     <p class="small muted">Lo stesso codice è nel file <a href="attivazione-sincronizzazione.sql">attivazione-sincronizzazione.sql</a> di questa cartella.</p>
   </div>
 
+
+  <h3>🧮 Calcolatore giornaliero</h3>
+  <p class="muted">Quanto tempo tuo figlio ha usato oggi su ogni singola app, dalla più usata alla meno usata. Il suo telefono invia <strong>solo i minuti giornalieri per app</strong> (aggiornamento circa ogni 15 minuti a schermo acceso): nessun contenuto, posizione o cronologia. Sul server restano solo oggi e ieri, poi vengono cancellati.</p>
+  <p id="calc-status" class="note small" aria-live="polite">Calcolatore: seleziona un figlio per vedere i dati di oggi.</p>
+  <div id="calc-box"></div>
+  <div class="row">
+    <button type="button" id="btn-calc-refresh" class="secondary">Aggiorna calcolatore</button>
+  </div>
+  <div id="calc-activation" class="warnbox hidden">
+    <strong>Attivazione calcolatore (una volta sola).</strong>
+    <p class="small">Il server non è ancora pronto per ricevere i minuti giornalieri: manca la tabella del calcolatore. Apri Supabase → il progetto Protezione Figli → <em>SQL Editor</em>, incolla tutto il codice qui sotto e premi <em>Run</em>. Poi torna qui e tocca «Aggiorna calcolatore». Regole e sincronizzazione continuano a funzionare anche senza.</p>
+    <label for="calc-sql">Codice SQL da incollare in Supabase SQL Editor</label>
+    <textarea id="calc-sql" rows="12" readonly>-- Protezione Figli — attivazione Calcolatore giornaliero (v1.5)
+-- Da eseguire UNA volta sola in Supabase → SQL Editor (progetto Protezione Figli).
+-- Sicuro da rieseguire: ogni istruzione e&#x27; idempotente.
+-- Sul server finiscono SOLO gli aggregati di oggi per app (pacchetto, nome,
+-- minuti) e il totale giornaliero: nessun contenuto, posizione o cronologia.
+-- Conservazione minima: la RPC cancella le righe piu&#x27; vecchie di ieri.
+
+create table if not exists public.pf_usage (
+  id uuid primary key default gen_random_uuid(),
+  parent_id uuid not null references auth.users (id) on delete cascade,
+  child_key text not null,
+  day date not null,
+  total_minutes integer not null default 0,
+  apps jsonb not null default &#x27;[]&#x27;::jsonb,
+  updated_at timestamptz not null default now(),
+  unique (parent_id, child_key, day)
+);
+
+create index if not exists pf_usage_child_day_idx
+  on public.pf_usage (child_key, day desc);
+
+alter table public.pf_usage enable row level security;
+
+-- Nessun accesso anonimo diretto alla tabella: il telefono del figlio
+-- scrive solo tramite la funzione pf_report_usage qui sotto.
+revoke all on table public.pf_usage from anon;
+grant select, delete on table public.pf_usage to authenticated;
+
+-- Il genitore autenticato legge (e puo&#x27; cancellare) solo le proprie righe.
+drop policy if exists &quot;pf_usage_select_own&quot; on public.pf_usage;
+create policy &quot;pf_usage_select_own&quot;
+  on public.pf_usage for select
+  to authenticated
+  using (parent_id = auth.uid());
+
+drop policy if exists &quot;pf_usage_delete_own&quot; on public.pf_usage;
+create policy &quot;pf_usage_delete_own&quot;
+  on public.pf_usage for delete
+  to authenticated
+  using (parent_id = auth.uid());
+
+-- Scrittura dal telefono del figlio: verifica child_key + segreto di
+-- sincronizzazione (hash SHA-256 hex UTF-8, come pf_get_rules) e ricava
+-- parent_id dalla riga pf_rules. Ritorna true se salvato, false altrimenti.
+create or replace function public.pf_report_usage(
+  p_child_key text,
+  p_secret text,
+  p_day date,
+  p_total_minutes integer,
+  p_apps jsonb
+)
+returns boolean
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_parent uuid;
+begin
+  select r.parent_id into v_parent
+  from public.pf_rules r
+  where r.child_key = p_child_key
+    and r.sync_secret_hash = encode(sha256(convert_to(p_secret, &#x27;UTF8&#x27;)), &#x27;hex&#x27;)
+  limit 1;
+  if v_parent is null then
+    return false;
+  end if;
+  -- Solo oggi (tolleranza fuso orario di un giorno): niente storico inventato.
+  if p_day is null or p_day &lt; current_date - 1 or p_day &gt; current_date + 1 then
+    return false;
+  end if;
+  if p_apps is null or jsonb_typeof(p_apps) &lt;&gt; &#x27;array&#x27; then
+    return false;
+  end if;
+  insert into public.pf_usage (parent_id, child_key, day, total_minutes, apps, updated_at)
+  values (
+    v_parent,
+    p_child_key,
+    p_day,
+    greatest(0, least(coalesce(p_total_minutes, 0), 1440)),
+    p_apps,
+    now()
+  )
+  on conflict (parent_id, child_key, day) do update
+    set total_minutes = excluded.total_minutes,
+        apps = excluded.apps,
+        updated_at = now();
+  -- Minimizzazione: tieni solo oggi e ieri per questo figlio.
+  delete from public.pf_usage
+  where parent_id = v_parent
+    and child_key = p_child_key
+    and day &lt; p_day - 1;
+  return true;
+end;
+$$;
+
+revoke all on function public.pf_report_usage(text, text, date, integer, jsonb) from public;
+grant execute on function public.pf_report_usage(text, text, date, integer, jsonb) to anon, authenticated;
+</textarea>
+    <div class="row">
+      <button type="button" id="btn-copy-calc-sql" class="secondary">Copia SQL calcolatore</button>
+    </div>
+    <p class="small muted">Lo stesso codice è nel file <a href="attivazione-calcolatore.sql">attivazione-calcolatore.sql</a> di questa cartella.</p>
+  </div>
+
   <h3>Codice di collegamento (primo collegamento e riserva)</h3>
   <p class="muted" id="code-hint">Seleziona un figlio salvato qui sopra, genera il codice PF2 e incollalo una volta sola nell’app Protezione Figli sul suo telefono (app versione 1.2 o successiva): da quel momento le modifiche salvate qui arrivano da sole entro circa un minuto, senza nuovi codici. Nell’app del figlio (dalla 1.3, con logo ufficiale dentro l’app dalla 1.4 e loghi delle app dalla 1.5) le regole sono in sola lettura: si modificano solo da questa piattaforma genitore, e codice/regole manuali/permessi stanno nell’Area genitore protetta da PIN.</p>
   <div class="row">
@@ -437,7 +563,7 @@ grant execute on function public.pf_get_rules(text, text) to anon, authenticated
       <li>Senza i permessi del punto 6, il blocco <strong>non è attivo</strong>.</li>
       <li>Se i permessi vengono revocati o l’app viene disinstallata, tuo figlio può aggirare i limiti: controlla ogni tanto che l’app sia ancora attiva.</li>
       <li>Questa non è Google Family Link e non la sostituisce in tutto: è uno strumento semplice, pensato per accordi chiari in famiglia.</li>
-      <li>Con la sincronizzazione attiva, le regole salvate qui arrivano al telefono del figlio entro circa un minuto a schermo acceso e con connessione; senza connessione restano attive le ultime regole ricevute. Sul server il PIN sta solo come codice hash e la chiave di sincronizzazione solo come hash.</li>
+      <li>Con la sincronizzazione attiva, le regole salvate qui arrivano al telefono del figlio entro circa un minuto a schermo acceso e con connessione; senza connessione restano attive le ultime regole ricevute. Sul server il PIN sta solo come codice hash e la chiave di sincronizzazione solo come hash. Il Calcolatore giornaliero invia al tuo account solo i minuti di oggi per app (oggi e ieri sul server, poi cancellati): nessun contenuto, posizione o cronologia.</li>
     </ul>
   </div>
 </section>
@@ -600,6 +726,7 @@ function renderAuthState(){
     loadChildren();
     renderChildren();
     probeSync();
+    loadUsage();
   }
 }
 
@@ -718,7 +845,7 @@ function renderChildren(){
       '<button type="button" data-edit="' + esc(c.id) + '">Modifica regole</button></div></div>';
   }).join("");
   list.querySelectorAll("[data-select]").forEach(function(b){
-    b.addEventListener("click", function(){ selectedId = b.getAttribute("data-select"); renderChildren(); });
+    b.addEventListener("click", function(){ selectedId = b.getAttribute("data-select"); renderChildren(); loadUsage(); });
   });
   list.querySelectorAll("[data-edit]").forEach(function(b){
     b.addEventListener("click", function(){ openChildForm(b.getAttribute("data-edit")); });
@@ -811,9 +938,13 @@ $("btn-delete-child").addEventListener("click", function(){
   if (deletedChild && deletedChild.syncChildKey && session && session.user && session.user.id) {
     ensureFreshSession().then(function(ok){
       if (!ok || !session) return;
-      return api("/rest/v1/pf_rules?parent_id=eq." + encodeURIComponent(session.user.id) +
-                 "&child_key=eq." + encodeURIComponent(deletedChild.syncChildKey),
-                 {method: "DELETE", token: session.access_token});
+      var q = "?parent_id=eq." + encodeURIComponent(session.user.id) +
+              "&child_key=eq." + encodeURIComponent(deletedChild.syncChildKey);
+      return api("/rest/v1/pf_usage" + q, {method: "DELETE", token: session.access_token})
+        .catch(function(){})
+        .then(function(){
+          return api("/rest/v1/pf_rules" + q, {method: "DELETE", token: session.access_token});
+        });
     }).catch(function(){});
   }
 });
@@ -941,6 +1072,127 @@ $("btn-copy-sql").addEventListener("click", function(){
   } else fallback();
   function fallback(){
     $("sync-sql").focus(); $("sync-sql").select();
+    try { document.execCommand("copy"); done(); }
+    catch(e){ showMsg("Copia automatica non riuscita: tieni premuto sul codice SQL e scegli «Copia».", "warn"); }
+  }
+});
+
+
+/* ---------- Calcolatore giornaliero (Supabase pf_usage) ----------
+   Il telefono del figlio invia solo gli aggregati di oggi per app
+   (pacchetto, nome, minuti) tramite RPC pf_report_usage verificata con
+   lo stesso segreto di sincronizzazione. Qui il genitore autenticato
+   legge solo le proprie righe (RLS). Conservazione: oggi e ieri. */
+function fmtMinutes(min){
+  min = Math.max(0, Math.round(Number(min) || 0));
+  if (min < 60) return min + " min";
+  return Math.floor(min / 60) + " h " + ("0" + (min % 60)).slice(-2) + " min";
+}
+function iconKeyForApp(a){
+  var found = APPS.find(function(x){
+    return (a.pkg && x.pkg === a.pkg) || x.name === a.name;
+  });
+  return found ? found.icon : null;
+}
+function setCalcStatus(text, activation){
+  var el = $("calc-status");
+  if (el) el.textContent = text;
+  if (activation !== undefined) {
+    var panel = $("calc-activation");
+    if (panel) panel.classList.toggle("hidden", !activation);
+  }
+}
+function isCalcNotReady(e){
+  var m = ((e && e.message) || "") + " " + JSON.stringify((e && e.data) || {});
+  return /pf_usage|pf_report_usage|PGRST20[45]|schema cache|does not exist|Could not find/i.test(m)
+      || (e && e.status === 404);
+}
+function loadUsage(){
+  var box = $("calc-box");
+  if (!box) return Promise.resolve(false);
+  var child = children.find(function(c){ return c.id === selectedId; });
+  if (!session || !session.user || !session.user.id) {
+    setCalcStatus("Calcolatore: accedi con l’account genitore per vedere i minuti di oggi.");
+    box.innerHTML = "";
+    return Promise.resolve(false);
+  }
+  if (!child) {
+    setCalcStatus("Calcolatore: crea e seleziona un profilo figlio per vedere i dati di oggi.");
+    box.innerHTML = "";
+    return Promise.resolve(false);
+  }
+  var childKey = child.syncChildKey || child.id;
+  setCalcStatus("Calcolatore: carico i dati di oggi di " + child.name + "…");
+  return ensureFreshSession().then(function(ok){
+    if (!ok || !session) throw new Error("Sessione scaduta: accedi di nuovo.");
+    return api("/rest/v1/pf_usage?select=day,total_minutes,apps,updated_at" +
+      "&child_key=eq." + encodeURIComponent(childKey) +
+      "&order=day.desc&limit=2", {token: session.access_token});
+  }).then(function(rows){
+    setCalcStatus("Calcolatore attivo: il telefono di " + child.name +
+      " invia i minuti di oggi circa ogni 15 minuti a schermo acceso.", false);
+    if (!rows || !rows.length) {
+      box.innerHTML = '<p class="muted">Nessun dato ancora per ' + esc(child.name) +
+        '. Apri l’app Protezione Figli 1.5 sul suo telefono (con sincronizzazione attiva): ' +
+        'i minuti di oggi compariranno qui entro pochi minuti.</p>';
+      return true;
+    }
+    var today = new Date();
+    var todayStr = today.getFullYear() + "-" + ("0" + (today.getMonth() + 1)).slice(-2) +
+      "-" + ("0" + today.getDate()).slice(-2);
+    var row = rows[0];
+    var dayLabel = row.day === todayStr ? "oggi" : "il " + row.day;
+    var total = Math.max(0, Number(row.total_minutes) || 0);
+    var apps = Array.isArray(row.apps) ? row.apps.slice() : [];
+    apps.sort(function(a, b){ return (Number(b.minutes) || 0) - (Number(a.minutes) || 0); });
+    var updated = row.updated_at ? new Date(row.updated_at) : null;
+    var updTxt = updated && !isNaN(updated)
+      ? " · ultimo aggiornamento " + updated.toLocaleTimeString("it-IT", {hour: "2-digit", minute: "2-digit"})
+      : "";
+    var htmlOut = '<p class="calc-total">Totale ' + dayLabel + ' di ' + esc(child.name) +
+      ': ' + fmtMinutes(total) + '</p><p class="small muted">' + esc(child.name) + updTxt +
+      ' · solo minuti per app, nessun contenuto.</p>';
+    if (!apps.length) {
+      htmlOut += '<p class="muted">Nessuna app conteggiata finora ' + dayLabel + '.</p>';
+    }
+    htmlOut += apps.map(function(a){
+      var min = Math.max(0, Number(a.minutes) || 0);
+      var pct = total > 0 ? Math.round(min * 100 / total) : 0;
+      var key = iconKeyForApp(a);
+      var logo = key
+        ? '<svg class="app-logo" role="img" aria-label="Logo ' + esc(a.name || a.pkg) + '"><use href="#pf-' + key + '"></use></svg>'
+        : '<div class="app-logo-generic" role="img" aria-label="Icona ' + esc(a.name || a.pkg) + '">' +
+          esc(String(a.name || a.pkg || "?").trim().charAt(0).toUpperCase()) + '</div>';
+      return '<div class="calc-row">' + logo +
+        '<div class="app-meta"><span class="app-name">' + esc(a.name || a.pkg) + '</span>' +
+        (a.pkg ? '<span class="pkg">' + esc(a.pkg) + '</span>' : '') +
+        '<div class="calc-bar"><div class="calc-fill" style="width:' + Math.max(2, pct) + '%"></div></div></div>' +
+        '<div><div class="calc-time">' + fmtMinutes(min) + '</div>' +
+        '<div class="calc-pct">' + pct + '% del totale</div></div></div>';
+    }).join("");
+    box.innerHTML = htmlOut;
+    return true;
+  }).catch(function(e){
+    if (isCalcNotReady(e)) {
+      setCalcStatus("Calcolatore: in attesa di attivazione sul server. Esegui una volta il codice SQL qui sotto in Supabase → SQL Editor, poi tocca «Aggiorna calcolatore».", true);
+      box.innerHTML = "";
+    } else if (e.network) {
+      setCalcStatus("Calcolatore: servizio non raggiungibile ora. Riprova con «Aggiorna calcolatore»: nessun dato inventato.");
+    } else {
+      setCalcStatus("Calcolatore: errore — " + e.message);
+    }
+    return false;
+  });
+}
+$("btn-calc-refresh").addEventListener("click", function(){ loadUsage(); });
+$("btn-copy-calc-sql").addEventListener("click", function(){
+  var text = $("calc-sql").value;
+  function done(){ showMsg("Codice SQL calcolatore copiato. Incollalo in Supabase → SQL Editor e premi Run.", "ok"); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    $("calc-sql").focus(); $("calc-sql").select();
     try { document.execCommand("copy"); done(); }
     catch(e){ showMsg("Copia automatica non riuscita: tieni premuto sul codice SQL e scegli «Copia».", "warn"); }
   }

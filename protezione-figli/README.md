@@ -31,6 +31,9 @@ Questo progetto è una visione di Marco D'Adamo.
   GitHub solo UTF-8). Il pulsante di download lo scarica con
   `cache: no-store` + timestamp anti-cache, lo decodifica a chunk e lo
   salva come `ProtezioneFigli-1.5.apk`.
+- `attivazione-calcolatore.sql` — SQL una tantum per il Calcolatore
+  giornaliero (tabella `pf_usage` + RPC `pf_report_usage`); stesso codice
+  nel pannello di attivazione della dashboard.
 - `attivazione-sincronizzazione.sql` — SQL da eseguire una volta in
   Supabase SQL Editor per attivare la sincronizzazione (vedi sotto);
   lo stesso codice è nel pannello di attivazione della pagina.
@@ -193,3 +196,18 @@ piccolo accanto al logo per chiarezza/accessibilita'. Nell'app figlio le
 app bloccate mostrano logo attenuato con lucchetto e chip «Bloccata»; la
 schermata di blocco mostra il logo dell'app bloccata. Funzioni, regole,
 sincronizzazione, account e sola lettura invariati.
+
+## Calcolatore giornaliero (1.5)
+
+Sezione in dashboard e nell'app figlio (sola lettura): tempo totale di oggi
+e minuti per ogni singola app usata oggi, ordinate dalla piu' usata, con
+logo, percentuale e barra proporzionale. L'app figlio invia al genitore
+SOLO gli aggregati di oggi per app (pacchetto, nome, minuti) circa ogni
+15 minuti a schermo acceso e all'apertura, tramite RPC `pf_report_usage`
+che verifica lo stesso segreto di sincronizzazione (hash SHA-256) e ricava
+il genitore da `pf_rules`: nessun accesso anonimo diretto a `pf_usage`,
+RLS in lettura solo sulle proprie righe, conservazione solo oggi e ieri
+(pulizia nella RPC). Nessun contenuto, posizione o cronologia. Attivazione
+una tantum: eseguire `attivazione-calcolatore.sql` in Supabase SQL Editor;
+finche' manca, la dashboard mostra il pannello di attivazione e il resto
+continua a funzionare.
