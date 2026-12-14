@@ -231,9 +231,7 @@ Nome visibile «Protezione Figli — Genitori», icona «PF Genitori».
 Cinque schede — **Oggi · Regole · App · Calcolatore · Altro** — barra
 fissa in basso sul telefono (con safe-area), barra in alto su schermi
 larghi; apertura diretta con `?scheda=oggi|regole|app|calcolatore|altro`
-e shortcuts del manifest. Tema chiaro/scuro automatico
-(`prefers-color-scheme`) con interruttore manuale salvato in
-`localStorage` (`pf_theme`: auto/light/dark). Pulsante «Installa
+e shortcuts del manifest. Tema sempre chiaro blu/oro. Pulsante «Installa
 webapp Genitori» quando `beforeinstallprompt` è disponibile, più
 istruzioni Android/iPhone in Altro e nella sezione download.
 
