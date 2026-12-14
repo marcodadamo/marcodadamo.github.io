@@ -1,6 +1,8 @@
 {
-  "versionCode": 11,
-  "versionName": "2.0",
-  "message": "Novità: icone più grandi nella barra in fondo: Oggi, Giorni, Località, Aggiorna e Impostazioni.",
-  "downloadUrl": "https://marcodadamo.github.io/meteo-gege/"
+  "versionCode": 12,
+  "versionName": "2.1",
+  "message": "Novità: premendo Aggiorna, l'aggiornamento si scarica direttamente dall'app, senza andare sul sito.",
+  "downloadUrl": "https://marcodadamo.github.io/meteo-gege/",
+  "apkUrl": "https://marcodadamo.github.io/meteo-gege/MeteoGeGe.apk.b64",
+  "apkFileName": "MeteoGeGe-2.1.apk"
 }
