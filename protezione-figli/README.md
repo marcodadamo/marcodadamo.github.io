@@ -2,8 +2,9 @@
 
 Pagina web/PWA per il genitore: account, profili figli, regole (limite
 giornaliero feriali/weekend, fascia di blocco/notte, pausa totale, PIN
-genitore, limiti per singola app) e generazione del **codice di
-collegamento** da incollare nell'app Android sul telefono del figlio.
+genitore, limiti per singola app) **sincronizzazione automatica** delle regole sul telefono del figlio e
+generazione del **codice di collegamento PF2** (primo collegamento e
+riserva offline; i vecchi PF1 restano accettati dall'app).
 Include anche il pulsante «Scarica l'app Android figlio».
 
 Indirizzo previsto: https://marcodadamo.github.io/protezione-figli/
@@ -22,17 +23,19 @@ Questo progetto è una visione di Marco D'Adamo.
   — logo ufficiale Protezione Figli fornito da Marco (scudo blu/oro,
   famiglia, lucchetto, testo «Protezione Figli»); le maskable hanno padding
   in zona sicura su fondo blu coerente.
-- `version.json` — versione corrente dell'app Android figlio (per il
-  controllo aggiornamenti): `versionCode` 1, `versionName` "1.0".
-- `ProtezioneFigli.apk.b64` — **non incluso qui**: lo fornisce chi compila
-  l'app Android figlio (APK codificato base64). Il pulsante di download lo
-  scarica con `cache: no-store` + timestamp anti-cache, lo decodifica a
-  chunk e lo salva come `ProtezioneFigli-1.0.apk`. Se il file manca, la
-  pagina mostra un errore chiaro.
+- `version.json` — versione corrente dell'app Android figlio:
+  `versionCode` 3, `versionName` "1.2".
+- `ProtezioneFigli.apk.b64` — APK figlio codificato base64 (snapshot
+  GitHub solo UTF-8). Il pulsante di download lo scarica con
+  `cache: no-store` + timestamp anti-cache, lo decodifica a chunk e lo
+  salva come `ProtezioneFigli-1.2.apk`.
+- `attivazione-sincronizzazione.sql` — SQL da eseguire una volta in
+  Supabase SQL Editor per attivare la sincronizzazione (vedi sotto);
+  lo stesso codice è nel pannello di attivazione della pagina.
 
 ## Account genitore (Supabase)
 
-- URL: `https://zesnqhjuzssaitjegzlb.supabase.co` (publishable key nel client).
+- URL: `https://zmcfmjghzazlesiubkbn.supabase.co` (progetto dedicato) (publishable key nel client).
 - Funzioni: Registrati (nome, email, password, conferma; conferma via email),
   Accedi, Recupera password (il link di recupero riporta su questa pagina e
   mostra il modulo per impostare la nuova password), Profilo, Esci.
@@ -44,18 +47,31 @@ Questo progetto è una visione di Marco D'Adamo.
   irraggiungibile la pagina lo dichiara e non mostra dati inventati; con una
   sessione già presente su quel dispositivo le regole locali restano usabili.
 
-## Dove stanno le regole (v1)
+## Sincronizzazione automatica (v1.2)
 
-I profili figli e le regole sono salvati in `localStorage` sul dispositivo
-del genitore (chiave per account). Non vengono sincronizzati sul server:
-arrivano al telefono del figlio solo tramite codice di collegamento. A ogni
-modifica va generato un nuovo codice e incollato di nuovo sul telefono del
-figlio. La sincronizzazione live è il passo successivo (tabelle server).
+Al salvataggio (e alla generazione del codice) la piattaforma fa upsert
+delle regole su `public.pf_rules` con la sessione del genitore
+(RLS: solo `parent_id = auth.uid()`). Il telefono del figlio (app 1.2+)
+le scarica circa ogni 60 secondi a schermo acceso, all'apertura e con
+«Aggiorna regole ora», tramite la RPC `pf_get_rules(child_key, secret)`:
+il segreto casuale (256 bit) arriva una volta sola nel codice PF2 e sul
+server sta solo il suo hash SHA-256; nessuna lettura anonima diretta
+della tabella. Nelle regole sincronizzate il PIN sta solo come hash
+`sha256("PF-PIN:"+pin)` (stesso formato dell'app); anche il codice PF2
+contiene solo `pinHash`, non il PIN in chiaro. Il codice va comunque
+trattato come una password: contiene il segreto di sincronizzazione.
 
-Il PIN genitore (4–6 cifre) è salvato in locale, non viene mostrato in
-chiaro dopo il salvataggio (campo password; vuoto = mantieni il precedente)
-ed è incluso nel codice di collegamento: il codice va trattato come una
-password.
+Attivazione una tantum: eseguire `attivazione-sincronizzazione.sql` in
+Supabase → SQL Editor. Finché la tabella manca, la pagina mostra il
+pannello di attivazione con l'SQL da copiare e continua a funzionare
+con il codice di collegamento. Stato sync visibile in dashboard
+(«Sincronizzato alle HH:MM» / errore con motivo) + pulsante
+«Sincronizza ora». Eliminare un profilo elimina anche la riga server
+(best effort), revocando il segreto.
+
+I profili restano anche in `localStorage` sul dispositivo del genitore
+(chiave per account); il PIN locale non viene mostrato dopo il
+salvataggio (campo password; vuoto = mantieni il precedente).
 
 Limiti per app: elenco predefinito (YouTube, TikTok, Instagram, WhatsApp,
 Telegram, Chrome, Giochi (categoria), Roblox, Minecraft, Snapchat,
@@ -63,10 +79,10 @@ Facebook, Netflix) con package Android noti; «Giochi (categoria)» ha
 `pkg: ""`. Campo vuoto = nessun limite specifico (non entra nel payload);
 `0` = app bloccata.
 
-## Codice di collegamento — formato esatto (per l'app Android)
+## Codice di collegamento PF2 — formato esatto (per l'app Android)
 
 ```
-PF1.<base64url>.<checksum>
+PF2.<base64url>.<checksum>  (PF1 accettato come riserva)
 ```
 
 - `<base64url>`: JSON codificato UTF-8, poi base64url (alfabeto con `-` e
@@ -82,7 +98,7 @@ PF1.<base64url>.<checksum>
   - In Java/Kotlin: usare `Int` con overflow naturale (o `Long` mascherato
     con `0xFFFFFFFFL` a ogni moltiplicazione); il confronto va fatto sulla
     stringa esadecimale a 8 cifre.
-- L'app Android deve: verificare prefisso `PF1`, ricalcolare il checksum sul
+- L'app Android deve: verificare prefisso `PF2` (o `PF1`), ricalcolare il checksum sul
   segmento ricevuto e rifiutare il codice se non coincide, poi decodificare
   base64url (riaggiungendo il padding) e leggere il JSON.
 
@@ -92,7 +108,7 @@ Campi, in quest'ordine di generazione (l'app non deve dipendere dall'ordine):
 
 ```json
 {
-  "v": 1,
+  "v": 2,
   "childName": "Luca",
   "age": 11,
   "dailyMinutes": 120,
@@ -101,13 +117,14 @@ Campi, in quest'ordine di generazione (l'app non deve dipendere dall'ordine):
   "nightStart": "22:00",
   "nightEnd": "07:00",
   "paused": false,
-  "pin": "1234",
+  "pinHash": "<sha256 hex di PF-PIN:1234>",
   "apps": [
     {"name": "YouTube", "pkg": "com.google.android.youtube", "minutes": 30},
     {"name": "TikTok", "pkg": "com.zhiliaoapp.musically", "minutes": 0},
     {"name": "Giochi (categoria)", "pkg": "", "minutes": 60}
   ],
-  "issuedAt": "2026-12-14T20:00:00.000Z"
+  "issuedAt": "2026-12-14T20:00:00.000Z",
+  "sync": {"childKey": "<id profilo>", "secret": "<64 hex casuali>"}
 }
 ```
 
@@ -116,32 +133,26 @@ Campi, in quest'ordine di generazione (l'app non deve dipendere dall'ordine):
 - `nightEnabled`, `nightStart`, `nightEnd`: fascia di blocco/notte `HH:MM`,
   può attraversare la mezzanotte.
 - `paused`: pausa totale / blocco immediato.
-- `pin`: PIN genitore, stringa di 4–6 cifre.
+- `pinHash`: hash SHA-256 hex di `PF-PIN:<pin>` (nei vecchi PF1 c'era `pin` in chiaro).
+- `sync`: credenziali di sincronizzazione (solo PF2), salvate solo sul telefono figlio.
 - `apps`: solo le app con limite specifico impostato; `minutes: 0` = bloccata.
 - `issuedAt`: istante di generazione ISO 8601 UTC.
 
-### Esempio di test (checksum da riprodurre identico)
+### Nota compatibilità
 
-Payload: quello qui sopra, con `issuedAt` fissato a
-`2026-12-14T20:00:00.000Z`. JSON compatto (nessuno spazio):
-
-```
-{"v":1,"childName":"Luca","age":11,"dailyMinutes":120,"weekendMinutes":180,"nightEnabled":true,"nightStart":"22:00","nightEnd":"07:00","paused":false,"pin":"1234","apps":[{"name":"YouTube","pkg":"com.google.android.youtube","minutes":30},{"name":"TikTok","pkg":"com.zhiliaoapp.musically","minutes":0},{"name":"Giochi (categoria)","pkg":"","minutes":60}],"issuedAt":"2026-12-14T20:00:00.000Z"}
-```
-
-Codice risultante (checksum atteso `815f1c57`):
-
-```
-PF1.eyJ2IjoxLCJjaGlsZE5hbWUiOiJMdWNhIiwiYWdlIjoxMSwiZGFpbHlNaW51dGVzIjoxMjAsIndlZWtlbmRNaW51dGVzIjoxODAsIm5pZ2h0RW5hYmxlZCI6dHJ1ZSwibmlnaHRTdGFydCI6IjIyOjAwIiwibmlnaHRFbmQiOiIwNzowMCIsInBhdXNlZCI6ZmFsc2UsInBpbiI6IjEyMzQiLCJhcHBzIjpbeyJuYW1lIjoiWW91VHViZSIsInBrZyI6ImNvbS5nb29nbGUuYW5kcm9pZC55b3V0dWJlIiwibWludXRlcyI6MzB9LHsibmFtZSI6IlRpa1RvayIsInBrZyI6ImNvbS56aGlsaWFvYXBwLm11c2ljYWxseSIsIm1pbnV0ZXMiOjB9LHsibmFtZSI6Ikdpb2NoaSAoY2F0ZWdvcmlhKSIsInBrZyI6IiIsIm1pbnV0ZXMiOjYwfV0sImlzc3VlZEF0IjoiMjAyNi0xMi0xNFQyMDowMDowMC4wMDBaIn0.815f1c57
-```
+I codici PF1 già generati (con `pin` in chiaro, senza `sync`) restano
+accettati dall'app 1.2 come riserva offline; applicandone uno non si
+perde la sincronizzazione già attiva.
 
 ## Limiti dichiarati in pagina
 
-- Senza i permessi sul telefono del figlio (Accessibilità, Accesso ai dati
-  di utilizzo, sopra altre app, batteria) il blocco non è attivo.
+- Senza i permessi sul telefono del figlio (Accesso ai dati di utilizzo,
+  sopra altre app, batteria; niente Accessibilità dalla 1.1) il blocco
+  non è attivo.
 - Se i permessi vengono revocati o l'app disinstallata, il figlio può
   aggirare i limiti; Device Admin opzionale rende la disinstallazione più
   difficile.
 - Non è Google Family Link.
-- v1: regole in locale genitore + trasferimento via codice; sincronizzazione
-  live = passo successivo con tabelle server.
+- Sincronizzazione: richiede l'SQL di attivazione una tantum, app figlio
+  1.2+ e codice PF2 incollato una volta; consegna entro circa un minuto
+  a schermo acceso con connessione, altrimenti al controllo successivo.

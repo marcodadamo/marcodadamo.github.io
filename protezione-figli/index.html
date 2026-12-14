@@ -89,7 +89,7 @@ footer{text-align:center;color:var(--muted);padding:22px 8px 4px}
 <!-- ACCOUNT -->
 <section class="card" id="auth-card" aria-labelledby="auth-title">
   <h2 id="auth-title">Account genitore</h2>
-  <p class="muted">Per creare profili e regole devi prima accedere con il tuo account genitore. Le regole di questa prima versione restano salvate in locale su questo dispositivo e arrivano al telefono del figlio con il codice di collegamento.</p>
+  <p class="muted">Per creare profili e regole devi prima accedere con il tuo account genitore. Le regole si salvano su questo dispositivo e, con la sincronizzazione automatica attiva, arrivano da sole al telefono del figlio entro circa un minuto. Il codice di collegamento serve una volta sola per collegare il telefono (e resta come riserva offline).</p>
 
   <div class="tabs" role="tablist" aria-label="Accesso account">
     <button type="button" role="tab" id="tab-login" aria-selected="true" data-tab="login">Accedi</button>
@@ -154,7 +154,7 @@ footer{text-align:center;color:var(--muted);padding:22px 8px 4px}
 <!-- DASHBOARD -->
 <section class="card hidden" id="dashboard" aria-labelledby="dash-title">
   <h2 id="dash-title">Profili figli e regole</h2>
-  <p class="muted">Crea un profilo per ogni figlio, imposta i limiti e poi genera il codice di collegamento da incollare nell’app sul suo telefono.</p>
+  <p class="muted">Crea un profilo per ogni figlio e imposta i limiti: salvando, le regole si sincronizzano automaticamente sul suo telefono. Il codice di collegamento si incolla una volta sola, al primo collegamento.</p>
 
   <div class="row">
     <button type="button" id="btn-add-child">+ Aggiungi figlio</button>
@@ -205,13 +205,13 @@ footer{text-align:center;color:var(--muted);padding:22px 8px 4px}
     <div class="switch">
       <input id="c-paused" type="checkbox">
       <label for="c-paused">Pausa totale / blocco immediato
-        <span class="muted" style="display:block;font-weight:400">Se attivo, il telefono del figlio è in pausa finché non generi e gli fai incollare un nuovo codice senza pausa.</span>
+        <span class="muted" style="display:block;font-weight:400">Se attivo, il telefono del figlio è in pausa finché non salvi le regole senza pausa (la modifica arriva da sola con la sincronizzazione).</span>
       </label>
     </div>
 
     <label for="c-pin">PIN genitore (4–6 cifre)</label>
     <input id="c-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="Es. 1234">
-    <p class="small muted" id="pin-hint">Il PIN serve sul telefono del figlio per sbloccare temporaneamente o modificare le regole. Non dirlo a tuo figlio. Viene incluso nel codice di collegamento.</p>
+    <p class="small muted" id="pin-hint">Il PIN serve sul telefono del figlio per sbloccare temporaneamente o modificare le regole. Non dirlo a tuo figlio. Nel codice e sul server viaggia solo come codice hash, mai in chiaro.</p>
 
     <h3>Limiti per singola app (minuti al giorno)</h3>
     <p class="small muted">Lascia vuoto = nessun limite specifico per quell’app (vale il limite generale). <strong>0 = app bloccata.</strong></p>
@@ -224,15 +224,103 @@ footer{text-align:center;color:var(--muted);padding:22px 8px 4px}
     </div>
   </form>
 
-  <h3>Codice di collegamento</h3>
-  <p class="muted" id="code-hint">Seleziona un figlio salvato qui sopra, poi genera il codice e incollalo nell’app Protezione Figli sul suo telefono. Ogni volta che cambi le regole, genera un nuovo codice e fallo incollare di nuovo: in questa versione non c’è sincronizzazione automatica.</p>
+
+  <h3>Sincronizzazione automatica</h3>
+  <p class="muted">Quando salvi le regole, vengono inviate al server e il telefono del figlio le riceve da solo entro circa un minuto (a schermo acceso e con connessione). Il codice qui sotto serve una volta sola per il primo collegamento e come riserva offline.</p>
+  <p id="sync-status" class="note small" aria-live="polite">Stato sincronizzazione: controllo in corso…</p>
+  <div class="row">
+    <button type="button" id="btn-sync-now" class="green">Sincronizza ora</button>
+  </div>
+  <div id="sync-activation" class="warnbox hidden">
+    <strong>Attivazione sincronizzazione (una volta sola).</strong>
+    <p class="small">Il server non è ancora pronto: manca la tabella delle regole. Apri Supabase → il progetto Protezione Figli → <em>SQL Editor</em>, incolla tutto il codice qui sotto e premi <em>Run</em>. Poi torna qui e tocca «Sincronizza ora». Intanto la piattaforma continua a funzionare con il codice di collegamento.</p>
+    <label for="sync-sql">Codice SQL da incollare in Supabase SQL Editor</label>
+    <textarea id="sync-sql" rows="12" readonly>-- Protezione Figli — attivazione sincronizzazione automatica delle regole
+-- Da eseguire UNA volta sola in Supabase → SQL Editor (progetto Protezione Figli).
+-- Sicuro da rieseguire: ogni istruzione e&#x27; idempotente.
+-- Sul server finiscono solo: regole (con PIN solo come hash SHA-256) e
+-- l&#x27;hash SHA-256 del segreto di sincronizzazione. Mai PIN o segreto in chiaro.
+
+create table if not exists public.pf_rules (
+  id uuid primary key default gen_random_uuid(),
+  parent_id uuid not null references auth.users (id) on delete cascade,
+  child_key text not null,
+  sync_secret_hash text not null,
+  rules jsonb not null,
+  updated_at timestamptz not null default now(),
+  unique (parent_id, child_key)
+);
+
+create index if not exists pf_rules_child_key_idx
+  on public.pf_rules (child_key);
+
+alter table public.pf_rules enable row level security;
+
+-- Nessun accesso anonimo diretto alla tabella: il telefono del figlio
+-- legge solo tramite la funzione pf_get_rules qui sotto.
+revoke all on table public.pf_rules from anon;
+grant select, insert, update, delete on table public.pf_rules to authenticated;
+
+-- Il genitore autenticato puo&#x27; gestire solo le proprie righe.
+drop policy if exists &quot;pf_rules_select_own&quot; on public.pf_rules;
+create policy &quot;pf_rules_select_own&quot;
+  on public.pf_rules for select
+  to authenticated
+  using (parent_id = auth.uid());
+
+drop policy if exists &quot;pf_rules_insert_own&quot; on public.pf_rules;
+create policy &quot;pf_rules_insert_own&quot;
+  on public.pf_rules for insert
+  to authenticated
+  with check (parent_id = auth.uid());
+
+drop policy if exists &quot;pf_rules_update_own&quot; on public.pf_rules;
+create policy &quot;pf_rules_update_own&quot;
+  on public.pf_rules for update
+  to authenticated
+  using (parent_id = auth.uid())
+  with check (parent_id = auth.uid());
+
+drop policy if exists &quot;pf_rules_delete_own&quot; on public.pf_rules;
+create policy &quot;pf_rules_delete_own&quot;
+  on public.pf_rules for delete
+  to authenticated
+  using (parent_id = auth.uid());
+
+-- Lettura per il telefono del figlio: restituisce regole e data di
+-- aggiornamento solo se l&#x27;hash SHA-256 (hex, UTF-8) del segreto coincide.
+create or replace function public.pf_get_rules(p_child_key text, p_secret text)
+returns table (rules jsonb, updated_at timestamptz)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select r.rules, r.updated_at
+  from public.pf_rules r
+  where r.child_key = p_child_key
+    and r.sync_secret_hash = encode(sha256(convert_to(p_secret, &#x27;UTF8&#x27;)), &#x27;hex&#x27;)
+  limit 1;
+$$;
+
+revoke all on function public.pf_get_rules(text, text) from public;
+grant execute on function public.pf_get_rules(text, text) to anon, authenticated;
+</textarea>
+    <div class="row">
+      <button type="button" id="btn-copy-sql" class="secondary">Copia SQL</button>
+    </div>
+    <p class="small muted">Lo stesso codice è nel file <a href="attivazione-sincronizzazione.sql">attivazione-sincronizzazione.sql</a> di questa cartella.</p>
+  </div>
+
+  <h3>Codice di collegamento (primo collegamento e riserva)</h3>
+  <p class="muted" id="code-hint">Seleziona un figlio salvato qui sopra, genera il codice PF2 e incollalo una volta sola nell’app Protezione Figli sul suo telefono (app versione 1.2 o successiva): da quel momento le modifiche salvate qui arrivano da sole entro circa un minuto, senza nuovi codici.</p>
   <div class="row">
     <button type="button" id="btn-generate" class="green">Genera codice</button>
     <button type="button" id="btn-copy" class="secondary" disabled>Copia codice</button>
   </div>
   <label for="code-output">Codice da incollare sul telefono del figlio</label>
   <textarea id="code-output" rows="5" readonly placeholder="Qui comparirà il codice di collegamento…"></textarea>
-  <p class="small muted">Il codice contiene le regole e il PIN genitore: trattalo come una password e non condividerlo con altre persone.</p>
+  <p class="small muted">Il codice contiene le regole e la chiave segreta di sincronizzazione (il PIN viaggia solo come codice hash): trattalo come una password e non condividerlo con altre persone. Generare un nuovo codice non cambia la chiave: per revocarla elimina il profilo.</p>
 
   <h3>App per il telefono del figlio</h3>
   <p class="muted">Scarica l’app Android da installare sul telefono di tuo figlio. Puoi scaricarla qui e passargliela, oppure aprire questa pagina direttamente sul suo telefono e scaricarla da lì.</p>
@@ -252,10 +340,11 @@ footer{text-align:center;color:var(--muted);padding:22px 8px 4px}
   <ol class="steps">
     <li><strong>Registrati</strong> qui sopra come genitore e conferma l’email dal link che ricevi, poi accedi.</li>
     <li><strong>Crea il profilo del figlio e le regole:</strong> limite giornaliero (feriali e weekend), fascia di blocco/notte, eventuali limiti per singola app e PIN genitore.</li>
-    <li><strong>Genera il codice di collegamento</strong> per quel figlio e copialo.</li>
+    <li><strong>Attiva la sincronizzazione (una volta sola):</strong> se qui sopra compare il pannello di attivazione, copia il codice SQL e eseguilo in Supabase → SQL Editor, poi tocca «Sincronizza ora».</li>
+    <li><strong>Genera il codice di collegamento PF2</strong> per quel figlio e copialo: serve una volta sola per collegare il suo telefono; dopo, le modifiche arrivano da sole.</li>
     <li><strong>Scarica e installa l’app</strong> «Protezione Figli» sul telefono del figlio con il pulsante «Scarica l’app Android figlio». Android potrebbe chiedere di consentire l’installazione da questa fonte: è normale per un’app scaricata fuori dal Play Store.</li>
     <li><strong>Incolla il codice</strong> nell’app sul telefono del figlio, insieme a lui, e conferma l’attivazione delle regole.</li>
-    <li><strong>Concedi i permessi</strong> che l’app chiede sul telefono del figlio: <em>Accesso ai dati di utilizzo</em>, <em>Visualizza sopra altre app</em> e l’esenzione dall’ottimizzazione della <em>batteria</em> (niente Accessibilità: la versione 1.1 non la usa più). Senza questi permessi il blocco non può funzionare.</li>
+    <li><strong>Concedi i permessi</strong> che l’app chiede sul telefono del figlio: <em>Accesso ai dati di utilizzo</em>, <em>Visualizza sopra altre app</em> e l’esenzione dall’ottimizzazione della <em>batteria</em> (niente Accessibilità: dalla versione 1.1 non la usa più; la 1.2 aggiunge internet solo per scaricare le regole aggiornate). Senza questi permessi il blocco non può funzionare.</li>
     <li><strong>Attiva Device Admin (opzionale ma consigliato):</strong> rende più difficile disinstallare l’app senza il PIN genitore.</li>
   </ol>
   <div class="warnbox">
@@ -264,7 +353,7 @@ footer{text-align:center;color:var(--muted);padding:22px 8px 4px}
       <li>Senza i permessi del punto 6, il blocco <strong>non è attivo</strong>.</li>
       <li>Se i permessi vengono revocati o l’app viene disinstallata, tuo figlio può aggirare i limiti: controlla ogni tanto che l’app sia ancora attiva.</li>
       <li>Questa non è Google Family Link e non la sostituisce in tutto: è uno strumento semplice, pensato per accordi chiari in famiglia.</li>
-      <li>In questa prima versione le regole stanno in locale sul dispositivo del genitore e passano al telefono del figlio tramite codice. La sincronizzazione live (cambi le regole e si aggiornano da sole) è il passo successivo, con tabelle sul server.</li>
+      <li>Con la sincronizzazione attiva, le regole salvate qui arrivano al telefono del figlio entro circa un minuto a schermo acceso e con connessione; senza connessione restano attive le ultime regole ricevute. Sul server il PIN sta solo come codice hash e la chiave di sincronizzazione solo come hash.</li>
     </ul>
   </div>
 </section>
@@ -318,6 +407,7 @@ function api(path, options){
   options = options || {};
   var headers = {"apikey": SUPABASE_KEY, "Content-Type": "application/json"};
   if (options.token) headers["Authorization"] = "Bearer " + options.token;
+  if (options.headers) { for (var h in options.headers) headers[h] = options.headers[h]; }
   var ctrl = ("AbortController" in window) ? new AbortController() : null;
   var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 20000) : null;
   return fetch(SUPABASE_URL + path, {
@@ -332,7 +422,7 @@ function api(path, options){
       try { data = text ? JSON.parse(text) : null; } catch(e) { data = null; }
       if (!res.ok) {
         var detail = (data && (data.msg || data.message || data.error_description || data.error)) || ("Errore " + res.status);
-        var err = new Error(detail); err.status = res.status; throw err;
+        var err = new Error(detail); err.status = res.status; err.data = data; throw err;
       }
       return data;
     });
@@ -425,6 +515,7 @@ function renderAuthState(){
     $("profile-line").innerHTML = (name ? "<strong>" + esc(name) + "</strong><br>" : "") + esc(u.email || "");
     loadChildren();
     renderChildren();
+    probeSync();
   }
 }
 
@@ -549,7 +640,7 @@ function openChildForm(id){
   $("c-pin").value = "";
   $("c-pin").placeholder = (c && c.pin) ? "PIN già impostato (lascia vuoto per mantenerlo)" : "Es. 1234";
   $("pin-hint").textContent = (c && c.pin)
-    ? "Un PIN è già impostato e non viene mostrato. Lascia il campo vuoto per mantenerlo, oppure scrivi un nuovo PIN di 4–6 cifre per cambiarlo. Il PIN viene incluso nel codice di collegamento."
+    ? "Un PIN è già impostato e non viene mostrato. Lascia il campo vuoto per mantenerlo, oppure scrivi un nuovo PIN di 4–6 cifre per cambiarlo. Nel codice e sul server il PIN viaggia solo come codice hash, mai in chiaro."
     : "Il PIN serve sul telefono del figlio per sbloccare temporaneamente o modificare le regole. Non dirlo a tuo figlio. Viene incluso nel codice di collegamento.";
   buildAppsInputs(c ? c.apps : {});
   $("btn-delete-child").classList.toggle("hidden", !c);
@@ -586,6 +677,8 @@ $("child-form").addEventListener("submit", function(ev){
   }
   var child = {
     id: existing ? existing.id : ("c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8)),
+    syncChildKey: existing ? existing.syncChildKey : undefined,
+    syncSecret: existing ? existing.syncSecret : undefined,
     name: name, age: age, dailyMinutes: daily, weekendMinutes: weekend,
     nightEnabled: $("c-night-enabled").checked,
     nightStart: $("c-night-start").value || "22:00",
@@ -599,23 +692,161 @@ $("child-form").addEventListener("submit", function(ev){
   persistChildren(); renderChildren();
   formDirty = false;
   $("c-pin").value = "";
-  showMsg("Regole di " + name + " salvate su questo dispositivo. Ora genera il codice di collegamento e incollalo sul suo telefono.", "ok");
+  showMsg("Regole di " + name + " salvate. Le sto sincronizzando sul server: il suo telefono le riceve entro circa un minuto.", "ok");
+  syncChild(child);
 });
 
 $("btn-delete-child").addEventListener("click", function(){
   if (!editingId) return;
   var c = children.find(function(x){ return x.id === editingId; });
   if (!window.confirm("Eliminare il profilo di " + (c ? c.name : "questo figlio") + " e le sue regole da questo dispositivo?")) return;
+  var deletedChild = c;
   children = children.filter(function(x){ return x.id !== editingId; });
   if (selectedId === editingId) selectedId = children.length ? children[0].id : null;
   editingId = null; formDirty = false;
   persistChildren(); renderChildren();
   $("child-form").classList.add("hidden");
   $("code-output").value = ""; $("btn-copy").disabled = true;
-  showMsg("Profilo eliminato da questo dispositivo. Sul telefono del figlio restano attive le ultime regole incollate finché non le cambi lì con il PIN.", "warn");
+  showMsg("Profilo eliminato da questo dispositivo. Sul telefono del figlio restano attive le ultime regole ricevute finché non le cambi lì con il PIN.", "warn");
+  if (deletedChild && deletedChild.syncChildKey && session && session.user && session.user.id) {
+    ensureFreshSession().then(function(ok){
+      if (!ok || !session) return;
+      return api("/rest/v1/pf_rules?parent_id=eq." + encodeURIComponent(session.user.id) +
+                 "&child_key=eq." + encodeURIComponent(deletedChild.syncChildKey),
+                 {method: "DELETE", token: session.access_token});
+    }).catch(function(){});
+  }
 });
 
-/* ---------- Codice di collegamento PF1 ----------
+
+/* ---------- Sincronizzazione automatica (Supabase pf_rules) ----------
+   Al salvataggio le regole vanno sul server (upsert protetto da RLS:
+   solo il genitore autenticato sulle proprie righe). Il telefono del
+   figlio le scarica con child_key + segreto casuale (256 bit) ricevuto
+   una volta sola nel codice PF2; sul server sta solo l'hash SHA-256 del
+   segreto e il PIN solo come hash sha256("PF-PIN:"+pin), stesso formato
+   dell'app Android. */
+var syncProbedFor = null;
+function setSyncStatus(text, activation){
+  var el = $("sync-status");
+  if (el) el.textContent = text;
+  if (activation !== undefined) {
+    var panel = $("sync-activation");
+    if (panel) panel.classList.toggle("hidden", !activation);
+  }
+}
+function isSyncNotReady(e){
+  var m = ((e && e.message) || "") + " " + JSON.stringify((e && e.data) || {});
+  return /pf_rules|pf_get_rules|PGRST20[45]|schema cache|does not exist|Could not find/i.test(m)
+      || (e && e.status === 404);
+}
+function sha256Hex(text){
+  return crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function(buf){
+    return Array.from(new Uint8Array(buf)).map(function(b){
+      return ("0" + b.toString(16)).slice(-2);
+    }).join("");
+  });
+}
+function randomHex(bytes){
+  var arr = new Uint8Array(bytes);
+  crypto.getRandomValues(arr);
+  return Array.from(arr).map(function(b){ return ("0" + b.toString(16)).slice(-2); }).join("");
+}
+function ensureSyncCredentials(child){
+  var changed = false;
+  if (!child.syncChildKey) { child.syncChildKey = child.id; changed = true; }
+  if (!child.syncSecret) { child.syncSecret = randomHex(32); changed = true; }
+  if (changed) persistChildren();
+  return child;
+}
+function buildSyncRules(child, pinHash){
+  var payload = buildPayload(child);
+  payload.v = 2;
+  delete payload.pin;
+  payload.pinHash = pinHash;
+  return payload;
+}
+function syncChild(child){
+  if (!child) return Promise.resolve(false);
+  if (!session || !session.user || !session.user.id) {
+    setSyncStatus("Stato sincronizzazione: accedi con l’account genitore per sincronizzare le regole sul server.");
+    return Promise.resolve(false);
+  }
+  ensureSyncCredentials(child);
+  setSyncStatus("Stato sincronizzazione: invio delle regole di " + child.name + " in corso…");
+  return ensureFreshSession().then(function(ok){
+    if (!ok || !session) throw new Error("Sessione scaduta: accedi di nuovo.");
+    return Promise.all([sha256Hex(child.syncSecret), sha256Hex("PF-PIN:" + child.pin)]);
+  }).then(function(hashes){
+    return api("/rest/v1/pf_rules?on_conflict=parent_id,child_key", {
+      method: "POST", token: session.access_token,
+      headers: {"Prefer": "resolution=merge-duplicates,return=representation"},
+      body: {
+        parent_id: session.user.id,
+        child_key: child.syncChildKey,
+        sync_secret_hash: hashes[0],
+        rules: buildSyncRules(child, hashes[1]),
+        updated_at: new Date().toISOString()
+      }
+    });
+  }).then(function(){
+    var hhmm = new Date().toLocaleTimeString("it-IT", {hour:"2-digit", minute:"2-digit"});
+    setSyncStatus("Stato sincronizzazione: sincronizzato alle " + hhmm +
+      " — il telefono di " + child.name + " riceve le regole entro circa un minuto.", false);
+    return true;
+  }).catch(function(e){
+    if (isSyncNotReady(e)) {
+      setSyncStatus("Stato sincronizzazione: server non ancora attivato (tabella delle regole mancante). " +
+        "Esegui una volta il codice SQL qui sotto in Supabase → SQL Editor, poi tocca «Sincronizza ora». " +
+        "Intanto usa il codice di collegamento.", true);
+    } else {
+      setSyncStatus("Stato sincronizzazione: errore — " + e.message +
+        " Le regole restano salvate su questo dispositivo; riprova con «Sincronizza ora».");
+    }
+    return false;
+  });
+}
+function probeSync(){
+  if (!session || !session.user || !session.user.id) return;
+  if (syncProbedFor === session.user.id) return;
+  syncProbedFor = session.user.id;
+  ensureFreshSession().then(function(ok){
+    if (!ok || !session) return null;
+    return api("/rest/v1/pf_rules?select=child_key&limit=1", {token: session.access_token});
+  }).then(function(data){
+    if (data === null) return;
+    setSyncStatus("Stato sincronizzazione: attiva. Salva le regole e il telefono del figlio le riceve entro circa un minuto.", false);
+  }).catch(function(e){
+    if (isSyncNotReady(e)) {
+      setSyncStatus("Stato sincronizzazione: da attivare una volta sola con il codice SQL qui sotto (Supabase → SQL Editor). " +
+        "Intanto la piattaforma funziona con il codice di collegamento.", true);
+    } else if (!e.network) {
+      setSyncStatus("Stato sincronizzazione: controllo non riuscito — " + e.message);
+    }
+  });
+}
+$("btn-sync-now").addEventListener("click", function(){
+  var child = children.find(function(c){ return c.id === selectedId; });
+  if (!child) { showMsg("Prima crea e salva un profilo figlio, poi sincronizza.", "err"); return; }
+  if (formDirty) { showMsg("Hai modifiche non salvate nel modulo: tocca «Salva regole» prima di sincronizzare.", "warn"); return; }
+  syncChild(child).then(function(ok){
+    if (ok) showMsg("Regole di " + child.name + " sincronizzate: il suo telefono le riceve entro circa un minuto.", "ok");
+  });
+});
+$("btn-copy-sql").addEventListener("click", function(){
+  var text = $("sync-sql").value;
+  function done(){ showMsg("Codice SQL copiato. Incollalo in Supabase → SQL Editor e premi Run.", "ok"); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    $("sync-sql").focus(); $("sync-sql").select();
+    try { document.execCommand("copy"); done(); }
+    catch(e){ showMsg("Copia automatica non riuscita: tieni premuto sul codice SQL e scegli «Copia».", "warn"); }
+  }
+});
+
+/* ---------- Codice di collegamento PF2 (PF1 riserva) ----------
    Formato: PF1.<base64url(JSON UTF-8, senza padding)>.<checksum>
    Checksum: FNV-1a 32 bit calcolato sui byte ASCII del segmento base64url
    (non sul JSON): hash = 2166136261 (0x811c9dc5); per ogni byte:
@@ -658,17 +889,27 @@ function buildPayload(child){
   };
 }
 function generateCode(child){
-  var segment = base64UrlEncode(JSON.stringify(buildPayload(child)));
-  return "PF1." + segment + "." + fnv1aHex(segment);
+  ensureSyncCredentials(child);
+  return sha256Hex("PF-PIN:" + child.pin).then(function(pinHash){
+    var payload = buildSyncRules(child, pinHash);
+    payload.sync = {childKey: child.syncChildKey, secret: child.syncSecret};
+    var segment = base64UrlEncode(JSON.stringify(payload));
+    return "PF2." + segment + "." + fnv1aHex(segment);
+  });
 }
 $("btn-generate").addEventListener("click", function(){
   clearMsg();
   var child = children.find(function(c){ return c.id === selectedId; });
   if (!child) { showMsg("Prima crea e salva un profilo figlio, poi genera il codice.", "err"); return; }
   if (formDirty) { showMsg("Hai modifiche non salvate nel modulo: tocca «Salva regole» prima di generare il codice, così il codice contiene le regole nuove.", "warn"); return; }
-  $("code-output").value = generateCode(child);
-  $("btn-copy").disabled = false;
-  showMsg("Codice generato per " + child.name + ". Copialo e incollalo nell’app sul suo telefono.", "ok");
+  generateCode(child).then(function(code){
+    $("code-output").value = code;
+    $("btn-copy").disabled = false;
+    showMsg("Codice PF2 generato per " + child.name + ". Copialo e incollalo una volta sola nell’app sul suo telefono: dopo, le modifiche arrivano da sole.", "ok");
+    syncChild(child);
+  }).catch(function(e){
+    showMsg("Generazione codice non riuscita: " + e.message, "err");
+  });
 });
 $("btn-copy").addEventListener("click", function(){
   var text = $("code-output").value;
@@ -708,10 +949,10 @@ $("btn-download-apk").addEventListener("click", function(){
       var blob = new Blob(chunks, {type: "application/vnd.android.package-archive"});
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
-      a.href = url; a.download = "ProtezioneFigli-1.1.apk";
+      a.href = url; a.download = "ProtezioneFigli-1.2.apk";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
-      status.textContent = "Download avviato: ProtezioneFigli-1.1.apk. Se Android chiede conferma per installare da questa fonte, consenti l’installazione.";
+      status.textContent = "Download avviato: ProtezioneFigli-1.2.apk. Se Android chiede conferma per installare da questa fonte, consenti l’installazione.";
     })
     .catch(function(e){
       status.textContent = "Download non riuscito: " + e.message + ". Se il file dell’app non è ancora stato pubblicato, riprova più tardi.";
