@@ -24,11 +24,11 @@ Questo progetto è una visione di Marco D'Adamo.
   famiglia, lucchetto, testo «Protezione Figli»); le maskable hanno padding
   in zona sicura su fondo blu coerente.
 - `version.json` — versione corrente dell'app Android figlio:
-  `versionCode` 4, `versionName` "1.3".
+  `versionCode` 5, `versionName` "1.4".
 - `ProtezioneFigli.apk.b64` — APK figlio codificato base64 (snapshot
   GitHub solo UTF-8). Il pulsante di download lo scarica con
   `cache: no-store` + timestamp anti-cache, lo decodifica a chunk e lo
-  salva come `ProtezioneFigli-1.3.apk`.
+  salva come `ProtezioneFigli-1.4.apk`.
 - `attivazione-sincronizzazione.sql` — SQL da eseguire una volta in
   Supabase SQL Editor per attivare la sincronizzazione (vedi sotto);
   lo stesso codice è nel pannello di attivazione della pagina.
@@ -47,7 +47,7 @@ Questo progetto è una visione di Marco D'Adamo.
   irraggiungibile la pagina lo dichiara e non mostra dati inventati; con una
   sessione già presente su quel dispositivo le regole locali restano usabili.
 
-## App figlio in sola lettura (v1.3)
+## App figlio in sola lettura (v1.4)
 
 Nell'app del figlio le regole NON si possono modificare: la schermata
 principale mostra solo stato, regole ricevute, tempo usato/residuo, fascia
@@ -167,3 +167,8 @@ perde la sincronizzazione già attiva.
 - Sincronizzazione: richiede l'SQL di attivazione una tantum, app figlio
   1.2+ e codice PF2 incollato una volta; consegna entro circa un minuto
   a schermo acceso con connessione, altrimenti al controllo successivo.
+
+
+## Logo ufficiale dentro l'app (1.4)
+
+Il logo ufficiale Protezione Figli è ben visibile dentro l'app del figlio: in testata nella schermata principale in sola lettura e nella schermata di blocco/pausa (in card bianca arrotondata sullo sfondo blu). Sola lettura, Area genitore PIN, sincronizzazione automatica e blocco/sblocco invariati.
