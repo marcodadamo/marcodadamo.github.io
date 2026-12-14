@@ -24,11 +24,11 @@ Questo progetto è una visione di Marco D'Adamo.
   famiglia, lucchetto, testo «Protezione Figli»); le maskable hanno padding
   in zona sicura su fondo blu coerente.
 - `version.json` — versione corrente dell'app Android figlio:
-  `versionCode` 3, `versionName` "1.2".
+  `versionCode` 4, `versionName` "1.3".
 - `ProtezioneFigli.apk.b64` — APK figlio codificato base64 (snapshot
   GitHub solo UTF-8). Il pulsante di download lo scarica con
   `cache: no-store` + timestamp anti-cache, lo decodifica a chunk e lo
-  salva come `ProtezioneFigli-1.2.apk`.
+  salva come `ProtezioneFigli-1.3.apk`.
 - `attivazione-sincronizzazione.sql` — SQL da eseguire una volta in
   Supabase SQL Editor per attivare la sincronizzazione (vedi sotto);
   lo stesso codice è nel pannello di attivazione della pagina.
@@ -46,6 +46,17 @@ Questo progetto è una visione di Marco D'Adamo.
 - La dashboard (profili e regole) richiede l'accesso. Se Supabase è
   irraggiungibile la pagina lo dichiara e non mostra dati inventati; con una
   sessione già presente su quel dispositivo le regole locali restano usabili.
+
+## App figlio in sola lettura (v1.3)
+
+Nell'app del figlio le regole NON si possono modificare: la schermata
+principale mostra solo stato, regole ricevute, tempo usato/residuo, fascia
+notte, stato sincronizzazione e «Aggiorna regole ora». Codice di
+collegamento, regole manuali e guida permessi stanno nell'**Area
+genitore**, nascosta finche' non si inserisce il PIN attuale (alla prima
+installazione, senza regole/PIN, la configurazione resta possibile).
+Le regole si modificano solo dalla piattaforma genitore e arrivano con la
+sincronizzazione automatica. Uscendo dall'app l'Area genitore si richiude.
 
 ## Sincronizzazione automatica (v1.2)
 
