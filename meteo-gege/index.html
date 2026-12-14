@@ -179,6 +179,14 @@
   .tile .k{font-size:12.5px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
   .tile .v{font-size:24px;font-weight:900;margin-top:3px;line-height:1.15}
   .tile .s{font-size:13.5px;font-weight:700;color:var(--muted);line-height:1.4}
+  /* consigli come vestirsi oggi */
+  .clothing{background:linear-gradient(155deg,#fff7d6,#eaf5ff);border:2px solid var(--yellow);
+    border-radius:20px;padding:18px;margin:0 0 16px}
+  .clothing h3{margin:0 0 4px;font-size:20px;font-weight:900}
+  .clothing .cloth-title{font-size:18px;font-weight:900;color:#073f83;line-height:1.35;margin:6px 0}
+  .clothing .cloth-why{font-weight:700;color:var(--muted);line-height:1.5;font-size:14.5px;margin:0 0 10px}
+  .clothing ul{margin:0;padding-left:22px;font-weight:700;line-height:1.65;font-size:15.5px}
+  .clothing .cloth-note{margin:12px 0 0;font-weight:800;line-height:1.5;font-size:14.5px}
   /* hourly */
   .hours{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:9px}
   .hour{background:var(--sky);border-radius:16px;padding:10px 4px;text-align:center}
@@ -719,6 +727,13 @@
   <section class="card" aria-labelledby="hDetails">
     <h2 id="hDetails">Oggi in dettaglio</h2>
     <p class="hint" id="detailsHint"></p>
+    <div class="clothing" id="clothing" aria-live="polite">
+      <h3>🧥 Come vestirsi oggi</h3>
+      <div class="cloth-title" id="clothTitle">Caricamento consigli…</div>
+      <p class="cloth-why" id="clothWhy"></p>
+      <ul id="clothList"></ul>
+      <p class="cloth-note" id="clothNote"></p>
+    </div>
     <div class="grid" id="details"></div>
   </section>
 
@@ -790,7 +805,7 @@
     </div>
     <div class="ways">
       <div class="way">
-        <h3>App Android nativa Meteo GeGe (widget vero, indipendente da Muse) <span class="version-pill">Versione 2.2</span></h3>
+        <h3>App Android nativa Meteo GeGe (widget vero, indipendente da Muse) <span class="version-pill">Versione 2.3</span></h3>
         <p>È l'app Android vera di Meteo GeGe: installandola hai il <b>widget responsive</b>
           piccolo, medio e grande sulla Home, con logo, località, temperatura, prossime ore e
           prossimi giorni, senza passare da Muse. Toccando il widget si apre Meteo GeGe.</p>
@@ -800,8 +815,8 @@
         </button>
         <p class="apk-msg" role="status" aria-live="polite"></p>
         <ol>
-          <li>Scarica il file <b>MeteoGeGe-2.2.apk</b> (versione 2.2, solo per telefoni Android).</li>
-          <li>Tocca proprio il file <b>MeteoGeGe-2.2.apk</b> appena scaricato (non vecchi file
+          <li>Scarica il file <b>MeteoGeGe-2.3.apk</b> (versione 2.3, solo per telefoni Android).</li>
+          <li>Tocca proprio il file <b>MeteoGeGe-2.3.apk</b> appena scaricato (non vecchi file
             MeteoGeGe.apk già presenti nei Download) e consenti l'installazione quando
             Android la chiede (è normale: l'app non viene dal Play Store).</li>
           <li>Vai nella Home, tieni premuto uno spazio vuoto, tocca <b>Widget</b>, cerca
@@ -818,7 +833,7 @@
     <p class="hint">Sul telefono Meteo GeGe si usa con l'app Android nativa: la scarichi da qui,
       la installi e aggiungi il suo widget responsive alla schermata Home.</p>
     <div class="native-app">
-      <h3>App Android nativa con widget <span class="version-pill">Versione 2.2</span></h3>
+      <h3>App Android nativa con widget <span class="version-pill">Versione 2.3</span></h3>
       <p>L'app Android vera di Meteo GeGe, con <b>widget responsive</b> piccolo, medio e grande
         sulla Home, indipendente da Muse: toccando il widget si apre Meteo GeGe.</p>
       <button class="apk-btn js-apk-download" type="button">
@@ -828,8 +843,8 @@
       <p class="apk-msg" role="status" aria-live="polite"></p>
     </div>
     <ol class="steps">
-      <li>Scarica il file <b>MeteoGeGe-2.2.apk</b> (versione 2.2, solo per telefoni Android).</li>
-      <li>Tocca proprio il file <b>MeteoGeGe-2.2.apk</b> appena scaricato (non vecchi file
+      <li>Scarica il file <b>MeteoGeGe-2.3.apk</b> (versione 2.3, solo per telefoni Android).</li>
+      <li>Tocca proprio il file <b>MeteoGeGe-2.3.apk</b> appena scaricato (non vecchi file
         MeteoGeGe.apk già presenti nei Download) e consenti l'installazione quando
         Android la chiede (è normale: l'app non viene dal Play Store).</li>
       <li>Vai in <b>Home &gt; Widget &gt; Meteo GeGe</b>, aggiungi il widget alla schermata Home
@@ -988,6 +1003,111 @@ function dayLabel(iso,i){
   return {name:name.charAt(0).toUpperCase()+name.slice(1),date:d.getDate()+" "+MONTHS[d.getMonth()]};
 }
 
+/* ---- Consigli su come vestirsi oggi ----
+   Calcolati dai dati reali appena caricati: temperatura attuale e
+   percepita, minima/massima di oggi, pioggia (probabilita' e mm, anche
+   nelle prossime ore), vento/raffiche, umidita' e condizione. */
+function clothingAdvice(data,fromSnapshot){
+  var cur=data.current,daily=data.daily,hourly=data.hourly;
+  var feel=cur.apparent_temperature!=null?cur.apparent_temperature:cur.temperature_2m;
+  var temp=cur.temperature_2m;
+  var tmin=daily.temperature_2m_min[0],tmax=daily.temperature_2m_max[0];
+  var rainProb=daily.precipitation_probability_max[0];
+  var rainMm=daily.precipitation_sum[0];
+  var wind=cur.wind_speed_10m||0,gust=cur.wind_gusts_10m||0;
+  var hum=cur.relative_humidity_2m;
+  var code=cur.weather_code;
+  /* pioggia nelle prossime 6 ore */
+  var nextRainProb=0,nextRainMm=0,shown=0;
+  for(var i=0;i<hourly.time.length&&shown<6;i++){
+    if(hourly.time[i]<=cur.time)continue;
+    shown++;
+    var pr=hourly.precipitation_probability?hourly.precipitation_probability[i]:null;
+    if(pr!=null&&pr>nextRainProb)nextRainProb=pr;
+    if(hourly.precipitation&&hourly.precipitation[i]!=null)nextRainMm+=hourly.precipitation[i];
+  }
+  var rainingNow=(cur.precipitation||0)>0||(code>=51&&code<=67)||(code>=80&&code<=82)||code>=95;
+  var snowing=(code>=71&&code<=77)||code===85||code===86;
+  var rainLikely=rainingNow||nextRainProb>=50||rainProb>=60||nextRainMm>=1;
+  var rainPossible=!rainLikely&&(nextRainProb>=30||rainProb>=40);
+  var title,items=[];
+  if(feel<0){
+    title="Freddo intenso: copriti molto bene";
+    items=["Giubbotto pesante invernale, ben chiuso","Maglione caldo a strati sotto il giubbotto",
+      "Sciarpa, cappello e guanti: mani e testa al caldo","Pantaloni pesanti e scarpe chiuse con suola spessa"];
+  }else if(feel<=5){
+    title="Freddo: copriti bene";
+    items=["Giubbotto pesante invernale","Maglione caldo, meglio a strati",
+      "Sciarpa e cappello; guanti se stai fuori a lungo","Scarpe chiuse e calde"];
+  }else if(feel<=10){
+    title="Freddo moderato: giubbotto e strati";
+    items=["Giubbotto caldo o cappotto","Maglione o felpa a strati, da togliere se scalda",
+      "Sciarpa leggera se c'è vento","Scarpe chiuse"];
+  }else if(feel<=15){
+    title="Fresco: giacca e uno strato in più";
+    items=["Giacca di mezza stagione o giubbotto leggero","Maglia a maniche lunghe o felpa leggera",
+      "Pantaloni lunghi","Scarpe chiuse comode"];
+  }else if(feel<=20){
+    title="Mite: giacca leggera";
+    items=["Giacca leggera o felpa, da togliere nelle ore calde","Maglietta o camicia a maniche lunghe leggere",
+      "Pantaloni lunghi leggeri","Scarpe comode"];
+  }else if(feel<=25){
+    title="Caldo piacevole: abiti leggeri";
+    items=["Maglietta o camicia leggera a maniche corte","Pantaloni leggeri o bermuda",
+      "Una felpa leggera solo per la sera","Scarpe comode o sandali"];
+  }else if(feel<=30){
+    title="Caldo: abiti molto leggeri";
+    items=["Abiti leggeri e traspiranti, colori chiari","Cappellino e occhiali da sole se esci nelle ore calde",
+      "Porta una bottiglia d'acqua","Sandali o scarpe leggere"];
+  }else{
+    title="Molto caldo: proteggiti dal sole";
+    items=["Abiti molto leggeri, larghi e di colori chiari","Cappello e occhiali da sole",
+      "Bevi spesso e porta l'acqua con te","Evita di stare al sole nelle ore più calde, se puoi"];
+  }
+  if(snowing){
+    items.push("Nevica o può nevicare: scarpe impermeabili con buona suola e guanti");
+  }else if(rainLikely){
+    items.push("Pioggia probabile: porta l'ombrello e metti scarpe chiuse impermeabili");
+    if(feel>15)items.push("Meglio una giacca impermeabile leggera che un ombrello soltanto");
+  }else if(rainPossible){
+    items.push("Possibile pioggia: un ombrello pieghevole in borsa non guasta");
+  }
+  if(wind>=35||gust>=55){
+    items.push("Vento forte: giacca antivento ben chiusa, attenzione a cappello e ombrello");
+  }else if(wind>=22&&feel<=15){
+    items.push("Vento fresco: chiudi bene la giacca, il freddo si sente di più");
+  }
+  if(hum!=null&&hum>=85&&feel<=10){
+    items.push("Umidità alta: il freddo si sente di più, uno strato in più aiuta");
+  }
+  if((code===0||code===1)&&feel>=24&&cur.is_day){
+    items.push("Sole forte: crema solare se stai fuori a lungo");
+  }
+  var why="A "+current.name+" ora ci sono "+r0(temp)+"° (percepiti "+r0(feel)+"°), "
+    +cond(code,cur.is_day).label.toLowerCase()+"; oggi minima "+r0(tmin)+"° e massima "+r0(tmax)+"°"
+    +(rainProb!=null?", pioggia al "+r0(rainProb)+"%":"")
+    +(wind?", vento "+r0(wind)+" km/h":"")+".";
+  var note;
+  if(tmax-tmin>=8){
+    note="Escursione termica ampia: da "+r0(tmin)+"° a "+r0(tmax)+"°. Vestiti a strati: "
+      +"la mattina e la sera fa più fresco, nel pomeriggio si sta meglio.";
+  }else if(tmax<=12){
+    note="Giornata fredda per intero (massima "+r0(tmax)+"°): non alleggerirti troppo a mezzogiorno.";
+  }else if(tmin>=20){
+    note="Anche la minima è alta ("+r0(tmin)+"°): niente strati pesanti, nemmeno la sera.";
+  }else{
+    note="Temperature abbastanza stabili oggi, tra "+r0(tmin)+"° e "+r0(tmax)+"°.";
+  }
+  if(fromSnapshot){
+    note+=" Consiglio basato sull'ultimo aggiornamento salvato ("+SNAPSHOT_AT+"): "
+      +"tocca «Aggiorna» per i dati di adesso.";
+  }
+  $("clothTitle").textContent=title;
+  $("clothWhy").textContent=why;
+  $("clothList").innerHTML=items.map(function(x){return "<li>"+esc(x)+"</li>";}).join("");
+  $("clothNote").textContent=note;
+}
+
 function render(data,fromSnapshot){
   lastData=data;
   var cur=data.current,daily=data.daily,hourly=data.hourly;
@@ -1044,6 +1164,7 @@ function render(data,fromSnapshot){
     else if(k==="icon")el.innerHTML=iconSvg(c.icon,40);
     else el.textContent=pv[k]||"";
   });
+  clothingAdvice(data,fromSnapshot);
   /* details */
   $("detailsHint").textContent=current.name+" — condizioni di adesso e valori previsti per oggi.";
   var tiles=[
@@ -1183,11 +1304,11 @@ $("searchForm").addEventListener("submit",function(ev){
 /* download app Android nativa: il file MeteoGeGe.apk.b64 sta nella stessa
    cartella di questa pagina (su GitHub Pages: meteo-gege/MeteoGeGe.apk.b64);
    viene decodificato nel browser e scaricato con la versione nel nome
-   (MeteoGeGe-2.2.apk), cosi non si confonde con download vecchi.
+   (MeteoGeGe-2.3.apk), cosi non si confonde con download vecchi.
    La fetch e sempre anti-cache (cache:"no-store" + parametro ?v= con
    versione e timestamp): senza, il telefono puo riusare dalla cache
    l'APK della versione precedente e l'aggiornamento non avviene. */
-var APK_VERSION="2.2";
+var APK_VERSION="2.3";
 var APK_FILENAME="MeteoGeGe-"+APK_VERSION+".apk";
 var apkDownloading=false;
 function apkSetMsg(text){
