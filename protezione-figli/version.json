@@ -1,6 +1,6 @@
 {
   "downloadUrl": "https://marcodadamo.github.io/protezione-figli/",
-  "message": "Versione 1.6: Webapp Genitori versatile (schede Oggi, Regole, App, Calcolatore, Altro), azioni rapide pausa/riprendi, +15/+30 minuti oggi, blocca per stasera, preset Scuola/Weekend/Vacanze/Serata tranquilla. App figlio rispetta minuti extra di oggi e pausa fino a orario, in sola lettura. Sola lettura, Area genitore PIN, sincronizzazione e calcolatore invariati.",
-  "versionCode": 7,
-  "versionName": "1.6"
+  "message": "Versione 1.7: schermata stabile senza zoom a dita in Webapp Genitori e app figlio (niente ingrandisci/rimpicciolisci con le dita, solo scroll verticale). Sola lettura, Area genitore PIN, sincronizzazione, calcolatore, azioni rapide e preset invariati.",
+  "versionCode": 8,
+  "versionName": "1.7"
 }
