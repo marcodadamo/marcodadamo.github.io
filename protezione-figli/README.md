@@ -6,7 +6,7 @@ genitore, limiti per singola app) **sincronizzazione automatica** delle regole s
 generazione del **codice di collegamento PF2** (primo collegamento e
 riserva offline; i vecchi PF1 restano accettati dall'app).
 Include anche il pulsante pubblico «Scarica l'app Android figlio (APK)»
-(versione 1.4) ben visibile in alto nella pagina, scaricabile anche
+(versione 1.5) ben visibile in alto nella pagina, scaricabile anche
 senza login, più lo stesso pulsante nella dashboard genitore.
 
 Indirizzo previsto: https://marcodadamo.github.io/protezione-figli/
@@ -26,11 +26,11 @@ Questo progetto è una visione di Marco D'Adamo.
   famiglia, lucchetto, testo «Protezione Figli»); le maskable hanno padding
   in zona sicura su fondo blu coerente.
 - `version.json` — versione corrente dell'app Android figlio:
-  `versionCode` 5, `versionName` "1.4".
+  `versionCode` 6, `versionName` "1.5".
 - `ProtezioneFigli.apk.b64` — APK figlio codificato base64 (snapshot
   GitHub solo UTF-8). Il pulsante di download lo scarica con
   `cache: no-store` + timestamp anti-cache, lo decodifica a chunk e lo
-  salva come `ProtezioneFigli-1.4.apk`.
+  salva come `ProtezioneFigli-1.5.apk`.
 - `attivazione-sincronizzazione.sql` — SQL da eseguire una volta in
   Supabase SQL Editor per attivare la sincronizzazione (vedi sotto);
   lo stesso codice è nel pannello di attivazione della pagina.
@@ -49,7 +49,7 @@ Questo progetto è una visione di Marco D'Adamo.
   irraggiungibile la pagina lo dichiara e non mostra dati inventati; con una
   sessione già presente su quel dispositivo le regole locali restano usabili.
 
-## App figlio in sola lettura (v1.4)
+## App figlio in sola lettura (v1.5)
 
 Nell'app del figlio le regole NON si possono modificare: la schermata
 principale mostra solo stato, regole ricevute, tempo usato/residuo, fascia
@@ -174,3 +174,22 @@ perde la sincronizzazione già attiva.
 ## Logo ufficiale dentro l'app (1.4)
 
 Il logo ufficiale Protezione Figli è ben visibile dentro l'app del figlio: in testata nella schermata principale in sola lettura e nella schermata di blocco/pausa (in card bianca arrotondata sullo sfondo blu). Sola lettura, Area genitore PIN, sincronizzazione automatica e blocco/sblocco invariati.
+
+## Restyling e loghi delle app (1.5)
+
+Design coordinato piattaforma genitore + app figlio nell'identita' blu/oro
+del logo ufficiale: testata hero blu con accenti oro, card arrotondate con
+ombre morbide, pulsanti con gradiente, chip di stato (sincronizzazione,
+fascia notte, residuo, bloccata/limitata/libera) e barra di avanzamento
+del tempo giornaliero e per app.
+
+I nomi delle app nelle liste sono sostituiti dai loro loghi: icone
+vettoriali originali disegnate nei colori/simboli tipici (YouTube, TikTok,
+Instagram, WhatsApp, Telegram, Chrome, Roblox, Minecraft, Snapchat,
+Facebook, Netflix, gamepad generico per «Giochi (categoria)»), senza marchi
+scaricati e senza CDN esterni: SVG inline nella piattaforma, disegno in
+codice Canvas nell'app Android, tutto offline. Il nome resta come testo
+piccolo accanto al logo per chiarezza/accessibilita'. Nell'app figlio le
+app bloccate mostrano logo attenuato con lucchetto e chip «Bloccata»; la
+schermata di blocco mostra il logo dell'app bloccata. Funzioni, regole,
+sincronizzazione, account e sola lettura invariati.
