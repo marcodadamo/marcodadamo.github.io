@@ -790,7 +790,7 @@
     </div>
     <div class="ways">
       <div class="way">
-        <h3>App Android nativa Meteo GeGe (widget vero, indipendente da Muse) <span class="version-pill">Versione 1.9</span></h3>
+        <h3>App Android nativa Meteo GeGe (widget vero, indipendente da Muse) <span class="version-pill">Versione 2.0</span></h3>
         <p>È l'app Android vera di Meteo GeGe: installandola hai il <b>widget responsive</b>
           piccolo, medio e grande sulla Home, con logo, località, temperatura, prossime ore e
           prossimi giorni, senza passare da Muse. Toccando il widget si apre Meteo GeGe.</p>
@@ -800,8 +800,8 @@
         </button>
         <p class="apk-msg" role="status" aria-live="polite"></p>
         <ol>
-          <li>Scarica il file <b>MeteoGeGe-1.9.apk</b> (versione 1.9, solo per telefoni Android).</li>
-          <li>Tocca proprio il file <b>MeteoGeGe-1.9.apk</b> appena scaricato (non vecchi file
+          <li>Scarica il file <b>MeteoGeGe-2.0.apk</b> (versione 2.0, solo per telefoni Android).</li>
+          <li>Tocca proprio il file <b>MeteoGeGe-2.0.apk</b> appena scaricato (non vecchi file
             MeteoGeGe.apk già presenti nei Download) e consenti l'installazione quando
             Android la chiede (è normale: l'app non viene dal Play Store).</li>
           <li>Vai nella Home, tieni premuto uno spazio vuoto, tocca <b>Widget</b>, cerca
@@ -818,7 +818,7 @@
     <p class="hint">Sul telefono Meteo GeGe si usa con l'app Android nativa: la scarichi da qui,
       la installi e aggiungi il suo widget responsive alla schermata Home.</p>
     <div class="native-app">
-      <h3>App Android nativa con widget <span class="version-pill">Versione 1.9</span></h3>
+      <h3>App Android nativa con widget <span class="version-pill">Versione 2.0</span></h3>
       <p>L'app Android vera di Meteo GeGe, con <b>widget responsive</b> piccolo, medio e grande
         sulla Home, indipendente da Muse: toccando il widget si apre Meteo GeGe.</p>
       <button class="apk-btn js-apk-download" type="button">
@@ -828,8 +828,8 @@
       <p class="apk-msg" role="status" aria-live="polite"></p>
     </div>
     <ol class="steps">
-      <li>Scarica il file <b>MeteoGeGe-1.9.apk</b> (versione 1.9, solo per telefoni Android).</li>
-      <li>Tocca proprio il file <b>MeteoGeGe-1.9.apk</b> appena scaricato (non vecchi file
+      <li>Scarica il file <b>MeteoGeGe-2.0.apk</b> (versione 2.0, solo per telefoni Android).</li>
+      <li>Tocca proprio il file <b>MeteoGeGe-2.0.apk</b> appena scaricato (non vecchi file
         MeteoGeGe.apk già presenti nei Download) e consenti l'installazione quando
         Android la chiede (è normale: l'app non viene dal Play Store).</li>
       <li>Vai in <b>Home &gt; Widget &gt; Meteo GeGe</b>, aggiungi il widget alla schermata Home
@@ -1173,11 +1173,11 @@ $("searchForm").addEventListener("submit",function(ev){
 /* download app Android nativa: il file MeteoGeGe.apk.b64 sta nella stessa
    cartella di questa pagina (su GitHub Pages: meteo-gege/MeteoGeGe.apk.b64);
    viene decodificato nel browser e scaricato con la versione nel nome
-   (MeteoGeGe-1.9.apk), cosi non si confonde con download vecchi.
+   (MeteoGeGe-2.0.apk), cosi non si confonde con download vecchi.
    La fetch e sempre anti-cache (cache:"no-store" + parametro ?v= con
    versione e timestamp): senza, il telefono puo riusare dalla cache
    l'APK della versione precedente e l'aggiornamento non avviene. */
-var APK_VERSION="1.9";
+var APK_VERSION="2.0";
 var APK_FILENAME="MeteoGeGe-"+APK_VERSION+".apk";
 var apkDownloading=false;
 function apkSetMsg(text){
