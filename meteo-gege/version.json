@@ -1,6 +1,6 @@
 {
-  "versionCode": 9,
-  "versionName": "1.8",
-  "message": "Correzione: il pulsante Posizione attuale ora chiede e usa il permesso GPS del telefono.",
+  "versionCode": 10,
+  "versionName": "1.9",
+  "message": "Novità: il pulsante App nella barra in fondo ora si chiama Impostazioni.",
   "downloadUrl": "https://marcodadamo.github.io/meteo-gege/"
 }
