@@ -1,4 +1,4 @@
-# Protezione Figli — parte web (PWA genitore)
+# Protezione Figli — Genitori (webapp PWA del genitore)
 
 Pagina web/PWA per il genitore: account, profili figli, regole (limite
 giornaliero feriali/weekend, fascia di blocco/notte, pausa totale, PIN
@@ -6,8 +6,8 @@ genitore, limiti per singola app) **sincronizzazione automatica** delle regole s
 generazione del **codice di collegamento PF2** (primo collegamento e
 riserva offline; i vecchi PF1 restano accettati dall'app).
 Include anche il pulsante pubblico «Scarica l'app Android figlio (APK)»
-(versione 1.5) ben visibile in alto nella pagina, scaricabile anche
-senza login, più lo stesso pulsante nella dashboard genitore.
+(versione 1.6, file scaricato `ProtezioneFigli-1.6.apk`), scaricabile
+anche senza login (scheda Oggi da non loggati e scheda Altro).
 
 Indirizzo previsto: https://marcodadamo.github.io/protezione-figli/
 
@@ -16,8 +16,10 @@ Questo progetto è una visione di Marco D'Adamo.
 ## File
 
 - `index.html` — pagina autonoma (CSS/JS inline, italiano, mobile-first).
-- `manifest.webmanifest` — nome/short_name «Protezione Figli», display
-  `standalone`, `start_url`/`scope` `./`, icone 192/512 e maskable.
+- `manifest.webmanifest` — name «Protezione Figli — Genitori»,
+  short_name «PF Genitori», display `standalone`,
+  `start_url` `./?scheda=oggi`, `scope` `./`, icone 192/512 any+maskable,
+  shortcuts Oggi/Regole/Calcolatore (`?scheda=...`).
 - `sw.js` — service worker: cache solo dell'app shell statica; mai in cache
   dati di autenticazione, chiamate a Supabase, `version.json`, APK.
 - `favicon-32.png`, `icon-192.png`, `icon-512.png`, `maskable-192.png`,
@@ -25,12 +27,12 @@ Questo progetto è una visione di Marco D'Adamo.
   — logo ufficiale Protezione Figli fornito da Marco (scudo blu/oro,
   famiglia, lucchetto, testo «Protezione Figli»); le maskable hanno padding
   in zona sicura su fondo blu coerente.
-- `version.json` — versione corrente dell'app Android figlio:
-  `versionCode` 6, `versionName` "1.5".
+- `version.json` — versione corrente dell'app Android figlio
+  (aggiornamento a 1.6 a cura del coordinatore insieme all'APK).
 - `ProtezioneFigli.apk.b64` — APK figlio codificato base64 (snapshot
   GitHub solo UTF-8). Il pulsante di download lo scarica con
   `cache: no-store` + timestamp anti-cache, lo decodifica a chunk e lo
-  salva come `ProtezioneFigli-1.5.apk`.
+  salva come `ProtezioneFigli-1.6.apk`.
 - `attivazione-calcolatore.sql` — SQL una tantum per il Calcolatore
   giornaliero (tabella `pf_usage` + RPC `pf_report_usage`); stesso codice
   nel pannello di attivazione della dashboard.
@@ -133,6 +135,9 @@ Campi, in quest'ordine di generazione (l'app non deve dipendere dall'ordine):
   "nightStart": "22:00",
   "nightEnd": "07:00",
   "paused": false,
+  "extraMinutesToday": 15,
+  "extraDate": "2026-12-14",
+  "pauseUntil": 0,
   "pinHash": "<sha256 hex di PF-PIN:1234>",
   "apps": [
     {"name": "YouTube", "pkg": "com.google.android.youtube", "minutes": 30},
@@ -148,7 +153,14 @@ Campi, in quest'ordine di generazione (l'app non deve dipendere dall'ordine):
   (feriali / sabato-domenica); 0 = bloccato tutto il giorno.
 - `nightEnabled`, `nightStart`, `nightEnd`: fascia di blocco/notte `HH:MM`,
   può attraversare la mezzanotte.
-- `paused`: pausa totale / blocco immediato.
+- `paused`: pausa totale / blocco immediato (a tempo indeterminato,
+  finché il genitore tocca «Riprendi»: azzera anche `pauseUntil`).
+- `extraMinutesToday` / `extraDate`: minuti extra validi solo se
+  `extraDate` è la data locale di oggi (`YYYY-MM-DD`); +15/+30 sommano
+  solo nella stessa giornata, altrimenti ripartono da zero. Annullabili.
+- `pauseUntil`: epoch ms di fine «Blocca per stasera» (domani 07:00
+  locale), `0` se nessuna. Campi retrocompatibili: le app vecchie li
+  ignorano, i profili vecchi senza campi valgono 0/"" .
 - `pinHash`: hash SHA-256 hex di `PF-PIN:<pin>` (nei vecchi PF1 c'era `pin` in chiaro).
 - `sync`: credenziali di sincronizzazione (solo PF2), salvate solo sul telefono figlio.
 - `apps`: solo le app con limite specifico impostato; `minutes: 0` = bloccata.
@@ -211,3 +223,49 @@ RLS in lettura solo sulle proprie righe, conservazione solo oggi e ieri
 una tantum: eseguire `attivazione-calcolatore.sql` in Supabase SQL Editor;
 finche' manca, la dashboard mostra il pannello di attivazione e il resto
 continua a funzionare.
+
+
+## Webapp Genitori (schede)
+
+Nome visibile «Protezione Figli — Genitori», icona «PF Genitori».
+Cinque schede — **Oggi · Regole · App · Calcolatore · Altro** — barra
+fissa in basso sul telefono (con safe-area), barra in alto su schermi
+larghi; apertura diretta con `?scheda=oggi|regole|app|calcolatore|altro`
+e shortcuts del manifest. Tema chiaro/scuro automatico
+(`prefers-color-scheme`) con interruttore manuale salvato in
+`localStorage` (`pf_theme`: auto/light/dark). Pulsante «Installa
+webapp Genitori» quando `beforeinstallprompt` è disponibile, più
+istruzioni Android/iPhone in Altro e nella sezione download.
+
+- **Oggi**: saluto genitore, selettore profilo, card stato (usato/
+  residuo dal calcolatore se disponibile, fascia notte, pausa, ultimo
+  aggiornamento/sincronizzazione) e azioni rapide a un tocco che
+  salvano in locale e sincronizzano subito: Pausa totale adesso
+  (campo `paused`, finché «Riprendi»), Riprendi (azzera `paused` e
+  `pauseUntil`), +15/+30 minuti oggi, Blocca per stasera
+  (`pauseUntil` = domani 07:00), Sincronizza ora, annulla extra.
+  Da non loggati: invito ad accedere + download APK figlio 1.6.
+- **Regole**: profili, limiti feriali/weekend, fascia notte, pausa,
+  PIN, sincronizzazione, stato extra/pausa con scadenza e annulla
+  extra; **preset** Scuola/Weekend/Vacanze/Serata tranquilla in
+  anteprima (valori per fascia d'età, senza salvare), con
+  «Applica, salva e sincronizza» (conferma se sovrascrive) e
+  «Annulla anteprima».
+- **App**: ricerca, ordinamento più usate (calcolatore)/limite/nome,
+  scorciatoie per riga Libera/15/30/60/Bloccata (segnano la modifica;
+  pulsante «Salva e sincronizza» sempre visibile), copia regole da
+  altro profilo (anteprima), duplica profilo (nuova chiave sync,
+  extra/pausa azzerati), esporta/importa JSON profilo.
+  L'esportazione contiene solo nome, età e regole: **niente PIN,
+  pinHash o segreti di sincronizzazione**; all'importazione si imposta
+  un nuovo PIN e nasce una nuova chiave sync.
+- **Calcolatore**: toggle Oggi/Ieri (query `pf_usage` per `day`),
+  totale, top app con loghi, confronto con il limite giornaliero
+  (extra inclusi per oggi), aggiorna, pannello di attivazione SQL.
+- **Altro**: account/profilo, installa webapp, scarica APK figlio 1.6,
+  codice PF2, guida permessi, privacy (solo minuti giornalieri),
+  crediti.
+
+Service worker `protezione-figli-genitori-v9`: cache solo della shell
+statica (offline), mai auth/dati Supabase/APK/`version.json`.
+Nessun nuovo SQL; logica «Giochi (categoria)» invariata.
