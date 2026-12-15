@@ -1,6 +1,6 @@
 {
   "downloadUrl": "https://marcodadamo.github.io/protezione-figli/",
-  "message": "Versione 2.4: Installazioni app Libere o Sotto controllo (conferma del genitore apre 15 minuti), badge per app installate senza autorizzazione e correzione errore 400 richieste. Importante: riesegui una volta il SQL aggiornato 2.4 dal pannello in scheda Regole della webapp Genitori, anche se già eseguito: non cancella dati.",
-  "versionCode": 15,
-  "versionName": "2.4"
+  "message": "Versione 2.5: in Installazioni Sotto controllo la richiesta al genitore parte automaticamente appena Play Store/installer viene bloccato e l'installazione non parte finche' il genitore non conferma (finestra 15 minuti). Diagnosi visibile versione/modalita'/sblocco PIN su telefono figlio e webapp. Se non fatto, riesegui una volta il SQL aggiornato 2.4 in scheda Regole: non cancella dati.",
+  "versionCode": 16,
+  "versionName": "2.5"
 }

@@ -6,7 +6,7 @@ genitore, limiti per singola app) **sincronizzazione automatica** delle regole s
 generazione del **codice di collegamento PF2** (primo collegamento e
 riserva offline; i vecchi PF1 restano accettati dall'app).
 Include anche il pulsante pubblico «Scarica l'app Android figlio (APK)»
-(versione 2.4, file scaricato `ProtezioneFigli-2.4.apk`), scaricabile
+(versione 2.5, file scaricato `ProtezioneFigli-2.5.apk`), scaricabile
 anche senza login (scheda Oggi da non loggati e scheda Altro).
 
 Indirizzo previsto: https://marcodadamo.github.io/protezione-figli/
@@ -28,11 +28,11 @@ Questo progetto è una visione di Marco D'Adamo.
   famiglia, lucchetto, testo «Protezione Figli»); le maskable hanno padding
   in zona sicura su fondo blu coerente.
 - `version.json` — versione corrente dell'app Android figlio
-  (aggiornamento a 2.2: barra indirizzo del Browser PF visibile sotto il titolo).
+  (aggiornamento a 2.5: richiesta installazione automatica e diagnosi).
 - `ProtezioneFigli.apk.b64` — APK figlio codificato base64 (snapshot
   GitHub solo UTF-8). Il pulsante di download lo scarica con
   `cache: no-store` + timestamp anti-cache, lo decodifica a chunk e lo
-  salva come `ProtezioneFigli-2.4.apk`.
+  salva come `ProtezioneFigli-2.5.apk`.
 - `attivazione-calcolatore.sql` — SQL una tantum per il Calcolatore
   giornaliero (tabella `pf_usage` + RPC `pf_report_usage`); stesso codice
   nel pannello di attivazione della dashboard.
@@ -458,3 +458,26 @@ aperta non nota in tempo reale, non inventata. Limite onesto dichiarato
 in pagina: niente Device Owner/ADB, aggiornamenti automatici non
 controllati. Download `ProtezioneFigli-2.4.apk`, `version.json`
 2.4/versionCode 15, service worker cache v22.
+
+
+## Richiesta installazione automatica e diagnosi (2.5, 15/12/2026)
+
+In Installazioni Sotto controllo, appena Play Store/installatore viene
+bloccato la richiesta al genitore parte automaticamente (un tentativo
+per apertura/pacchetto, Annulla richiesta, errori/cooldown con Riprova):
+schermata «Richiesta inviata, in attesa approvazione: installazione non
+può partire finché il genitore non conferma». Approvazione = finestra
+15 minuti e riapertura Play invariati. Diagnosi figlio: versione app,
+Installazioni Libere/Sotto controllo, finestra autorizzata, sblocco PIN
+temporaneo (bypassa i blocchi) e ultimo sync regole; in Libere testo
+esplicito che il genitore non riceve richieste finché non imposta Sotto
+controllo. Report calcolatore include meta `__pf_meta__` nel json
+esistente (versione, modalità ricevuta, finestra, sblocco PIN, sync):
+webapp la estrae, non la mostra come app, e mostra in Oggi/Regole
+«Telefono figlio: Protezione Figli X · Installazioni ... · aggiornato
+HH:MM», avviso versione <2.4 e dati vecchi. Sync regole ogni 15 s se
+installer in primo piano (60 s altrimenti), blocco al tick successivo
+(2,5 s). Download già in corso in background non fermabile senza Device
+Owner. Nessun SQL nuovo oltre al 2.4 da rieseguire se non fatto.
+Download `ProtezioneFigli-2.5.apk`, `version.json` 2.5/versionCode 16,
+service worker cache v23.

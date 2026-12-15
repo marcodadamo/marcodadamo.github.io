@@ -300,7 +300,7 @@ input:disabled{background:#eef2f7;color:var(--muted)}
     <p>Accedi con l’account genitore per vedere lo stato di oggi e usare le azioni rapide (pausa, minuti extra, blocco per stasera).</p>
     <div class="row">
       <button type="button" data-goto="altro">Accedi / Registrati</button>
-      <button type="button" class="btn-download-apk" data-status="apk-status-oggi">⬇ Scarica l’app Android figlio 2.4 (APK)</button>
+      <button type="button" class="btn-download-apk" data-status="apk-status-oggi">⬇ Scarica l’app Android figlio 2.5 (APK)</button>
       <button type="button" class="green btn-install-pwa hidden">Installa webapp Genitori</button>
     </div>
     <p class="small muted" id="apk-status-oggi" aria-live="polite"></p>
@@ -423,7 +423,7 @@ input:disabled{background:#eef2f7;color:var(--muted)}
 
     <div class="rule-block" aria-labelledby="install-title">
     <h3 id="install-title">📲 Installazioni app</h3>
-    <p class="small muted">Come tuo figlio può installare <strong>nuove app</strong> sul suo telefono. In <strong>Libere</strong> installa senza chiedere conferma (le nuove app compaiono comunque nella scheda App con badge 🆕 Nuova). In <strong>Sotto controllo</strong> gli store e gli installer vengono bloccati e tuo figlio deve chiedere la tua autorizzazione da Protezione Figli: ricevi la richiesta qui nella webapp (schede Oggi e Regole) e, se <strong>confermi</strong>, si apre una <strong>finestra di 15 minuti</strong> per installare. Per attivarlo scegli <strong>Sotto controllo</strong> qui sotto e tocca <strong>«Salva regole e sincronizza»</strong>: senza salvare non cambia nulla sul suo telefono.</p>
+    <p class="small muted">Come tuo figlio può installare <strong>nuove app</strong> sul suo telefono. In <strong>Libere</strong> installa senza chiedere conferma (le nuove app compaiono comunque nella scheda App con badge 🆕 Nuova). In <strong>Sotto controllo</strong> gli store e gli installer vengono bloccati e la richiesta di autorizzazione parte <strong>automaticamente</strong> appena tuo figlio li apre: ricevi notifica e richiesta qui nella webapp (schede Oggi e Regole) e l’installazione non può partire finché non <strong>confermi</strong>; la conferma apre una <strong>finestra di 15 minuti</strong> per installare. Per attivarlo scegli <strong>Sotto controllo</strong> qui sotto e tocca <strong>«Salva regole e sincronizza»</strong>: senza salvare non cambia nulla sul suo telefono.</p>
     <label class="radio-card"><input type="radio" name="c-install-mode" value="free" checked><strong>Libere</strong> — installa nuove app senza richiesta di autorizzazione.</label>
     <label class="radio-card"><input type="radio" name="c-install-mode" value="controlled"><strong>Sotto controllo</strong> — ogni installazione richiede la tua conferma; la conferma apre una finestra di 15 minuti.</label>
     <p class="small muted">Limite onesto: senza Device Owner/ADB Protezione Figli non può impedire in assoluto ogni installazione (ad esempio da fonti alternative o se i permessi vengono revocati) e non controlla gli <strong>aggiornamenti automatici</strong> delle app già installate. In Sotto controllo blocca store/installer noti e ti segnala nella scheda App le app installate senza autorizzazione (badge ⚠️), così puoi limitarle o bloccarle.</p>
@@ -456,7 +456,7 @@ input:disabled{background:#eef2f7;color:var(--muted)}
 
 
   <h3>🔔 Richieste in attesa: 🌐 siti e 📲 installazioni</h3>
-  <p class="muted">Quando il browser è <strong>Sotto controllo</strong> e tuo figlio chiede di aprire un nuovo sito (🌐), oppure le installazioni sono <strong>Sotto controllo</strong> e chiede di installare un’app (📲), la richiesta compare qui e nella scheda Oggi. Per un sito conferma con l’ambito che preferisci; per un’installazione la conferma apre una finestra di <strong>15 minuti</strong>. Puoi sempre rifiutare. Le richieste scadono dopo 10 minuti senza risposta.</p>
+  <p class="muted">Quando il browser è <strong>Sotto controllo</strong> e tuo figlio chiede di aprire un nuovo sito (🌐), oppure le installazioni sono <strong>Sotto controllo</strong> e apre Play Store/installer (📲, richiesta automatica), la richiesta compare qui e nella scheda Oggi. Per un sito conferma con l’ambito che preferisci; per un’installazione la conferma apre una finestra di <strong>15 minuti</strong>. Puoi sempre rifiutare. Le richieste scadono dopo 10 minuti senza risposta.</p>
   <div class="row">
     <button type="button" class="secondary" id="btn-browser-notifications">🔔 Attiva notifiche richieste (siti e installazioni)</button>
     <button type="button" class="secondary" id="btn-browser-test-notification">Prova notifica</button>
@@ -1068,13 +1068,13 @@ grant execute on function public.pf_report_usage(text, text, date, integer, json
 <!-- DOWNLOAD APK PUBBLICO (senza login) -->
 <section class="card download-card" id="download-apk-card" aria-labelledby="download-apk-title">
   <h2 id="download-apk-title">App Android per il telefono del figlio</h2>
-  <p class="muted">Scarica qui l’app <strong>Protezione Figli</strong> da installare sullo smartphone di tuo figlio. <strong>Versione 2.4</strong> — Novità: <strong>📲 Installazioni app Libere o Sotto controllo</strong> (scheda Regole): in Sotto controllo tuo figlio chiede l’autorizzazione per installare e la tua conferma apre una finestra di 15 minuti; le app installate senza autorizzazione compaiono nella scheda App con badge ⚠️. Corregge anche l’errore 400 sulle richieste browser: riesegui una volta il SQL aggiornato 2.4 dal pannello in scheda Regole, anche se già eseguito (non cancella dati). Browser libero o sotto controllo con autorizzazione per ogni nuovo sito; vedi tutte le app installate nella scheda App con badge 🆕 Nuova — non serve accedere per scaricarla: puoi farlo da questo telefono e passargliela, oppure aprire questa pagina direttamente sul suo telefono.</p>
+  <p class="muted">Scarica qui l’app <strong>Protezione Figli</strong> da installare sullo smartphone di tuo figlio. <strong>Versione 2.5</strong> — Novità: <strong>📲 Installazioni app Libere o Sotto controllo</strong> (scheda Regole): in Sotto controllo, appena tuo figlio apre Play Store o un installer, la richiesta di autorizzazione parte automaticamente e l’installazione non può partire finché non confermi; la tua conferma apre una finestra di 15 minuti. Diagnosi visibile su telefono figlio e webapp (versione app, modalità installazioni, sblocco PIN). Se non lo hai ancora fatto, riesegui una volta il SQL aggiornato 2.4 dal pannello in scheda Regole (non cancella dati). Browser libero o sotto controllo con autorizzazione per ogni nuovo sito; vedi tutte le app installate nella scheda App con badge 🆕 Nuova — non serve accedere per scaricarla: puoi farlo da questo telefono e passargliela, oppure aprire questa pagina direttamente sul suo telefono.</p>
   <div class="row">
     <button type="button" class="btn-download-apk" data-status="apk-status-public">⬇ Scarica l’app Android figlio (APK)</button>
   </div>
   <p class="small muted" id="apk-status-public" aria-live="polite"></p>
 <p class="small muted" style="margin:16px 0 0"><strong>Le app che puoi limitare, con i loro loghi:</strong></p><div class="logo-strip" aria-label="App limitabili"><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo YouTube"><use href="#pf-youtube"></use></svg><figcaption>YouTube</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo TikTok"><use href="#pf-tiktok"></use></svg><figcaption>TikTok</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Instagram"><use href="#pf-instagram"></use></svg><figcaption>Instagram</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo WhatsApp"><use href="#pf-whatsapp"></use></svg><figcaption>WhatsApp</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Telegram"><use href="#pf-telegram"></use></svg><figcaption>Telegram</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Chrome"><use href="#pf-chrome"></use></svg><figcaption>Chrome</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Roblox"><use href="#pf-roblox"></use></svg><figcaption>Roblox</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Minecraft"><use href="#pf-minecraft"></use></svg><figcaption>Minecraft</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Snapchat"><use href="#pf-snapchat"></use></svg><figcaption>Snapchat</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Facebook"><use href="#pf-facebook"></use></svg><figcaption>Facebook</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Netflix"><use href="#pf-netflix"></use></svg><figcaption>Netflix</figcaption></figure></div>
-  <p class="small muted">Dopo il download tocca il file <strong>ProtezioneFigli-2.4.apk</strong> e installalo. Se Android chiede di consentire l’installazione da questa fonte, è normale per un’app fuori dal Play Store: consenti e continua. Si installa anche sopra una versione precedente, conservando permessi e regole.</p>
+  <p class="small muted">Dopo il download tocca il file <strong>ProtezioneFigli-2.5.apk</strong> e installalo. Se Android chiede di consentire l’installazione da questa fonte, è normale per un’app fuori dal Play Store: consenti e continua. Si installa anche sopra una versione precedente, conservando permessi e regole.</p>
   <h3>Installa la webapp Genitori su questo telefono</h3>
   <div class="row"><button type="button" class="green btn-install-pwa hidden">Installa webapp Genitori</button></div>
   <p class="small muted"><strong>Android (Chrome):</strong> tocca «Installa webapp Genitori» se compare, oppure menu ⋮ → «Installa app» / «Aggiungi a schermata Home». <strong>iPhone (Safari):</strong> tocca Condividi → «Aggiungi alla schermata Home». Si aprirà come «PF Genitori», a tutto schermo, sulla scheda Oggi.</p>
@@ -1448,6 +1448,48 @@ function pfInstallMode(child){
 function pfInstallModeLabel(mode){
   return mode === "controlled" ? "Sotto controllo" : "Libere";
 }
+function pfChildMeta(apps){
+  var list = Array.isArray(apps) ? apps : [];
+  for (var i = 0; i < list.length; i++) {
+    var a = list[i];
+    if (a && (a.pfMeta || a.pkg === "__pf_meta__")) return a;
+  }
+  return null;
+}
+function pfVersionLessThan(version, major, minor){
+  var parts = String(version || "").split(".").map(function(x){ return parseInt(x, 10) || 0; });
+  if (!parts.length || !parts[0]) return false;
+  return parts[0] < major || (parts[0] === major && (parts[1] || 0) < minor);
+}
+function pfChildDiagText(child){
+  if (!child || !lastUsage || lastUsage.childId !== child.id) {
+    return "Telefono figlio: diagnosi non ancora ricevuta. Apri Protezione Figli 2.5 sul suo telefono e tocca «Aggiorna regole ora» e «Aggiorna calcolatore».";
+  }
+  var meta = lastUsage.meta || pfChildMeta(lastUsage.apps);
+  var when = lastUsage.updatedAt ? fmtTime(lastUsage.updatedAt) : "—";
+  var stale = lastUsage.updatedAt && pfUsageStale(lastUsage.updatedAt);
+  if (!meta) {
+    return "⚠ Telefono figlio: versione app non comunicata (app precedente alla 2.5 o dati vecchi) · aggiornato " + when +
+      ". Aggiorna l’app figlio alla 2.5, poi apri Protezione Figli sul suo telefono." +
+      (stale ? " ⚠ Dati vecchi: il telefono non comunica da oltre 30 minuti." : "");
+  }
+  var mode = pfInstallModeLabel(meta.installMode === "controlled" ? "controlled" : "free");
+  var txt = "Telefono figlio: Protezione Figli " + (meta.pfVersion || "?") +
+    " · Installazioni " + mode + " · aggiornato " + when + ".";
+  var now = Date.now();
+  if (Number(meta.installWindowUntil) > now) {
+    txt += " Finestra installazioni autorizzata fino alle " + fmtTime(Number(meta.installWindowUntil)) + ".";
+  }
+  if (Number(meta.tempUnlockUntil) > now) {
+    txt += " ⚠ Sblocco PIN temporaneo attivo fino alle " + fmtTime(Number(meta.tempUnlockUntil)) +
+      ": in questi minuti i blocchi, installazioni comprese, sono bypassati.";
+  }
+  if (pfVersionLessThan(meta.pfVersion, 2, 4)) {
+    txt += " ⚠ Versione precedente alla 2.4: aggiorna l’app figlio alla 2.5.";
+  }
+  if (stale) txt += " ⚠ Dati vecchi da oltre 30 minuti: il telefono del figlio non comunica.";
+  return txt;
+}
 function pfRequestKind(req){
   var k = String((req && req.kind) || "").toLowerCase();
   return (k === "install" || k === "installation" || k === "installazione" ||
@@ -1780,7 +1822,7 @@ function installedAppsNote(){
   var apps = (lastUsage && Array.isArray(lastUsage.apps)) ? lastUsage.apps : null;
   var installed = apps ? apps.filter(function(a){ return a && a.installed; }) : [];
   if (!apps || !installed.length) {
-    el.textContent = "⚠ Elenco app installate non ancora ricevuto: serve Protezione Figli 2.4 sul telefono del figlio, poi apri l’app sul suo telefono (o tocca «Aggiorna calcolatore») con connessione attiva. Finché non arriva, qui sotto vedi solo le app note: l’elenco non è completo.";
+    el.textContent = "⚠ Elenco app installate non ancora ricevuto: serve Protezione Figli 2.5 sul telefono del figlio, poi apri l’app sul suo telefono (o tocca «Aggiorna calcolatore») con connessione attiva. Finché non arriva, qui sotto vedi solo le app note: l’elenco non è completo.";
     return;
   }
   var nuove = installed.filter(function(a){ return pfIsNewApp(a.installedAt, Date.now()); }).length;
@@ -1940,8 +1982,9 @@ function renderInstallStatus(){
   var mode = pfInstallMode(child);
   var txt = "📲 Installazioni app: " + pfInstallModeLabel(mode) +
     (mode === "controlled"
-      ? " — tuo figlio deve chiedere l’autorizzazione; la tua conferma apre una finestra di 15 minuti. Se una finestra è aperta adesso sul suo telefono, qui non è visibile in tempo reale."
-      : " — tuo figlio può installare nuove app senza chiedere conferma; le nuove app compaiono nella scheda App.");
+      ? " — salvato nella webapp; appena tuo figlio apre Play Store/installer la richiesta parte automaticamente e l’installazione non parte finché non confermi (finestra 15 minuti). Se sul suo telefono vedi ancora Libere, tocca lì «Aggiorna regole ora»."
+      : " — salvato nella webapp; tuo figlio può installare nuove app senza chiedere conferma e non ricevi richieste installazione finché non imposti Sotto controllo e salvi.") +
+    " " + pfChildDiagText(child);
   if (oggiEl) oggiEl.textContent = txt;
   if (regoleEl) {
     var formMode = readInstallModeForm();
@@ -2372,7 +2415,7 @@ function loadUsage(){
     if (!rows || !rows.length) {
       if (calcDayOffset === 0) lastUsage = null;
       box.innerHTML = '<p class="muted">Nessun dato per ' + dayWord + ' per ' + esc(child.name) +
-        '. Apri l’app Protezione Figli 2.4 sul suo telefono (con sincronizzazione attiva): ' +
+        '. Apri l’app Protezione Figli 2.5 sul suo telefono (con sincronizzazione attiva): ' +
         'i minuti compariranno qui entro pochi minuti.</p>';
       if (calcDayOffset === 0) refreshAppsFromUsage();
       renderOggi();
@@ -2381,7 +2424,11 @@ function loadUsage(){
     var row = rows[0];
     var dayLabel = dayWord + " (" + row.day + ")";
     var total = Math.max(0, Number(row.total_minutes) || 0);
-    var allApps = Array.isArray(row.apps) ? row.apps.slice() : [];
+    var rawApps = Array.isArray(row.apps) ? row.apps.slice() : [];
+    var childMeta = pfChildMeta(rawApps);
+    var allApps = rawApps.filter(function(a){
+      return !(a && (a.pfMeta || a.pkg === "__pf_meta__"));
+    });
     // Calcolatore: solo app usate (le installate a 0 minuti stanno
     // nella scheda App, non nella lista minuti). Totale invariato.
     var apps = allApps.filter(function(a){ return (Number(a.minutes) || 0) >= 1; });
@@ -2392,6 +2439,7 @@ function loadUsage(){
       : "";
     if (calcDayOffset === 0) {
       lastUsage = { childId: child.id, day: row.day, total: total, apps: allApps,
+        meta: childMeta,
         updatedAt: updated && !isNaN(updated) ? updated.getTime() : null };
     }
     var lim = pfLimitForDay(child, targetDate, pfLocalDateStr(new Date()));
@@ -2427,6 +2475,7 @@ function loadUsage(){
     box.innerHTML = htmlOut;
     if (calcDayOffset === 0) refreshAppsFromUsage();
     renderOggi();
+    renderInstallStatus();
     return true;
   }).catch(function(e){
     if (isCalcNotReady(e)) {
@@ -2643,9 +2692,7 @@ function renderOggi(){
     card("Pausa", pausaTxt, ps.blocked ? "Tocca «Riprendi» per sbloccare" : "Telefono utilizzabile nei limiti") +
     card("Fascia notte", notteTxt, syncTxt + " · " + updTxt) +
     card("📲 Installazioni app", pfInstallModeLabel(pfInstallMode(child)),
-      pfInstallMode(child) === "controlled"
-        ? "Conferma apre 15 minuti · finestra aperta non visibile in tempo reale"
-        : "Installa senza chiedere conferma");
+      pfChildDiagText(child));
   $("qa-pause").classList.toggle("is-on", ps.paused);
   $("qa-tonight").classList.toggle("is-on", ps.pauseUntilActive && !ps.paused);
   $("qa-resume").disabled = !ps.blocked;
@@ -3469,10 +3516,10 @@ btn.addEventListener("click", function(){
       var blob = new Blob(chunks, {type: "application/vnd.android.package-archive"});
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
-      a.href = url; a.download = "ProtezioneFigli-2.4.apk";
+      a.href = url; a.download = "ProtezioneFigli-2.5.apk";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
-      status.textContent = "Download avviato: ProtezioneFigli-2.4.apk. Se Android chiede conferma per installare da questa fonte, consenti l’installazione.";
+      status.textContent = "Download avviato: ProtezioneFigli-2.5.apk. Se Android chiede conferma per installare da questa fonte, consenti l’installazione.";
     })
     .catch(function(e){
       status.textContent = "Download non riuscito: " + e.message + ". Se il file dell’app non è ancora stato pubblicato, riprova più tardi.";
