@@ -6,7 +6,7 @@ genitore, limiti per singola app) **sincronizzazione automatica** delle regole s
 generazione del **codice di collegamento PF2** (primo collegamento e
 riserva offline; i vecchi PF1 restano accettati dall'app).
 Include anche il pulsante pubblico «Scarica l'app Android figlio (APK)»
-(versione 2.0, file scaricato `ProtezioneFigli-2.0.apk`), scaricabile
+(versione 2.1, file scaricato `ProtezioneFigli-2.1.apk`), scaricabile
 anche senza login (scheda Oggi da non loggati e scheda Altro).
 
 Indirizzo previsto: https://marcodadamo.github.io/protezione-figli/
@@ -28,11 +28,11 @@ Questo progetto è una visione di Marco D'Adamo.
   famiglia, lucchetto, testo «Protezione Figli»); le maskable hanno padding
   in zona sicura su fondo blu coerente.
 - `version.json` — versione corrente dell'app Android figlio
-  (aggiornamento a 2.0: Browser libero o sotto controllo con autorizzazione genitore).
+  (aggiornamento a 2.1: pulsante diretto al Browser PF dalla schermata di blocco).
 - `ProtezioneFigli.apk.b64` — APK figlio codificato base64 (snapshot
   GitHub solo UTF-8). Il pulsante di download lo scarica con
   `cache: no-store` + timestamp anti-cache, lo decodifica a chunk e lo
-  salva come `ProtezioneFigli-2.0.apk`.
+  salva come `ProtezioneFigli-2.1.apk`.
 - `attivazione-calcolatore.sql` — SQL una tantum per il Calcolatore
   giornaliero (tabella `pf_usage` + RPC `pf_report_usage`); stesso codice
   nel pannello di attivazione della dashboard.
@@ -245,7 +245,7 @@ istruzioni Android/iPhone in Altro e nella sezione download.
   (campo `paused`, finché «Riprendi»), Riprendi (azzera `paused` e
   `pauseUntil`), +15/+30 minuti oggi, Blocca per stasera
   (`pauseUntil` = domani 07:00), Sincronizza ora, annulla extra.
-  Da non loggati: invito ad accedere + download APK figlio 2.0.
+  Da non loggati: invito ad accedere + download APK figlio 2.1.
 - **Regole**: profili, limiti feriali/weekend, fascia notte, pausa,
   PIN, sincronizzazione, stato extra/pausa con scadenza e annulla
   extra; **preset** Scuola/Weekend/Vacanze/Serata tranquilla in
@@ -265,7 +265,7 @@ istruzioni Android/iPhone in Altro e nella sezione download.
 - **Calcolatore**: toggle Oggi/Ieri (query `pf_usage` per `day`),
   totale, top app con loghi, confronto con il limite giornaliero
   (extra inclusi per oggi), aggiorna, pannello di attivazione SQL.
-- **Altro**: account/profilo, installa webapp, scarica APK figlio 2.0,
+- **Altro**: account/profilo, installa webapp, scarica APK figlio 2.1,
   codice PF2, guida permessi, privacy (minuti giornalieri + elenco app installate),
   crediti.
 
@@ -354,3 +354,19 @@ istruzioni passo passo compare solo se l'attivazione SQL manca davvero
 (pannello `sync-activation` visibile); con sincronizzazione attiva il
 passo sparisce e l'elenco si rinumera. Solo webapp, app figlio resta
 2.0; service worker cache v15.
+
+## Pulsante Browser dalla schermata di blocco (2.1, 15/12/2026)
+
+Segnalazione di Marco: bloccando Chrome in Sotto controllo, la
+schermata diceva di aprire Protezione Figli e toccare «Browser», ma
+non c'era nessun collegamento. Ora BlockActivity mostra in evidenza
+come primo pulsante «🌐 Apri il Browser Protezione Figli» che apre
+direttamente BrowserActivity e chiude la schermata di blocco (PF è
+esclusa dal monitoraggio, quindi MonitorService non la rilancia sopra
+il Browser PF). Testo motivo: «Tocca il pulsante qui sotto».
+Pulsante secondario se è bloccata una singola app ma resta tempo
+generale; nessun pulsante in pausa/pausa a tempo/fascia notte/limite
+giornaliero, quando anche il Browser PF aspetta. In MainActivity la
+card «🌐 Browser» con «🌐 Apri il Browser» è subito sotto «Stato e
+regole ricevute». App figlio 2.1 (versionCode 12), stessa
+firma/package/logo, nessun nuovo SQL; service worker cache v18.
