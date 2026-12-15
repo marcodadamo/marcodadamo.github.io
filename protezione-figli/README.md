@@ -6,7 +6,7 @@ genitore, limiti per singola app) **sincronizzazione automatica** delle regole s
 generazione del **codice di collegamento PF2** (primo collegamento e
 riserva offline; i vecchi PF1 restano accettati dall'app).
 Include anche il pulsante pubblico «Scarica l'app Android figlio (APK)»
-(versione 2.3, file scaricato `ProtezioneFigli-2.3.apk`), scaricabile
+(versione 2.4, file scaricato `ProtezioneFigli-2.4.apk`), scaricabile
 anche senza login (scheda Oggi da non loggati e scheda Altro).
 
 Indirizzo previsto: https://marcodadamo.github.io/protezione-figli/
@@ -32,13 +32,15 @@ Questo progetto è una visione di Marco D'Adamo.
 - `ProtezioneFigli.apk.b64` — APK figlio codificato base64 (snapshot
   GitHub solo UTF-8). Il pulsante di download lo scarica con
   `cache: no-store` + timestamp anti-cache, lo decodifica a chunk e lo
-  salva come `ProtezioneFigli-2.3.apk`.
+  salva come `ProtezioneFigli-2.4.apk`.
 - `attivazione-calcolatore.sql` — SQL una tantum per il Calcolatore
   giornaliero (tabella `pf_usage` + RPC `pf_report_usage`); stesso codice
   nel pannello di attivazione della dashboard.
-- `attivazione-browser.sql` — SQL una tantum per il Browser sotto
-  controllo (tabella `pf_browser_requests` + RPC richieste); stesso
-  codice nel pannello di attivazione in scheda Regole.
+- `attivazione-browser.sql` — SQL per Browser sotto controllo e
+  richieste installazione (tabella `pf_browser_requests` con `kind` +
+  RPC richieste); stesso codice nel pannello in scheda Regole.
+  **SQL aggiornato 2.4: da rieseguire una volta anche se già eseguito**
+  (corregge errore 400, attiva richieste installazione, non cancella dati).
 - `attivazione-sincronizzazione.sql` — SQL da eseguire una volta in
   Supabase SQL Editor per attivare la sincronizzazione (vedi sotto);
   lo stesso codice è nel pannello di attivazione della pagina.
@@ -432,3 +434,27 @@ testo dice chiaramente che si tratta della ricerca tramite DuckDuckGo
 un nuovo dominio richiede una nuova autorizzazione. Webapp: download
 `ProtezioneFigli-2.3.apk`, cache v21, notifiche richieste browser
 invariate. Nessun nuovo SQL.
+
+## Installazioni app sotto controllo (2.4, 15/12/2026)
+
+Webapp Genitori: in scheda Regole nuovo blocco «📲 Installazioni app»
+(radio Libere/Sotto controllo, `c-install-mode`, predefinito Libere anche
+per i profili esistenti). Campo profilo `child.installMode` in
+form/payload/sync, copia/duplica/import/export; i preset **preservano**
+Browser e Installazioni (dichiarato in anteprima). In Sotto controllo la
+richiesta di installazione arriva in Oggi/Regole come card 📲 distinta
+dalla card 🌐 sito (niente scelta ambito): conferma = `scope: session`,
+finestra 15 minuti lato telefono figlio, nessun sito approvato/sync
+browser. Query richieste con `kind`; se manca (errore 400 prima del SQL
+rieseguito) fallback senza `kind` e pannello «SQL aggiornato 2.4:
+rieseguilo una volta anche se già eseguito, corregge errore 400 e attiva
+richieste installazione, non cancella dati» con pulsante Copia.
+Scheda App: app con flag `unauthorized` dal report → badge
+«⚠️ Installata senza autorizzazione» + pulsante Riconosci
+(`child.recognizedInstalls[pkg]=installedAt`, evidenza rimossa finché
+data installazione non cambia; limitarla/bloccarla rimuove l'evidenza).
+Stato installazioni in Oggi (card + riga) e Regole; finestra 15 minuti
+aperta non nota in tempo reale, non inventata. Limite onesto dichiarato
+in pagina: niente Device Owner/ADB, aggiornamenti automatici non
+controllati. Download `ProtezioneFigli-2.4.apk`, `version.json`
+2.4/versionCode 15, service worker cache v22.

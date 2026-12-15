@@ -125,6 +125,9 @@ footer{font-weight:650}
 .chip-limited{background:#e0eeff;color:#084696}
 .chip-free{background:#dcf5e6;color:#0d6e3c}
 .badge-new{background:#ffe1f0;color:#8a1450}
+.badge-unauth{background:#ffe1dc;color:#a42318;white-space:normal}
+.browser-req.is-install{border-color:#7a5600;background:#fff3d6}
+.btn-recognize{margin:2px 0 2px 6px;padding:4px 10px;font-size:.85rem}
 .nav-badge{display:inline-block;background:#c62828;color:#fff;border-radius:999px;min-width:20px;padding:0 6px;font-size:.8rem;font-weight:800;margin-left:4px}
 .browser-req{border:2px solid #f2b705;background:#fff8e1;border-radius:16px;padding:14px;margin:12px 0}
 .browser-req h4{margin:0 0 6px;color:var(--blue-dark)}
@@ -281,7 +284,7 @@ input:disabled{background:#eef2f7;color:var(--muted)}
 
 <div id="msg" class="msg" role="status" aria-live="polite"></div>
 <nav class="pf-nav" id="pf-nav" aria-label="Schede Protezione Figli Genitori">
-  <button type="button" data-scheda="oggi" aria-label="Scheda Oggi" aria-current="page"><span class="pf-nav-ico" aria-hidden="true">🏠</span>Oggi<span class="nav-badge hidden" id="nav-browser-badge" aria-label="Richieste browser in attesa">0</span></button>
+  <button type="button" data-scheda="oggi" aria-label="Scheda Oggi" aria-current="page"><span class="pf-nav-ico" aria-hidden="true">🏠</span>Oggi<span class="nav-badge hidden" id="nav-browser-badge" aria-label="Richieste in attesa (browser e installazioni)">0</span></button>
   <button type="button" data-scheda="regole" aria-label="Scheda Regole"><span class="pf-nav-ico" aria-hidden="true">⏱️</span>Regole</button>
   <button type="button" data-scheda="app" aria-label="Scheda App"><span class="pf-nav-ico" aria-hidden="true">📱</span>App</button>
   <button type="button" data-scheda="calcolatore" aria-label="Scheda Calcolatore"><span class="pf-nav-ico" aria-hidden="true">🧮</span>Calcolatore</button>
@@ -297,7 +300,7 @@ input:disabled{background:#eef2f7;color:var(--muted)}
     <p>Accedi con l’account genitore per vedere lo stato di oggi e usare le azioni rapide (pausa, minuti extra, blocco per stasera).</p>
     <div class="row">
       <button type="button" data-goto="altro">Accedi / Registrati</button>
-      <button type="button" class="btn-download-apk" data-status="apk-status-oggi">⬇ Scarica l’app Android figlio 2.3 (APK)</button>
+      <button type="button" class="btn-download-apk" data-status="apk-status-oggi">⬇ Scarica l’app Android figlio 2.4 (APK)</button>
       <button type="button" class="green btn-install-pwa hidden">Installa webapp Genitori</button>
     </div>
     <p class="small muted" id="apk-status-oggi" aria-live="polite"></p>
@@ -309,6 +312,7 @@ input:disabled{background:#eef2f7;color:var(--muted)}
     <div class="stat-grid" id="oggi-stats" aria-live="polite"></div>
     <div id="browser-alert" class="browser-alert hidden" role="alert" aria-live="assertive"></div>
     <p class="browser-status" id="browser-status-oggi" aria-live="polite"></p>
+    <p class="browser-status" id="install-status-oggi" aria-live="polite"></p>
     <div id="oggi-browser-requests" aria-live="polite"></div>
     <h3>Azioni rapide (un tocco: salva e sincronizza subito)</h3>
     <div class="quick-grid">
@@ -417,8 +421,17 @@ input:disabled{background:#eef2f7;color:var(--muted)}
     <p class="small muted">Valgono per il sito esatto e il suo equivalente con/senza «www». I sottodomini diversi richiedono una loro autorizzazione. Togli un sito e salva per revocarlo.</p>
     <div id="browser-approved-list"></div>
 
+    <div class="rule-block" aria-labelledby="install-title">
+    <h3 id="install-title">📲 Installazioni app</h3>
+    <p class="small muted">Come tuo figlio può installare <strong>nuove app</strong> sul suo telefono. In <strong>Libere</strong> installa senza chiedere conferma (le nuove app compaiono comunque nella scheda App con badge 🆕 Nuova). In <strong>Sotto controllo</strong> gli store e gli installer vengono bloccati e tuo figlio deve chiedere la tua autorizzazione da Protezione Figli: ricevi la richiesta qui nella webapp (schede Oggi e Regole) e, se <strong>confermi</strong>, si apre una <strong>finestra di 15 minuti</strong> per installare. Per attivarlo scegli <strong>Sotto controllo</strong> qui sotto e tocca <strong>«Salva regole e sincronizza»</strong>: senza salvare non cambia nulla sul suo telefono.</p>
+    <label class="radio-card"><input type="radio" name="c-install-mode" value="free" checked><strong>Libere</strong> — installa nuove app senza richiesta di autorizzazione.</label>
+    <label class="radio-card"><input type="radio" name="c-install-mode" value="controlled"><strong>Sotto controllo</strong> — ogni installazione richiede la tua conferma; la conferma apre una finestra di 15 minuti.</label>
+    <p class="small muted">Limite onesto: senza Device Owner/ADB Protezione Figli non può impedire in assoluto ogni installazione (ad esempio da fonti alternative o se i permessi vengono revocati) e non controlla gli <strong>aggiornamenti automatici</strong> delle app già installate. In Sotto controllo blocca store/installer noti e ti segnala nella scheda App le app installate senza autorizzazione (badge ⚠️), così puoi limitarle o bloccarle.</p>
+    <p class="browser-status" id="install-status-regole" aria-live="polite"></p>
+    </div>
+
     <h3>Preset rapidi</h3>
-    <p class="small muted">Un preset compila limite giornaliero, fascia notte e limiti app in <strong>anteprima</strong>, in base all’età del profilo: non salva nulla finché non tocchi «Applica, salva e sincronizza».</p>
+    <p class="small muted">Un preset compila limite giornaliero, fascia notte e limiti app in <strong>anteprima</strong>, in base all’età del profilo: non salva nulla finché non tocchi «Applica, salva e sincronizza». <strong>Browser e Installazioni app non vengono cambiati dai preset</strong>: restano come li hai scelti tu.</p>
     <div class="preset-row" role="group" aria-label="Preset regole">
       <button type="button" class="secondary" data-preset="scuola">🎒 Scuola</button>
       <button type="button" class="secondary" data-preset="weekend">⚽ Weekend</button>
@@ -442,10 +455,10 @@ input:disabled{background:#eef2f7;color:var(--muted)}
   </form>
 
 
-  <h3>🌐 Richieste browser in attesa</h3>
-  <p class="muted">Quando il browser è <strong>Sotto controllo</strong> e tuo figlio chiede di aprire un nuovo sito, la richiesta compare qui e nella scheda Oggi: conferma con l’ambito che preferisci oppure rifiuta. Le richieste scadono dopo 10 minuti senza risposta.</p>
+  <h3>🔔 Richieste in attesa: 🌐 siti e 📲 installazioni</h3>
+  <p class="muted">Quando il browser è <strong>Sotto controllo</strong> e tuo figlio chiede di aprire un nuovo sito (🌐), oppure le installazioni sono <strong>Sotto controllo</strong> e chiede di installare un’app (📲), la richiesta compare qui e nella scheda Oggi. Per un sito conferma con l’ambito che preferisci; per un’installazione la conferma apre una finestra di <strong>15 minuti</strong>. Puoi sempre rifiutare. Le richieste scadono dopo 10 minuti senza risposta.</p>
   <div class="row">
-    <button type="button" class="secondary" id="btn-browser-notifications">🔔 Attiva notifiche richieste browser</button>
+    <button type="button" class="secondary" id="btn-browser-notifications">🔔 Attiva notifiche richieste (siti e installazioni)</button>
     <button type="button" class="secondary" id="btn-browser-test-notification">Prova notifica</button>
     <button type="button" class="secondary" id="btn-browser-refresh">Aggiorna richieste</button>
   </div>
@@ -453,60 +466,101 @@ input:disabled{background:#eef2f7;color:var(--muted)}
   <p class="small muted" id="browser-notif-note">Con le notifiche attive, quando arriva una richiesta e la webapp è aperta o in background recente, vedi una notifica di sistema che al tocco apre le richieste. Limite onesto: senza un’app genitore nativa la notifica a webapp completamente chiusa non è garantita; la richiesta resta comunque qui in attesa e tuo figlio resta in attesa o la richiesta scade.</p>
   <div id="browser-requests-list" aria-live="polite"></div>
   <div id="browser-activation" class="warnbox hidden">
-    <strong>Attivazione Browser sotto controllo (una volta sola).</strong>
-    <p class="small">Il server non è ancora pronto: manca la tabella delle richieste browser. Apri Supabase → il progetto Protezione Figli → <em>SQL Editor</em>, incolla tutto il codice qui sotto e premi <em>Run</em>. Poi torna qui e tocca «Aggiorna richieste».</p>
+    <strong>SQL aggiornato 2.4: rieseguilo una volta anche se già eseguito.</strong>
+    <p class="small">SQL aggiornato 2.4: rieseguilo una volta anche se già eseguito, corregge l’errore 400 sulle richieste e attiva le richieste di installazione app. Non cancella dati: regole, profili e richieste esistenti restano. Apri Supabase → il progetto Protezione Figli → <em>SQL Editor</em>, incolla tutto il codice qui sotto e premi <em>Run</em>. Poi torna qui e tocca «Aggiorna richieste».</p>
     <label for="browser-sql">Codice SQL da incollare in Supabase SQL Editor</label>
-    <textarea id="browser-sql" rows="12" readonly>-- Protezione Figli — attivazione Browser sotto controllo (2.0)
--- Da eseguire UNA volta sola in Supabase → SQL Editor (progetto Protezione Figli).
--- Sicuro da rieseguire: ogni istruzione e' idempotente.
--- Il telefono del figlio crea la richiesta e ne legge l'esito solo tramite
+    <textarea id="browser-sql" rows="12" readonly>-- Protezione Figli — attivazione Browser + Installazioni sotto controllo (2.4)
+-- Da eseguire in Supabase → SQL Editor (progetto Protezione Figli).
+-- Va eseguito di nuovo anche se la versione 2.0 era gia&#x27; stata eseguita:
+-- corregge l&#x27;errore 400 di pf_browser_request_create (ambiguita&#x27; tra i
+-- nomi delle colonne restituite id/status/scope/host/expires_at e le
+-- colonne della tabella) e aggiunge le richieste di installazione.
+-- Sicuro da rieseguire piu&#x27; volte: ogni istruzione e&#x27; idempotente e
+-- rieseguirlo NON cancella ne&#x27; modifica le richieste esistenti
+-- (le vecchie righe restano e valgono come kind = &#x27;browser&#x27;).
+-- Il telefono del figlio crea la richiesta e ne legge l&#x27;esito solo tramite
 -- le funzioni qui sotto, con child_key + segreto di sincronizzazione
 -- (sul server solo hash SHA-256 del segreto). Il genitore autenticato
 -- legge e decide solo le proprie richieste (RLS parent_id = auth.uid()).
--- Solo in modalita' Sotto controllo arrivano sito/pagina/ricerca richiesti.
--- Retention: richieste cancellate dopo 7 giorni; in attesa scadono in 10 minuti.
+-- kind = &#x27;browser&#x27;: solo in modalita&#x27; Sotto controllo arrivano
+-- sito/pagina/ricerca richiesti (host = dominio del sito).
+-- kind = &#x27;install&#x27;: installazioni sotto controllo; host fisso
+-- &#x27;installazioni&#x27;, query facoltativa con nome app/fonte da cui il figlio
+-- stava installando (es. &quot;Google Play Store (com.android.vending)&quot;),
+-- nessuna URL. Approvata, il telefono apre una finestra locale di
+-- 15 minuti per installare.
+-- Retention invariata: richieste cancellate dopo 7 giorni; in attesa
+-- scadono in 10 minuti; massimo 20 richieste all&#x27;ora per figlio.
 
 create table if not exists public.pf_browser_requests (
   id uuid primary key default gen_random_uuid(),
   parent_id uuid not null references auth.users (id) on delete cascade,
   child_key text not null,
+  kind text not null default &#x27;browser&#x27;
+    check (kind in (&#x27;browser&#x27;,&#x27;install&#x27;)),
   host text not null,
-  url text not null default '',
-  query text not null default '',
-  status text not null default 'pending'
-    check (status in ('pending','approved','rejected','expired','cancelled')),
-  scope text not null default ''
-    check (scope in ('','session','today','always')),
+  url text not null default &#x27;&#x27;,
+  query text not null default &#x27;&#x27;,
+  status text not null default &#x27;pending&#x27;
+    check (status in (&#x27;pending&#x27;,&#x27;approved&#x27;,&#x27;rejected&#x27;,&#x27;expired&#x27;,&#x27;cancelled&#x27;)),
+  scope text not null default &#x27;&#x27;
+    check (scope in (&#x27;&#x27;,&#x27;session&#x27;,&#x27;today&#x27;,&#x27;always&#x27;)),
   created_at timestamptz not null default now(),
-  expires_at timestamptz not null default (now() + interval '10 minutes'),
+  expires_at timestamptz not null default (now() + interval &#x27;10 minutes&#x27;),
   decided_at timestamptz
 );
+
+-- 2.4 su tabella gia&#x27; esistente (2.0): colonna kind senza perdere dati.
+alter table public.pf_browser_requests
+  add column if not exists kind text not null default &#x27;browser&#x27;;
+
+-- Vincolo sui valori di kind, aggiunto solo se manca (idempotente anche
+-- se la colonna esisteva gia&#x27; senza vincolo).
+do $$
+begin
+  if not exists (
+    select 1
+      from pg_constraint con
+      join pg_class rel on rel.oid = con.conrelid
+      join pg_namespace nsp on nsp.oid = rel.relnamespace
+     where con.conname = &#x27;pf_browser_requests_kind_check&#x27;
+       and nsp.nspname = &#x27;public&#x27;
+       and rel.relname = &#x27;pf_browser_requests&#x27;
+  ) then
+    alter table public.pf_browser_requests
+      add constraint pf_browser_requests_kind_check
+      check (kind in (&#x27;browser&#x27;,&#x27;install&#x27;));
+  end if;
+end;
+$$;
 
 create index if not exists pf_browser_requests_parent_idx
   on public.pf_browser_requests (parent_id, status, created_at desc);
 create index if not exists pf_browser_requests_child_idx
   on public.pf_browser_requests (child_key, status, created_at desc);
+create index if not exists pf_browser_requests_child_kind_idx
+  on public.pf_browser_requests (child_key, kind, status, created_at desc);
 
 alter table public.pf_browser_requests enable row level security;
 
 revoke all on table public.pf_browser_requests from anon;
 grant select, update, delete on table public.pf_browser_requests to authenticated;
 
-drop policy if exists "pf_browser_requests_select_own" on public.pf_browser_requests;
-create policy "pf_browser_requests_select_own"
+drop policy if exists &quot;pf_browser_requests_select_own&quot; on public.pf_browser_requests;
+create policy &quot;pf_browser_requests_select_own&quot;
   on public.pf_browser_requests for select
   to authenticated
   using (parent_id = auth.uid());
 
-drop policy if exists "pf_browser_requests_update_own" on public.pf_browser_requests;
-create policy "pf_browser_requests_update_own"
+drop policy if exists &quot;pf_browser_requests_update_own&quot; on public.pf_browser_requests;
+create policy &quot;pf_browser_requests_update_own&quot;
   on public.pf_browser_requests for update
   to authenticated
   using (parent_id = auth.uid())
   with check (parent_id = auth.uid());
 
-drop policy if exists "pf_browser_requests_delete_own" on public.pf_browser_requests;
-create policy "pf_browser_requests_delete_own"
+drop policy if exists &quot;pf_browser_requests_delete_own&quot; on public.pf_browser_requests;
+create policy &quot;pf_browser_requests_delete_own&quot;
   on public.pf_browser_requests for delete
   to authenticated
   using (parent_id = auth.uid());
@@ -522,92 +576,118 @@ as $$
   select r.parent_id
   from public.pf_rules r
   where r.child_key = p_child_key
-    and r.sync_secret_hash = encode(sha256(convert_to(p_secret, 'UTF8')), 'hex')
+    and r.sync_secret_hash = encode(sha256(convert_to(p_secret, &#x27;UTF8&#x27;)), &#x27;hex&#x27;)
   limit 1;
 $$;
 revoke all on function public.pf_browser_parent(text, text) from public, anon, authenticated;
 
--- Creazione richiesta dal telefono del figlio: una sola in attesa per
--- sito (se gia' presente la restituisce), massimo 20 richieste all'ora,
--- pulizia richieste vecchie oltre 7 giorni.
-create or replace function public.pf_browser_request_create(
-  p_child_key text, p_secret text, p_host text, p_url text, p_query text)
-returns table (id uuid, status text, scope text, host text, expires_at timestamptz)
+-- Creazione richiesta dal telefono del figlio (browser o installazioni):
+-- una sola in attesa per kind + host (se gia&#x27; presente la restituisce),
+-- massimo 20 richieste all&#x27;ora, pulizia richieste vecchie oltre 7 giorni.
+-- p_kind ha default &#x27;browser&#x27;: le vecchie chiamate senza p_kind (app e
+-- webapp precedenti) continuano a funzionare come richieste browser.
+-- La vecchia firma a 5 argomenti e la nuova a 6 vanno eliminate prima di
+-- ricrearle, perche&#x27; cambia anche il tipo restituito (aggiunta kind) e
+-- &quot;create or replace&quot; non puo&#x27; cambiarlo: rieseguire resta idempotente.
+drop function if exists public.pf_browser_request_create(text, text, text, text, text);
+drop function if exists public.pf_browser_request_create(text, text, text, text, text, text);
+create function public.pf_browser_request_create(
+  p_child_key text, p_secret text, p_host text, p_url text, p_query text,
+  p_kind text default &#x27;browser&#x27;)
+returns table (id uuid, status text, scope text, host text, kind text,
+               expires_at timestamptz)
 language plpgsql
 security definer
 set search_path = public
 as $$
+#variable_conflict use_column
 declare
   v_parent uuid;
-  v_host text := lower(trim(coalesce(p_host, '')));
-  v_url text := left(coalesce(p_url, ''), 2048);
-  v_query text := left(coalesce(p_query, ''), 300);
+  v_kind text := lower(trim(coalesce(p_kind, &#x27;browser&#x27;)));
+  v_host text := lower(trim(coalesce(p_host, &#x27;&#x27;)));
+  v_url text := left(coalesce(p_url, &#x27;&#x27;), 2048);
+  v_query text := left(coalesce(p_query, &#x27;&#x27;), 300);
   v_existing public.pf_browser_requests%rowtype;
   v_recent integer;
 begin
   v_parent := public.pf_browser_parent(p_child_key, p_secret);
   if v_parent is null then return; end if;
-  if v_host !~ '^[a-z0-9][a-z0-9.\-]*\.[a-z]{2,}$' or length(v_host) &gt; 253 then
-    return;
+  if v_kind not in (&#x27;browser&#x27;, &#x27;install&#x27;) then return; end if;
+  if v_kind = &#x27;browser&#x27; then
+    if v_host !~ &#x27;^[a-z0-9][a-z0-9.\-]*\.[a-z]{2,}$&#x27; or length(v_host) &gt; 253 then
+      return;
+    end if;
+    if v_url &lt;&gt; &#x27;&#x27; and v_url !~* &#x27;^https?://&#x27; then return; end if;
+  else
+    -- Installazioni: host fisso, nessuna URL; query facoltativa con
+    -- nome app/fonte da cui il figlio stava installando.
+    if v_host &lt;&gt; &#x27;installazioni&#x27; then return; end if;
+    v_url := &#x27;&#x27;;
   end if;
-  if v_url &lt;&gt; '' and v_url !~* '^https?://' then return; end if;
-  delete from public.pf_browser_requests
-   where parent_id = v_parent and created_at &lt; now() - interval '7 days';
-  update public.pf_browser_requests
-     set status = 'expired'
-   where parent_id = v_parent and child_key = p_child_key
-     and status = 'pending' and expires_at &lt;= now();
-  select * into v_existing
-    from public.pf_browser_requests
-   where parent_id = v_parent and child_key = p_child_key
-     and host = v_host and status = 'pending'
-   order by created_at desc limit 1;
+  delete from public.pf_browser_requests as req
+   where req.parent_id = v_parent
+     and req.created_at &lt; now() - interval &#x27;7 days&#x27;;
+  update public.pf_browser_requests as req
+     set status = &#x27;expired&#x27;
+   where req.parent_id = v_parent and req.child_key = p_child_key
+     and req.status = &#x27;pending&#x27; and req.expires_at &lt;= now();
+  select req.* into v_existing
+    from public.pf_browser_requests as req
+   where req.parent_id = v_parent and req.child_key = p_child_key
+     and req.kind = v_kind and req.host = v_host
+     and req.status = &#x27;pending&#x27;
+   order by req.created_at desc limit 1;
   if found then
     return query select v_existing.id, v_existing.status, v_existing.scope,
-                        v_existing.host, v_existing.expires_at;
+                        v_existing.host, v_existing.kind,
+                        v_existing.expires_at;
     return;
   end if;
   select count(*) into v_recent
-    from public.pf_browser_requests
-   where parent_id = v_parent and child_key = p_child_key
-     and created_at &gt; now() - interval '1 hour';
+    from public.pf_browser_requests as req
+   where req.parent_id = v_parent and req.child_key = p_child_key
+     and req.created_at &gt; now() - interval &#x27;1 hour&#x27;;
   if v_recent &gt;= 20 then return; end if;
   return query
-    insert into public.pf_browser_requests
-      (parent_id, child_key, host, url, query)
-    values (v_parent, p_child_key, v_host, v_url, v_query)
-    returning pf_browser_requests.id, pf_browser_requests.status,
-              pf_browser_requests.scope, pf_browser_requests.host,
-              pf_browser_requests.expires_at;
+    insert into public.pf_browser_requests as req
+      (parent_id, child_key, kind, host, url, query)
+    values (v_parent, p_child_key, v_kind, v_host, v_url, v_query)
+    returning req.id, req.status, req.scope, req.host, req.kind,
+              req.expires_at;
 end;
 $$;
-revoke all on function public.pf_browser_request_create(text, text, text, text, text) from public;
-grant execute on function public.pf_browser_request_create(text, text, text, text, text)
+revoke all on function public.pf_browser_request_create(text, text, text, text, text, text) from public;
+grant execute on function public.pf_browser_request_create(text, text, text, text, text, text)
   to anon, authenticated;
 
 -- Esito richiesta per il telefono del figlio (scadenza applicata qui).
-create or replace function public.pf_browser_request_status(
+-- Eliminata e ricreata perche&#x27; il tipo restituito aggiunge kind.
+drop function if exists public.pf_browser_request_status(text, text, uuid);
+create function public.pf_browser_request_status(
   p_child_key text, p_secret text, p_id uuid)
-returns table (id uuid, status text, scope text, host text, expires_at timestamptz)
+returns table (id uuid, status text, scope text, host text, kind text,
+               expires_at timestamptz)
 language plpgsql
 security definer
 set search_path = public
 as $$
+#variable_conflict use_column
 declare
   v_parent uuid;
 begin
   v_parent := public.pf_browser_parent(p_child_key, p_secret);
   if v_parent is null then return; end if;
-  update public.pf_browser_requests
-     set status = 'expired'
-   where pf_browser_requests.id = p_id and parent_id = v_parent
-     and child_key = p_child_key and status = 'pending'
-     and expires_at &lt;= now();
+  update public.pf_browser_requests as req
+     set status = &#x27;expired&#x27;
+   where req.id = p_id and req.parent_id = v_parent
+     and req.child_key = p_child_key and req.status = &#x27;pending&#x27;
+     and req.expires_at &lt;= now();
   return query
-    select r.id, r.status, r.scope, r.host, r.expires_at
-      from public.pf_browser_requests r
-     where r.id = p_id and r.parent_id = v_parent
-       and r.child_key = p_child_key
+    select req.id, req.status, req.scope, req.host, req.kind,
+           req.expires_at
+      from public.pf_browser_requests as req
+     where req.id = p_id and req.parent_id = v_parent
+       and req.child_key = p_child_key
      limit 1;
 end;
 $$;
@@ -616,36 +696,45 @@ grant execute on function public.pf_browser_request_status(text, text, uuid)
   to anon, authenticated;
 
 -- Annullamento dal telefono del figlio (solo se ancora in attesa).
-create or replace function public.pf_browser_request_cancel(
+-- Eliminata e ricreata perche&#x27; il tipo restituito aggiunge kind.
+drop function if exists public.pf_browser_request_cancel(text, text, uuid);
+create function public.pf_browser_request_cancel(
   p_child_key text, p_secret text, p_id uuid)
-returns table (id uuid, status text, scope text, host text, expires_at timestamptz)
+returns table (id uuid, status text, scope text, host text, kind text,
+               expires_at timestamptz)
 language plpgsql
 security definer
 set search_path = public
 as $$
+#variable_conflict use_column
 declare
   v_parent uuid;
 begin
   v_parent := public.pf_browser_parent(p_child_key, p_secret);
   if v_parent is null then return; end if;
-  update public.pf_browser_requests
-     set status = 'cancelled', decided_at = now()
-   where pf_browser_requests.id = p_id and parent_id = v_parent
-     and child_key = p_child_key and status = 'pending';
+  update public.pf_browser_requests as req
+     set status = &#x27;cancelled&#x27;, decided_at = now()
+   where req.id = p_id and req.parent_id = v_parent
+     and req.child_key = p_child_key and req.status = &#x27;pending&#x27;;
   return query
-    select r.id, r.status, r.scope, r.host, r.expires_at
-      from public.pf_browser_requests r
-     where r.id = p_id and r.parent_id = v_parent
-       and r.child_key = p_child_key
+    select req.id, req.status, req.scope, req.host, req.kind,
+           req.expires_at
+      from public.pf_browser_requests as req
+     where req.id = p_id and req.parent_id = v_parent
+       and req.child_key = p_child_key
      limit 1;
 end;
 $$;
 revoke all on function public.pf_browser_request_cancel(text, text, uuid) from public;
 grant execute on function public.pf_browser_request_cancel(text, text, uuid)
   to anon, authenticated;
+
+-- Ricarica la cache schema di PostgREST: le nuove firme RPC sono subito
+-- visibili all&#x27;app senza aspettare il ricaricamento automatico.
+notify pgrst, &#x27;reload schema&#x27;;
 </textarea>
     <div class="row">
-      <button type="button" id="btn-copy-browser-sql" class="secondary">Copia SQL browser</button>
+      <button type="button" id="btn-copy-browser-sql" class="secondary">Copia SQL aggiornato 2.4</button>
     </div>
     <p class="small muted">Lo stesso codice è nel file <a href="attivazione-browser.sql">attivazione-browser.sql</a> di questa cartella.</p>
   </div>
@@ -748,7 +837,7 @@ grant execute on function public.pf_get_rules(text, text) to anon, authenticated
 </section>
 <section class="card" data-requires-login aria-labelledby="app-title">
   <h2 id="app-title">Limiti per app</h2>
-  <p class="muted">Qui vedi le app note e <strong>tutte le app installate sul telefono di tuo figlio</strong> (dalla 1.9): quando ne installa una nuova compare in elenco con il badge <strong>🆕 Nuova</strong>, anche se non l’ha ancora usata, e puoi limitarla o bloccarla subito. Cerca un’app, ordinala e usa le scorciatoie Libera / 15 / 30 / 60 / Bloccata: segnano la modifica, poi salva e sincronizza con il pulsante ben visibile qui sotto. Vuoto = nessun limite specifico; 0 = bloccata. «Giochi (categoria)» resta una voce generica: i singoli giochi installati compaiono qui sotto e vanno limitati uno per uno.</p>
+  <p class="muted">Qui vedi le app note e <strong>tutte le app installate sul telefono di tuo figlio</strong> (dalla 1.9): quando ne installa una nuova compare in elenco con il badge <strong>🆕 Nuova</strong>, anche se non l’ha ancora usata, e puoi limitarla o bloccarla subito. Se le installazioni sono <strong>Sotto controllo</strong> e un’app risulta installata senza autorizzazione, compare il badge <strong>⚠️ Installata senza autorizzazione</strong>: puoi limitarla/bloccarla oppure toccare <strong>Riconosci</strong> per rimuovere solo l’evidenza. Cerca un’app, ordinala e usa le scorciatoie Libera / 15 / 30 / 60 / Bloccata: segnano la modifica, poi salva e sincronizza con il pulsante ben visibile qui sotto. Vuoto = nessun limite specifico; 0 = bloccata. «Giochi (categoria)» resta una voce generica: i singoli giochi installati compaiono qui sotto e vanno limitati uno per uno.</p>
   <p class="note small" id="apps-installed-note">Elenco app installate: in attesa dei dati dal telefono del figlio.</p>
   <div class="grid">
     <div><label for="app-search">Cerca app</label><input id="app-search" type="search" placeholder="Es. YouTube" autocomplete="off"></div>
@@ -979,13 +1068,13 @@ grant execute on function public.pf_report_usage(text, text, date, integer, json
 <!-- DOWNLOAD APK PUBBLICO (senza login) -->
 <section class="card download-card" id="download-apk-card" aria-labelledby="download-apk-title">
   <h2 id="download-apk-title">App Android per il telefono del figlio</h2>
-  <p class="muted">Scarica qui l’app <strong>Protezione Figli</strong> da installare sullo smartphone di tuo figlio. <strong>Versione 2.3</strong> — Browser libero o sotto controllo con autorizzazione del genitore per ogni nuovo sito; in Sotto controllo la richiesta parte automaticamente quando tuo figlio tocca Vai, senza un secondo pulsante; dalla schermata di blocco di Chrome il pulsante «🌐 Apri il Browser Protezione Figli» apre direttamente il Browser PF, con barra indirizzo/ricerca ben visibile sotto il titolo; vedi tutte le app installate nella scheda App con badge 🆕 Nuova; conteggio tempo corretto dalla 1.8 — non serve accedere per scaricarla: puoi farlo da questo telefono e passargliela, oppure aprire questa pagina direttamente sul suo telefono.</p>
+  <p class="muted">Scarica qui l’app <strong>Protezione Figli</strong> da installare sullo smartphone di tuo figlio. <strong>Versione 2.4</strong> — Novità: <strong>📲 Installazioni app Libere o Sotto controllo</strong> (scheda Regole): in Sotto controllo tuo figlio chiede l’autorizzazione per installare e la tua conferma apre una finestra di 15 minuti; le app installate senza autorizzazione compaiono nella scheda App con badge ⚠️. Corregge anche l’errore 400 sulle richieste browser: riesegui una volta il SQL aggiornato 2.4 dal pannello in scheda Regole, anche se già eseguito (non cancella dati). Browser libero o sotto controllo con autorizzazione per ogni nuovo sito; vedi tutte le app installate nella scheda App con badge 🆕 Nuova — non serve accedere per scaricarla: puoi farlo da questo telefono e passargliela, oppure aprire questa pagina direttamente sul suo telefono.</p>
   <div class="row">
     <button type="button" class="btn-download-apk" data-status="apk-status-public">⬇ Scarica l’app Android figlio (APK)</button>
   </div>
   <p class="small muted" id="apk-status-public" aria-live="polite"></p>
 <p class="small muted" style="margin:16px 0 0"><strong>Le app che puoi limitare, con i loro loghi:</strong></p><div class="logo-strip" aria-label="App limitabili"><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo YouTube"><use href="#pf-youtube"></use></svg><figcaption>YouTube</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo TikTok"><use href="#pf-tiktok"></use></svg><figcaption>TikTok</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Instagram"><use href="#pf-instagram"></use></svg><figcaption>Instagram</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo WhatsApp"><use href="#pf-whatsapp"></use></svg><figcaption>WhatsApp</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Telegram"><use href="#pf-telegram"></use></svg><figcaption>Telegram</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Chrome"><use href="#pf-chrome"></use></svg><figcaption>Chrome</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Roblox"><use href="#pf-roblox"></use></svg><figcaption>Roblox</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Minecraft"><use href="#pf-minecraft"></use></svg><figcaption>Minecraft</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Snapchat"><use href="#pf-snapchat"></use></svg><figcaption>Snapchat</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Facebook"><use href="#pf-facebook"></use></svg><figcaption>Facebook</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Netflix"><use href="#pf-netflix"></use></svg><figcaption>Netflix</figcaption></figure></div>
-  <p class="small muted">Dopo il download tocca il file <strong>ProtezioneFigli-2.3.apk</strong> e installalo. Se Android chiede di consentire l’installazione da questa fonte, è normale per un’app fuori dal Play Store: consenti e continua. Si installa anche sopra una versione precedente, conservando permessi e regole.</p>
+  <p class="small muted">Dopo il download tocca il file <strong>ProtezioneFigli-2.4.apk</strong> e installalo. Se Android chiede di consentire l’installazione da questa fonte, è normale per un’app fuori dal Play Store: consenti e continua. Si installa anche sopra una versione precedente, conservando permessi e regole.</p>
   <h3>Installa la webapp Genitori su questo telefono</h3>
   <div class="row"><button type="button" class="green btn-install-pwa hidden">Installa webapp Genitori</button></div>
   <p class="small muted"><strong>Android (Chrome):</strong> tocca «Installa webapp Genitori» se compare, oppure menu ⋮ → «Installa app» / «Aggiungi a schermata Home». <strong>iPhone (Safari):</strong> tocca Condividi → «Aggiungi alla schermata Home». Si aprirà come «PF Genitori», a tutto schermo, sulla scheda Oggi.</p>
@@ -1220,6 +1309,13 @@ function pfValidateImportedProfile(obj){
   if (prof.browserMode !== undefined &&
       prof.browserMode !== "free" && prof.browserMode !== "controlled")
     return "File non valido: modalità browser non valida.";
+  if (prof.installMode !== undefined &&
+      prof.installMode !== "free" && prof.installMode !== "controlled")
+    return "File non valido: modalità installazioni non valida.";
+  if (prof.recognizedInstalls !== undefined &&
+      (typeof prof.recognizedInstalls !== "object" || prof.recognizedInstalls === null ||
+       Array.isArray(prof.recognizedInstalls)))
+    return "File non valido: app riconosciute non valide.";
   if (prof.browserApproved !== undefined && !Array.isArray(prof.browserApproved))
     return "File non valido: siti approvati non validi.";
   var apps = prof.apps || {};
@@ -1245,7 +1341,7 @@ function pfDynamicApps(fixedApps, usageApps, childApps, appMeta, nowMs){
   (fixedApps || []).forEach(function(app){
     var e = { key: app.name, name: app.name, icon: app.icon || null,
       pkg: app.pkg || "", installed: false, installedAt: 0, system: false,
-      usedMinutes: null, isNew: false, known: true };
+      usedMinutes: null, isNew: false, known: true, unauthorized: false };
     out.push(e); byKey[e.key] = e;
     if (e.pkg) byPkg[e.pkg] = e;
   });
@@ -1257,13 +1353,14 @@ function pfDynamicApps(fixedApps, usageApps, childApps, appMeta, nowMs){
       if (!a.installed && min < 1) return;
       e = { key: "pkg:" + a.pkg, name: a.name || a.pkg, icon: null,
         pkg: a.pkg, installed: false, installedAt: 0, system: false,
-        usedMinutes: null, isNew: false, known: false };
+        usedMinutes: null, isNew: false, known: false, unauthorized: false };
       out.push(e); byKey[e.key] = e; byPkg[e.pkg] = e;
     }
     if (a.installed) {
       e.installed = true;
       e.installedAt = Number(a.installedAt) || e.installedAt || 0;
       e.system = !!a.system;
+      e.unauthorized = !!a.unauthorized;
       if (!e.known && a.name) e.name = a.name;
     }
     if (min > 0 || e.usedMinutes === null) e.usedMinutes = min;
@@ -1275,7 +1372,8 @@ function pfDynamicApps(fixedApps, usageApps, childApps, appMeta, nowMs){
     var meta = appMeta[pkg] || {};
     var e = { key: key, name: meta.name || pkg, icon: null, pkg: pkg,
       installed: false, installedAt: Number(meta.installedAt) || 0,
-      system: !!meta.system, usedMinutes: null, isNew: false, known: false };
+      system: !!meta.system, usedMinutes: null, isNew: false, known: false,
+      unauthorized: !!meta.unauthorized };
     out.push(e); byKey[key] = e; byPkg[pkg] = e;
   });
   out.forEach(function(e){ e.isNew = pfIsNewApp(e.installedAt, nowMs); });
@@ -1314,6 +1412,7 @@ function pfSortApps(list, mode, values){
   function byName(a, b){ return a.name.localeCompare(b.name) || a.pkg.localeCompare(b.pkg); }
   out.sort(function(a, b){
     if (mode === "nuove") {
+      if (!!a.unauthorized !== !!b.unauthorized) return a.unauthorized ? -1 : 1;
       if (a.isNew !== b.isNew) return a.isNew ? -1 : 1;
       return (b.installedAt || 0) - (a.installedAt || 0) || byName(a, b);
     }
@@ -1341,6 +1440,38 @@ function pfFilterApps(list, q){
 /* --- Browser libero / sotto controllo (2.0) --- */
 function pfBrowserMode(child){
   return (child && child.browserMode === "controlled") ? "controlled" : "free";
+}
+/* --- Installazioni app libere / sotto controllo (2.4) --- */
+function pfInstallMode(child){
+  return (child && child.installMode === "controlled") ? "controlled" : "free";
+}
+function pfInstallModeLabel(mode){
+  return mode === "controlled" ? "Sotto controllo" : "Libere";
+}
+function pfRequestKind(req){
+  var k = String((req && req.kind) || "").toLowerCase();
+  return (k === "install" || k === "installation" || k === "installazione" ||
+          k === "app_install" || k === "app-install") ? "install" : "browser";
+}
+function pfIsKindMissingError(e){
+  if (!e) return false;
+  var m = ((e.message) || "") + " " + JSON.stringify(e.data || {});
+  return e.status === 400 || /kind|PGRST204/i.test(m);
+}
+/* App installata senza autorizzazione: evidenza finche' il genitore non
+   la riconosce (per pacchetto+data installazione), la limita/blocca o
+   l'app viene reinstallata con data diversa. */
+function pfUnauthorizedVisible(app, recognized, limitValue){
+  if (!app || !app.unauthorized || !app.installed || !app.pkg) return false;
+  if (limitValue !== null && limitValue !== undefined && limitValue !== "") return false;
+  var rec = recognized && recognized[app.pkg];
+  return Number(rec) !== (Number(app.installedAt) || 0);
+}
+function pfRecognizeInstall(recognized, pkg, installedAt){
+  var out = {};
+  Object.keys(recognized || {}).forEach(function(k){ out[k] = recognized[k]; });
+  if (pkg) out[pkg] = Number(installedAt) || 0;
+  return out;
 }
 function pfNormalizeHost(host){
   var h = String(host || "").trim().toLowerCase();
@@ -1530,6 +1661,9 @@ function loadChildren(){
     if (!c.apps || typeof c.apps !== "object") c.apps = {};
     if (!c.appMeta || typeof c.appMeta !== "object") c.appMeta = {};
     c.browserMode = pfBrowserMode(c);
+    c.installMode = pfInstallMode(c);
+    if (!c.recognizedInstalls || typeof c.recognizedInstalls !== "object" ||
+        Array.isArray(c.recognizedInstalls)) c.recognizedInstalls = {};
     c.browserApproved = pfPruneApprovals(c.browserApproved, pfLocalDateStr(new Date()));
   });
   if (selectedId && !children.some(function(c){ return c.id === selectedId; })) selectedId = null;
@@ -1646,11 +1780,18 @@ function installedAppsNote(){
   var apps = (lastUsage && Array.isArray(lastUsage.apps)) ? lastUsage.apps : null;
   var installed = apps ? apps.filter(function(a){ return a && a.installed; }) : [];
   if (!apps || !installed.length) {
-    el.textContent = "⚠ Elenco app installate non ancora ricevuto: serve Protezione Figli 2.3 sul telefono del figlio, poi apri l’app sul suo telefono (o tocca «Aggiorna calcolatore») con connessione attiva. Finché non arriva, qui sotto vedi solo le app note: l’elenco non è completo.";
+    el.textContent = "⚠ Elenco app installate non ancora ricevuto: serve Protezione Figli 2.4 sul telefono del figlio, poi apri l’app sul suo telefono (o tocca «Aggiorna calcolatore») con connessione attiva. Finché non arriva, qui sotto vedi solo le app note: l’elenco non è completo.";
     return;
   }
   var nuove = installed.filter(function(a){ return pfIsNewApp(a.installedAt, Date.now()); }).length;
+  var prof = editingId ? children.find(function(c){ return c.id === editingId; }) : selectedChild();
+  var values = {};
+  try { values = readAppsInputs(); } catch(e){ values = {}; }
+  var unauth = currentAppList.filter(function(a){
+    return pfUnauthorizedVisible(a, prof ? prof.recognizedInstalls : {}, values[a.key]);
+  }).length;
   el.textContent = "📱 " + installed.length + " app installate sul telefono del figlio" +
+    (unauth ? " · ⚠️ " + unauth + " installata/e senza autorizzazione" : "") +
     (nuove ? " · " + nuove + " nuova/e negli ultimi 7 giorni (badge 🆕 Nuova)" : "") +
     ". Una nuova app compare qui entro circa un minuto dall’installazione (telefono acceso e con connessione) o aprendo Protezione Figli sul suo telefono.";
 }
@@ -1662,7 +1803,8 @@ function buildAppsInputs(values, meta){
   usageApps.forEach(function(a){
     if (a && a.pkg && a.installed) {
       currentAppMeta[a.pkg] = { name: a.name || a.pkg,
-        installedAt: Number(a.installedAt) || 0, system: !!a.system };
+        installedAt: Number(a.installedAt) || 0, system: !!a.system,
+        unauthorized: !!a.unauthorized };
     }
   });
   currentAppList = pfDynamicApps(APPS, usageApps, values, currentAppMeta, Date.now());
@@ -1673,8 +1815,13 @@ function buildAppsInputs(values, meta){
       ? '<svg class="app-logo" role="img" aria-label="Logo ' + esc(app.name) + '"><use href="#pf-' + app.icon + '"></use></svg>'
       : '<div class="app-logo-generic" role="img" aria-label="Icona ' + esc(app.name) + '">' +
         esc(String(app.name || "?").trim().charAt(0).toUpperCase()) + '</div>';
+    var profRec = (editingId ? children.find(function(c){ return c.id === editingId; }) : selectedChild());
+    var unauthVisible = pfUnauthorizedVisible(app, profRec ? profRec.recognizedInstalls : {}, v);
     var badges = (app.isNew ? '<span class="badge badge-new">🆕 Nuova</span>' : '') +
-      (app.system ? '<span class="badge">Sistema</span>' : '');
+      (app.system ? '<span class="badge">Sistema</span>' : '') +
+      '<span id="app-unauth-' + i + '"' + (unauthVisible ? '' : ' class="hidden"') + '>' +
+      '<span class="badge badge-unauth">⚠️ Installata senza autorizzazione</span>' +
+      '<button type="button" class="secondary btn-recognize" data-recognize="' + i + '">Riconosci</button></span>';
     var used = (app.usedMinutes !== null && app.usedMinutes > 0)
       ? '<span class="app-used">Usata oggi: ' + fmtMinutes(app.usedMinutes) + '</span>'
       : (app.installed ? '<span class="app-used">Installata · non usata oggi</span>' : '');
@@ -1697,6 +1844,13 @@ function buildAppsInputs(values, meta){
       formDirty = true;
       var raw = this.value.trim();
       $("app-chip-" + i).innerHTML = appChip(raw === "" ? null : parseInt(raw, 10));
+      var unauthEl = $("app-unauth-" + i);
+      if (unauthEl) {
+        var prof2 = editingId ? children.find(function(c){ return c.id === editingId; }) : selectedChild();
+        unauthEl.classList.toggle("hidden", !pfUnauthorizedVisible(
+          currentAppList[i], prof2 ? prof2.recognizedInstalls : {},
+          raw === "" ? null : parseInt(raw, 10)));
+      }
       $("app-row-" + i).classList.toggle("is-blocked", raw !== "" && parseInt(raw, 10) === 0);
       document.querySelectorAll('[data-app-shortcut="' + i + '"]').forEach(function(b){
         b.setAttribute("aria-pressed", b.getAttribute("data-val") === raw ? "true" : "false");
@@ -1710,6 +1864,22 @@ function buildAppsInputs(values, meta){
       input.value = b.getAttribute("data-val");
       input.dispatchEvent(new Event("input", {bubbles:true}));
       $("app-save-note").textContent = "Modifica segnata: salva per sincronizzarla.";
+    });
+  });
+  document.querySelectorAll("[data-recognize]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var i = Number(b.getAttribute("data-recognize"));
+      var app = currentAppList[i];
+      if (!app || !app.pkg) return;
+      var prof = editingId ? children.find(function(c){ return c.id === editingId; }) : selectedChild();
+      if (prof) {
+        prof.recognizedInstalls = pfRecognizeInstall(prof.recognizedInstalls, app.pkg, app.installedAt);
+        persistChildren();
+      }
+      var el = $("app-unauth-" + i);
+      if (el) el.classList.add("hidden");
+      installedAppsNote();
+      showMsg("«" + app.name + "» riconosciuta: evidenza rimossa. L’app resta installata e senza limite specifico finché non lo imposti tu qui sotto.", "ok");
     });
   });
   installedAppsNote();
@@ -1729,7 +1899,7 @@ function readAppMeta(){
   currentAppList.forEach(function(app){
     if (app.pkg && !app.known) {
       out[app.pkg] = { name: app.name, installedAt: app.installedAt || 0,
-        system: !!app.system };
+        system: !!app.system, unauthorized: !!app.unauthorized };
     }
   });
   Object.keys(currentAppMeta).forEach(function(pkg){
@@ -1746,6 +1916,43 @@ function readBrowserModeForm(){
   var sel = document.querySelector('input[name="c-browser-mode"]:checked');
   return sel && sel.value === "controlled" ? "controlled" : "free";
 }
+function setInstallModeForm(mode){
+  document.querySelectorAll('input[name="c-install-mode"]').forEach(function(r){
+    r.checked = r.value === pfInstallMode({installMode: mode});
+  });
+  renderInstallStatus();
+}
+function readInstallModeForm(){
+  var sel = document.querySelector('input[name="c-install-mode"]:checked');
+  return sel && sel.value === "controlled" ? "controlled" : "free";
+}
+/* Stato installazioni (Oggi/Regole): solo la modalita' salvata; la
+   finestra di 15 minuti aperta sul telefono figlio non e' nota in
+   tempo reale qui, quindi non viene inventata. */
+function renderInstallStatus(){
+  var child = (editingId ? children.find(function(c){ return c.id === editingId; }) : null) || selectedChild();
+  var oggiEl = $("install-status-oggi"), regoleEl = $("install-status-regole");
+  if (!child) {
+    if (oggiEl) oggiEl.textContent = "";
+    if (regoleEl) regoleEl.textContent = "📲 Installazioni app: Libere (predefinito per i nuovi profili). Scegli Sotto controllo e salva per attivare le richieste.";
+    return;
+  }
+  var mode = pfInstallMode(child);
+  var txt = "📲 Installazioni app: " + pfInstallModeLabel(mode) +
+    (mode === "controlled"
+      ? " — tuo figlio deve chiedere l’autorizzazione; la tua conferma apre una finestra di 15 minuti. Se una finestra è aperta adesso sul suo telefono, qui non è visibile in tempo reale."
+      : " — tuo figlio può installare nuove app senza chiedere conferma; le nuove app compaiono nella scheda App.");
+  if (oggiEl) oggiEl.textContent = txt;
+  if (regoleEl) {
+    var formMode = readInstallModeForm();
+    regoleEl.textContent = txt + (formMode !== mode
+      ? " ⚠ Hai scelto «" + pfInstallModeLabel(formMode) + "» nel modulo ma non hai ancora salvato: tocca «Salva regole e sincronizza» per applicarlo."
+      : "");
+  }
+}
+document.querySelectorAll('input[name="c-install-mode"]').forEach(function(r){
+  r.addEventListener("change", function(){ formDirty = true; renderInstallStatus(); });
+});
 function renderApprovedList(){
   var box = $("browser-approved-list");
   if (!box) return;
@@ -1835,6 +2042,7 @@ function openChildForm(id, opts){
     ? "Un PIN è già impostato e non viene mostrato. Lascia il campo vuoto per mantenerlo, oppure scrivi un nuovo PIN di 4–6 cifre per cambiarlo. Nel codice e sul server il PIN viaggia solo come codice hash, mai in chiaro."
     : "Il PIN serve sul telefono del figlio per sbloccare temporaneamente o modificare le regole. Non dirlo a tuo figlio. Viene incluso nel codice di collegamento.";
   setBrowserModeForm(c ? pfBrowserMode(c) : "free");
+  setInstallModeForm(c ? pfInstallMode(c) : "free");
   currentApproved = pfPruneApprovals(c ? c.browserApproved : [],
     pfLocalDateStr(new Date()));
   renderApprovedList();
@@ -1891,6 +2099,21 @@ $("child-form").addEventListener("submit", function(ev){
     nightEnd: $("c-night-end").value || "07:00",
     paused: $("c-paused").checked,
     browserMode: readBrowserModeForm(),
+    installMode: readInstallModeForm(),
+    recognizedInstalls: (function(){
+      var rec = {};
+      Object.keys((existing && existing.recognizedInstalls) || {}).forEach(function(k){
+        rec[k] = existing.recognizedInstalls[k];
+      });
+      /* Limitare/bloccare un'app senza autorizzazione rimuove anche
+         l'evidenza, come il pulsante Riconosci. */
+      currentAppList.forEach(function(app){
+        if (app.unauthorized && app.pkg && apps[app.key] !== null && apps[app.key] !== undefined) {
+          rec = pfRecognizeInstall(rec, app.pkg, app.installedAt);
+        }
+      });
+      return rec;
+    })(),
     browserApproved: pfPruneApprovals(currentApproved, pfLocalDateStr(new Date())),
     pin: pin, apps: apps, appMeta: readAppMeta(),
     extraMinutesToday: existing ? (Number(existing.extraMinutesToday) || 0) : 0,
@@ -1904,7 +2127,7 @@ $("child-form").addEventListener("submit", function(ev){
   persistChildren(); renderChildren();
   formDirty = false;
   clearPresetPreview();
-  renderExtraStatus(); renderOggi();
+  renderExtraStatus(); renderOggi(); renderInstallStatus();
   $("c-pin").value = "";
   showMsg("Regole di " + name + " salvate. Le sto sincronizzando sul server: il suo telefono le riceve entro circa un minuto.", "ok");
   syncChild(child);
@@ -2149,7 +2372,7 @@ function loadUsage(){
     if (!rows || !rows.length) {
       if (calcDayOffset === 0) lastUsage = null;
       box.innerHTML = '<p class="muted">Nessun dato per ' + dayWord + ' per ' + esc(child.name) +
-        '. Apri l’app Protezione Figli 2.3 sul suo telefono (con sincronizzazione attiva): ' +
+        '. Apri l’app Protezione Figli 2.4 sul suo telefono (con sincronizzazione attiva): ' +
         'i minuti compariranno qui entro pochi minuti.</p>';
       if (calcDayOffset === 0) refreshAppsFromUsage();
       renderOggi();
@@ -2268,6 +2491,7 @@ function buildPayload(child){
     extraDate: child.extraDate || "",
     pauseUntil: Number(child.pauseUntil) || 0,
     browserMode: pfBrowserMode(child),
+    installMode: pfInstallMode(child),
     browserApproved: pfPruneApprovals(child.browserApproved, pfLocalDateStr(new Date())),
     pin: child.pin,
     apps: pfBuildPayloadApps(APPS, child.apps || {}, child.appMeta || {}),
@@ -2417,12 +2641,17 @@ function renderOggi(){
       lim.total === 0 ? "Limite giornaliero disattivato (0 minuti)"
         : "Limite " + fmtMinutes(lim.base) + (lim.extra ? " + " + lim.extra + " min extra" : "")) +
     card("Pausa", pausaTxt, ps.blocked ? "Tocca «Riprendi» per sbloccare" : "Telefono utilizzabile nei limiti") +
-    card("Fascia notte", notteTxt, syncTxt + " · " + updTxt);
+    card("Fascia notte", notteTxt, syncTxt + " · " + updTxt) +
+    card("📲 Installazioni app", pfInstallModeLabel(pfInstallMode(child)),
+      pfInstallMode(child) === "controlled"
+        ? "Conferma apre 15 minuti · finestra aperta non visibile in tempo reale"
+        : "Installa senza chiedere conferma");
   $("qa-pause").classList.toggle("is-on", ps.paused);
   $("qa-tonight").classList.toggle("is-on", ps.pauseUntilActive && !ps.paused);
   $("qa-resume").disabled = !ps.blocked;
   $("oggi-extra-row").classList.toggle("hidden", pfEffectiveExtra(child, todayStr) <= 0);
   renderExtraStatus();
+  renderInstallStatus();
 }
 $("oggi-child").addEventListener("change", function(){
   if (formDirty && !window.confirm("Hai modifiche non salvate: cambiare profilo le perde. Continuare?")) {
@@ -2546,6 +2775,7 @@ function snapshotForm(){
     nightEnabled: $("c-night-enabled").checked,
     nightStart: $("c-night-start").value, nightEnd: $("c-night-end").value,
     browserMode: readBrowserModeForm(),
+    installMode: readInstallModeForm(),
     browserApproved: JSON.parse(JSON.stringify(currentApproved)),
     apps: readAppsInputs()
   };
@@ -2555,6 +2785,7 @@ function restoreSnapshot(snap){
   $("c-night-enabled").checked = snap.nightEnabled;
   $("c-night-start").value = snap.nightStart; $("c-night-end").value = snap.nightEnd;
   setBrowserModeForm(snap.browserMode);
+  setInstallModeForm(snap.installMode);
   currentApproved = snap.browserApproved || [];
   renderApprovedList();
   buildAppsInputs(snap.apps);
@@ -2588,7 +2819,7 @@ document.querySelectorAll("[data-preset]").forEach(function(btn){
     box.classList.remove("hidden");
     box.innerHTML = "<strong>Anteprima preset «" + esc(preset.label) + "»</strong> (età " + age + " anni): " +
       "giorni di scuola/lavoro " + preset.dailyMinutes + " min, weekend " + preset.weekendMinutes + " min, notte " +
-      preset.nightStart + "–" + preset.nightEnd + ", limiti app aggiornati nella scheda App. " +
+      preset.nightStart + "–" + preset.nightEnd + ", limiti app aggiornati nella scheda App. Browser e Installazioni app restano come li hai scelti tu (il preset non li cambia). " +
       "<strong>Non è ancora salvato.</strong>" +
       '<div class="row"><button type="button" id="btn-preset-apply">Applica, salva e sincronizza</button>' +
       '<button type="button" class="secondary" id="btn-preset-cancel">Annulla anteprima</button></div>';
@@ -2660,6 +2891,7 @@ $("btn-copy-rules").addEventListener("click", function(){
   $("c-night-start").value = src.nightStart;
   $("c-night-end").value = src.nightEnd;
   setBrowserModeForm(pfBrowserMode(src));
+  setInstallModeForm(pfInstallMode(src));
   currentApproved = pfPruneApprovals(src.browserApproved, pfLocalDateStr(new Date()));
   renderApprovedList();
   buildAppsInputs(src.apps || {}, src.appMeta || {});
@@ -2675,6 +2907,8 @@ $("btn-duplicate").addEventListener("click", function(){
   copy.id = "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
   copy.name = src.name + " (copia)";
   delete copy.syncChildKey; delete copy.syncSecret;
+  copy.installMode = pfInstallMode(src);
+  copy.recognizedInstalls = JSON.parse(JSON.stringify(src.recognizedInstalls || {}));
   copy.extraMinutesToday = 0; copy.extraDate = pfLocalDateStr(new Date()); copy.pauseUntil = 0;
   children.push(copy);
   selectedId = copy.id;
@@ -2694,6 +2928,8 @@ $("btn-export").addEventListener("click", function(){
       dailyMinutes: child.dailyMinutes, weekendMinutes: child.weekendMinutes,
       nightEnabled: !!child.nightEnabled, nightStart: child.nightStart, nightEnd: child.nightEnd,
       paused: !!child.paused, browserMode: pfBrowserMode(child),
+      installMode: pfInstallMode(child),
+      recognizedInstalls: child.recognizedInstalls || {},
       browserApproved: pfPruneApprovals(child.browserApproved, pfLocalDateStr(new Date())),
       apps: child.apps || {}, appMeta: child.appMeta || {}
     }
@@ -2734,7 +2970,8 @@ $("import-file").addEventListener("change", function(){
     Object.keys(prof.appMeta || {}).forEach(function(pkg){
       var m = prof.appMeta[pkg] || {};
       appMeta[pkg] = { name: String(m.name || pkg).slice(0, 80),
-        installedAt: Number(m.installedAt) || 0, system: !!m.system };
+        installedAt: Number(m.installedAt) || 0, system: !!m.system,
+        unauthorized: !!m.unauthorized };
     });
     var child = {
       id: "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
@@ -2742,6 +2979,9 @@ $("import-file").addEventListener("change", function(){
       dailyMinutes: Number(prof.dailyMinutes), weekendMinutes: Number(prof.weekendMinutes),
       nightEnabled: !!prof.nightEnabled, nightStart: prof.nightStart, nightEnd: prof.nightEnd,
       paused: !!prof.paused, browserMode: pfBrowserMode(prof),
+      installMode: pfInstallMode(prof),
+      recognizedInstalls: (prof.recognizedInstalls && typeof prof.recognizedInstalls === "object")
+        ? JSON.parse(JSON.stringify(prof.recognizedInstalls)) : {},
       browserApproved: pfPruneApprovals(prof.browserApproved, pfLocalDateStr(new Date())),
       pin: pin.trim(), apps: apps, appMeta: appMeta,
       extraMinutesToday: 0, extraDate: pfLocalDateStr(new Date()), pauseUntil: 0
@@ -2805,13 +3045,32 @@ function childForRequest(req){
     return (c.syncChildKey || c.id) === req.child_key;
   }) || null;
 }
+function pfRequestLabel(req){
+  return req.query || req.host || req.url || "una nuova app";
+}
 function browserRequestHtml(req, container){
   var child = childForRequest(req);
   var when = req.created_at ? new Date(req.created_at) : null;
   var whenTxt = when ? when.toLocaleTimeString("it-IT", {hour:"2-digit", minute:"2-digit"}) : "";
+  var name = child ? child.name : "Tuo figlio";
+  if (pfRequestKind(req) === "install") {
+    return '<div class="browser-req is-install" data-req="' + esc(req.id) + '">' +
+      '<h4>📲 ' + esc(name) + ' chiede di installare app: ' + esc(pfRequestLabel(req)) + '</h4>' +
+      '<p class="small">Richiesta di <strong>installazione</strong>: se confermi si apre una <strong>finestra di 15 minuti</strong> per installare sul suo telefono. Se rifiuti, non si apre nessuna finestra.</p>' +
+      (req.url && req.url !== pfRequestLabel(req)
+        ? '<p class="small muted" style="word-break:break-all">' + esc(req.url) + '</p>' : '') +
+      (req.host && req.host !== pfRequestLabel(req)
+        ? '<p class="small muted" style="word-break:break-all">' + esc(req.host) + '</p>' : '') +
+      '<p class="small muted">Richiesta delle ' + esc(whenTxt) +
+        ' · scade dopo 10 minuti senza risposta.</p>' +
+      '<div class="row">' +
+        '<button type="button" data-browser-approve="' + esc(req.id) + '">✅ Conferma (apre 15 minuti)</button>' +
+        '<button type="button" class="danger" data-browser-reject="' + esc(req.id) + '">❌ Rifiuta</button>' +
+      '</div></div>';
+  }
   var scopeId = "scope-" + container + "-" + req.id;
   return '<div class="browser-req" data-req="' + esc(req.id) + '">' +
-    '<h4>🌐 ' + esc(child ? child.name : "Tuo figlio") + (req.query
+    '<h4>🌐 ' + esc(name) + (req.query
       ? ' chiede la ricerca «' + esc(req.query) + '» tramite DuckDuckGo'
       : ' chiede di aprire ' + esc(req.host)) + '</h4>' +
     (req.query ? '<p class="small">Motore di ricerca: DuckDuckGo (' + esc(req.host) + '), SafeSearch rigoroso. Se confermi si aprono i risultati; un link verso un nuovo dominio richiederà una nuova autorizzazione.</p>' : '') +
@@ -2830,17 +3089,23 @@ function browserRequestHtml(req, container){
     '</div></div>';
 }
 function renderBrowserStatus(){
-  var pending = browserRequests.filter(function(r){
+  var pendingList = browserRequests.filter(function(r){
     return pfRequestPending(r, Date.now());
-  }).length;
+  });
+  var pending = pendingList.length;
+  var pendingInstall = pendingList.filter(function(r){ return pfRequestKind(r) === "install"; }).length;
+  var pendingBrowser = pending - pendingInstall;
   var perm = ("Notification" in window) ? Notification.permission : "unsupported";
   var checkTxt = browserLastCheckAt
     ? "Ultimo controllo richieste: " +
       new Date(browserLastCheckAt).toLocaleTimeString("it-IT",
         {hour:"2-digit", minute:"2-digit", second:"2-digit"}) +
-      " · " + (pending ? pending + (pending === 1 ? " richiesta in attesa" : " richieste in attesa")
-                        : "nessuna richiesta in attesa")
-    : "Controllo richieste browser: in attesa del primo controllo…";
+      " · " + (pending
+        ? pending + (pending === 1 ? " richiesta in attesa" : " richieste in attesa") +
+          " (🌐 " + pendingBrowser + (pendingBrowser === 1 ? " sito" : " siti") +
+          " · 📲 " + pendingInstall + (pendingInstall === 1 ? " installazione" : " installazioni") + ")"
+        : "nessuna richiesta in attesa")
+    : "Controllo richieste (siti e installazioni): in attesa del primo controllo…";
   if (browserLastError) checkTxt += " · ⚠ " + browserLastError;
   ["browser-status-oggi", "browser-status-regole"].forEach(function(id){
     var el = $(id); if (el) el.textContent = checkTxt;
@@ -2850,7 +3115,7 @@ function renderBrowserStatus(){
     btn.textContent = perm === "granted" ? "🔔 Notifiche attive"
       : perm === "denied" ? "🔔 Notifiche bloccate dal browser"
       : perm === "unsupported" ? "🔔 Notifiche non supportate da questo browser"
-      : "🔔 Attiva notifiche richieste browser";
+      : "🔔 Attiva notifiche richieste (siti e installazioni)";
   }
   var note = $("browser-notif-note");
   if (note) {
@@ -2860,7 +3125,7 @@ function renderBrowserStatus(){
       ? "🔔 Notifiche bloccate dal browser: la webapp non può riattivarle da sola. Sbloccale dalle impostazioni del sito (icona lucchetto/impostazioni accanto all’indirizzo → Notifiche → Consenti) oppure, se hai installato «PF Genitori», da Impostazioni Android → App → PF Genitori → Notifiche. Intanto le richieste restano visibili qui e in Oggi. "
       : perm === "unsupported"
       ? "Questo browser non supporta le notifiche di sistema: le richieste restano visibili qui e nella scheda Oggi con la webapp aperta. "
-      : "Tocca «Attiva notifiche richieste browser» e consenti le notifiche, poi «Prova notifica» per verificarle subito. ";
+      : "Tocca «Attiva notifiche richieste (siti e installazioni)» e consenti le notifiche, poi «Prova notifica» per verificarle subito. ";
     note.textContent = base +
       "Limite onesto: a webapp completamente chiusa la notifica non è garantita senza un’app genitore nativa; la richiesta resta comunque in attesa qui e scade dopo 10 minuti.";
   }
@@ -2873,11 +3138,19 @@ function renderBrowserRequests(){
   if (badge) {
     badge.textContent = pending.length;
     badge.classList.toggle("hidden", pending.length === 0);
+    var nInstall = pending.filter(function(r){ return pfRequestKind(r) === "install"; }).length;
+    badge.setAttribute("aria-label", pending.length + " richieste in attesa: " +
+      (pending.length - nInstall) + " siti, " + nInstall + " installazioni");
+    badge.title = badge.getAttribute("aria-label");
   }
   var oggi = $("oggi-browser-requests");
   if (oggi) {
     oggi.innerHTML = pending.length
-      ? '<h3>🌐 Richieste browser in attesa (' + pending.length + ')</h3>' +
+      ? '<h3>🔔 Richieste in attesa (' + pending.length + '): 🌐 ' +
+        pending.filter(function(r){ return pfRequestKind(r) !== "install"; }).length +
+        ' siti · 📲 ' +
+        pending.filter(function(r){ return pfRequestKind(r) === "install"; }).length +
+        ' installazioni</h3>' +
         pending.map(function(r){ return browserRequestHtml(r, "oggi"); }).join("")
       : "";
   }
@@ -2945,20 +3218,37 @@ function showSystemNotification(title, body, tag){
 }
 function notifyBrowserRequest(req){
   var child = childForRequest(req);
+  var name = child ? child.name : "Tuo figlio";
+  var isInstall = pfRequestKind(req) === "install";
   var alertEl = $("browser-alert");
   if (alertEl) {
-    alertEl.textContent = "🌐 Nuova richiesta browser: " +
-      (child ? child.name : "Tuo figlio") + " chiede di aprire " + req.host +
-      ". Conferma o rifiuta qui sotto nella scheda Oggi (o in Regole).";
+    alertEl.textContent = isInstall
+      ? "📲 Nuova richiesta di installazione: " + name +
+        " chiede di installare app: " + pfRequestLabel(req) +
+        ". Conferma (apre 15 minuti) o rifiuta qui sotto nella scheda Oggi (o in Regole)."
+      : "🌐 Nuova richiesta browser: " + name + " chiede di aprire " + req.host +
+        ". Conferma o rifiuta qui sotto nella scheda Oggi (o in Regole).";
     alertEl.classList.remove("hidden");
   }
   try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch(e){}
   return showSystemNotification(
-    "Protezione Figli: richiesta browser",
-    (child ? child.name : "Tuo figlio") + " chiede di aprire " + req.host +
-      (req.query ? " (ricerca: " + req.query + ")" : "") +
-      ". Tocca per confermare o rifiutare.",
-    "pf-browser-" + req.id);
+    isInstall ? "Protezione Figli: richiesta installazione app"
+              : "Protezione Figli: richiesta browser",
+    isInstall
+      ? name + " chiede di installare app: " + pfRequestLabel(req) +
+        ". Tocca per confermare (apre 15 minuti) o rifiutare."
+      : name + " chiede di aprire " + req.host +
+        (req.query ? " (ricerca: " + req.query + ")" : "") +
+        ". Tocca per confermare o rifiutare.",
+    (isInstall ? "pf-install-" : "pf-browser-") + req.id);
+}
+var browserSqlOutdated = false;
+function fetchBrowserRequests(withKind){
+  var cols = "id,child_key,host,url,query,status,scope,created_at,expires_at" +
+    (withKind ? ",kind" : "");
+  return api("/rest/v1/pf_browser_requests?select=" + cols +
+    "&status=eq.pending&order=created_at.desc&limit=50",
+    {token: session.access_token});
 }
 function loadBrowserRequests(){
   if (!session || !session.user || !session.user.id) {
@@ -2970,15 +3260,27 @@ function loadBrowserRequests(){
   browserCheckInFlight = true;
   return ensureFreshSession().then(function(ok){
     if (!ok || !session) throw new Error("Sessione scaduta: accedi di nuovo.");
-    return api("/rest/v1/pf_browser_requests?select=id,child_key,host,url,query,status,scope,created_at,expires_at" +
-      "&status=eq.pending&order=created_at.desc&limit=50",
-      {token: session.access_token});
+    return fetchBrowserRequests(true).then(function(rows){
+      browserSqlOutdated = false;
+      return rows;
+    }, function(e){
+      /* SQL 2.4 non ancora rieseguito: manca la colonna kind (400).
+         Riprova senza kind cosi' le richieste sito restano visibili e
+         mostra il pannello con il SQL aggiornato da rieseguire. */
+      if (!pfIsKindMissingError(e)) throw e;
+      return fetchBrowserRequests(false).then(function(rows){
+        browserSqlOutdated = true;
+        return rows;
+      });
+    });
   }).then(function(rows){
     browserCheckInFlight = false;
     browserLastCheckAt = Date.now();
-    browserLastError = "";
+    browserLastError = browserSqlOutdated
+      ? "SQL aggiornato 2.4 da rieseguire una volta (corregge errore 400 e attiva le richieste installazione; non cancella dati)"
+      : "";
     var act = $("browser-activation");
-    if (act) act.classList.add("hidden");
+    if (act) act.classList.toggle("hidden", !browserSqlOutdated);
     browserRequests = Array.isArray(rows) ? rows : [];
     var fresh = pfNewPendingRequests(browserRequests, browserSeenIds, Date.now());
     fresh.forEach(function(req){ browserSeenIds[req.id] = Date.now(); });
@@ -2989,12 +3291,12 @@ function loadBrowserRequests(){
   }).catch(function(e){
     browserCheckInFlight = false;
     browserLastCheckAt = Date.now();
-    if (isBrowserNotReady(e)) {
-      browserLastError = "tabella richieste browser non attiva sul server";
+    if (isBrowserNotReady(e) || pfIsKindMissingError(e)) {
+      browserLastError = "SQL aggiornato 2.4 da rieseguire una volta (corregge errore 400 e attiva le richieste installazione; non cancella dati)";
       var act = $("browser-activation");
       if (act) act.classList.remove("hidden");
       var list = $("browser-requests-list");
-      if (list) list.innerHTML = '<p class="muted">Browser sotto controllo da attivare una volta sola con il codice SQL qui sotto.</p>';
+      if (list && !browserRequests.length) list.innerHTML = '<p class="muted">Richieste da attivare con il SQL aggiornato 2.4 qui sotto: rieseguilo una volta anche se già eseguito.</p>';
     } else {
       browserLastError = "controllo richieste non riuscito: " + e.message;
     }
@@ -3020,7 +3322,11 @@ function startBrowserPolling(){
 function decideBrowserRequest(id, approve, scope){
   var req = browserRequests.find(function(r){ return r.id === id; });
   if (!req) return;
-  scope = approve ? (scope || "session") : "";
+  var isInstall = pfRequestKind(req) === "install";
+  /* Installazione approvata: scope session (finestra 15 minuti lato
+     telefono figlio), nessun sito approvato e nessuna sincronizzazione
+     browser. */
+  scope = approve ? (isInstall ? "session" : (scope || "session")) : "";
   ensureFreshSession().then(function(ok){
     if (!ok || !session) throw new Error("Sessione scaduta: accedi di nuovo.");
     return api("/rest/v1/pf_browser_requests?id=eq." + encodeURIComponent(id) +
@@ -3043,7 +3349,7 @@ function decideBrowserRequest(id, approve, scope){
     if (alertEl && !browserRequests.length) alertEl.classList.add("hidden");
     renderBrowserRequests();
     var child = childForRequest(req);
-    if (approve && child && (scope === "today" || scope === "always")) {
+    if (approve && !isInstall && child && (scope === "today" || scope === "always")) {
       child.browserApproved = pfAddApproval(child.browserApproved, req.host,
         scope, pfLocalDateStr(new Date()));
       persistChildren();
@@ -3056,7 +3362,12 @@ function decideBrowserRequest(id, approve, scope){
           ") per " + child.name + " e sincronizzato.", "ok");
       });
     }
-    showMsg(approve
+    showMsg(isInstall
+      ? (approve
+        ? "✅ Installazione confermata: finestra di 15 minuti aperta sul telefono di " +
+          (child ? child.name : "tuo figlio") + "."
+        : "❌ Richiesta di installazione rifiutata: nessuna finestra aperta.")
+      : approve
       ? "✅ " + req.host + " confermato solo questa volta."
       : "❌ Richiesta per " + req.host + " rifiutata.", "ok");
     return loadBrowserRequests();
@@ -3095,7 +3406,7 @@ $("btn-browser-test-notification").addEventListener("click", function(){
   function send(){
     showSystemNotification(
       "Protezione Figli: prova notifica",
-      "Se vedi questa notifica, le richieste browser possono avvisarti su questo telefono.",
+      "Se vedi questa notifica, le richieste di siti e installazioni possono avvisarti su questo telefono.",
       "pf-browser-test-" + Date.now()
     ).then(function(ok){
       showMsg(ok
@@ -3119,7 +3430,7 @@ $("btn-browser-test-notification").addEventListener("click", function(){
 });
 $("btn-copy-browser-sql").addEventListener("click", function(){
   var text = $("browser-sql").value;
-  function done(){ showMsg("Codice SQL browser copiato. Incollalo in Supabase → SQL Editor e premi Run.", "ok"); }
+  function done(){ showMsg("SQL aggiornato 2.4 copiato. Incollalo in Supabase → SQL Editor e premi Run: rieseguilo una volta anche se già eseguito, non cancella dati.", "ok"); }
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
   } else fallback();
@@ -3131,6 +3442,7 @@ $("btn-copy-browser-sql").addEventListener("click", function(){
 });
 
 renderBrowserStatus();
+renderInstallStatus();
 
 /* ---------- Download APK figlio ---------- */
 document.querySelectorAll(".btn-download-apk").forEach(function(btn){
@@ -3157,10 +3469,10 @@ btn.addEventListener("click", function(){
       var blob = new Blob(chunks, {type: "application/vnd.android.package-archive"});
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
-      a.href = url; a.download = "ProtezioneFigli-2.3.apk";
+      a.href = url; a.download = "ProtezioneFigli-2.4.apk";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
-      status.textContent = "Download avviato: ProtezioneFigli-2.3.apk. Se Android chiede conferma per installare da questa fonte, consenti l’installazione.";
+      status.textContent = "Download avviato: ProtezioneFigli-2.4.apk. Se Android chiede conferma per installare da questa fonte, consenti l’installazione.";
     })
     .catch(function(e){
       status.textContent = "Download non riuscito: " + e.message + ". Se il file dell’app non è ancora stato pubblicato, riprova più tardi.";

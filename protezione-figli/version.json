@@ -1,6 +1,6 @@
 {
   "downloadUrl": "https://marcodadamo.github.io/protezione-figli/",
-  "message": "Versione 2.3: in Browser sotto controllo la richiesta al genitore parte automaticamente quando il figlio tocca Vai, senza secondo pulsante; tastiera chiusa e schermata di attesa scorrevole. Nessun nuovo SQL.",
-  "versionCode": 14,
-  "versionName": "2.3"
+  "message": "Versione 2.4: Installazioni app Libere o Sotto controllo (conferma del genitore apre 15 minuti), badge per app installate senza autorizzazione e correzione errore 400 richieste. Importante: riesegui una volta il SQL aggiornato 2.4 dal pannello in scheda Regole della webapp Genitori, anche se già eseguito: non cancella dati.",
+  "versionCode": 15,
+  "versionName": "2.4"
 }
