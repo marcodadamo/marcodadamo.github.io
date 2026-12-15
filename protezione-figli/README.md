@@ -6,7 +6,7 @@ genitore, limiti per singola app) **sincronizzazione automatica** delle regole s
 generazione del **codice di collegamento PF2** (primo collegamento e
 riserva offline; i vecchi PF1 restano accettati dall'app).
 Include anche il pulsante pubblico «Scarica l'app Android figlio (APK)»
-(versione 2.1, file scaricato `ProtezioneFigli-2.1.apk`), scaricabile
+(versione 2.2, file scaricato `ProtezioneFigli-2.2.apk`), scaricabile
 anche senza login (scheda Oggi da non loggati e scheda Altro).
 
 Indirizzo previsto: https://marcodadamo.github.io/protezione-figli/
@@ -28,11 +28,11 @@ Questo progetto è una visione di Marco D'Adamo.
   famiglia, lucchetto, testo «Protezione Figli»); le maskable hanno padding
   in zona sicura su fondo blu coerente.
 - `version.json` — versione corrente dell'app Android figlio
-  (aggiornamento a 2.1: pulsante diretto al Browser PF dalla schermata di blocco).
+  (aggiornamento a 2.2: barra indirizzo del Browser PF visibile sotto il titolo).
 - `ProtezioneFigli.apk.b64` — APK figlio codificato base64 (snapshot
   GitHub solo UTF-8). Il pulsante di download lo scarica con
   `cache: no-store` + timestamp anti-cache, lo decodifica a chunk e lo
-  salva come `ProtezioneFigli-2.1.apk`.
+  salva come `ProtezioneFigli-2.2.apk`.
 - `attivazione-calcolatore.sql` — SQL una tantum per il Calcolatore
   giornaliero (tabella `pf_usage` + RPC `pf_report_usage`); stesso codice
   nel pannello di attivazione della dashboard.
@@ -245,7 +245,7 @@ istruzioni Android/iPhone in Altro e nella sezione download.
   (campo `paused`, finché «Riprendi»), Riprendi (azzera `paused` e
   `pauseUntil`), +15/+30 minuti oggi, Blocca per stasera
   (`pauseUntil` = domani 07:00), Sincronizza ora, annulla extra.
-  Da non loggati: invito ad accedere + download APK figlio 2.1.
+  Da non loggati: invito ad accedere + download APK figlio 2.2.
 - **Regole**: profili, limiti feriali/weekend, fascia notte, pausa,
   PIN, sincronizzazione, stato extra/pausa con scadenza e annulla
   extra; **preset** Scuola/Weekend/Vacanze/Serata tranquilla in
@@ -265,7 +265,7 @@ istruzioni Android/iPhone in Altro e nella sezione download.
 - **Calcolatore**: toggle Oggi/Ieri (query `pf_usage` per `day`),
   totale, top app con loghi, confronto con il limite giornaliero
   (extra inclusi per oggi), aggiorna, pannello di attivazione SQL.
-- **Altro**: account/profilo, installa webapp, scarica APK figlio 2.1,
+- **Altro**: account/profilo, installa webapp, scarica APK figlio 2.2,
   codice PF2, guida permessi, privacy (minuti giornalieri + elenco app installate),
   crediti.
 
@@ -370,3 +370,21 @@ giornaliero, quando anche il Browser PF aspetta. In MainActivity la
 card «🌐 Browser» con «🌐 Apri il Browser» è subito sotto «Stato e
 regole ricevute». App figlio 2.1 (versionCode 12), stessa
 firma/package/logo, nessun nuovo SQL; service worker cache v18.
+
+
+## Barra indirizzo Browser PF visibile (2.2, 15/12/2026)
+
+Segnalazione di Marco: nel Browser PF aperto mancava la barra dove
+scrivere testo o indirizzo; in alto solo logo/Browser/Chiudi e pulsanti
+◀ ▶ ↻ 🏠 enormi, con il campo indirizzo tagliato fuori a destra.
+Causa: BrowserActivity metteva in una sola riga i quattro pulsanti
+navigazione (minWidth Android 88dp) + campo indirizzo + «Vai».
+Ora layout a tre righe stabili su telefono stretto: titolo con logo e
+«Chiudi» compatto; subito sotto barra indirizzo bianca grande a tutta
+larghezza con hint «Cerca o scrivi un sito (es. wikipedia.org)» e
+pulsante «Vai» compatto; sotto riga navigazione ◀ ▶ ↻ 🏠 a larghezza
+uguale contenuta (minWidth 0, peso 1, descrizioni
+Indietro/Avanti/Ricarica/Home). Tastiera/Invio, overlay
+richiesta/pausa e autorizzazione siti invariati. App figlio 2.2
+(versionCode 13), stessa firma/package/logo, nessun nuovo SQL;
+service worker cache v19.

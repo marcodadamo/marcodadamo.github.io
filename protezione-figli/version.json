@@ -1,6 +1,6 @@
 {
   "downloadUrl": "https://marcodadamo.github.io/protezione-figli/",
-  "message": "Versione 2.1: dalla schermata di blocco di Chrome e degli altri browser in Sotto controllo, il pulsante «🌐 Apri il Browser Protezione Figli» apre direttamente il Browser PF per chiedere l'autorizzazione del genitore. Nessun nuovo SQL.",
-  "versionCode": 12,
-  "versionName": "2.1"
+  "message": "Versione 2.2: nel Browser Protezione Figli la barra dove scrivere sito o ricerca è ben visibile subito sotto il titolo, con pulsante Vai e navigazione compatta. Nessun nuovo SQL.",
+  "versionCode": 13,
+  "versionName": "2.2"
 }
