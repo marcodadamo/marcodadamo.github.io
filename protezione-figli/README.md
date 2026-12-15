@@ -6,7 +6,7 @@ genitore, limiti per singola app) **sincronizzazione automatica** delle regole s
 generazione del **codice di collegamento PF2** (primo collegamento e
 riserva offline; i vecchi PF1 restano accettati dall'app).
 Include anche il pulsante pubblico «Scarica l'app Android figlio (APK)»
-(versione 1.8, file scaricato `ProtezioneFigli-1.8.apk`), scaricabile
+(versione 1.9, file scaricato `ProtezioneFigli-1.9.apk`), scaricabile
 anche senza login (scheda Oggi da non loggati e scheda Altro).
 
 Indirizzo previsto: https://marcodadamo.github.io/protezione-figli/
@@ -28,11 +28,11 @@ Questo progetto è una visione di Marco D'Adamo.
   famiglia, lucchetto, testo «Protezione Figli»); le maskable hanno padding
   in zona sicura su fondo blu coerente.
 - `version.json` — versione corrente dell'app Android figlio
-  (aggiornamento a 1.8: conteggio tempo corretto).
+  (aggiornamento a 1.9: elenco app installate nella scheda App).
 - `ProtezioneFigli.apk.b64` — APK figlio codificato base64 (snapshot
   GitHub solo UTF-8). Il pulsante di download lo scarica con
   `cache: no-store` + timestamp anti-cache, lo decodifica a chunk e lo
-  salva come `ProtezioneFigli-1.8.apk`.
+  salva come `ProtezioneFigli-1.9.apk`.
 - `attivazione-calcolatore.sql` — SQL una tantum per il Calcolatore
   giornaliero (tabella `pf_usage` + RPC `pf_report_usage`); stesso codice
   nel pannello di attivazione della dashboard.
@@ -242,14 +242,16 @@ istruzioni Android/iPhone in Altro e nella sezione download.
   (campo `paused`, finché «Riprendi»), Riprendi (azzera `paused` e
   `pauseUntil`), +15/+30 minuti oggi, Blocca per stasera
   (`pauseUntil` = domani 07:00), Sincronizza ora, annulla extra.
-  Da non loggati: invito ad accedere + download APK figlio 1.8.
+  Da non loggati: invito ad accedere + download APK figlio 1.9.
 - **Regole**: profili, limiti feriali/weekend, fascia notte, pausa,
   PIN, sincronizzazione, stato extra/pausa con scadenza e annulla
   extra; **preset** Scuola/Weekend/Vacanze/Serata tranquilla in
   anteprima (valori per fascia d'età, senza salvare), con
   «Applica, salva e sincronizza» (conferma se sovrascrive) e
   «Annulla anteprima».
-- **App**: ricerca, ordinamento più usate (calcolatore)/limite/nome,
+- **App**: elenco dinamico (app note + app installate sul telefono del
+  figlio dalla 1.9, badge «🆕 Nuova» entro 7 giorni, minuti usati oggi),
+  ricerca, ordinamento nuove prima/più usate/limite/nome,
   scorciatoie per riga Libera/15/30/60/Bloccata (segnano la modifica;
   pulsante «Salva e sincronizza» sempre visibile), copia regole da
   altro profilo (anteprima), duplica profilo (nuova chiave sync,
@@ -260,11 +262,11 @@ istruzioni Android/iPhone in Altro e nella sezione download.
 - **Calcolatore**: toggle Oggi/Ieri (query `pf_usage` per `day`),
   totale, top app con loghi, confronto con il limite giornaliero
   (extra inclusi per oggi), aggiorna, pannello di attivazione SQL.
-- **Altro**: account/profilo, installa webapp, scarica APK figlio 1.8,
-  codice PF2, guida permessi, privacy (solo minuti giornalieri),
+- **Altro**: account/profilo, installa webapp, scarica APK figlio 1.9,
+  codice PF2, guida permessi, privacy (minuti giornalieri + elenco app installate),
   crediti.
 
-Service worker `protezione-figli-genitori-v9`: cache solo della shell
+Service worker `protezione-figli-genitori-v13`: cache solo della shell
 statica (offline), mai auth/dati Supabase/APK/`version.json`.
 Nessun nuovo SQL; logica «Giochi (categoria)» invariata.
 
@@ -284,3 +286,24 @@ Home/sistema/telefono/tastiera/Protezione Figli. Webapp: se i dati del
 calcolatore sono vecchi di oltre 30 minuti, schede Oggi e Calcolatore
 mostrano «Dati non aggiornati da HH:MM — il telefono del figlio non
 comunica». Nessun nuovo SQL.
+
+
+## App installate visibili (1.9, 15/12/2026)
+
+Richiesta di Marco: «Quando mio figlio installa una nuova applicazione
+sullo smartphone la devo vedere nell'elenco delle app». App figlio 1.9
+(versionCode 10): rileva le app installate avviabili (MAIN/LAUNCHER,
+`<queries>` nel manifest, niente `QUERY_ALL_PACKAGES`), escluse
+Protezione Figli/Home/SystemUI/telefono/tastiera/servizi di sistema;
+app di sistema avviabili incluse con flag. L'elenco (nome, pacchetto,
+data installazione) viaggia nello stesso invio del Calcolatore
+(`pf_usage.apps`, anche 0 minuti): **nessun nuovo SQL**. Reinvio subito
+a installazione/rimozione (receiver dinamico nel servizio), al
+controllo periodico se l'insieme cambia, all'apertura e con «Aggiorna
+calcolatore». Webapp scheda App: elenco dinamico deduplicato per
+pacchetto, badge «🆕 Nuova» (7 giorni), limiti per le nuove app salvati
+come chiavi `pkg:<pacchetto>` + `appMeta` e sincronizzati come
+`{name,pkg,minutes}`; preset/copia/duplica/export/import li
+preservano. Calcolatore: solo app usate, totale invariato. «Giochi
+(categoria)» invariato: i singoli giochi installati compaiono e sono
+limitabili uno per uno.
