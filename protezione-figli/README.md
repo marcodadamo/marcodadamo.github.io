@@ -388,3 +388,31 @@ Indietro/Avanti/Ricarica/Home). Tastiera/Invio, overlay
 richiesta/pausa e autorizzazione siti invariati. App figlio 2.2
 (versionCode 13), stessa firma/package/logo, nessun nuovo SQL;
 service worker cache v19.
+
+
+## Notifiche richieste browser corrette (webapp, 15/12/2026)
+
+Segnalazione di Marco: nella Webapp Genitori non compariva la
+notifica di approvazione del sito. Cause: notifica creata con
+`new Notification()` da pagina (su Chrome Android spesso non
+compare), richieste già in attesa alla prima apertura soppresse,
+nessun `notificationclick` nel service worker, ID duplicati
+`scope-<id>` tra Oggi e Regole, nessuno stato visibile.
+
+Ora: notifica di sistema via
+`registration.showNotification` (fallback `new Notification`),
+icona `icon-192.png` decodificata dal `.b64` e messa in cache dal
+service worker, tag per richiesta, tocco sulla notifica apre la
+scheda Oggi riusando la finestra esistente. Anche le richieste già
+in attesa all'apertura vengono notificate una volta (ID visti
+persistiti 24h in localStorage). Polling ogni 5 secondi a webapp
+visibile + ricarica immediata a ritorno in primo piano/online.
+Banner evidente in Oggi + vibrazione alla nuova richiesta.
+In Regole/Oggi: stato permesso notifiche sul pulsante, pulsante
+«Prova notifica», riga «Ultimo controllo richieste: HH:MM:SS ·
+nessuna/N in attesa» ed errori di polling visibili. ID scope
+univoci `scope-oggi-<id>` / `scope-regole-<id>` e lettura dalla
+card cliccata (`data-scope-for`). Limite invariato: a webapp
+completamente chiusa la push non è garantita senza app genitore
+nativa/FCM. Solo webapp, app figlio invariata 2.2, nessun SQL;
+service worker cache v20.

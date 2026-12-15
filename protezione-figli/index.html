@@ -178,6 +178,8 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .feedback.ok{background:var(--ok-bg);border-color:#8fd3b4}
 .feedback.warn{background:var(--warn-bg);border-color:var(--warn-line)}
 .feedback.err{background:#fff0ef;border-color:#f0a49d;color:#7a1c14}
+.browser-alert{background:linear-gradient(180deg,#fff7e6,#fff);border:2px solid var(--gold,#f2b705);border-radius:16px;padding:14px 16px;margin:14px 0;font-weight:700;color:var(--navy,#063a78)}
+.browser-status{font-size:.92rem;color:var(--muted);margin:8px 0 0;overflow-wrap:anywhere}
 .preset-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .app-shortcuts{display:flex;gap:5px;flex-wrap:wrap;grid-column:1/-1}
 .app-shortcuts button{padding:6px 11px;font-size:.85rem;border-radius:999px;background:#e9f2fc;color:var(--navy);box-shadow:none}
@@ -305,6 +307,8 @@ input:disabled{background:#eef2f7;color:var(--muted)}
     <select id="oggi-child" aria-label="Seleziona profilo figlio"></select>
     <p class="muted hidden" id="oggi-no-children">Nessun profilo ancora: creane uno nella scheda Regole.</p>
     <div class="stat-grid" id="oggi-stats" aria-live="polite"></div>
+    <div id="browser-alert" class="browser-alert hidden" role="alert" aria-live="assertive"></div>
+    <p class="browser-status" id="browser-status-oggi" aria-live="polite"></p>
     <div id="oggi-browser-requests" aria-live="polite"></div>
     <h3>Azioni rapide (un tocco: salva e sincronizza subito)</h3>
     <div class="quick-grid">
@@ -442,8 +446,10 @@ input:disabled{background:#eef2f7;color:var(--muted)}
   <p class="muted">Quando il browser è <strong>Sotto controllo</strong> e tuo figlio chiede di aprire un nuovo sito, la richiesta compare qui e nella scheda Oggi: conferma con l’ambito che preferisci oppure rifiuta. Le richieste scadono dopo 10 minuti senza risposta.</p>
   <div class="row">
     <button type="button" class="secondary" id="btn-browser-notifications">🔔 Attiva notifiche richieste browser</button>
+    <button type="button" class="secondary" id="btn-browser-test-notification">Prova notifica</button>
     <button type="button" class="secondary" id="btn-browser-refresh">Aggiorna richieste</button>
   </div>
+  <p class="browser-status" id="browser-status-regole" aria-live="polite"></p>
   <p class="small muted" id="browser-notif-note">Con le notifiche attive, quando arriva una richiesta e la webapp è aperta o in background recente, vedi una notifica di sistema che al tocco apre le richieste. Limite onesto: senza un’app genitore nativa la notifica a webapp completamente chiusa non è garantita; la richiesta resta comunque qui in attesa e tuo figlio resta in attesa o la richiesta scade.</p>
   <div id="browser-requests-list" aria-live="polite"></div>
   <div id="browser-activation" class="warnbox hidden">
@@ -1383,6 +1389,19 @@ function pfRequestPending(req, nowMs){
   var exp = req.expires_at ? Date.parse(req.expires_at) : 0;
   return !exp || exp > nowMs;
 }
+function pfSeenPrune(seen, nowMs){
+  var out = {};
+  Object.keys(seen || {}).forEach(function(id){
+    var ts = Number(seen[id]) || 0;
+    if (ts && nowMs - ts < 24 * 60 * 60 * 1000) out[id] = ts;
+  });
+  return out;
+}
+function pfNewPendingRequests(requests, seen, nowMs){
+  return (requests || []).filter(function(r){
+    return pfRequestPending(r, nowMs) && !(seen && seen[r.id]);
+  });
+}
 function pfScopeLabel(scope){
   return scope === "session" ? "Solo questa volta"
     : scope === "today" ? "Questo sito per oggi"
@@ -1607,7 +1626,7 @@ $("form-new-password").addEventListener("submit", function(ev){
 $("btn-logout").addEventListener("click", function(){
   var token = session && session.access_token;
   clearSession(); children = []; selectedId = null; editingId = null;
-  browserRequests = []; browserSeenIds = {}; browserFirstLoad = true; renderBrowserRequests();
+  browserRequests = []; browserLastCheckAt = null; browserLastError = ""; renderBrowserRequests();
   $("child-form").classList.add("hidden");
   $("code-output").value = ""; $("btn-copy").disabled = true;
   renderAuthState();
@@ -2749,18 +2768,33 @@ $("calc-day-yesterday").addEventListener("click", function(){ setCalcDay(1); });
 
 
 
-/* ---------- Richieste browser (2.0) ----------
+/* ---------- Richieste browser (2.0, notifiche corrette) ----------
    Il figlio in Sotto controllo chiede di aprire un sito; qui il
    genitore conferma (solo questa volta / per oggi / sempre) o rifiuta.
-   Polling ogni 12 secondi con webapp aperta. Notifica di sistema se
-   consentita e webapp aperta/in background recente: a webapp
-   completamente chiusa la push non e' garantita senza app nativa/FCM,
-   la richiesta resta comunque in attesa qui. */
+   Polling ogni 5 secondi con webapp visibile + ricarica immediata al
+   ritorno in primo piano/online. Notifica di sistema tramite Service
+   Worker (registration.showNotification): su Chrome Android
+   new Notification() da pagina spesso non compare. Anche le richieste
+   gia' in attesa alla prima apertura vengono notificate una volta
+   (seen persistiti 24h). A webapp completamente chiusa la push non e'
+   garantita senza app nativa/FCM: la richiesta resta in attesa qui. */
 var browserRequests = [];
-var browserSeenIds = {};
+var browserSeenIds = loadBrowserSeen();
 var browserPollTimer = null;
-var browserFirstLoad = true;
+var browserLastCheckAt = null;
+var browserLastError = "";
+var browserCheckInFlight = false;
 
+function loadBrowserSeen(){
+  try {
+    var raw = JSON.parse(localStorage.getItem("pf_browser_seen") || "{}");
+    return pfSeenPrune(raw, Date.now());
+  } catch(e){ return {}; }
+}
+function saveBrowserSeen(){
+  browserSeenIds = pfSeenPrune(browserSeenIds, Date.now());
+  try { localStorage.setItem("pf_browser_seen", JSON.stringify(browserSeenIds)); } catch(e){}
+}
 function isBrowserNotReady(e){
   var m = ((e && e.message) || "") + " " + JSON.stringify((e && e.data) || {});
   return /pf_browser_requests|pf_browser_request|PGRST20[45]|schema cache|does not exist|Could not find/i.test(m)
@@ -2771,10 +2805,11 @@ function childForRequest(req){
     return (c.syncChildKey || c.id) === req.child_key;
   }) || null;
 }
-function browserRequestHtml(req){
+function browserRequestHtml(req, container){
   var child = childForRequest(req);
   var when = req.created_at ? new Date(req.created_at) : null;
   var whenTxt = when ? when.toLocaleTimeString("it-IT", {hour:"2-digit", minute:"2-digit"}) : "";
+  var scopeId = "scope-" + container + "-" + req.id;
   return '<div class="browser-req" data-req="' + esc(req.id) + '">' +
     '<h4>🌐 ' + esc(child ? child.name : "Tuo figlio") + ' chiede di aprire ' +
       esc(req.host) + '</h4>' +
@@ -2782,8 +2817,8 @@ function browserRequestHtml(req){
     (req.url ? '<p class="small muted" style="word-break:break-all">' + esc(req.url) + '</p>' : '') +
     '<p class="small muted">Richiesta delle ' + esc(whenTxt) +
       ' · scade dopo 10 minuti senza risposta.</p>' +
-    '<label for="scope-' + esc(req.id) + '">Se confermi, per quanto vale?</label>' +
-    '<select id="scope-' + esc(req.id) + '">' +
+    '<label for="' + esc(scopeId) + '">Se confermi, per quanto vale?</label>' +
+    '<select id="' + esc(scopeId) + '" data-scope-for="' + esc(req.id) + '">' +
       '<option value="session">Solo questa volta</option>' +
       '<option value="today">Questo sito per oggi</option>' +
       '<option value="always">Questo sito sempre</option>' +
@@ -2792,6 +2827,42 @@ function browserRequestHtml(req){
       '<button type="button" data-browser-approve="' + esc(req.id) + '">✅ Conferma</button>' +
       '<button type="button" class="danger" data-browser-reject="' + esc(req.id) + '">❌ Rifiuta</button>' +
     '</div></div>';
+}
+function renderBrowserStatus(){
+  var pending = browserRequests.filter(function(r){
+    return pfRequestPending(r, Date.now());
+  }).length;
+  var perm = ("Notification" in window) ? Notification.permission : "unsupported";
+  var checkTxt = browserLastCheckAt
+    ? "Ultimo controllo richieste: " +
+      new Date(browserLastCheckAt).toLocaleTimeString("it-IT",
+        {hour:"2-digit", minute:"2-digit", second:"2-digit"}) +
+      " · " + (pending ? pending + (pending === 1 ? " richiesta in attesa" : " richieste in attesa")
+                        : "nessuna richiesta in attesa")
+    : "Controllo richieste browser: in attesa del primo controllo…";
+  if (browserLastError) checkTxt += " · ⚠ " + browserLastError;
+  ["browser-status-oggi", "browser-status-regole"].forEach(function(id){
+    var el = $(id); if (el) el.textContent = checkTxt;
+  });
+  var btn = $("btn-browser-notifications");
+  if (btn) {
+    btn.textContent = perm === "granted" ? "🔔 Notifiche attive"
+      : perm === "denied" ? "🔔 Notifiche bloccate dal browser"
+      : perm === "unsupported" ? "🔔 Notifiche non supportate da questo browser"
+      : "🔔 Attiva notifiche richieste browser";
+  }
+  var note = $("browser-notif-note");
+  if (note) {
+    var base = perm === "granted"
+      ? "🔔 Notifiche attive: con la webapp aperta o in background recente, una nuova richiesta fa comparire una notifica di sistema; toccandola si apre la scheda Oggi con la richiesta da confermare o rifiutare. Usa «Prova notifica» per verificarla subito su questo telefono. "
+      : perm === "denied"
+      ? "🔔 Notifiche bloccate dal browser: la webapp non può riattivarle da sola. Sbloccale dalle impostazioni del sito (icona lucchetto/impostazioni accanto all’indirizzo → Notifiche → Consenti) oppure, se hai installato «PF Genitori», da Impostazioni Android → App → PF Genitori → Notifiche. Intanto le richieste restano visibili qui e in Oggi. "
+      : perm === "unsupported"
+      ? "Questo browser non supporta le notifiche di sistema: le richieste restano visibili qui e nella scheda Oggi con la webapp aperta. "
+      : "Tocca «Attiva notifiche richieste browser» e consenti le notifiche, poi «Prova notifica» per verificarle subito. ";
+    note.textContent = base +
+      "Limite onesto: a webapp completamente chiusa la notifica non è garantita senza un’app genitore nativa; la richiesta resta comunque in attesa qui e scade dopo 10 minuti.";
+  }
 }
 function renderBrowserRequests(){
   var pending = browserRequests.filter(function(r){
@@ -2802,45 +2873,91 @@ function renderBrowserRequests(){
     badge.textContent = pending.length;
     badge.classList.toggle("hidden", pending.length === 0);
   }
-  var html = pending.length
-    ? '<h3>🌐 Richieste browser in attesa (' + pending.length + ')</h3>' +
-      pending.map(browserRequestHtml).join("")
-    : "";
   var oggi = $("oggi-browser-requests");
-  if (oggi) oggi.innerHTML = html;
+  if (oggi) {
+    oggi.innerHTML = pending.length
+      ? '<h3>🌐 Richieste browser in attesa (' + pending.length + ')</h3>' +
+        pending.map(function(r){ return browserRequestHtml(r, "oggi"); }).join("")
+      : "";
+  }
   var list = $("browser-requests-list");
   if (list) {
-    list.innerHTML = pending.length ? pending.map(browserRequestHtml).join("")
+    list.innerHTML = pending.length
+      ? pending.map(function(r){ return browserRequestHtml(r, "regole"); }).join("")
       : '<p class="muted">Nessuna richiesta in attesa.</p>';
   }
   document.querySelectorAll("[data-browser-approve]").forEach(function(b){
     b.addEventListener("click", function(){
-      decideBrowserRequest(b.getAttribute("data-browser-approve"), true);
+      var card = b.closest(".browser-req");
+      var sel = card ? card.querySelector("[data-scope-for]") : null;
+      decideBrowserRequest(b.getAttribute("data-browser-approve"), true,
+        sel ? sel.value : "session");
     });
   });
   document.querySelectorAll("[data-browser-reject]").forEach(function(b){
     b.addEventListener("click", function(){
-      decideBrowserRequest(b.getAttribute("data-browser-reject"), false);
+      decideBrowserRequest(b.getAttribute("data-browser-reject"), false, "");
     });
   });
+  renderBrowserStatus();
 }
-function notifyBrowserRequest(req){
-  if (!("Notification" in window) || Notification.permission !== "granted") return;
-  var child = childForRequest(req);
-  try {
-    var n = new Notification("Protezione Figli: richiesta browser", {
-      body: (child ? child.name : "Tuo figlio") + " chiede di aprire " + req.host +
-        (req.query ? " (ricerca: " + req.query + ")" : "") +
-        ". Tocca per confermare o rifiutare.",
-      icon: "icon-192.png",
-      tag: "pf-browser-" + req.id
-    });
+function showSystemNotification(title, body, tag){
+  if (!("Notification" in window) || Notification.permission !== "granted") {
+    return Promise.resolve(false);
+  }
+  var iconUrl;
+  try { iconUrl = new URL("icon-192.png", window.location.href).href; }
+  catch(e){ iconUrl = "icon-192.png"; }
+  var targetUrl;
+  try { targetUrl = new URL("?scheda=oggi", window.location.href).href; }
+  catch(e){ targetUrl = "?scheda=oggi"; }
+  var options = {
+    body: body,
+    icon: iconUrl,
+    badge: iconUrl,
+    tag: tag,
+    renotify: true,
+    vibrate: [200, 100, 200],
+    data: { url: targetUrl }
+  };
+  function fallback(){
+    var n = new Notification(title, options);
     n.onclick = function(){
-      window.focus();
-      showPanel("regole");
+      try { window.focus(); } catch(e){}
+      showPanel("oggi");
       n.close();
     };
-  } catch(e){}
+    return true;
+  }
+  if ("serviceWorker" in navigator && navigator.serviceWorker.ready) {
+    return navigator.serviceWorker.ready.then(function(reg){
+      if (reg && reg.showNotification) {
+        return reg.showNotification(title, options).then(function(){ return true; });
+      }
+      return fallback();
+    }).catch(function(){
+      try { return fallback(); } catch(e){ return false; }
+    });
+  }
+  try { return Promise.resolve(fallback()); }
+  catch(e){ return Promise.resolve(false); }
+}
+function notifyBrowserRequest(req){
+  var child = childForRequest(req);
+  var alertEl = $("browser-alert");
+  if (alertEl) {
+    alertEl.textContent = "🌐 Nuova richiesta browser: " +
+      (child ? child.name : "Tuo figlio") + " chiede di aprire " + req.host +
+      ". Conferma o rifiuta qui sotto nella scheda Oggi (o in Regole).";
+    alertEl.classList.remove("hidden");
+  }
+  try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch(e){}
+  return showSystemNotification(
+    "Protezione Figli: richiesta browser",
+    (child ? child.name : "Tuo figlio") + " chiede di aprire " + req.host +
+      (req.query ? " (ricerca: " + req.query + ")" : "") +
+      ". Tocca per confermare o rifiutare.",
+    "pf-browser-" + req.id);
 }
 function loadBrowserRequests(){
   if (!session || !session.user || !session.user.id) {
@@ -2848,46 +2965,61 @@ function loadBrowserRequests(){
     renderBrowserRequests();
     return Promise.resolve(false);
   }
+  if (browserCheckInFlight) return Promise.resolve(false);
+  browserCheckInFlight = true;
   return ensureFreshSession().then(function(ok){
-    if (!ok || !session) return false;
+    if (!ok || !session) throw new Error("Sessione scaduta: accedi di nuovo.");
     return api("/rest/v1/pf_browser_requests?select=id,child_key,host,url,query,status,scope,created_at,expires_at" +
       "&status=eq.pending&order=created_at.desc&limit=50",
       {token: session.access_token});
   }).then(function(rows){
-    if (rows === false) return false;
-    $("browser-activation").classList.add("hidden");
+    browserCheckInFlight = false;
+    browserLastCheckAt = Date.now();
+    browserLastError = "";
+    var act = $("browser-activation");
+    if (act) act.classList.add("hidden");
     browserRequests = Array.isArray(rows) ? rows : [];
-    browserRequests.forEach(function(req){
-      if (!browserSeenIds[req.id]) {
-        browserSeenIds[req.id] = true;
-        if (!browserFirstLoad && pfRequestPending(req, Date.now())) {
-          notifyBrowserRequest(req);
-        }
-      }
-    });
-    browserFirstLoad = false;
+    var fresh = pfNewPendingRequests(browserRequests, browserSeenIds, Date.now());
+    fresh.forEach(function(req){ browserSeenIds[req.id] = Date.now(); });
+    if (fresh.length) saveBrowserSeen();
     renderBrowserRequests();
+    fresh.forEach(function(req){ notifyBrowserRequest(req); });
     return true;
   }).catch(function(e){
+    browserCheckInFlight = false;
+    browserLastCheckAt = Date.now();
     if (isBrowserNotReady(e)) {
-      $("browser-activation").classList.remove("hidden");
+      browserLastError = "tabella richieste browser non attiva sul server";
+      var act = $("browser-activation");
+      if (act) act.classList.remove("hidden");
       var list = $("browser-requests-list");
       if (list) list.innerHTML = '<p class="muted">Browser sotto controllo da attivare una volta sola con il codice SQL qui sotto.</p>';
+    } else {
+      browserLastError = "controllo richieste non riuscito: " + e.message;
     }
+    renderBrowserStatus();
     return false;
   });
 }
 function startBrowserPolling(){
   if (browserPollTimer) return;
   browserPollTimer = setInterval(function(){
+    if (session && !document.hidden) loadBrowserRequests();
+  }, 5000);
+  document.addEventListener("visibilitychange", function(){
+    if (!document.hidden && session) loadBrowserRequests();
+  });
+  window.addEventListener("focus", function(){
     if (session) loadBrowserRequests();
-  }, 12000);
+  });
+  window.addEventListener("online", function(){
+    if (session) loadBrowserRequests();
+  });
 }
-function decideBrowserRequest(id, approve){
+function decideBrowserRequest(id, approve, scope){
   var req = browserRequests.find(function(r){ return r.id === id; });
   if (!req) return;
-  var scopeEl = document.querySelector('[id="scope-' + id + '"]');
-  var scope = approve ? (scopeEl ? scopeEl.value : "session") : "";
+  scope = approve ? (scope || "session") : "";
   ensureFreshSession().then(function(ok){
     if (!ok || !session) throw new Error("Sessione scaduta: accedi di nuovo.");
     return api("/rest/v1/pf_browser_requests?id=eq." + encodeURIComponent(id) +
@@ -2906,6 +3038,8 @@ function decideBrowserRequest(id, approve){
       return loadBrowserRequests();
     }
     browserRequests = browserRequests.filter(function(r){ return r.id !== id; });
+    var alertEl = $("browser-alert");
+    if (alertEl && !browserRequests.length) alertEl.classList.add("hidden");
     renderBrowserRequests();
     var child = childForRequest(req);
     if (approve && child && (scope === "today" || scope === "always")) {
@@ -2932,17 +3066,55 @@ function decideBrowserRequest(id, approve){
 }
 $("btn-browser-refresh").addEventListener("click", function(){ loadBrowserRequests(); });
 $("btn-browser-notifications").addEventListener("click", function(){
-  var note = $("browser-notif-note");
-  if (!("Notification" in window)) {
-    note.textContent = "Questo browser non supporta le notifiche di sistema: le richieste restano visibili qui e nella scheda Oggi con la webapp aperta.";
+  if (!("Notification" in window)) { renderBrowserStatus(); return; }
+  if (Notification.permission === "denied") {
+    renderBrowserStatus();
+    showMsg("Notifiche bloccate dal browser: sbloccale dalle impostazioni del sito o dell’app PF Genitori, come scritto qui sotto.", "warn");
     return;
   }
   Notification.requestPermission().then(function(perm){
-    note.textContent = perm === "granted"
-      ? "🔔 Notifiche attive: quando arriva una richiesta e la webapp è aperta o in background recente, vedi una notifica che al tocco apre le richieste. A webapp completamente chiusa la notifica non è garantita senza un’app genitore nativa: la richiesta resta comunque qui in attesa."
-      : "Notifiche non consentite: le richieste restano visibili qui e nella scheda Oggi con la webapp aperta (controllo ogni 12 secondi). Puoi riprovare dal pulsante qui sopra.";
-    if (perm === "granted") loadBrowserRequests();
+    renderBrowserStatus();
+    if (perm === "granted") {
+      showMsg("🔔 Notifiche attive. Tocca «Prova notifica» per verificarle subito.", "ok");
+      loadBrowserRequests();
+    } else {
+      showMsg("Notifiche non consentite: le richieste restano visibili in Oggi e in Regole con la webapp aperta.", "warn");
+    }
+  }).catch(function(e){
+    showMsg("Richiesta permesso notifiche non riuscita: " + e.message, "err");
+    renderBrowserStatus();
   });
+});
+$("btn-browser-test-notification").addEventListener("click", function(){
+  if (!("Notification" in window)) {
+    showMsg("Questo browser non supporta le notifiche di sistema.", "warn");
+    renderBrowserStatus();
+    return;
+  }
+  function send(){
+    showSystemNotification(
+      "Protezione Figli: prova notifica",
+      "Se vedi questa notifica, le richieste browser possono avvisarti su questo telefono.",
+      "pf-browser-test-" + Date.now()
+    ).then(function(ok){
+      showMsg(ok
+        ? "Prova inviata: controlla la tendina delle notifiche. Se non compare, controlla che le notifiche di PF Genitori/Chrome siano consentite in Android."
+        : "Prova non riuscita: il browser non ha mostrato la notifica. Controlla il permesso qui sotto.",
+        ok ? "ok" : "warn");
+      renderBrowserStatus();
+    });
+  }
+  if (Notification.permission === "granted") send();
+  else if (Notification.permission === "denied") {
+    renderBrowserStatus();
+    showMsg("Notifiche bloccate dal browser: sbloccale dalle impostazioni del sito o dell’app PF Genitori, come scritto qui sotto.", "warn");
+  } else {
+    Notification.requestPermission().then(function(perm){
+      renderBrowserStatus();
+      if (perm === "granted") send();
+      else showMsg("Notifiche non consentite: impossibile inviare la prova.", "warn");
+    });
+  }
 });
 $("btn-copy-browser-sql").addEventListener("click", function(){
   var text = $("browser-sql").value;
@@ -2956,6 +3128,8 @@ $("btn-copy-browser-sql").addEventListener("click", function(){
     catch(e){ showMsg("Copia automatica non riuscita: tieni premuto sul codice SQL e scegli «Copia».", "warn"); }
   }
 });
+
+renderBrowserStatus();
 
 /* ---------- Download APK figlio ---------- */
 document.querySelectorAll(".btn-download-apk").forEach(function(btn){
@@ -3014,7 +3188,7 @@ document.querySelectorAll(".btn-install-pwa, #btn-install").forEach(function(btn
 });
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function(){
-    navigator.serviceWorker.register("sw.js").catch(function(){});
+    navigator.serviceWorker.register("sw.js").then(function(reg){ if (reg && reg.update) reg.update(); }).catch(function(){});
   });
 }
 

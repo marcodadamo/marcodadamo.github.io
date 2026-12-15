@@ -2,7 +2,7 @@
 /* Protezione Figli — Genitori (webapp PWA) — service worker.
    Cache solo dell'app shell statica. Mai in cache: dati di autenticazione,
    chiamate a Supabase, version.json e il file APK (.b64/.apk). */
-var CACHE = "protezione-figli-genitori-v19";
+var CACHE = "protezione-figli-genitori-v20";
 var SHELL = [
   "./",
   "./index.html",
@@ -28,6 +28,20 @@ self.addEventListener("activate", function (event) {
     caches.keys().then(function (keys) {
       return Promise.all(keys.filter(function (k) { return k !== CACHE; })
         .map(function (k) { return caches.delete(k); }));
+    }).then(function () {
+      // Icona notifiche: decodifica icon-192.png.b64 e mettila in cache
+      // come icon-192.png, cosi' showNotification la trova davvero.
+      return caches.open(CACHE).then(function (cache) {
+        return fetch("./icon-192.png.b64").then(function (res) {
+          return res.text();
+        }).then(function (b64) {
+          var bin = atob(b64.trim());
+          var bytes = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          return cache.put("./icon-192.png",
+            new Response(bytes, { headers: { "Content-Type": "image/png" } }));
+        }).catch(function () {});
+      });
     }).then(function () { return self.clients.claim(); })
   );
 });
@@ -83,5 +97,31 @@ self.addEventListener("fetch", function (event) {
         return res;
       });
     })
+  );
+});
+
+/* Notifiche richieste browser: al tocco apri la scheda Oggi con la
+   richiesta da confermare/rifiutare, riusando la finestra esistente. */
+self.addEventListener("notificationclick", function (event) {
+  event.notification.close();
+  var target = (event.notification.data && event.notification.data.url) ||
+    new URL("./?scheda=oggi", self.registration.scope).href;
+  event.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true })
+      .then(function (clientList) {
+        for (var i = 0; i < clientList.length; i++) {
+          var client = clientList[i];
+          if (client.url.indexOf(self.registration.scope) === 0 &&
+              "focus" in client) {
+            if ("navigate" in client) {
+              return client.navigate(target).then(function (c) {
+                return (c || client).focus();
+              }).catch(function () { return client.focus(); });
+            }
+            return client.focus();
+          }
+        }
+        if (self.clients.openWindow) return self.clients.openWindow(target);
+      })
   );
 });
