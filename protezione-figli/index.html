@@ -205,6 +205,40 @@ body{touch-action:pan-y;overscroll-behavior-x:none;overscroll-behavior-y:none}
 img,svg{max-width:100%}
 input,select,textarea{font-size:16px}
 .pf-nav{max-width:100vw}
+
+/* Righe app/calcolatore: niente testi sovrapposti su telefono stretto.
+   Nome e pacchetto su righe separate, ellipsis, minuti sempre a destra. */
+.calc-row{grid-template-columns:48px minmax(0,1fr) auto;overflow:hidden}
+.app-row{grid-template-columns:52px minmax(0,1fr) auto;overflow:hidden}
+.calc-row .app-meta,.app-row .app-meta{min-width:0;overflow:hidden}
+.app-name{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pkg{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted);font-size:.74rem;font-weight:400}
+.calc-row>div:last-child{min-width:max-content}
+.calc-time,.calc-pct{white-space:nowrap;text-align:right}
+.calc-bar{max-width:100%}
+.app-row .badge{margin:3px 4px 1px 0;white-space:nowrap}
+.app-row .chip{max-width:100%;overflow-wrap:anywhere}
+.app-edit{min-width:0;flex:0 0 auto}
+.app-shortcuts{min-width:0}
+.browser-req{overflow:hidden;overflow-wrap:anywhere}
+.browser-req h4,.browser-req p{overflow-wrap:anywhere}
+.approved-row{flex-wrap:wrap;overflow:hidden}
+.approved-row>span{min-width:0;flex:1 1 160px;overflow-wrap:anywhere}
+.approved-row button{flex:0 0 auto}
+@media(max-width:480px){
+  .calc-row{grid-template-columns:44px minmax(0,1fr) auto;gap:9px;padding:10px}
+  .app-row{grid-template-columns:44px minmax(0,1fr) auto;gap:9px;padding:10px}
+  .app-logo-generic{width:44px;height:44px}
+}
+@media(max-width:380px){
+  .card{padding:16px}
+  .calc-row,.app-row{gap:8px;padding:9px}
+  .calc-time{font-size:.95rem}
+  .calc-pct{font-size:.78rem}
+  .app-edit{gap:4px}
+  .app-edit input{width:56px;padding:9px 4px}
+  .app-unit{font-size:.78rem}
+}
 </style>
 </head>
 <body>
@@ -1555,8 +1589,8 @@ function buildAppsInputs(values, meta){
       : (app.installed ? '<span class="app-used">Installata · non usata oggi</span>' : '');
     return '<div class="app-row' + (blocked ? ' is-blocked' : '') + '" id="app-row-' + i + '" data-app-idx="' + i + '">' +
       logo +
-      '<div class="app-meta"><label class="app-name" for="app-' + i + '">' + esc(app.name) + '</label>' + badges +
-      (app.pkg ? '<span class="pkg">' + esc(app.pkg) + '</span>' : '<span class="pkg">categoria</span>') +
+      '<div class="app-meta"><label class="app-name" title="' + esc(app.name) + '" for="app-' + i + '">' + esc(app.name) + '</label>' + badges +
+      (app.pkg ? '<span class="pkg" title="' + esc(app.pkg) + '">' + esc(app.pkg) + '</span>' : '<span class="pkg">categoria</span>') +
       used +
       '<span id="app-chip-' + i + '">' + appChip(v) + '</span></div>' +
       '<div class="app-edit"><input id="app-' + i + '" type="number" min="0" max="1440" step="1" inputmode="numeric" placeholder="—" value="' +
@@ -2069,8 +2103,8 @@ function loadUsage(){
         : '<div class="app-logo-generic" role="img" aria-label="Icona ' + esc(a.name || a.pkg) + '">' +
           esc(String(a.name || a.pkg || "?").trim().charAt(0).toUpperCase()) + '</div>';
       return '<div class="calc-row">' + logo +
-        '<div class="app-meta"><span class="app-name">' + esc(a.name || a.pkg) + '</span>' +
-        (a.pkg ? '<span class="pkg">' + esc(a.pkg) + '</span>' : '') +
+        '<div class="app-meta"><span class="app-name" title="' + esc(a.name || a.pkg) + '">' + esc(a.name || a.pkg) + '</span>' +
+        (a.pkg ? '<span class="pkg" title="' + esc(a.pkg) + '">' + esc(a.pkg) + '</span>' : '') +
         '<div class="calc-bar"><div class="calc-fill" style="width:' + Math.max(2, pct) + '%"></div></div></div>' +
         '<div><div class="calc-time">' + fmtMinutes(min) + '</div>' +
         '<div class="calc-pct">' + pct + '% del totale</div></div></div>';
