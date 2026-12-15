@@ -1,6 +1,6 @@
 {
   "downloadUrl": "https://marcodadamo.github.io/protezione-figli/",
-  "message": "Versione 1.7: schermata stabile senza zoom a dita in Webapp Genitori e app figlio (niente ingrandisci/rimpicciolisci con le dita, solo scroll verticale). Sola lettura, Area genitore PIN, sincronizzazione, calcolatore, azioni rapide e preset invariati.",
-  "versionCode": 8,
-  "versionName": "1.7"
+  "message": "Versione 1.8: conteggio tempo corretto. Il Calcolatore conta solo il tempo reale a schermo acceso e telefono sbloccato, senza doppi conteggi e senza ore fantasma da app lasciate aperte. Sola lettura, Area genitore PIN, sincronizzazione, azioni rapide e preset invariati.",
+  "versionCode": 9,
+  "versionName": "1.8"
 }

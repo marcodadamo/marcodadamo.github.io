@@ -245,7 +245,7 @@ input,select,textarea{font-size:16px}
     <p>Accedi con l’account genitore per vedere lo stato di oggi e usare le azioni rapide (pausa, minuti extra, blocco per stasera).</p>
     <div class="row">
       <button type="button" data-goto="altro">Accedi / Registrati</button>
-      <button type="button" class="btn-download-apk" data-status="apk-status-oggi">⬇ Scarica l’app Android figlio 1.7 (APK)</button>
+      <button type="button" class="btn-download-apk" data-status="apk-status-oggi">⬇ Scarica l’app Android figlio 1.8 (APK)</button>
       <button type="button" class="green btn-install-pwa hidden">Installa webapp Genitori</button>
     </div>
     <p class="small muted" id="apk-status-oggi" aria-live="polite"></p>
@@ -503,7 +503,7 @@ grant execute on function public.pf_get_rules(text, text) to anon, authenticated
     <button type="button" class="secondary" id="calc-day-yesterday" aria-pressed="false">Ieri</button>
   </div>
 <h3>🧮 Minuti per app</h3>
-  <p class="muted">Quanto tempo tuo figlio ha usato oggi su ogni singola app, dalla più usata alla meno usata. Il suo telefono invia <strong>solo i minuti giornalieri per app</strong> (aggiornamento circa ogni 15 minuti a schermo acceso): nessun contenuto, posizione o cronologia. Sul server restano solo oggi e ieri, poi vengono cancellati.</p>
+  <p class="muted">Quanto tempo tuo figlio ha usato oggi su ogni singola app, dalla più usata alla meno usata. Dalla 1.8 conta solo il tempo reale a schermo acceso e telefono sbloccato, senza doppi conteggi e senza Home/sistema/tastiera. Il suo telefono invia <strong>solo i minuti giornalieri per app</strong> (aggiornamento circa ogni 15 minuti a schermo acceso): nessun contenuto, posizione o cronologia. Sul server restano solo oggi e ieri, poi vengono cancellati.</p>
   <p id="calc-status" class="note small" aria-live="polite">Calcolatore: seleziona un figlio per vedere i dati di oggi.</p>
   <div id="calc-box"></div>
   <div class="row">
@@ -689,13 +689,13 @@ grant execute on function public.pf_report_usage(text, text, date, integer, json
 <!-- DOWNLOAD APK PUBBLICO (senza login) -->
 <section class="card download-card" id="download-apk-card" aria-labelledby="download-apk-title">
   <h2 id="download-apk-title">App Android per il telefono del figlio</h2>
-  <p class="muted">Scarica qui l’app <strong>Protezione Figli</strong> da installare sullo smartphone di tuo figlio. <strong>Versione 1.7</strong> — con loghi delle app e Calcolatore giornaliero — non serve accedere per scaricarla: puoi farlo da questo telefono e passargliela, oppure aprire questa pagina direttamente sul suo telefono.</p>
+  <p class="muted">Scarica qui l’app <strong>Protezione Figli</strong> da installare sullo smartphone di tuo figlio. <strong>Versione 1.8</strong> — conteggio tempo corretto: solo tempo reale a schermo acceso e telefono sbloccato, senza doppi conteggi — non serve accedere per scaricarla: puoi farlo da questo telefono e passargliela, oppure aprire questa pagina direttamente sul suo telefono.</p>
   <div class="row">
     <button type="button" class="btn-download-apk" data-status="apk-status-public">⬇ Scarica l’app Android figlio (APK)</button>
   </div>
   <p class="small muted" id="apk-status-public" aria-live="polite"></p>
 <p class="small muted" style="margin:16px 0 0"><strong>Le app che puoi limitare, con i loro loghi:</strong></p><div class="logo-strip" aria-label="App limitabili"><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo YouTube"><use href="#pf-youtube"></use></svg><figcaption>YouTube</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo TikTok"><use href="#pf-tiktok"></use></svg><figcaption>TikTok</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Instagram"><use href="#pf-instagram"></use></svg><figcaption>Instagram</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo WhatsApp"><use href="#pf-whatsapp"></use></svg><figcaption>WhatsApp</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Telegram"><use href="#pf-telegram"></use></svg><figcaption>Telegram</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Chrome"><use href="#pf-chrome"></use></svg><figcaption>Chrome</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Roblox"><use href="#pf-roblox"></use></svg><figcaption>Roblox</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Minecraft"><use href="#pf-minecraft"></use></svg><figcaption>Minecraft</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Snapchat"><use href="#pf-snapchat"></use></svg><figcaption>Snapchat</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Facebook"><use href="#pf-facebook"></use></svg><figcaption>Facebook</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Netflix"><use href="#pf-netflix"></use></svg><figcaption>Netflix</figcaption></figure></div>
-  <p class="small muted">Dopo il download tocca il file <strong>ProtezioneFigli-1.7.apk</strong> e installalo. Se Android chiede di consentire l’installazione da questa fonte, è normale per un’app fuori dal Play Store: consenti e continua. Si installa anche sopra una versione precedente, conservando permessi e regole.</p>
+  <p class="small muted">Dopo il download tocca il file <strong>ProtezioneFigli-1.8.apk</strong> e installalo. Se Android chiede di consentire l’installazione da questa fonte, è normale per un’app fuori dal Play Store: consenti e continua. Si installa anche sopra una versione precedente, conservando permessi e regole.</p>
   <h3>Installa la webapp Genitori su questo telefono</h3>
   <div class="row"><button type="button" class="green btn-install-pwa hidden">Installa webapp Genitori</button></div>
   <p class="small muted"><strong>Android (Chrome):</strong> tocca «Installa webapp Genitori» se compare, oppure menu ⋮ → «Installa app» / «Aggiungi a schermata Home». <strong>iPhone (Safari):</strong> tocca Condividi → «Aggiungi alla schermata Home». Si aprirà come «PF Genitori», a tutto schermo, sulla scheda Oggi.</p>
@@ -1455,6 +1455,16 @@ function iconKeyForApp(a){
   });
   return found ? found.icon : null;
 }
+/* Dati calcolatore vecchi (>30 min): usato/residuo non sono attuali. */
+function pfUsageStale(updatedAtMs){
+  return !!updatedAtMs && (Date.now() - updatedAtMs > 30 * 60 * 1000);
+}
+function pfStaleText(updatedAtMs){
+  return "⚠ Dati non aggiornati da " + fmtTime(updatedAtMs) +
+    " — il telefono del figlio non comunica: usato e residuo qui sotto " +
+    "sono quelli di allora, non di adesso. Controlla che il suo telefono " +
+    "sia acceso, sbloccato e con connessione, poi apri l’app Protezione Figli.";
+}
 function setCalcStatus(text, activation){
   var el = $("calc-status");
   if (el) el.textContent = text;
@@ -1495,11 +1505,13 @@ function loadUsage(){
       "&order=day.desc&limit=1", {token: session.access_token});
   }).then(function(rows){
     setCalcStatus("Calcolatore attivo: il telefono di " + child.name +
-      " invia i minuti di oggi circa ogni 15 minuti a schermo acceso.", false);
+      " invia i minuti di oggi circa ogni 15 minuti a schermo acceso. " +
+      "Dalla 1.8 conta solo il tempo reale a schermo acceso e telefono " +
+      "sbloccato, senza doppi conteggi.", false);
     if (!rows || !rows.length) {
       if (calcDayOffset === 0) lastUsage = null;
       box.innerHTML = '<p class="muted">Nessun dato per ' + dayWord + ' per ' + esc(child.name) +
-        '. Apri l’app Protezione Figli 1.7 sul suo telefono (con sincronizzazione attiva): ' +
+        '. Apri l’app Protezione Figli 1.8 sul suo telefono (con sincronizzazione attiva): ' +
         'i minuti compariranno qui entro pochi minuti.</p>';
       renderOggi();
       return true;
@@ -1522,7 +1534,10 @@ function loadUsage(){
       ? "Limite giornaliero raggiunto/superato: " + fmtMinutes(total) + " su " + fmtMinutes(lim.total) + "."
       : "Residuo: " + fmtMinutes(lim.total - total) + " su un limite di " + fmtMinutes(lim.total) +
         (lim.extra ? " (inclusi +" + lim.extra + " min extra di oggi)" : "") + ".";
-    var htmlOut = '<p class="calc-total">Totale ' + dayLabel + ' di ' + esc(child.name) +
+    var staleNote = (calcDayOffset === 0 && updated && pfUsageStale(updated.getTime()))
+      ? '<p class="note small">' + esc(pfStaleText(updated.getTime())) + '</p>' : '';
+    if (staleNote) setCalcStatus(pfStaleText(updated.getTime()), false);
+    var htmlOut = staleNote + '<p class="calc-total">Totale ' + dayLabel + ' di ' + esc(child.name) +
       ': ' + fmtMinutes(total) + '</p><p class="small muted">' + esc(child.name) + updTxt +
       ' · solo minuti per app, nessun contenuto.</p>' +
       '<p class="note small">' + esc(confronto) + '</p>';
@@ -1742,7 +1757,10 @@ function renderOggi(){
     : "Disattivata";
   var syncTxt = lastSyncAt ? ("Sincronizzato alle " + fmtTime(lastSyncAt))
     : "In attesa di sincronizzazione";
-  var updTxt = (lastUsage && lastUsage.childId === child.id && lastUsage.updatedAt)
+  var usageStale = !!(lastUsage && lastUsage.childId === child.id &&
+    lastUsage.updatedAt && pfUsageStale(lastUsage.updatedAt));
+  var updTxt = usageStale ? pfStaleText(lastUsage.updatedAt)
+    : (lastUsage && lastUsage.childId === child.id && lastUsage.updatedAt)
     ? "Dati calcolatore aggiornati alle " + fmtTime(lastUsage.updatedAt) : "Nessun dato calcolatore ancora";
   function card(label, value, sub){
     return '<div class="stat-card"><div class="stat-label">' + label + '</div>' +
@@ -1750,7 +1768,9 @@ function renderOggi(){
   }
   stats.innerHTML =
     card("Usato oggi", used === null ? "—" : fmtMinutes(used),
-      used === null ? "Dal calcolatore, quando il telefono invia i dati" : "Dal calcolatore giornaliero") +
+      used === null ? "Dal calcolatore, quando il telefono invia i dati"
+        : usageStale ? "⚠ Dato vecchio delle " + fmtTime(lastUsage.updatedAt) + ", non attuale"
+        : "Dal calcolatore giornaliero") +
     card("Residuo oggi", residuo === null ? fmtMinutes(lim.total) : fmtMinutes(residuo),
       "Limite " + fmtMinutes(lim.base) + (lim.extra ? " + " + lim.extra + " min extra" : "")) +
     card("Pausa", pausaTxt, ps.blocked ? "Tocca «Riprendi» per sbloccare" : "Telefono utilizzabile nei limiti") +
@@ -2088,10 +2108,10 @@ btn.addEventListener("click", function(){
       var blob = new Blob(chunks, {type: "application/vnd.android.package-archive"});
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
-      a.href = url; a.download = "ProtezioneFigli-1.7.apk";
+      a.href = url; a.download = "ProtezioneFigli-1.8.apk";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
-      status.textContent = "Download avviato: ProtezioneFigli-1.7.apk. Se Android chiede conferma per installare da questa fonte, consenti l’installazione.";
+      status.textContent = "Download avviato: ProtezioneFigli-1.8.apk. Se Android chiede conferma per installare da questa fonte, consenti l’installazione.";
     })
     .catch(function(e){
       status.textContent = "Download non riuscito: " + e.message + ". Se il file dell’app non è ancora stato pubblicato, riprova più tardi.";
