@@ -297,7 +297,7 @@ input:disabled{background:#eef2f7;color:var(--muted)}
     <p>Accedi con l’account genitore per vedere lo stato di oggi e usare le azioni rapide (pausa, minuti extra, blocco per stasera).</p>
     <div class="row">
       <button type="button" data-goto="altro">Accedi / Registrati</button>
-      <button type="button" class="btn-download-apk" data-status="apk-status-oggi">⬇ Scarica l’app Android figlio 2.2 (APK)</button>
+      <button type="button" class="btn-download-apk" data-status="apk-status-oggi">⬇ Scarica l’app Android figlio 2.3 (APK)</button>
       <button type="button" class="green btn-install-pwa hidden">Installa webapp Genitori</button>
     </div>
     <p class="small muted" id="apk-status-oggi" aria-live="polite"></p>
@@ -979,13 +979,13 @@ grant execute on function public.pf_report_usage(text, text, date, integer, json
 <!-- DOWNLOAD APK PUBBLICO (senza login) -->
 <section class="card download-card" id="download-apk-card" aria-labelledby="download-apk-title">
   <h2 id="download-apk-title">App Android per il telefono del figlio</h2>
-  <p class="muted">Scarica qui l’app <strong>Protezione Figli</strong> da installare sullo smartphone di tuo figlio. <strong>Versione 2.2</strong> — Browser libero o sotto controllo con autorizzazione del genitore per ogni nuovo sito; dalla schermata di blocco di Chrome il pulsante «🌐 Apri il Browser Protezione Figli» apre direttamente il Browser PF, con barra indirizzo/ricerca ben visibile sotto il titolo; vedi tutte le app installate nella scheda App con badge 🆕 Nuova; conteggio tempo corretto dalla 1.8 — non serve accedere per scaricarla: puoi farlo da questo telefono e passargliela, oppure aprire questa pagina direttamente sul suo telefono.</p>
+  <p class="muted">Scarica qui l’app <strong>Protezione Figli</strong> da installare sullo smartphone di tuo figlio. <strong>Versione 2.3</strong> — Browser libero o sotto controllo con autorizzazione del genitore per ogni nuovo sito; in Sotto controllo la richiesta parte automaticamente quando tuo figlio tocca Vai, senza un secondo pulsante; dalla schermata di blocco di Chrome il pulsante «🌐 Apri il Browser Protezione Figli» apre direttamente il Browser PF, con barra indirizzo/ricerca ben visibile sotto il titolo; vedi tutte le app installate nella scheda App con badge 🆕 Nuova; conteggio tempo corretto dalla 1.8 — non serve accedere per scaricarla: puoi farlo da questo telefono e passargliela, oppure aprire questa pagina direttamente sul suo telefono.</p>
   <div class="row">
     <button type="button" class="btn-download-apk" data-status="apk-status-public">⬇ Scarica l’app Android figlio (APK)</button>
   </div>
   <p class="small muted" id="apk-status-public" aria-live="polite"></p>
 <p class="small muted" style="margin:16px 0 0"><strong>Le app che puoi limitare, con i loro loghi:</strong></p><div class="logo-strip" aria-label="App limitabili"><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo YouTube"><use href="#pf-youtube"></use></svg><figcaption>YouTube</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo TikTok"><use href="#pf-tiktok"></use></svg><figcaption>TikTok</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Instagram"><use href="#pf-instagram"></use></svg><figcaption>Instagram</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo WhatsApp"><use href="#pf-whatsapp"></use></svg><figcaption>WhatsApp</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Telegram"><use href="#pf-telegram"></use></svg><figcaption>Telegram</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Chrome"><use href="#pf-chrome"></use></svg><figcaption>Chrome</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Roblox"><use href="#pf-roblox"></use></svg><figcaption>Roblox</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Minecraft"><use href="#pf-minecraft"></use></svg><figcaption>Minecraft</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Snapchat"><use href="#pf-snapchat"></use></svg><figcaption>Snapchat</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Facebook"><use href="#pf-facebook"></use></svg><figcaption>Facebook</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Netflix"><use href="#pf-netflix"></use></svg><figcaption>Netflix</figcaption></figure></div>
-  <p class="small muted">Dopo il download tocca il file <strong>ProtezioneFigli-2.2.apk</strong> e installalo. Se Android chiede di consentire l’installazione da questa fonte, è normale per un’app fuori dal Play Store: consenti e continua. Si installa anche sopra una versione precedente, conservando permessi e regole.</p>
+  <p class="small muted">Dopo il download tocca il file <strong>ProtezioneFigli-2.3.apk</strong> e installalo. Se Android chiede di consentire l’installazione da questa fonte, è normale per un’app fuori dal Play Store: consenti e continua. Si installa anche sopra una versione precedente, conservando permessi e regole.</p>
   <h3>Installa la webapp Genitori su questo telefono</h3>
   <div class="row"><button type="button" class="green btn-install-pwa hidden">Installa webapp Genitori</button></div>
   <p class="small muted"><strong>Android (Chrome):</strong> tocca «Installa webapp Genitori» se compare, oppure menu ⋮ → «Installa app» / «Aggiungi a schermata Home». <strong>iPhone (Safari):</strong> tocca Condividi → «Aggiungi alla schermata Home». Si aprirà come «PF Genitori», a tutto schermo, sulla scheda Oggi.</p>
@@ -1646,7 +1646,7 @@ function installedAppsNote(){
   var apps = (lastUsage && Array.isArray(lastUsage.apps)) ? lastUsage.apps : null;
   var installed = apps ? apps.filter(function(a){ return a && a.installed; }) : [];
   if (!apps || !installed.length) {
-    el.textContent = "⚠ Elenco app installate non ancora ricevuto: serve Protezione Figli 2.2 sul telefono del figlio, poi apri l’app sul suo telefono (o tocca «Aggiorna calcolatore») con connessione attiva. Finché non arriva, qui sotto vedi solo le app note: l’elenco non è completo.";
+    el.textContent = "⚠ Elenco app installate non ancora ricevuto: serve Protezione Figli 2.3 sul telefono del figlio, poi apri l’app sul suo telefono (o tocca «Aggiorna calcolatore») con connessione attiva. Finché non arriva, qui sotto vedi solo le app note: l’elenco non è completo.";
     return;
   }
   var nuove = installed.filter(function(a){ return pfIsNewApp(a.installedAt, Date.now()); }).length;
@@ -2149,7 +2149,7 @@ function loadUsage(){
     if (!rows || !rows.length) {
       if (calcDayOffset === 0) lastUsage = null;
       box.innerHTML = '<p class="muted">Nessun dato per ' + dayWord + ' per ' + esc(child.name) +
-        '. Apri l’app Protezione Figli 2.2 sul suo telefono (con sincronizzazione attiva): ' +
+        '. Apri l’app Protezione Figli 2.3 sul suo telefono (con sincronizzazione attiva): ' +
         'i minuti compariranno qui entro pochi minuti.</p>';
       if (calcDayOffset === 0) refreshAppsFromUsage();
       renderOggi();
@@ -2811,9 +2811,10 @@ function browserRequestHtml(req, container){
   var whenTxt = when ? when.toLocaleTimeString("it-IT", {hour:"2-digit", minute:"2-digit"}) : "";
   var scopeId = "scope-" + container + "-" + req.id;
   return '<div class="browser-req" data-req="' + esc(req.id) + '">' +
-    '<h4>🌐 ' + esc(child ? child.name : "Tuo figlio") + ' chiede di aprire ' +
-      esc(req.host) + '</h4>' +
-    (req.query ? '<p class="small">Ricerca: «' + esc(req.query) + '»</p>' : '') +
+    '<h4>🌐 ' + esc(child ? child.name : "Tuo figlio") + (req.query
+      ? ' chiede la ricerca «' + esc(req.query) + '» tramite DuckDuckGo'
+      : ' chiede di aprire ' + esc(req.host)) + '</h4>' +
+    (req.query ? '<p class="small">Motore di ricerca: DuckDuckGo (' + esc(req.host) + '), SafeSearch rigoroso. Se confermi si aprono i risultati; un link verso un nuovo dominio richiederà una nuova autorizzazione.</p>' : '') +
     (req.url ? '<p class="small muted" style="word-break:break-all">' + esc(req.url) + '</p>' : '') +
     '<p class="small muted">Richiesta delle ' + esc(whenTxt) +
       ' · scade dopo 10 minuti senza risposta.</p>' +
@@ -3156,10 +3157,10 @@ btn.addEventListener("click", function(){
       var blob = new Blob(chunks, {type: "application/vnd.android.package-archive"});
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
-      a.href = url; a.download = "ProtezioneFigli-2.2.apk";
+      a.href = url; a.download = "ProtezioneFigli-2.3.apk";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
-      status.textContent = "Download avviato: ProtezioneFigli-2.2.apk. Se Android chiede conferma per installare da questa fonte, consenti l’installazione.";
+      status.textContent = "Download avviato: ProtezioneFigli-2.3.apk. Se Android chiede conferma per installare da questa fonte, consenti l’installazione.";
     })
     .catch(function(e){
       status.textContent = "Download non riuscito: " + e.message + ". Se il file dell’app non è ancora stato pubblicato, riprova più tardi.";

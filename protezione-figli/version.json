@@ -1,6 +1,6 @@
 {
   "downloadUrl": "https://marcodadamo.github.io/protezione-figli/",
-  "message": "Versione 2.2: nel Browser Protezione Figli la barra dove scrivere sito o ricerca è ben visibile subito sotto il titolo, con pulsante Vai e navigazione compatta. Nessun nuovo SQL.",
-  "versionCode": 13,
-  "versionName": "2.2"
+  "message": "Versione 2.3: in Browser sotto controllo la richiesta al genitore parte automaticamente quando il figlio tocca Vai, senza secondo pulsante; tastiera chiusa e schermata di attesa scorrevole. Nessun nuovo SQL.",
+  "versionCode": 14,
+  "versionName": "2.3"
 }

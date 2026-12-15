@@ -6,7 +6,7 @@ genitore, limiti per singola app) **sincronizzazione automatica** delle regole s
 generazione del **codice di collegamento PF2** (primo collegamento e
 riserva offline; i vecchi PF1 restano accettati dall'app).
 Include anche il pulsante pubblico «Scarica l'app Android figlio (APK)»
-(versione 2.2, file scaricato `ProtezioneFigli-2.2.apk`), scaricabile
+(versione 2.3, file scaricato `ProtezioneFigli-2.3.apk`), scaricabile
 anche senza login (scheda Oggi da non loggati e scheda Altro).
 
 Indirizzo previsto: https://marcodadamo.github.io/protezione-figli/
@@ -32,7 +32,7 @@ Questo progetto è una visione di Marco D'Adamo.
 - `ProtezioneFigli.apk.b64` — APK figlio codificato base64 (snapshot
   GitHub solo UTF-8). Il pulsante di download lo scarica con
   `cache: no-store` + timestamp anti-cache, lo decodifica a chunk e lo
-  salva come `ProtezioneFigli-2.2.apk`.
+  salva come `ProtezioneFigli-2.3.apk`.
 - `attivazione-calcolatore.sql` — SQL una tantum per il Calcolatore
   giornaliero (tabella `pf_usage` + RPC `pf_report_usage`); stesso codice
   nel pannello di attivazione della dashboard.
@@ -245,7 +245,7 @@ istruzioni Android/iPhone in Altro e nella sezione download.
   (campo `paused`, finché «Riprendi»), Riprendi (azzera `paused` e
   `pauseUntil`), +15/+30 minuti oggi, Blocca per stasera
   (`pauseUntil` = domani 07:00), Sincronizza ora, annulla extra.
-  Da non loggati: invito ad accedere + download APK figlio 2.2.
+  Da non loggati: invito ad accedere + download APK figlio 2.3.
 - **Regole**: profili, limiti feriali/weekend, fascia notte, pausa,
   PIN, sincronizzazione, stato extra/pausa con scadenza e annulla
   extra; **preset** Scuola/Weekend/Vacanze/Serata tranquilla in
@@ -265,7 +265,7 @@ istruzioni Android/iPhone in Altro e nella sezione download.
 - **Calcolatore**: toggle Oggi/Ieri (query `pf_usage` per `day`),
   totale, top app con loghi, confronto con il limite giornaliero
   (extra inclusi per oggi), aggiorna, pannello di attivazione SQL.
-- **Altro**: account/profilo, installa webapp, scarica APK figlio 2.2,
+- **Altro**: account/profilo, installa webapp, scarica APK figlio 2.3,
   codice PF2, guida permessi, privacy (minuti giornalieri + elenco app installate),
   crediti.
 
@@ -416,3 +416,19 @@ card cliccata (`data-scope-for`). Limite invariato: a webapp
 completamente chiusa la push non è garantita senza app genitore
 nativa/FCM. Solo webapp, app figlio invariata 2.2, nessun SQL;
 service worker cache v20.
+
+
+## Richiesta browser automatica (2.3, 15/12/2026)
+
+In modalità Sotto controllo, quando il figlio scrive un sito o una
+ricerca nel Browser PF e tocca Vai/Invio, la richiesta al genitore parte
+automaticamente: niente secondo pulsante «Invia richiesta» nascosto
+sotto la tastiera. La tastiera si chiude e l'overlay «⏳ Richiesta
+inviata al genitore» è scorrevole e compatto, con Annulla richiesta.
+Cooldown anti-spam con attesa indicata in secondi, errori con Riprova,
+polling/approvazione/rifiuto/scadenza invariati. Per una ricerca il
+testo dice chiaramente che si tratta della ricerca tramite DuckDuckGo
+(SafeSearch rigoroso invariato); approvati i risultati, un link verso
+un nuovo dominio richiede una nuova autorizzazione. Webapp: download
+`ProtezioneFigli-2.3.apk`, cache v21, notifiche richieste browser
+invariate. Nessun nuovo SQL.
