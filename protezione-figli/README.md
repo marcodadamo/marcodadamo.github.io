@@ -346,3 +346,11 @@ notifica push a webapp completamente chiusa non è garantita; la
 richiesta resta in attesa in webapp. Privacy: solo in Sotto controllo
 arrivano al genitore sito/pagina/ricerca richiesti; in Libero nessuna
 cronologia inviata.
+
+## Guida senza passi già fatti (15/12/2026)
+
+Nella scheda Altro, il passo «Attiva la sincronizzazione» delle
+istruzioni passo passo compare solo se l'attivazione SQL manca davvero
+(pannello `sync-activation` visibile); con sincronizzazione attiva il
+passo sparisce e l'elenco si rinumera. Solo webapp, app figlio resta
+2.0; service worker cache v15.

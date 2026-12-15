@@ -929,7 +929,7 @@ grant execute on function public.pf_report_usage(text, text, date, integer, json
 <section class="card" data-requires-login aria-labelledby="altro-code-title">
   <h2 id="altro-code-title">Collegamento e app figlio</h2>
 <h3>Codice di collegamento (primo collegamento e riserva)</h3>
-  <p class="muted" id="code-hint">Seleziona un figlio nella scheda Regole (o in Oggi), poi genera qui il codice PF2 e incollalo una volta sola nell’app Protezione Figli sul suo telefono (app versione 1.2 o successiva): da quel momento le modifiche salvate qui arrivano da sole entro circa un minuto, senza nuovi codici. Nell’app del figlio (dalla 1.3, con logo ufficiale dentro l’app dalla 1.4 e loghi delle app dalla 1.5) le regole sono in sola lettura: si modificano solo da questa piattaforma genitore, e codice/regole manuali/permessi stanno nell’Area genitore protetta da PIN.</p>
+  <p class="muted" id="code-hint">Seleziona un figlio nella scheda Regole (o in Oggi), poi genera qui il codice PF2 e incollalo una volta sola nell’app Protezione Figli sul suo telefono: da quel momento le modifiche salvate qui arrivano da sole entro circa un minuto, senza nuovi codici. Nell’app del figlio le regole sono in sola lettura: si modificano solo da questa piattaforma genitore, e codice, regole manuali e permessi stanno nell’Area genitore protetta da PIN.</p>
   <div class="row">
     <button type="button" id="btn-generate" class="green">Genera codice</button>
     <button type="button" id="btn-copy" class="secondary" disabled>Copia codice</button>
@@ -965,17 +965,17 @@ grant execute on function public.pf_report_usage(text, text, date, integer, json
   <ol class="steps">
     <li><strong>Registrati</strong> qui sopra come genitore e conferma l’email dal link che ricevi, poi accedi.</li>
     <li><strong>Crea il profilo del figlio e le regole:</strong> limite giornaliero (feriali e weekend), fascia di blocco/notte, eventuali limiti per singola app e PIN genitore.</li>
-    <li><strong>Attiva la sincronizzazione (una volta sola):</strong> se qui sopra compare il pannello di attivazione, copia il codice SQL e eseguilo in Supabase → SQL Editor, poi tocca «Sincronizza ora».</li>
+    <li id="step-sync-activation" class="hidden"><strong>Attiva la sincronizzazione (una volta sola):</strong> copia il codice SQL del pannello di attivazione qui sopra ed eseguilo in Supabase → SQL Editor, poi tocca «Sincronizza ora».</li>
     <li><strong>Genera il codice di collegamento PF2</strong> per quel figlio e copialo: serve una volta sola per collegare il suo telefono; dopo, le modifiche arrivano da sole.</li>
     <li><strong>Scarica e installa l’app</strong> «Protezione Figli» sul telefono del figlio con il pulsante «Scarica l’app Android figlio (APK)» nella scheda Altro (o in Oggi senza accesso). Android potrebbe chiedere di consentire l’installazione da questa fonte: è normale per un’app scaricata fuori dal Play Store.</li>
     <li><strong>Incolla il codice</strong> nell’app sul telefono del figlio, insieme a lui, e conferma l’attivazione delle regole.</li>
-    <li><strong>Concedi i permessi</strong> che l’app chiede sul telefono del figlio: <em>Accesso ai dati di utilizzo</em>, <em>Visualizza sopra altre app</em> e l’esenzione dall’ottimizzazione della <em>batteria</em> (niente Accessibilità: dalla versione 1.1 non la usa più; la 1.2 aggiunge internet solo per scaricare le regole aggiornate). Senza questi permessi il blocco non può funzionare.</li>
+    <li><strong>Concedi i permessi</strong> che l’app chiede sul telefono del figlio: <em>Accesso ai dati di utilizzo</em>, <em>Visualizza sopra altre app</em> e l’esenzione dall’ottimizzazione della <em>batteria</em>. L’app non usa l’Accessibilità e usa internet per sincronizzare regole, calcolatore ed eventuali richieste browser. Senza questi permessi il blocco non può funzionare.</li>
     <li><strong>Attiva Device Admin (opzionale ma consigliato):</strong> rende più difficile disinstallare l’app senza il PIN genitore.</li>
   </ol>
   <div class="warnbox">
     <strong>Da sapere, con onestà:</strong>
     <ul style="margin:8px 0 0;padding-left:1.3em">
-      <li>Senza i permessi del punto 6, il blocco <strong>non è attivo</strong>.</li>
+      <li>Senza i permessi indicati sopra, il blocco <strong>non è attivo</strong>.</li>
       <li>Se i permessi vengono revocati o l’app viene disinstallata, tuo figlio può aggirare i limiti: controlla ogni tanto che l’app sia ancora attiva.</li>
       <li>Questa non è Google Family Link e non la sostituisce in tutto: è uno strumento semplice, pensato per accordi chiari in famiglia.</li>
       <li>Con la sincronizzazione attiva, le regole salvate qui arrivano al telefono del figlio entro circa un minuto a schermo acceso e con connessione; senza connessione restano attive le ultime regole ricevute. Sul server il PIN sta solo come codice hash e la chiave di sincronizzazione solo come hash. Il Calcolatore giornaliero invia al tuo account solo i minuti di oggi per app e l’elenco delle app installate avviabili (nome, pacchetto, data di installazione; oggi e ieri sul server, poi cancellati): nessun contenuto, posizione o cronologia. Una nuova app installata compare nella scheda App entro circa un minuto (telefono acceso e con connessione) o aprendo Protezione Figli sul suo telefono.</li>
@@ -1831,6 +1831,10 @@ function setSyncStatus(text, activation){
   if (activation !== undefined) {
     var panel = $("sync-activation");
     if (panel) panel.classList.toggle("hidden", !activation);
+    /* Il passo SQL nella guida compare solo se l'attivazione manca
+       davvero: con sync attiva sparisce e l'elenco si rinumera. */
+    var step = $("step-sync-activation");
+    if (step) step.classList.toggle("hidden", !activation);
   }
 }
 function isSyncNotReady(e){
