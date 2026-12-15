@@ -1,6 +1,6 @@
 {
   "downloadUrl": "https://marcodadamo.github.io/protezione-figli/",
-  "message": "Versione 1.9: vedi tutte le app installate sul telefono del figlio nella scheda App della Webapp Genitori, con badge Nuova per le appena installate, e puoi limitarle o bloccarle subito. Calcolatore e regole invariati.",
-  "versionCode": 10,
-  "versionName": "1.9"
+  "message": "Versione 2.0: Browser libero o sotto controllo. In Sotto controllo Chrome e gli altri browser sono bloccati e il figlio naviga dal Browser Protezione Figli, dove ogni nuovo sito richiede l'autorizzazione del genitore (conferma solo questa volta, per oggi o sempre, oppure rifiuta). Serve eseguire una volta attivazione-browser.sql in Supabase.",
+  "versionCode": 11,
+  "versionName": "2.0"
 }

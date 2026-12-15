@@ -6,7 +6,7 @@ genitore, limiti per singola app) **sincronizzazione automatica** delle regole s
 generazione del **codice di collegamento PF2** (primo collegamento e
 riserva offline; i vecchi PF1 restano accettati dall'app).
 Include anche il pulsante pubblico «Scarica l'app Android figlio (APK)»
-(versione 1.9, file scaricato `ProtezioneFigli-1.9.apk`), scaricabile
+(versione 2.0, file scaricato `ProtezioneFigli-2.0.apk`), scaricabile
 anche senza login (scheda Oggi da non loggati e scheda Altro).
 
 Indirizzo previsto: https://marcodadamo.github.io/protezione-figli/
@@ -28,14 +28,17 @@ Questo progetto è una visione di Marco D'Adamo.
   famiglia, lucchetto, testo «Protezione Figli»); le maskable hanno padding
   in zona sicura su fondo blu coerente.
 - `version.json` — versione corrente dell'app Android figlio
-  (aggiornamento a 1.9: elenco app installate nella scheda App).
+  (aggiornamento a 2.0: Browser libero o sotto controllo con autorizzazione genitore).
 - `ProtezioneFigli.apk.b64` — APK figlio codificato base64 (snapshot
   GitHub solo UTF-8). Il pulsante di download lo scarica con
   `cache: no-store` + timestamp anti-cache, lo decodifica a chunk e lo
-  salva come `ProtezioneFigli-1.9.apk`.
+  salva come `ProtezioneFigli-2.0.apk`.
 - `attivazione-calcolatore.sql` — SQL una tantum per il Calcolatore
   giornaliero (tabella `pf_usage` + RPC `pf_report_usage`); stesso codice
   nel pannello di attivazione della dashboard.
+- `attivazione-browser.sql` — SQL una tantum per il Browser sotto
+  controllo (tabella `pf_browser_requests` + RPC richieste); stesso
+  codice nel pannello di attivazione in scheda Regole.
 - `attivazione-sincronizzazione.sql` — SQL da eseguire una volta in
   Supabase SQL Editor per attivare la sincronizzazione (vedi sotto);
   lo stesso codice è nel pannello di attivazione della pagina.
@@ -242,7 +245,7 @@ istruzioni Android/iPhone in Altro e nella sezione download.
   (campo `paused`, finché «Riprendi»), Riprendi (azzera `paused` e
   `pauseUntil`), +15/+30 minuti oggi, Blocca per stasera
   (`pauseUntil` = domani 07:00), Sincronizza ora, annulla extra.
-  Da non loggati: invito ad accedere + download APK figlio 1.9.
+  Da non loggati: invito ad accedere + download APK figlio 2.0.
 - **Regole**: profili, limiti feriali/weekend, fascia notte, pausa,
   PIN, sincronizzazione, stato extra/pausa con scadenza e annulla
   extra; **preset** Scuola/Weekend/Vacanze/Serata tranquilla in
@@ -262,7 +265,7 @@ istruzioni Android/iPhone in Altro e nella sezione download.
 - **Calcolatore**: toggle Oggi/Ieri (query `pf_usage` per `day`),
   totale, top app con loghi, confronto con il limite giornaliero
   (extra inclusi per oggi), aggiorna, pannello di attivazione SQL.
-- **Altro**: account/profilo, installa webapp, scarica APK figlio 1.9,
+- **Altro**: account/profilo, installa webapp, scarica APK figlio 2.0,
   codice PF2, guida permessi, privacy (minuti giornalieri + elenco app installate),
   crediti.
 
@@ -307,3 +310,39 @@ come chiavi `pkg:<pacchetto>` + `appMeta` e sincronizzati come
 preservano. Calcolatore: solo app usate, totale invariato. «Giochi
 (categoria)» invariato: i singoli giochi installati compaiono e sono
 limitabili uno per uno.
+
+
+## Browser libero / sotto controllo (2.0, 15/12/2026)
+
+Richiesta di Marco: impostazione di come il figlio usa i browser per
+cercare pagine su internet, libero o sotto controllo; in Sotto
+controllo ogni pagina richiede l'autorizzazione del genitore, che
+riceve la notifica e conferma o rifiuta.
+
+Vincolo tecnico: senza Accessibilità/Device Owner/VPN non si possono
+intercettare le pagine dentro Chrome/altri browser. Soluzione: browser
+sicuro integrato in Protezione Figli (WebView, barra indirizzo/ricerca
+DuckDuckGo SafeSearch rigoroso kp=1, indietro/avanti/ricarica/home,
+download e app esterne bloccati, SSL bloccato) + in Sotto controllo gli
+altri browser installati (rilevati via intent VIEW https + lista nota)
+bloccati dalle regole app esistenti. In Libero: browser PF libero e
+altri browser secondo i loro limiti app. Pausa/notte/limite giornaliero
+validi anche nel browser PF.
+
+Regole sincronizzate: `browserMode` (`free` default retrocompatibile /
+`controlled`) + `browserApproved` [{host,scope,date}] per approvazioni
+per oggi/sempre (host esatto + www equivalente; sottodomini diversi =
+nuova richiesta). Approvazione «solo questa volta» vive nella sessione
+del browser PF. Redirect a dominio diverso = nuova richiesta; risorse
+della pagina libere. Richieste: tabella `pf_browser_requests` + RPC
+`pf_browser_request_create/status/cancel` (segreto sync solo hash, RLS
+genitore, una pendente per sito, max 20/ora, scadenza 10 minuti,
+retention 7 giorni) — SQL una tantum `attivazione-browser.sql`.
+Webapp: impostazione in scheda Regole «🌐 Browser e internet», siti
+approvati con rimozione, card richieste in Oggi + sezione in Regole con
+Conferma (ambito) / Rifiuta, polling 12 s, badge sul tab Oggi, pulsante
+notifiche di sistema. Limite onesto: senza app genitore nativa/FCM la
+notifica push a webapp completamente chiusa non è garantita; la
+richiesta resta in attesa in webapp. Privacy: solo in Sotto controllo
+arrivano al genitore sito/pagina/ricerca richiesti; in Libero nessuna
+cronologia inviata.

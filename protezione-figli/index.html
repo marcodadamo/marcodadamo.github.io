@@ -125,6 +125,12 @@ footer{font-weight:650}
 .chip-limited{background:#e0eeff;color:#084696}
 .chip-free{background:#dcf5e6;color:#0d6e3c}
 .badge-new{background:#ffe1f0;color:#8a1450}
+.nav-badge{display:inline-block;background:#c62828;color:#fff;border-radius:999px;min-width:20px;padding:0 6px;font-size:.8rem;font-weight:800;margin-left:4px}
+.browser-req{border:2px solid #f2b705;background:#fff8e1;border-radius:16px;padding:14px;margin:12px 0}
+.browser-req h4{margin:0 0 6px;color:var(--blue-dark)}
+.radio-card{display:block;border:2px solid #c9d9ea;border-radius:16px;padding:12px 14px;margin:10px 0;cursor:pointer}
+.radio-card input{margin-right:8px}
+.approved-row{display:flex;gap:8px;align-items:center;justify-content:space-between;border:1px solid #d7e4f2;border-radius:12px;padding:8px 12px;margin:8px 0}
 .app-used{display:block;font-size:.8rem;color:var(--muted);font-weight:650;margin-top:2px}
 .logo-strip{display:flex;flex-wrap:wrap;gap:10px 14px;margin:14px 0 4px}
 .logo-strip figure{margin:0;text-align:center;width:52px}
@@ -231,7 +237,7 @@ input,select,textarea{font-size:16px}
 
 <div id="msg" class="msg" role="status" aria-live="polite"></div>
 <nav class="pf-nav" id="pf-nav" aria-label="Schede Protezione Figli Genitori">
-  <button type="button" data-scheda="oggi" aria-label="Scheda Oggi" aria-current="page"><span class="pf-nav-ico" aria-hidden="true">🏠</span>Oggi</button>
+  <button type="button" data-scheda="oggi" aria-label="Scheda Oggi" aria-current="page"><span class="pf-nav-ico" aria-hidden="true">🏠</span>Oggi<span class="nav-badge hidden" id="nav-browser-badge" aria-label="Richieste browser in attesa">0</span></button>
   <button type="button" data-scheda="regole" aria-label="Scheda Regole"><span class="pf-nav-ico" aria-hidden="true">⏱️</span>Regole</button>
   <button type="button" data-scheda="app" aria-label="Scheda App"><span class="pf-nav-ico" aria-hidden="true">📱</span>App</button>
   <button type="button" data-scheda="calcolatore" aria-label="Scheda Calcolatore"><span class="pf-nav-ico" aria-hidden="true">🧮</span>Calcolatore</button>
@@ -247,7 +253,7 @@ input,select,textarea{font-size:16px}
     <p>Accedi con l’account genitore per vedere lo stato di oggi e usare le azioni rapide (pausa, minuti extra, blocco per stasera).</p>
     <div class="row">
       <button type="button" data-goto="altro">Accedi / Registrati</button>
-      <button type="button" class="btn-download-apk" data-status="apk-status-oggi">⬇ Scarica l’app Android figlio 1.9 (APK)</button>
+      <button type="button" class="btn-download-apk" data-status="apk-status-oggi">⬇ Scarica l’app Android figlio 2.0 (APK)</button>
       <button type="button" class="green btn-install-pwa hidden">Installa webapp Genitori</button>
     </div>
     <p class="small muted" id="apk-status-oggi" aria-live="polite"></p>
@@ -257,6 +263,7 @@ input,select,textarea{font-size:16px}
     <select id="oggi-child" aria-label="Seleziona profilo figlio"></select>
     <p class="muted hidden" id="oggi-no-children">Nessun profilo ancora: creane uno nella scheda Regole.</p>
     <div class="stat-grid" id="oggi-stats" aria-live="polite"></div>
+    <div id="oggi-browser-requests" aria-live="polite"></div>
     <h3>Azioni rapide (un tocco: salva e sincronizza subito)</h3>
     <div class="quick-grid">
       <button type="button" class="quick-btn" id="qa-pause">⏸️ Pausa totale adesso</button>
@@ -339,6 +346,14 @@ input,select,textarea{font-size:16px}
     </div>
 
     
+    <h3>🌐 Browser e internet</h3>
+    <p class="small muted">Come tuo figlio usa i browser per cercare pagine su internet. In <strong>Libero</strong> naviga senza chiedere conferma (nel Browser di Protezione Figli e negli altri browser, secondo i loro limiti app). In <strong>Sotto controllo</strong> Chrome e gli altri browser vengono <strong>bloccati</strong> e tuo figlio naviga solo dal Browser di Protezione Figli, dove per ogni nuovo sito serve la tua autorizzazione: ricevi la richiesta qui nella webapp e puoi <strong>confermare</strong> (solo questa volta, per oggi o sempre) o <strong>rifiutare</strong>. Senza Accessibilità non si possono intercettare le pagine dentro Chrome: per questo in Sotto controllo Chrome viene bloccato. Ricerca con SafeSearch rigoroso; download e app esterne bloccati nel Browser PF.</p>
+    <label class="radio-card"><input type="radio" name="c-browser-mode" value="free" checked><strong>Libero</strong> — navigazione libera, nessuna richiesta, nessuna cronologia inviata a te.</label>
+    <label class="radio-card"><input type="radio" name="c-browser-mode" value="controlled"><strong>Sotto controllo</strong> — ogni nuovo sito richiede la tua autorizzazione; altri browser bloccati.</label>
+    <h4>Siti approvati (per oggi / sempre)</h4>
+    <p class="small muted">Valgono per il sito esatto e il suo equivalente con/senza «www». I sottodomini diversi richiedono una loro autorizzazione. Togli un sito e salva per revocarlo.</p>
+    <div id="browser-approved-list"></div>
+
     <h3>Preset rapidi</h3>
     <p class="small muted">Un preset compila limite giornaliero, fascia notte e limiti app in <strong>anteprima</strong>, in base all’età del profilo: non salva nulla finché non tocchi «Applica, salva e sincronizza».</p>
     <div class="preset-row" role="group" aria-label="Preset regole">
@@ -363,6 +378,212 @@ input,select,textarea{font-size:16px}
     </div>
   </form>
 
+
+  <h3>🌐 Richieste browser in attesa</h3>
+  <p class="muted">Quando il browser è <strong>Sotto controllo</strong> e tuo figlio chiede di aprire un nuovo sito, la richiesta compare qui e nella scheda Oggi: conferma con l’ambito che preferisci oppure rifiuta. Le richieste scadono dopo 10 minuti senza risposta.</p>
+  <div class="row">
+    <button type="button" class="secondary" id="btn-browser-notifications">🔔 Attiva notifiche richieste browser</button>
+    <button type="button" class="secondary" id="btn-browser-refresh">Aggiorna richieste</button>
+  </div>
+  <p class="small muted" id="browser-notif-note">Con le notifiche attive, quando arriva una richiesta e la webapp è aperta o in background recente, vedi una notifica di sistema che al tocco apre le richieste. Limite onesto: senza un’app genitore nativa la notifica a webapp completamente chiusa non è garantita; la richiesta resta comunque qui in attesa e tuo figlio resta in attesa o la richiesta scade.</p>
+  <div id="browser-requests-list" aria-live="polite"></div>
+  <div id="browser-activation" class="warnbox hidden">
+    <strong>Attivazione Browser sotto controllo (una volta sola).</strong>
+    <p class="small">Il server non è ancora pronto: manca la tabella delle richieste browser. Apri Supabase → il progetto Protezione Figli → <em>SQL Editor</em>, incolla tutto il codice qui sotto e premi <em>Run</em>. Poi torna qui e tocca «Aggiorna richieste».</p>
+    <label for="browser-sql">Codice SQL da incollare in Supabase SQL Editor</label>
+    <textarea id="browser-sql" rows="12" readonly>-- Protezione Figli — attivazione Browser sotto controllo (2.0)
+-- Da eseguire UNA volta sola in Supabase → SQL Editor (progetto Protezione Figli).
+-- Sicuro da rieseguire: ogni istruzione e' idempotente.
+-- Il telefono del figlio crea la richiesta e ne legge l'esito solo tramite
+-- le funzioni qui sotto, con child_key + segreto di sincronizzazione
+-- (sul server solo hash SHA-256 del segreto). Il genitore autenticato
+-- legge e decide solo le proprie richieste (RLS parent_id = auth.uid()).
+-- Solo in modalita' Sotto controllo arrivano sito/pagina/ricerca richiesti.
+-- Retention: richieste cancellate dopo 7 giorni; in attesa scadono in 10 minuti.
+
+create table if not exists public.pf_browser_requests (
+  id uuid primary key default gen_random_uuid(),
+  parent_id uuid not null references auth.users (id) on delete cascade,
+  child_key text not null,
+  host text not null,
+  url text not null default '',
+  query text not null default '',
+  status text not null default 'pending'
+    check (status in ('pending','approved','rejected','expired','cancelled')),
+  scope text not null default ''
+    check (scope in ('','session','today','always')),
+  created_at timestamptz not null default now(),
+  expires_at timestamptz not null default (now() + interval '10 minutes'),
+  decided_at timestamptz
+);
+
+create index if not exists pf_browser_requests_parent_idx
+  on public.pf_browser_requests (parent_id, status, created_at desc);
+create index if not exists pf_browser_requests_child_idx
+  on public.pf_browser_requests (child_key, status, created_at desc);
+
+alter table public.pf_browser_requests enable row level security;
+
+revoke all on table public.pf_browser_requests from anon;
+grant select, update, delete on table public.pf_browser_requests to authenticated;
+
+drop policy if exists "pf_browser_requests_select_own" on public.pf_browser_requests;
+create policy "pf_browser_requests_select_own"
+  on public.pf_browser_requests for select
+  to authenticated
+  using (parent_id = auth.uid());
+
+drop policy if exists "pf_browser_requests_update_own" on public.pf_browser_requests;
+create policy "pf_browser_requests_update_own"
+  on public.pf_browser_requests for update
+  to authenticated
+  using (parent_id = auth.uid())
+  with check (parent_id = auth.uid());
+
+drop policy if exists "pf_browser_requests_delete_own" on public.pf_browser_requests;
+create policy "pf_browser_requests_delete_own"
+  on public.pf_browser_requests for delete
+  to authenticated
+  using (parent_id = auth.uid());
+
+-- Verifica segreto: ricava parent_id dalla riga pf_rules.
+create or replace function public.pf_browser_parent(p_child_key text, p_secret text)
+returns uuid
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select r.parent_id
+  from public.pf_rules r
+  where r.child_key = p_child_key
+    and r.sync_secret_hash = encode(sha256(convert_to(p_secret, 'UTF8')), 'hex')
+  limit 1;
+$$;
+revoke all on function public.pf_browser_parent(text, text) from public, anon, authenticated;
+
+-- Creazione richiesta dal telefono del figlio: una sola in attesa per
+-- sito (se gia' presente la restituisce), massimo 20 richieste all'ora,
+-- pulizia richieste vecchie oltre 7 giorni.
+create or replace function public.pf_browser_request_create(
+  p_child_key text, p_secret text, p_host text, p_url text, p_query text)
+returns table (id uuid, status text, scope text, host text, expires_at timestamptz)
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_parent uuid;
+  v_host text := lower(trim(coalesce(p_host, '')));
+  v_url text := left(coalesce(p_url, ''), 2048);
+  v_query text := left(coalesce(p_query, ''), 300);
+  v_existing public.pf_browser_requests%rowtype;
+  v_recent integer;
+begin
+  v_parent := public.pf_browser_parent(p_child_key, p_secret);
+  if v_parent is null then return; end if;
+  if v_host !~ '^[a-z0-9][a-z0-9.\-]*\.[a-z]{2,}$' or length(v_host) &gt; 253 then
+    return;
+  end if;
+  if v_url &lt;&gt; '' and v_url !~* '^https?://' then return; end if;
+  delete from public.pf_browser_requests
+   where parent_id = v_parent and created_at &lt; now() - interval '7 days';
+  update public.pf_browser_requests
+     set status = 'expired'
+   where parent_id = v_parent and child_key = p_child_key
+     and status = 'pending' and expires_at &lt;= now();
+  select * into v_existing
+    from public.pf_browser_requests
+   where parent_id = v_parent and child_key = p_child_key
+     and host = v_host and status = 'pending'
+   order by created_at desc limit 1;
+  if found then
+    return query select v_existing.id, v_existing.status, v_existing.scope,
+                        v_existing.host, v_existing.expires_at;
+    return;
+  end if;
+  select count(*) into v_recent
+    from public.pf_browser_requests
+   where parent_id = v_parent and child_key = p_child_key
+     and created_at &gt; now() - interval '1 hour';
+  if v_recent &gt;= 20 then return; end if;
+  return query
+    insert into public.pf_browser_requests
+      (parent_id, child_key, host, url, query)
+    values (v_parent, p_child_key, v_host, v_url, v_query)
+    returning pf_browser_requests.id, pf_browser_requests.status,
+              pf_browser_requests.scope, pf_browser_requests.host,
+              pf_browser_requests.expires_at;
+end;
+$$;
+revoke all on function public.pf_browser_request_create(text, text, text, text, text) from public;
+grant execute on function public.pf_browser_request_create(text, text, text, text, text)
+  to anon, authenticated;
+
+-- Esito richiesta per il telefono del figlio (scadenza applicata qui).
+create or replace function public.pf_browser_request_status(
+  p_child_key text, p_secret text, p_id uuid)
+returns table (id uuid, status text, scope text, host text, expires_at timestamptz)
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_parent uuid;
+begin
+  v_parent := public.pf_browser_parent(p_child_key, p_secret);
+  if v_parent is null then return; end if;
+  update public.pf_browser_requests
+     set status = 'expired'
+   where pf_browser_requests.id = p_id and parent_id = v_parent
+     and child_key = p_child_key and status = 'pending'
+     and expires_at &lt;= now();
+  return query
+    select r.id, r.status, r.scope, r.host, r.expires_at
+      from public.pf_browser_requests r
+     where r.id = p_id and r.parent_id = v_parent
+       and r.child_key = p_child_key
+     limit 1;
+end;
+$$;
+revoke all on function public.pf_browser_request_status(text, text, uuid) from public;
+grant execute on function public.pf_browser_request_status(text, text, uuid)
+  to anon, authenticated;
+
+-- Annullamento dal telefono del figlio (solo se ancora in attesa).
+create or replace function public.pf_browser_request_cancel(
+  p_child_key text, p_secret text, p_id uuid)
+returns table (id uuid, status text, scope text, host text, expires_at timestamptz)
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_parent uuid;
+begin
+  v_parent := public.pf_browser_parent(p_child_key, p_secret);
+  if v_parent is null then return; end if;
+  update public.pf_browser_requests
+     set status = 'cancelled', decided_at = now()
+   where pf_browser_requests.id = p_id and parent_id = v_parent
+     and child_key = p_child_key and status = 'pending';
+  return query
+    select r.id, r.status, r.scope, r.host, r.expires_at
+      from public.pf_browser_requests r
+     where r.id = p_id and r.parent_id = v_parent
+       and r.child_key = p_child_key
+     limit 1;
+end;
+$$;
+revoke all on function public.pf_browser_request_cancel(text, text, uuid) from public;
+grant execute on function public.pf_browser_request_cancel(text, text, uuid)
+  to anon, authenticated;
+</textarea>
+    <div class="row">
+      <button type="button" id="btn-copy-browser-sql" class="secondary">Copia SQL browser</button>
+    </div>
+    <p class="small muted">Lo stesso codice è nel file <a href="attivazione-browser.sql">attivazione-browser.sql</a> di questa cartella.</p>
+  </div>
 
   <h3>Sincronizzazione automatica</h3>
   <p class="muted">Quando salvi le regole, vengono inviate al server e il telefono del figlio le riceve da solo entro circa un minuto (a schermo acceso e con connessione). Il codice qui sotto serve una volta sola per il primo collegamento e come riserva offline.</p>
@@ -693,13 +914,13 @@ grant execute on function public.pf_report_usage(text, text, date, integer, json
 <!-- DOWNLOAD APK PUBBLICO (senza login) -->
 <section class="card download-card" id="download-apk-card" aria-labelledby="download-apk-title">
   <h2 id="download-apk-title">App Android per il telefono del figlio</h2>
-  <p class="muted">Scarica qui l’app <strong>Protezione Figli</strong> da installare sullo smartphone di tuo figlio. <strong>Versione 1.9</strong> — vedi tutte le app installate sul telefono del figlio nella scheda App, con badge 🆕 Nuova per le appena installate, e puoi limitarle o bloccarle subito; conteggio tempo corretto dalla 1.8 — non serve accedere per scaricarla: puoi farlo da questo telefono e passargliela, oppure aprire questa pagina direttamente sul suo telefono.</p>
+  <p class="muted">Scarica qui l’app <strong>Protezione Figli</strong> da installare sullo smartphone di tuo figlio. <strong>Versione 2.0</strong> — Browser libero o sotto controllo con autorizzazione del genitore per ogni nuovo sito; vedi tutte le app installate nella scheda App con badge 🆕 Nuova; conteggio tempo corretto dalla 1.8 — non serve accedere per scaricarla: puoi farlo da questo telefono e passargliela, oppure aprire questa pagina direttamente sul suo telefono.</p>
   <div class="row">
     <button type="button" class="btn-download-apk" data-status="apk-status-public">⬇ Scarica l’app Android figlio (APK)</button>
   </div>
   <p class="small muted" id="apk-status-public" aria-live="polite"></p>
 <p class="small muted" style="margin:16px 0 0"><strong>Le app che puoi limitare, con i loro loghi:</strong></p><div class="logo-strip" aria-label="App limitabili"><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo YouTube"><use href="#pf-youtube"></use></svg><figcaption>YouTube</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo TikTok"><use href="#pf-tiktok"></use></svg><figcaption>TikTok</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Instagram"><use href="#pf-instagram"></use></svg><figcaption>Instagram</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo WhatsApp"><use href="#pf-whatsapp"></use></svg><figcaption>WhatsApp</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Telegram"><use href="#pf-telegram"></use></svg><figcaption>Telegram</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Chrome"><use href="#pf-chrome"></use></svg><figcaption>Chrome</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Roblox"><use href="#pf-roblox"></use></svg><figcaption>Roblox</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Minecraft"><use href="#pf-minecraft"></use></svg><figcaption>Minecraft</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Snapchat"><use href="#pf-snapchat"></use></svg><figcaption>Snapchat</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Facebook"><use href="#pf-facebook"></use></svg><figcaption>Facebook</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Netflix"><use href="#pf-netflix"></use></svg><figcaption>Netflix</figcaption></figure></div>
-  <p class="small muted">Dopo il download tocca il file <strong>ProtezioneFigli-1.9.apk</strong> e installalo. Se Android chiede di consentire l’installazione da questa fonte, è normale per un’app fuori dal Play Store: consenti e continua. Si installa anche sopra una versione precedente, conservando permessi e regole.</p>
+  <p class="small muted">Dopo il download tocca il file <strong>ProtezioneFigli-2.0.apk</strong> e installalo. Se Android chiede di consentire l’installazione da questa fonte, è normale per un’app fuori dal Play Store: consenti e continua. Si installa anche sopra una versione precedente, conservando permessi e regole.</p>
   <h3>Installa la webapp Genitori su questo telefono</h3>
   <div class="row"><button type="button" class="green btn-install-pwa hidden">Installa webapp Genitori</button></div>
   <p class="small muted"><strong>Android (Chrome):</strong> tocca «Installa webapp Genitori» se compare, oppure menu ⋮ → «Installa app» / «Aggiungi a schermata Home». <strong>iPhone (Safari):</strong> tocca Condividi → «Aggiungi alla schermata Home». Si aprirà come «PF Genitori», a tutto schermo, sulla scheda Oggi.</p>
@@ -884,6 +1105,11 @@ function pfValidateImportedProfile(obj){
   if (prof.appMeta !== undefined &&
       (typeof prof.appMeta !== "object" || prof.appMeta === null || Array.isArray(prof.appMeta)))
     return "File non valido: dati app installate non validi.";
+  if (prof.browserMode !== undefined &&
+      prof.browserMode !== "free" && prof.browserMode !== "controlled")
+    return "File non valido: modalità browser non valida.";
+  if (prof.browserApproved !== undefined && !Array.isArray(prof.browserApproved))
+    return "File non valido: siti approvati non validi.";
   var apps = prof.apps || {};
   for (var k in apps) {
     if (apps[k] === null || apps[k] === undefined) continue;
@@ -1000,6 +1226,62 @@ function pfFilterApps(list, q){
       (e.pkg && e.pkg.toLowerCase().indexOf(q) >= 0);
   });
 }
+/* --- Browser libero / sotto controllo (2.0) --- */
+function pfBrowserMode(child){
+  return (child && child.browserMode === "controlled") ? "controlled" : "free";
+}
+function pfNormalizeHost(host){
+  var h = String(host || "").trim().toLowerCase();
+  if (h.indexOf(":") >= 0) h = h.split(":")[0];
+  while (h.endsWith(".")) h = h.slice(0, -1);
+  if (h.indexOf("www.") === 0) h = h.slice(4);
+  if (!/^[a-z0-9][a-z0-9.\-]*\.[a-z]{2,}$/.test(h)) return "";
+  return h;
+}
+function pfApprovalValid(a, todayStr){
+  if (!a || !pfNormalizeHost(a.host)) return false;
+  if (a.scope === "always") return true;
+  if (a.scope === "today") return a.date === todayStr;
+  return false;
+}
+function pfPruneApprovals(list, todayStr){
+  var out = [], seen = {};
+  (list || []).forEach(function(a){
+    var h = a && pfNormalizeHost(a.host);
+    if (!h || seen[h] || !pfApprovalValid(a, todayStr)) return;
+    seen[h] = true;
+    out.push({ host: h, scope: a.scope, date: a.date || "" });
+  });
+  return out;
+}
+function pfAddApproval(list, host, scope, todayStr){
+  var h = pfNormalizeHost(host);
+  var out = (list || []).filter(function(a){ return pfNormalizeHost(a && a.host) !== h; });
+  if (h && (scope === "today" || scope === "always")) {
+    out.push({ host: h, scope: scope, date: scope === "today" ? todayStr : "" });
+  }
+  return pfPruneApprovals(out, todayStr);
+}
+function pfRemoveApproval(list, host, todayStr){
+  var h = pfNormalizeHost(host);
+  return pfPruneApprovals((list || []).filter(function(a){
+    return pfNormalizeHost(a && a.host) !== h;
+  }), todayStr);
+}
+function pfHostApproved(list, host, todayStr){
+  var h = pfNormalizeHost(host);
+  return !!h && pfPruneApprovals(list, todayStr).some(function(a){ return a.host === h; });
+}
+function pfRequestPending(req, nowMs){
+  if (!req || req.status !== "pending") return false;
+  var exp = req.expires_at ? Date.parse(req.expires_at) : 0;
+  return !exp || exp > nowMs;
+}
+function pfScopeLabel(scope){
+  return scope === "session" ? "Solo questa volta"
+    : scope === "today" ? "Questo sito per oggi"
+    : scope === "always" ? "Questo sito sempre" : scope;
+}
 /* PF-PURE-END */
 
 var session = null;          // {access_token, refresh_token, expires_at, user}
@@ -1010,6 +1292,7 @@ var selectedId = null;
 var formDirty = false;
 var currentAppList = [];   // elenco dinamico scheda App (1.9)
 var currentAppMeta = {};   // pkg -> {name, installedAt, system}
+var currentApproved = [];  // siti approvati del profilo aperto (2.0)
 var deferredInstall = null;
 
 function $(id){ return document.getElementById(id); }
@@ -1121,6 +1404,8 @@ function loadChildren(){
     if (typeof c.pauseUntil !== "number") c.pauseUntil = Number(c.pauseUntil) || 0;
     if (!c.apps || typeof c.apps !== "object") c.apps = {};
     if (!c.appMeta || typeof c.appMeta !== "object") c.appMeta = {};
+    c.browserMode = pfBrowserMode(c);
+    c.browserApproved = pfPruneApprovals(c.browserApproved, pfLocalDateStr(new Date()));
   });
   if (selectedId && !children.some(function(c){ return c.id === selectedId; })) selectedId = null;
   if (!selectedId && children.length) selectedId = children[0].id;
@@ -1151,6 +1436,8 @@ function renderAuthState(){
     if (sel && !formDirty) openChildForm(sel.id, {silent:true});
     probeSync();
     loadUsage();
+    loadBrowserRequests();
+    startBrowserPolling();
   }
   renderOggi();
 }
@@ -1214,6 +1501,7 @@ $("form-new-password").addEventListener("submit", function(ev){
 $("btn-logout").addEventListener("click", function(){
   var token = session && session.access_token;
   clearSession(); children = []; selectedId = null; editingId = null;
+  browserRequests = []; browserSeenIds = {}; browserFirstLoad = true; renderBrowserRequests();
   $("child-form").classList.add("hidden");
   $("code-output").value = ""; $("btn-copy").disabled = true;
   renderAuthState();
@@ -1233,7 +1521,7 @@ function installedAppsNote(){
   var apps = (lastUsage && Array.isArray(lastUsage.apps)) ? lastUsage.apps : null;
   var installed = apps ? apps.filter(function(a){ return a && a.installed; }) : [];
   if (!apps || !installed.length) {
-    el.textContent = "⚠ Elenco app installate non ancora ricevuto: serve Protezione Figli 1.9 sul telefono del figlio, poi apri l’app sul suo telefono (o tocca «Aggiorna calcolatore») con connessione attiva. Finché non arriva, qui sotto vedi solo le app note: l’elenco non è completo.";
+    el.textContent = "⚠ Elenco app installate non ancora ricevuto: serve Protezione Figli 2.0 sul telefono del figlio, poi apri l’app sul suo telefono (o tocca «Aggiorna calcolatore») con connessione attiva. Finché non arriva, qui sotto vedi solo le app note: l’elenco non è completo.";
     return;
   }
   var nuove = installed.filter(function(a){ return pfIsNewApp(a.installedAt, Date.now()); }).length;
@@ -1324,6 +1612,39 @@ function readAppMeta(){
   });
   return out;
 }
+function setBrowserModeForm(mode){
+  document.querySelectorAll('input[name="c-browser-mode"]').forEach(function(r){
+    r.checked = r.value === pfBrowserMode({browserMode: mode});
+  });
+}
+function readBrowserModeForm(){
+  var sel = document.querySelector('input[name="c-browser-mode"]:checked');
+  return sel && sel.value === "controlled" ? "controlled" : "free";
+}
+function renderApprovedList(){
+  var box = $("browser-approved-list");
+  if (!box) return;
+  currentApproved = pfPruneApprovals(currentApproved, pfLocalDateStr(new Date()));
+  if (!currentApproved.length) {
+    box.innerHTML = '<p class="small muted">Nessun sito approvato per oggi o sempre. Le approvazioni «solo questa volta» non restano in elenco.</p>';
+    return;
+  }
+  box.innerHTML = currentApproved.map(function(a){
+    return '<div class="approved-row"><span><strong>' + esc(a.host) + '</strong> ' +
+      '<span class="badge">' + esc(pfScopeLabel(a.scope)) + '</span></span>' +
+      '<button type="button" class="secondary" data-remove-approved="' + esc(a.host) +
+      '">Rimuovi</button></div>';
+  }).join("");
+  box.querySelectorAll("[data-remove-approved]").forEach(function(b){
+    b.addEventListener("click", function(){
+      currentApproved = pfRemoveApproval(currentApproved,
+        b.getAttribute("data-remove-approved"), pfLocalDateStr(new Date()));
+      formDirty = true;
+      renderApprovedList();
+      showMsg("Sito rimosso dall’elenco: tocca «Salva regole e sincronizza» per revocarlo sul telefono del figlio.", "warn");
+    });
+  });
+}
 /* Nuovi dati dal telefono figlio: ricostruisci l'elenco conservando
    le modifiche non ancora salvate. */
 function refreshAppsFromUsage(){
@@ -1387,6 +1708,10 @@ function openChildForm(id, opts){
   $("pin-hint").textContent = (c && c.pin)
     ? "Un PIN è già impostato e non viene mostrato. Lascia il campo vuoto per mantenerlo, oppure scrivi un nuovo PIN di 4–6 cifre per cambiarlo. Nel codice e sul server il PIN viaggia solo come codice hash, mai in chiaro."
     : "Il PIN serve sul telefono del figlio per sbloccare temporaneamente o modificare le regole. Non dirlo a tuo figlio. Viene incluso nel codice di collegamento.";
+  setBrowserModeForm(c ? pfBrowserMode(c) : "free");
+  currentApproved = pfPruneApprovals(c ? c.browserApproved : [],
+    pfLocalDateStr(new Date()));
+  renderApprovedList();
   buildAppsInputs(c ? c.apps : {}, c ? c.appMeta : {});
   applyAppFilterSort();
   clearPresetPreview();
@@ -1439,6 +1764,8 @@ $("child-form").addEventListener("submit", function(ev){
     nightStart: $("c-night-start").value || "22:00",
     nightEnd: $("c-night-end").value || "07:00",
     paused: $("c-paused").checked,
+    browserMode: readBrowserModeForm(),
+    browserApproved: pfPruneApprovals(currentApproved, pfLocalDateStr(new Date())),
     pin: pin, apps: apps, appMeta: readAppMeta(),
     extraMinutesToday: existing ? (Number(existing.extraMinutesToday) || 0) : 0,
     extraDate: existing ? (existing.extraDate || "") : pfLocalDateStr(new Date()),
@@ -1476,7 +1803,11 @@ $("btn-delete-child").addEventListener("click", function(){
       if (!ok || !session) return;
       var q = "?parent_id=eq." + encodeURIComponent(session.user.id) +
               "&child_key=eq." + encodeURIComponent(deletedChild.syncChildKey);
-      return api("/rest/v1/pf_usage" + q, {method: "DELETE", token: session.access_token})
+      return api("/rest/v1/pf_browser_requests" + q, {method: "DELETE", token: session.access_token})
+        .catch(function(){})
+        .then(function(){
+          return api("/rest/v1/pf_usage" + q, {method: "DELETE", token: session.access_token});
+        })
         .catch(function(){})
         .then(function(){
           return api("/rest/v1/pf_rules" + q, {method: "DELETE", token: session.access_token});
@@ -1688,7 +2019,7 @@ function loadUsage(){
     if (!rows || !rows.length) {
       if (calcDayOffset === 0) lastUsage = null;
       box.innerHTML = '<p class="muted">Nessun dato per ' + dayWord + ' per ' + esc(child.name) +
-        '. Apri l’app Protezione Figli 1.9 sul suo telefono (con sincronizzazione attiva): ' +
+        '. Apri l’app Protezione Figli 2.0 sul suo telefono (con sincronizzazione attiva): ' +
         'i minuti compariranno qui entro pochi minuti.</p>';
       if (calcDayOffset === 0) refreshAppsFromUsage();
       renderOggi();
@@ -1806,6 +2137,8 @@ function buildPayload(child){
     extraMinutesToday: Number(child.extraMinutesToday) || 0,
     extraDate: child.extraDate || "",
     pauseUntil: Number(child.pauseUntil) || 0,
+    browserMode: pfBrowserMode(child),
+    browserApproved: pfPruneApprovals(child.browserApproved, pfLocalDateStr(new Date())),
     pin: child.pin,
     apps: pfBuildPayloadApps(APPS, child.apps || {}, child.appMeta || {}),
     issuedAt: new Date().toISOString()
@@ -2057,6 +2390,8 @@ function snapshotForm(){
     daily: $("c-daily").value, weekend: $("c-weekend").value,
     nightEnabled: $("c-night-enabled").checked,
     nightStart: $("c-night-start").value, nightEnd: $("c-night-end").value,
+    browserMode: readBrowserModeForm(),
+    browserApproved: JSON.parse(JSON.stringify(currentApproved)),
     apps: readAppsInputs()
   };
 }
@@ -2064,6 +2399,9 @@ function restoreSnapshot(snap){
   $("c-daily").value = snap.daily; $("c-weekend").value = snap.weekend;
   $("c-night-enabled").checked = snap.nightEnabled;
   $("c-night-start").value = snap.nightStart; $("c-night-end").value = snap.nightEnd;
+  setBrowserModeForm(snap.browserMode);
+  currentApproved = snap.browserApproved || [];
+  renderApprovedList();
   buildAppsInputs(snap.apps);
   applyAppFilterSort();
 }
@@ -2164,6 +2502,9 @@ $("btn-copy-rules").addEventListener("click", function(){
   $("c-night-enabled").checked = !!src.nightEnabled;
   $("c-night-start").value = src.nightStart;
   $("c-night-end").value = src.nightEnd;
+  setBrowserModeForm(pfBrowserMode(src));
+  currentApproved = pfPruneApprovals(src.browserApproved, pfLocalDateStr(new Date()));
+  renderApprovedList();
   buildAppsInputs(src.apps || {}, src.appMeta || {});
   applyAppFilterSort();
   formDirty = true;
@@ -2194,7 +2535,9 @@ $("btn-export").addEventListener("click", function(){
       name: child.name, age: child.age,
       dailyMinutes: child.dailyMinutes, weekendMinutes: child.weekendMinutes,
       nightEnabled: !!child.nightEnabled, nightStart: child.nightStart, nightEnd: child.nightEnd,
-      paused: !!child.paused, apps: child.apps || {}, appMeta: child.appMeta || {}
+      paused: !!child.paused, browserMode: pfBrowserMode(child),
+      browserApproved: pfPruneApprovals(child.browserApproved, pfLocalDateStr(new Date())),
+      apps: child.apps || {}, appMeta: child.appMeta || {}
     }
   };
   var blob = new Blob([JSON.stringify(data, null, 2)], {type:"application/json"});
@@ -2240,7 +2583,9 @@ $("import-file").addEventListener("change", function(){
       name: String(prof.name).trim().slice(0, 60), age: Number(prof.age),
       dailyMinutes: Number(prof.dailyMinutes), weekendMinutes: Number(prof.weekendMinutes),
       nightEnabled: !!prof.nightEnabled, nightStart: prof.nightStart, nightEnd: prof.nightEnd,
-      paused: !!prof.paused, pin: pin.trim(), apps: apps, appMeta: appMeta,
+      paused: !!prof.paused, browserMode: pfBrowserMode(prof),
+      browserApproved: pfPruneApprovals(prof.browserApproved, pfLocalDateStr(new Date())),
+      pin: pin.trim(), apps: apps, appMeta: appMeta,
       extraMinutesToday: 0, extraDate: pfLocalDateStr(new Date()), pauseUntil: 0
     };
     children.push(child);
@@ -2263,6 +2608,215 @@ function setCalcDay(offset){
 $("calc-day-today").addEventListener("click", function(){ setCalcDay(0); });
 $("calc-day-yesterday").addEventListener("click", function(){ setCalcDay(1); });
 
+
+
+/* ---------- Richieste browser (2.0) ----------
+   Il figlio in Sotto controllo chiede di aprire un sito; qui il
+   genitore conferma (solo questa volta / per oggi / sempre) o rifiuta.
+   Polling ogni 12 secondi con webapp aperta. Notifica di sistema se
+   consentita e webapp aperta/in background recente: a webapp
+   completamente chiusa la push non e' garantita senza app nativa/FCM,
+   la richiesta resta comunque in attesa qui. */
+var browserRequests = [];
+var browserSeenIds = {};
+var browserPollTimer = null;
+var browserFirstLoad = true;
+
+function isBrowserNotReady(e){
+  var m = ((e && e.message) || "") + " " + JSON.stringify((e && e.data) || {});
+  return /pf_browser_requests|pf_browser_request|PGRST20[45]|schema cache|does not exist|Could not find/i.test(m)
+      || (e && e.status === 404);
+}
+function childForRequest(req){
+  return children.find(function(c){
+    return (c.syncChildKey || c.id) === req.child_key;
+  }) || null;
+}
+function browserRequestHtml(req){
+  var child = childForRequest(req);
+  var when = req.created_at ? new Date(req.created_at) : null;
+  var whenTxt = when ? when.toLocaleTimeString("it-IT", {hour:"2-digit", minute:"2-digit"}) : "";
+  return '<div class="browser-req" data-req="' + esc(req.id) + '">' +
+    '<h4>🌐 ' + esc(child ? child.name : "Tuo figlio") + ' chiede di aprire ' +
+      esc(req.host) + '</h4>' +
+    (req.query ? '<p class="small">Ricerca: «' + esc(req.query) + '»</p>' : '') +
+    (req.url ? '<p class="small muted" style="word-break:break-all">' + esc(req.url) + '</p>' : '') +
+    '<p class="small muted">Richiesta delle ' + esc(whenTxt) +
+      ' · scade dopo 10 minuti senza risposta.</p>' +
+    '<label for="scope-' + esc(req.id) + '">Se confermi, per quanto vale?</label>' +
+    '<select id="scope-' + esc(req.id) + '">' +
+      '<option value="session">Solo questa volta</option>' +
+      '<option value="today">Questo sito per oggi</option>' +
+      '<option value="always">Questo sito sempre</option>' +
+    '</select>' +
+    '<div class="row">' +
+      '<button type="button" data-browser-approve="' + esc(req.id) + '">✅ Conferma</button>' +
+      '<button type="button" class="danger" data-browser-reject="' + esc(req.id) + '">❌ Rifiuta</button>' +
+    '</div></div>';
+}
+function renderBrowserRequests(){
+  var pending = browserRequests.filter(function(r){
+    return pfRequestPending(r, Date.now());
+  });
+  var badge = $("nav-browser-badge");
+  if (badge) {
+    badge.textContent = pending.length;
+    badge.classList.toggle("hidden", pending.length === 0);
+  }
+  var html = pending.length
+    ? '<h3>🌐 Richieste browser in attesa (' + pending.length + ')</h3>' +
+      pending.map(browserRequestHtml).join("")
+    : "";
+  var oggi = $("oggi-browser-requests");
+  if (oggi) oggi.innerHTML = html;
+  var list = $("browser-requests-list");
+  if (list) {
+    list.innerHTML = pending.length ? pending.map(browserRequestHtml).join("")
+      : '<p class="muted">Nessuna richiesta in attesa.</p>';
+  }
+  document.querySelectorAll("[data-browser-approve]").forEach(function(b){
+    b.addEventListener("click", function(){
+      decideBrowserRequest(b.getAttribute("data-browser-approve"), true);
+    });
+  });
+  document.querySelectorAll("[data-browser-reject]").forEach(function(b){
+    b.addEventListener("click", function(){
+      decideBrowserRequest(b.getAttribute("data-browser-reject"), false);
+    });
+  });
+}
+function notifyBrowserRequest(req){
+  if (!("Notification" in window) || Notification.permission !== "granted") return;
+  var child = childForRequest(req);
+  try {
+    var n = new Notification("Protezione Figli: richiesta browser", {
+      body: (child ? child.name : "Tuo figlio") + " chiede di aprire " + req.host +
+        (req.query ? " (ricerca: " + req.query + ")" : "") +
+        ". Tocca per confermare o rifiutare.",
+      icon: "icon-192.png",
+      tag: "pf-browser-" + req.id
+    });
+    n.onclick = function(){
+      window.focus();
+      showPanel("regole");
+      n.close();
+    };
+  } catch(e){}
+}
+function loadBrowserRequests(){
+  if (!session || !session.user || !session.user.id) {
+    browserRequests = [];
+    renderBrowserRequests();
+    return Promise.resolve(false);
+  }
+  return ensureFreshSession().then(function(ok){
+    if (!ok || !session) return false;
+    return api("/rest/v1/pf_browser_requests?select=id,child_key,host,url,query,status,scope,created_at,expires_at" +
+      "&status=eq.pending&order=created_at.desc&limit=50",
+      {token: session.access_token});
+  }).then(function(rows){
+    if (rows === false) return false;
+    $("browser-activation").classList.add("hidden");
+    browserRequests = Array.isArray(rows) ? rows : [];
+    browserRequests.forEach(function(req){
+      if (!browserSeenIds[req.id]) {
+        browserSeenIds[req.id] = true;
+        if (!browserFirstLoad && pfRequestPending(req, Date.now())) {
+          notifyBrowserRequest(req);
+        }
+      }
+    });
+    browserFirstLoad = false;
+    renderBrowserRequests();
+    return true;
+  }).catch(function(e){
+    if (isBrowserNotReady(e)) {
+      $("browser-activation").classList.remove("hidden");
+      var list = $("browser-requests-list");
+      if (list) list.innerHTML = '<p class="muted">Browser sotto controllo da attivare una volta sola con il codice SQL qui sotto.</p>';
+    }
+    return false;
+  });
+}
+function startBrowserPolling(){
+  if (browserPollTimer) return;
+  browserPollTimer = setInterval(function(){
+    if (session) loadBrowserRequests();
+  }, 12000);
+}
+function decideBrowserRequest(id, approve){
+  var req = browserRequests.find(function(r){ return r.id === id; });
+  if (!req) return;
+  var scopeEl = document.querySelector('[id="scope-' + id + '"]');
+  var scope = approve ? (scopeEl ? scopeEl.value : "session") : "";
+  ensureFreshSession().then(function(ok){
+    if (!ok || !session) throw new Error("Sessione scaduta: accedi di nuovo.");
+    return api("/rest/v1/pf_browser_requests?id=eq." + encodeURIComponent(id) +
+      "&status=eq.pending", {
+        method: "PATCH", token: session.access_token,
+        headers: {"Prefer": "return=representation"},
+        body: {
+          status: approve ? "approved" : "rejected",
+          scope: scope,
+          decided_at: new Date().toISOString()
+        }
+      });
+  }).then(function(rows){
+    if (!rows || !rows.length) {
+      showMsg("Richiesta non più in attesa (scaduta o già decisa).", "warn");
+      return loadBrowserRequests();
+    }
+    browserRequests = browserRequests.filter(function(r){ return r.id !== id; });
+    renderBrowserRequests();
+    var child = childForRequest(req);
+    if (approve && child && (scope === "today" || scope === "always")) {
+      child.browserApproved = pfAddApproval(child.browserApproved, req.host,
+        scope, pfLocalDateStr(new Date()));
+      persistChildren();
+      if (editingId === child.id) {
+        currentApproved = child.browserApproved;
+        renderApprovedList();
+      }
+      return syncChild(child).then(function(){
+        showMsg("✅ " + req.host + " confermato (" + pfScopeLabel(scope) +
+          ") per " + child.name + " e sincronizzato.", "ok");
+      });
+    }
+    showMsg(approve
+      ? "✅ " + req.host + " confermato solo questa volta."
+      : "❌ Richiesta per " + req.host + " rifiutata.", "ok");
+    return loadBrowserRequests();
+  }).catch(function(e){
+    if (isBrowserNotReady(e)) $("browser-activation").classList.remove("hidden");
+    showMsg("Decisione non salvata: " + e.message, "err");
+  });
+}
+$("btn-browser-refresh").addEventListener("click", function(){ loadBrowserRequests(); });
+$("btn-browser-notifications").addEventListener("click", function(){
+  var note = $("browser-notif-note");
+  if (!("Notification" in window)) {
+    note.textContent = "Questo browser non supporta le notifiche di sistema: le richieste restano visibili qui e nella scheda Oggi con la webapp aperta.";
+    return;
+  }
+  Notification.requestPermission().then(function(perm){
+    note.textContent = perm === "granted"
+      ? "🔔 Notifiche attive: quando arriva una richiesta e la webapp è aperta o in background recente, vedi una notifica che al tocco apre le richieste. A webapp completamente chiusa la notifica non è garantita senza un’app genitore nativa: la richiesta resta comunque qui in attesa."
+      : "Notifiche non consentite: le richieste restano visibili qui e nella scheda Oggi con la webapp aperta (controllo ogni 12 secondi). Puoi riprovare dal pulsante qui sopra.";
+    if (perm === "granted") loadBrowserRequests();
+  });
+});
+$("btn-copy-browser-sql").addEventListener("click", function(){
+  var text = $("browser-sql").value;
+  function done(){ showMsg("Codice SQL browser copiato. Incollalo in Supabase → SQL Editor e premi Run.", "ok"); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    $("browser-sql").focus(); $("browser-sql").select();
+    try { document.execCommand("copy"); done(); }
+    catch(e){ showMsg("Copia automatica non riuscita: tieni premuto sul codice SQL e scegli «Copia».", "warn"); }
+  }
+});
 
 /* ---------- Download APK figlio ---------- */
 document.querySelectorAll(".btn-download-apk").forEach(function(btn){
@@ -2289,10 +2843,10 @@ btn.addEventListener("click", function(){
       var blob = new Blob(chunks, {type: "application/vnd.android.package-archive"});
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
-      a.href = url; a.download = "ProtezioneFigli-1.9.apk";
+      a.href = url; a.download = "ProtezioneFigli-2.0.apk";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
-      status.textContent = "Download avviato: ProtezioneFigli-1.9.apk. Se Android chiede conferma per installare da questa fonte, consenti l’installazione.";
+      status.textContent = "Download avviato: ProtezioneFigli-2.0.apk. Se Android chiede conferma per installare da questa fonte, consenti l’installazione.";
     })
     .catch(function(e){
       status.textContent = "Download non riuscito: " + e.message + ". Se il file dell’app non è ancora stato pubblicato, riprova più tardi.";
