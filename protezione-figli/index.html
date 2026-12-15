@@ -206,6 +206,14 @@ img,svg{max-width:100%}
 input,select,textarea{font-size:16px}
 .pf-nav{max-width:100vw}
 
+.rule-block{border:1.5px solid #c9d9ea;border-radius:18px;padding:4px 16px 16px;margin:18px 0;background:linear-gradient(180deg,#fff,#f6faff)}
+.rule-block h3{margin:14px 0 4px}
+.rule-block .switch{margin:10px 0}
+.field-help{font-size:.9rem;color:var(--muted);margin:6px 0 0;font-weight:650}
+.field-help strong{color:var(--navy)}
+.rule-block.is-off .night-times{opacity:.45}
+.rules-summary{border:2px solid var(--gold);background:#fff8e6;border-radius:16px;padding:13px 15px;margin:18px 0;font-weight:650}
+input:disabled{background:#eef2f7;color:var(--muted)}
 /* Righe app/calcolatore: niente testi sovrapposti su telefono stretto.
    Nome e pacchetto su righe separate, ellipsis, minuti sempre a destra. */
 .calc-row{grid-template-columns:48px minmax(0,1fr) auto;overflow:hidden}
@@ -311,7 +319,7 @@ input,select,textarea{font-size:16px}
       <button type="button" class="secondary" id="qa-extra-cancel">Annulla minuti extra di oggi</button>
     </div>
     <div id="oggi-feedback" class="feedback" role="status" aria-live="polite"></div>
-    <p class="small muted">«Pausa totale adesso» resta attiva finché tocchi «Riprendi». «Blocca per stasera» blocca fino a domani alle 07:00. I minuti extra valgono solo per oggi.</p>
+    <p class="small muted">«Pausa totale adesso» è manuale e resta attiva finché tocchi «Riprendi»: non si spegne da sola. «Blocca per stasera» è una tantum, fino a domani alle 07:00, ed è diverso dalla fascia notte automatica di ogni giorno (scheda Regole). I minuti extra valgono solo per oggi.</p>
   </div>
 </section>
 </section>
@@ -343,41 +351,58 @@ input,select,textarea{font-size:16px}
         <label for="c-age">Età (anni)</label>
         <input id="c-age" type="number" min="1" max="18" step="1" required placeholder="Es. 11">
       </div>
-      <div>
-        <label for="c-daily">Limite smartphone giorni feriali (minuti al giorno)</label>
-        <input id="c-daily" type="number" min="0" max="1440" step="1" required placeholder="Es. 120">
-      </div>
-      <div>
-        <label for="c-weekend">Limite smartphone weekend (minuti al giorno)</label>
-        <input id="c-weekend" type="number" min="0" max="1440" step="1" required placeholder="Es. 180">
-      </div>
     </div>
-    <p class="small muted">120 minuti = 2 ore. Con 0 minuti lo smartphone resta bloccato tutto il giorno (salvo le app sempre consentite sul telefono del figlio).</p>
 
-    <div class="switch">
-      <input id="c-night-enabled" type="checkbox">
-      <label for="c-night-enabled">Attiva fascia di blocco / notte
-        <span class="muted" style="display:block;font-weight:400">In questa fascia lo smartphone è bloccato, anche se resta tempo giornaliero.</span>
-      </label>
-    </div>
-    <div class="grid">
-      <div>
-        <label for="c-night-start">Blocco dalle</label>
-        <input id="c-night-start" type="time" value="22:00">
+    <div class="rule-block" aria-labelledby="limit-title">
+      <h3 id="limit-title">⏱️ Limite giornaliero — quanto tempo al giorno</h3>
+      <p class="small muted">È il totale di minuti di smartphone consentiti in un giorno. Raggiunto il limite, le app si bloccano fino a domani. Non decide <em>quando</em> usare il telefono: per gli orari c’è la fascia notte qui sotto. Esempio per i giorni di scuola: <strong>120</strong> nei giorni di scuola/lavoro e <strong>180</strong> nel weekend.</p>
+      <div class="grid">
+        <div>
+          <label for="c-daily">Giorni di scuola/lavoro, lun–ven (minuti al giorno)</label>
+          <input id="c-daily" type="number" min="0" max="1440" step="1" required placeholder="Es. 120" aria-describedby="c-daily-help">
+          <p class="field-help" id="c-daily-help" aria-live="polite"></p>
+        </div>
+        <div>
+          <label for="c-weekend">Weekend, sab–dom (minuti al giorno)</label>
+          <input id="c-weekend" type="number" min="0" max="1440" step="1" required placeholder="Es. 180" aria-describedby="c-weekend-help">
+          <p class="field-help" id="c-weekend-help" aria-live="polite"></p>
+        </div>
       </div>
-      <div>
-        <label for="c-night-end">Blocco fino alle</label>
-        <input id="c-night-end" type="time" value="07:00">
-      </div>
+      <p class="small muted">Attenzione al valore <strong>0</strong>: nei giorni di scuola/lavoro significa <strong>nessun limite totale</strong> (non telefono bloccato). Nel weekend, 0 significa che viene usato il limite dei giorni di scuola/lavoro.</p>
     </div>
-    <p class="small muted">La fascia può attraversare la mezzanotte: ad esempio dalle 22:00 alle 07:00.</p>
 
-    <div class="switch">
-      <input id="c-paused" type="checkbox">
-      <label for="c-paused">Pausa totale / blocco immediato
-        <span class="muted" style="display:block;font-weight:400">Se attivo, il telefono del figlio è in pausa finché non salvi le regole senza pausa (la modifica arriva da sola con la sincronizzazione).</span>
-      </label>
+    <div class="rule-block" id="night-block" aria-labelledby="night-title">
+      <h3 id="night-title">🌙 Fascia notte automatica — quando dormire</h3>
+      <div class="switch">
+        <input id="c-night-enabled" type="checkbox">
+        <label for="c-night-enabled">Attiva la fascia notte automatica
+          <span class="muted" style="display:block;font-weight:400">Si attiva da sola ogni giorno a questi orari e si spegne da sola al mattino, anche se resta tempo giornaliero. Esempio: 22:00–06:00.</span>
+        </label>
+      </div>
+      <div class="grid night-times">
+        <div>
+          <label for="c-night-start">Dalle</label>
+          <input id="c-night-start" type="time" value="22:00">
+        </div>
+        <div>
+          <label for="c-night-end">Fino alle</label>
+          <input id="c-night-end" type="time" value="07:00">
+        </div>
+      </div>
+      <p class="small muted" id="night-help" aria-live="polite"></p>
     </div>
+
+    <div class="rule-block" aria-labelledby="pause-title">
+      <h3 id="pause-title">⏸️ Pausa immediata manuale — blocca adesso</h3>
+      <div class="switch">
+        <input id="c-paused" type="checkbox">
+        <label for="c-paused">Blocca adesso con la pausa immediata
+          <span class="muted" style="display:block;font-weight:400">Parte subito quando salvi e sincronizzi e resta attiva finché non la togli tu qui, oppure tocchi «Riprendi» nella scheda Oggi. Non ha orari e non si spegne da sola: è diversa dalla fascia notte automatica e da «Blocca per stasera» in Oggi, che scade domani alle 07:00.</span>
+        </label>
+      </div>
+    </div>
+
+    <p class="rules-summary" id="rules-summary" aria-live="polite"></p>
 
     
     <h3>🌐 Browser e internet</h3>
@@ -998,7 +1023,7 @@ grant execute on function public.pf_report_usage(text, text, date, integer, json
   <h2 id="steps-title">Istruzioni passo passo</h2>
   <ol class="steps">
     <li><strong>Registrati</strong> qui sopra come genitore e conferma l’email dal link che ricevi, poi accedi.</li>
-    <li><strong>Crea il profilo del figlio e le regole:</strong> limite giornaliero (feriali e weekend), fascia di blocco/notte, eventuali limiti per singola app e PIN genitore.</li>
+    <li><strong>Crea il profilo del figlio e le regole:</strong> limite giornaliero (giorni di scuola/lavoro e weekend), fascia notte automatica, pausa immediata manuale, eventuali limiti per singola app e PIN genitore.</li>
     <li id="step-sync-activation" class="hidden"><strong>Attiva la sincronizzazione (una volta sola):</strong> copia il codice SQL del pannello di attivazione qui sopra ed eseguilo in Supabase → SQL Editor, poi tocca «Sincronizza ora».</li>
     <li><strong>Genera il codice di collegamento PF2</strong> per quel figlio e copialo: serve una volta sola per collegare il suo telefono; dopo, le modifiche arrivano da sole.</li>
     <li><strong>Scarica e installa l’app</strong> «Protezione Figli» sul telefono del figlio con il pulsante «Scarica l’app Android figlio (APK)» nella scheda Altro (o in Oggi senza accesso). Android potrebbe chiedere di consentire l’installazione da questa fonte: è normale per un’app scaricata fuori dal Play Store.</li>
@@ -1088,11 +1113,58 @@ function pfPauseState(child, nowMs){
     blocked: !!(child && child.paused) || until > nowMs
   };
 }
+function pfMinutesLabel(min){
+  min = Math.round(Number(min));
+  if (!isFinite(min) || min < 0) return "—";
+  if (min < 60) return min + " min";
+  var h = Math.floor(min / 60), m = min % 60;
+  return h + " h" + (m ? " " + (m < 10 ? "0" : "") + m + " min" : "");
+}
+function pfDailyLimitText(daily){
+  daily = parseInt(daily, 10);
+  if (!isFinite(daily)) return "Scrivi i minuti: ad esempio 120 = 2 ore al giorno.";
+  if (daily === 0) return "0 minuti = nessun limite totale nei giorni di scuola/lavoro.";
+  return daily + " minuti = " + pfMinutesLabel(daily) + " al giorno" +
+    (daily >= 900 ? ": limite altissimo, praticamente nessun limite." : ".");
+}
+function pfWeekendLimitText(weekend, daily){
+  weekend = parseInt(weekend, 10); daily = parseInt(daily, 10);
+  if (!isFinite(weekend)) return "Scrivi i minuti: ad esempio 180 = 3 ore al giorno.";
+  if (weekend === 0) {
+    return isFinite(daily) && daily > 0
+      ? "0 minuti = nel weekend vale il limite dei giorni di scuola/lavoro (" + pfMinutesLabel(daily) + " al giorno)."
+      : "0 minuti = nel weekend vale il limite dei giorni di scuola/lavoro, quindi nessun limite totale.";
+  }
+  return weekend + " minuti = " + pfMinutesLabel(weekend) + " al giorno" +
+    (weekend >= 900 ? ": limite altissimo, praticamente nessun limite." : ".");
+}
+function pfRulesSummary(daily, weekend, nightEnabled, nightStart, nightEnd, paused){
+  daily = parseInt(daily, 10); weekend = parseInt(weekend, 10);
+  var feriale = !isFinite(daily) ? "limite da scrivere"
+    : daily === 0 ? "nessun limite totale" : "max " + pfMinutesLabel(daily) + " al giorno";
+  var fineSettimana = !isFinite(weekend) ? "limite da scrivere"
+    : weekend === 0
+      ? (isFinite(daily) && daily > 0
+          ? "max " + pfMinutesLabel(daily) + " al giorno (come i giorni di scuola/lavoro)"
+          : "nessun limite totale (come i giorni di scuola/lavoro)")
+      : "max " + pfMinutesLabel(weekend) + " al giorno";
+  var notte = nightEnabled
+    ? "fascia notte automatica attiva ogni giorno " + (nightStart || "22:00") + "–" + (nightEnd || "07:00")
+    : "fascia notte automatica disattivata";
+  var pausa = paused
+    ? "pausa immediata manuale attiva (resta finché non la togli tu)"
+    : "pausa immediata manuale non attiva";
+  return "Con queste impostazioni: lun–ven " + feriale + ", weekend " + fineSettimana +
+    ", " + notte + ", " + pausa + ".";
+}
 function pfLimitForDay(child, dateObj, todayStr){
   var day = dateObj.getDay();
-  var base = (day === 0 || day === 6) ? (Number(child.weekendMinutes) || 0) : (Number(child.dailyMinutes) || 0);
+  var daily = Number(child.dailyMinutes) || 0;
+  var weekend = Number(child.weekendMinutes) || 0;
+  // Come nell'app figlio: weekend 0 = usa il limite feriale; base 0 = nessun limite.
+  var base = (day === 0 || day === 6) ? (weekend > 0 ? weekend : daily) : daily;
   var extra = pfLocalDateStr(dateObj) === todayStr ? pfEffectiveExtra(child, todayStr) : 0;
-  return { base: base, extra: extra, total: base + extra };
+  return { base: base, extra: extra, total: base > 0 ? base + extra : 0 };
 }
 function pfIsNightNow(child, dateObj){
   if (!child || !child.nightEnabled) return false;
@@ -1697,7 +1769,7 @@ function renderChildren(){
       (!c.paused && pfPauseState(c, Date.now()).pauseUntilActive ? '<span class="badge paused">Bloccato per stasera</span>' : '') +
       (pfEffectiveExtra(c, pfLocalDateStr(new Date())) > 0 ? '<span class="badge">+' + pfEffectiveExtra(c, pfLocalDateStr(new Date())) + ' min extra oggi</span>' : '') +
       '<div class="small muted">Feriali ' + esc(c.dailyMinutes) + ' min · Weekend ' + esc(c.weekendMinutes) + ' min' +
-      (c.nightEnabled ? ' · Blocco ' + esc(c.nightStart) + '–' + esc(c.nightEnd) : '') + '</div></div>' +
+      (c.nightEnabled ? ' · Notte automatica ' + esc(c.nightStart) + '–' + esc(c.nightEnd) : '') + '</div></div>' +
       '<div class="row" style="margin:0">' +
       '<button type="button" class="secondary" data-select="' + esc(c.id) + '">' + (c.id === selectedId ? "Selezionato" : "Seleziona") + '</button>' +
       '<button type="button" data-edit="' + esc(c.id) + '">Modifica regole</button></div></div>';
@@ -1737,6 +1809,7 @@ function openChildForm(id, opts){
   $("c-night-start").value = c ? c.nightStart : "22:00";
   $("c-night-end").value = c ? c.nightEnd : "07:00";
   $("c-paused").checked = c ? !!c.paused : false;
+  updateRulesHelp();
   $("c-pin").value = "";
   $("c-pin").placeholder = (c && c.pin) ? "PIN già impostato (lascia vuoto per mantenerlo)" : "Es. 1234";
   $("pin-hint").textContent = (c && c.pin)
@@ -2320,8 +2393,10 @@ function renderOggi(){
       used === null ? "Dal calcolatore, quando il telefono invia i dati"
         : usageStale ? "⚠ Dato vecchio delle " + fmtTime(lastUsage.updatedAt) + ", non attuale"
         : "Dal calcolatore giornaliero") +
-    card("Residuo oggi", residuo === null ? fmtMinutes(lim.total) : fmtMinutes(residuo),
-      "Limite " + fmtMinutes(lim.base) + (lim.extra ? " + " + lim.extra + " min extra" : "")) +
+    card("Residuo oggi", lim.total === 0 ? "Nessun limite"
+        : residuo === null ? fmtMinutes(lim.total) : fmtMinutes(residuo),
+      lim.total === 0 ? "Limite giornaliero disattivato (0 minuti)"
+        : "Limite " + fmtMinutes(lim.base) + (lim.extra ? " + " + lim.extra + " min extra" : "")) +
     card("Pausa", pausaTxt, ps.blocked ? "Tocca «Riprendi» per sbloccare" : "Telefono utilizzabile nei limiti") +
     card("Fascia notte", notteTxt, syncTxt + " · " + updTxt);
   $("qa-pause").classList.toggle("is-on", ps.paused);
@@ -2350,7 +2425,7 @@ function quickAction(mutator, doneText){
   }
   mutator(child);
   persistChildren(); renderChildren();
-  if (editingId === child.id) $("c-paused").checked = !!child.paused;
+  if (editingId === child.id) { $("c-paused").checked = !!child.paused; updateRulesHelp(); }
   renderOggi();
   oggiFeedback(doneText + " Salvato su questo dispositivo, sincronizzazione in corso…", "ok");
   syncChild(child).then(function(ok){
@@ -2395,6 +2470,29 @@ $("qa-sync").addEventListener("click", function(){
   });
 });
 
+/* Aiuti live limiti/notte/pausa: conversioni, orari disabilitati, riepilogo.
+   Solo lettura dei campi: non salva nulla. */
+function updateRulesHelp(){
+  var daily = $("c-daily"), weekend = $("c-weekend");
+  if (!daily || !weekend) return;
+  $("c-daily-help").textContent = pfDailyLimitText(daily.value);
+  $("c-weekend-help").textContent = pfWeekendLimitText(weekend.value, daily.value);
+  var nightOn = $("c-night-enabled").checked;
+  $("c-night-start").disabled = !nightOn;
+  $("c-night-end").disabled = !nightOn;
+  $("night-block").classList.toggle("is-off", !nightOn);
+  $("night-help").textContent = nightOn
+    ? "La fascia può attraversare la mezzanotte: ad esempio dalle 22:00 alle 06:00. Al mattino si spegne da sola."
+    : "Fascia notte disattivata: gli orari qui sopra non hanno effetto.";
+  $("rules-summary").textContent = pfRulesSummary(daily.value, weekend.value, nightOn,
+    $("c-night-start").value, $("c-night-end").value, $("c-paused").checked);
+}
+["c-daily","c-weekend","c-night-enabled","c-night-start","c-night-end","c-paused"]
+  .forEach(function(id){
+    $(id).addEventListener("input", updateRulesHelp);
+    $(id).addEventListener("change", updateRulesHelp);
+  });
+
 /* Stato extra/pausa nella scheda Regole */
 function renderExtraStatus(){
   var el = $("rules-extra-status");
@@ -2406,9 +2504,9 @@ function renderExtraStatus(){
   var ps = pfPauseState(child, Date.now());
   var parts = [];
   parts.push(extra > 0 ? ("Minuti extra oggi: +" + extra + " min (solo per oggi).") : "Nessun minuto extra per oggi.");
-  if (ps.paused) parts.push("Pausa totale attiva (finché tocchi «Riprendi» in Oggi).");
+  if (ps.paused) parts.push("Pausa immediata manuale attiva (finché la togli in Regole o tocchi «Riprendi» in Oggi).");
   else if (ps.pauseUntilActive) parts.push("Blocco per stasera attivo fino a domani alle " + fmtTime(ps.pauseUntil) + ".");
-  else parts.push("Nessuna pausa attiva.");
+  else parts.push("Nessuna pausa immediata o blocco per stasera attivo.");
   el.innerHTML = esc(parts.join(" ")) +
     (extra > 0 ? ' <button type="button" class="secondary" id="btn-extra-cancel-rules">Annulla extra</button>' : "");
   var btn = $("btn-extra-cancel-rules");
@@ -2442,6 +2540,7 @@ function restoreSnapshot(snap){
   renderApprovedList();
   buildAppsInputs(snap.apps);
   applyAppFilterSort();
+  updateRulesHelp();
 }
 function clearPresetPreview(){
   presetPreview = null;
@@ -2464,11 +2563,12 @@ document.querySelectorAll("[data-preset]").forEach(function(btn){
     $("c-night-end").value = preset.nightEnd;
     buildAppsInputs(pfMergePresetApps(preset.apps, readAppsInputs()), readAppMeta());
     applyAppFilterSort();
+    updateRulesHelp();
     formDirty = true;
     var box = $("preset-preview");
     box.classList.remove("hidden");
     box.innerHTML = "<strong>Anteprima preset «" + esc(preset.label) + "»</strong> (età " + age + " anni): " +
-      "feriali " + preset.dailyMinutes + " min, weekend " + preset.weekendMinutes + " min, notte " +
+      "giorni di scuola/lavoro " + preset.dailyMinutes + " min, weekend " + preset.weekendMinutes + " min, notte " +
       preset.nightStart + "–" + preset.nightEnd + ", limiti app aggiornati nella scheda App. " +
       "<strong>Non è ancora salvato.</strong>" +
       '<div class="row"><button type="button" id="btn-preset-apply">Applica, salva e sincronizza</button>' +
@@ -2545,6 +2645,7 @@ $("btn-copy-rules").addEventListener("click", function(){
   renderApprovedList();
   buildAppsInputs(src.apps || {}, src.appMeta || {});
   applyAppFilterSort();
+  updateRulesHelp();
   formDirty = true;
   showMsg("Regole copiate da " + src.name + " in anteprima (nome, età e PIN restano quelli di questo profilo): tocca «Salva e sincronizza» per applicarle.", "ok");
 });
