@@ -2,7 +2,7 @@
 /* Protezione Figli — Genitori (webapp PWA) — service worker.
    Cache solo dell'app shell statica. Mai in cache: dati di autenticazione,
    chiamate a Supabase, version.json e il file APK (.b64/.apk). */
-var CACHE = "protezione-figli-genitori-v27";
+var CACHE = "protezione-figli-genitori-v28";
 var SHELL = [
   "./",
   "./index.html",

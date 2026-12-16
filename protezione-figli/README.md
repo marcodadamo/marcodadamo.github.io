@@ -544,3 +544,11 @@ nel codice e correzioni 2.7:
   rosso >30 min, senza falsi allarmi telefono spento).
 Download `ProtezioneFigli-2.7.apk`, `version.json` 2.7/versionCode 18,
 service worker cache v25. Nessun SQL nuovo.
+
+## 2.9 (versionCode 20) — protezione forte senza computer (QR)
+Device Owner via provisioning QR dopo reset di fabbrica: Webapp Genitori
+scheda Altro genera il QR in locale (Wi-Fi facoltativo mai inviato a server),
+payload ufficiale con componente AdminReceiver, APK pubblico temporaneo (connettore GitHub non pubblica binari; scadenza dichiarata in pagina) e checksum SHA-256 URL-safe base64. App con attività
+GET_PROVISIONING_MODE / ADMIN_POLICY_COMPLIANCE (Android 12+), restrizione
+installazioni attiva dal primo avvio. Reset cancella dati: backup e
+password account Google (FRP) prima, non procedere alla cieca.

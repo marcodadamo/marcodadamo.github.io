@@ -1,6 +1,6 @@
 {
   "downloadUrl": "https://marcodadamo.github.io/protezione-figli/",
-  "message": "Versione 2.8: guardia installazioni ogni 250 ms a schermo acceso con scudo immediato su Play Store/installatori (tap veloce su Installa non basta), scudo pre-costruito, protezione forte Device Owner opzionale (Android vieta installazioni fuori finestra approvata; attivazione con reset/ADB, guida con avvisi in Area genitore), diagnosi Device Owner/restrizione/ultimo rilevamento Play e latenza scudo. Nessun SQL nuovo.",
-  "versionCode": 19,
-  "versionName": "2.8"
+  "message": "Versione 2.9: protezione forte Device Owner senza computer via QR dopo reset (generatore QR in Webapp Genitori scheda Altro, Wi-Fi solo locale, APK pubblico con checksum provisioning, attivita' GET_PROVISIONING_MODE/ADMIN_POLICY_COMPLIANCE, restrizione installazioni attiva dal primo avvio). Reset cancella dati: backup e password account Google prima. Nessun SQL nuovo.",
+  "versionCode": 20,
+  "versionName": "2.9"
 }
