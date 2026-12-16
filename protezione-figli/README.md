@@ -564,6 +564,12 @@ Richiesta installazione/sito: polling webapp anche in background, notifica segna
 - Scheda Oggi: ultimo controllo, ultima richiesta ricevuta nome/stato, canale ntfy confermato o non confermato sul telefono figlio, ultimo avviso inviato/fallito, forza sincronizzazione canale, prova guidata.
 - App figlio: diagnosi canale avvisi e ultimo avviso; meta sincronizzata senza SQL nuovo.
 
+## 3.3 (versionCode 24) — comunicazione figlio ↔ PF Genitori verificabile
+- Test comunicazione bidirezionale: ping con codice dal telefono figlio, ack automatico webapp Oggi, esito visibile su entrambi (max 60 s, errore chiaro + Riprova).
+- Invii richiesta/avviso con timeout, retry limitato, stato invio/ricevuto server/attesa genitore, ultimo errore in diagnosi; niente pulsante bloccato infinito.
+- Card Comunicazione in Oggi: ultimo segnale figlio, ultimo controllo richieste, ultima richiesta, canale ntfy confermato, Aggiorna ora; precedenza pausa totale/fascia notte/sblocco PIN chiarita in webapp e app figlio.
+- Download `ProtezioneFigli-3.3.apk`, `version.json` 3.3/versionCode 24, service worker cache v32. Nessun SQL nuovo, nessun reset.
+
 ## 3.2 (versionCode 23) — campi richiesta leggibili
 
 - Scudo installazioni figlio (overlay e schermata classica): etichette visibili sopra i campi «Nome esatto dell’app *» e «Link Play Store (facoltativo)», hint «Es. WhatsApp» e «Incolla il link, se lo hai», testo digitato scuro su bianco, hint grigio leggibile, bordo e focus oro, altezza minima 56 dp.

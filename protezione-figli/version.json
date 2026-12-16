@@ -1,6 +1,6 @@
 {
   "downloadUrl": "https://marcodadamo.github.io/protezione-figli/",
-  "message": "Versione 3.2: campi richiesta installazione leggibili nello scudo figlio (etichette nome app obbligatorio e link Play Store facoltativo, hint visibili, testo scuro su bianco, bordo focus, scroll con tastiera). Stessa correzione PIN, Browser e campi app. Nessun SQL nuovo, nessun reset.",
-  "versionCode": 23,
-  "versionName": "3.2"
+  "message": "Versione 3.3: test comunicazione bidirezionale figlio-PF Genitori con conferma ricezione, invii richiesta/avviso con timeout 15s retry ed errore leggibile, card Comunicazione in Oggi, precedenza pausa/fascia notte/PIN chiarita. Nessun SQL nuovo, nessun reset.",
+  "versionCode": 24,
+  "versionName": "3.3"
 }
