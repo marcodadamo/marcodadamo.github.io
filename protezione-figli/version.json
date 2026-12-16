@@ -1,6 +1,6 @@
 {
   "downloadUrl": "https://marcodadamo.github.io/protezione-figli/",
-  "message": "Versione 2.5: in Installazioni Sotto controllo la richiesta al genitore parte automaticamente appena Play Store/installer viene bloccato e l'installazione non parte finche' il genitore non conferma (finestra 15 minuti). Diagnosi visibile versione/modalita'/sblocco PIN su telefono figlio e webapp. Se non fatto, riesegui una volta il SQL aggiornato 2.4 in scheda Regole: non cancella dati.",
-  "versionCode": 16,
-  "versionName": "2.5"
+  "message": "Versione 2.6: blocco permanente. Con permesso Mostra sopra altre app la schermata di blocco e' uno scudo fisso sopra app bloccata e Home: swipe, Home, Recents e Indietro non la tolgono, app sotto non visibile ne' toccabile finche' il blocco e' attivo. Senza quel permesso fallback schermata classica e avviso di concederlo. Diagnosi permessi nell'app figlio. Nessun SQL nuovo.",
+  "versionCode": 17,
+  "versionName": "2.6"
 }

@@ -6,7 +6,7 @@ genitore, limiti per singola app) **sincronizzazione automatica** delle regole s
 generazione del **codice di collegamento PF2** (primo collegamento e
 riserva offline; i vecchi PF1 restano accettati dall'app).
 Include anche il pulsante pubblico «Scarica l'app Android figlio (APK)»
-(versione 2.5, file scaricato `ProtezioneFigli-2.5.apk`), scaricabile
+(versione 2.6, file scaricato `ProtezioneFigli-2.6.apk`), scaricabile
 anche senza login (scheda Oggi da non loggati e scheda Altro).
 
 Indirizzo previsto: https://marcodadamo.github.io/protezione-figli/
@@ -28,11 +28,11 @@ Questo progetto è una visione di Marco D'Adamo.
   famiglia, lucchetto, testo «Protezione Figli»); le maskable hanno padding
   in zona sicura su fondo blu coerente.
 - `version.json` — versione corrente dell'app Android figlio
-  (aggiornamento a 2.5: richiesta installazione automatica e diagnosi).
+  (aggiornamento a 2.6: blocco continuo rinforzato).
 - `ProtezioneFigli.apk.b64` — APK figlio codificato base64 (snapshot
   GitHub solo UTF-8). Il pulsante di download lo scarica con
   `cache: no-store` + timestamp anti-cache, lo decodifica a chunk e lo
-  salva come `ProtezioneFigli-2.5.apk`.
+  salva come `ProtezioneFigli-2.6.apk`.
 - `attivazione-calcolatore.sql` — SQL una tantum per il Calcolatore
   giornaliero (tabella `pf_usage` + RPC `pf_report_usage`); stesso codice
   nel pannello di attivazione della dashboard.
@@ -481,3 +481,31 @@ installer in primo piano (60 s altrimenti), blocco al tick successivo
 Owner. Nessun SQL nuovo oltre al 2.4 da rieseguire se non fatto.
 Download `ProtezioneFigli-2.5.apk`, `version.json` 2.5/versionCode 16,
 service worker cache v23.
+
+## Blocco permanente a scudo (2.6, 16/12/2026)
+
+Marco: con blocco attivo il figlio toglieva la schermata (swipe/Home/
+Recents) e l'app restava utilizzabile finché la schermata ricompariva
+secondi dopo. Marco ha chiarito: blocco permanente e fisso, non a
+secondi. 2.6: scudo overlay TYPE_APPLICATION_OVERLAY a tutto schermo
+(BlockOverlay, permesso Mostra sopra altre app) che resta fisso sopra
+app bloccata e Home, consuma tocchi e Indietro, azioni Chiedi piu'
+tempo/Browser PF/autorizzazione installazioni/PIN con tastiera; una
+sola superficie, rimozione solo a blocco finito/PIN/autorizzazione.
+Senza overlay fallback BlockActivity rinforzata + avviso concedere il
+permesso. Polling adattivo MonitorService (750 ms schermo acceso con blocco
+attivo/app bloccata/installer/browser controllato davanti, 1,5 s
+altrimenti, 5 s schermo spento; totali d'uso in cache 5 s, ricalcolo
+immediato vicino ai limiti; notifica al massimo ogni 15 s), anti-rimbalzo
+250 ms e niente rilancio/flicker se schermata già visibile stesso
+pacchetto (REORDER_TO_FRONT), Indietro disabilitato, rilancio immediato
+a uscita non intenzionale (onUserLeaveHint + controllo 350 ms; uscite
+Browser PF/Home consentita/PIN/installazioni senza loop), pulsante Home
+solo per app specifica bloccata e blocco generale che ricopre anche la
+Home (telefono/emergenze/PF liberi). Diagnosi permessi blocco nell'app
+figlio (dati utilizzo/sopra altre app/batteria). Limite onesto in pagina
+e app: senza Device Owner/Family Link Home/Recents non si disabilitano,
+la schermata torna quasi subito; Screen Pinning non attivato (senza
+Device Owner si esce con gesture+PIN dispositivo). Nessuna Accessibilità,
+nessun SQL nuovo. Download `ProtezioneFigli-2.6.apk`, `version.json`
+2.6/versionCode 17, service worker cache v24.

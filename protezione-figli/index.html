@@ -300,7 +300,7 @@ input:disabled{background:#eef2f7;color:var(--muted)}
     <p>Accedi con l’account genitore per vedere lo stato di oggi e usare le azioni rapide (pausa, minuti extra, blocco per stasera).</p>
     <div class="row">
       <button type="button" data-goto="altro">Accedi / Registrati</button>
-      <button type="button" class="btn-download-apk" data-status="apk-status-oggi">⬇ Scarica l’app Android figlio 2.5 (APK)</button>
+      <button type="button" class="btn-download-apk" data-status="apk-status-oggi">⬇ Scarica l’app Android figlio 2.6 (APK)</button>
       <button type="button" class="green btn-install-pwa hidden">Installa webapp Genitori</button>
     </div>
     <p class="small muted" id="apk-status-oggi" aria-live="polite"></p>
@@ -1068,13 +1068,13 @@ grant execute on function public.pf_report_usage(text, text, date, integer, json
 <!-- DOWNLOAD APK PUBBLICO (senza login) -->
 <section class="card download-card" id="download-apk-card" aria-labelledby="download-apk-title">
   <h2 id="download-apk-title">App Android per il telefono del figlio</h2>
-  <p class="muted">Scarica qui l’app <strong>Protezione Figli</strong> da installare sullo smartphone di tuo figlio. <strong>Versione 2.5</strong> — Novità: <strong>📲 Installazioni app Libere o Sotto controllo</strong> (scheda Regole): in Sotto controllo, appena tuo figlio apre Play Store o un installer, la richiesta di autorizzazione parte automaticamente e l’installazione non può partire finché non confermi; la tua conferma apre una finestra di 15 minuti. Diagnosi visibile su telefono figlio e webapp (versione app, modalità installazioni, sblocco PIN). Se non lo hai ancora fatto, riesegui una volta il SQL aggiornato 2.4 dal pannello in scheda Regole (non cancella dati). Browser libero o sotto controllo con autorizzazione per ogni nuovo sito; vedi tutte le app installate nella scheda App con badge 🆕 Nuova — non serve accedere per scaricarla: puoi farlo da questo telefono e passargliela, oppure aprire questa pagina direttamente sul suo telefono.</p>
+  <p class="muted">Scarica qui l’app <strong>Protezione Figli</strong> da installare sullo smartphone di tuo figlio. <strong>Versione 2.6</strong> — Novità: <strong>blocco permanente</strong>: la schermata di blocco è uno scudo fisso sopra l’app bloccata e la Home (permesso «Mostra sopra altre app»): swipe, Home, Recents e Indietro non la tolgono e l’app sotto non è visibile né toccabile finché il blocco è attivo. Senza quel permesso si usa la schermata classica: concedilo sul telefono del figlio in Area genitore → Guida permessi. Restano <strong>📲 Installazioni app Libere o Sotto controllo</strong> (scheda Regole): in Sotto controllo, appena tuo figlio apre Play Store o un installer, la richiesta di autorizzazione parte automaticamente e l’installazione non può partire finché non confermi; la tua conferma apre una finestra di 15 minuti. Diagnosi visibile su telefono figlio e webapp (versione app, modalità installazioni, sblocco PIN). Se non lo hai ancora fatto, riesegui una volta il SQL aggiornato 2.4 dal pannello in scheda Regole (non cancella dati). Browser libero o sotto controllo con autorizzazione per ogni nuovo sito; vedi tutte le app installate nella scheda App con badge 🆕 Nuova — non serve accedere per scaricarla: puoi farlo da questo telefono e passargliela, oppure aprire questa pagina direttamente sul suo telefono.</p>
   <div class="row">
     <button type="button" class="btn-download-apk" data-status="apk-status-public">⬇ Scarica l’app Android figlio (APK)</button>
   </div>
   <p class="small muted" id="apk-status-public" aria-live="polite"></p>
 <p class="small muted" style="margin:16px 0 0"><strong>Le app che puoi limitare, con i loro loghi:</strong></p><div class="logo-strip" aria-label="App limitabili"><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo YouTube"><use href="#pf-youtube"></use></svg><figcaption>YouTube</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo TikTok"><use href="#pf-tiktok"></use></svg><figcaption>TikTok</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Instagram"><use href="#pf-instagram"></use></svg><figcaption>Instagram</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo WhatsApp"><use href="#pf-whatsapp"></use></svg><figcaption>WhatsApp</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Telegram"><use href="#pf-telegram"></use></svg><figcaption>Telegram</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Chrome"><use href="#pf-chrome"></use></svg><figcaption>Chrome</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Roblox"><use href="#pf-roblox"></use></svg><figcaption>Roblox</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Minecraft"><use href="#pf-minecraft"></use></svg><figcaption>Minecraft</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Snapchat"><use href="#pf-snapchat"></use></svg><figcaption>Snapchat</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Facebook"><use href="#pf-facebook"></use></svg><figcaption>Facebook</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Netflix"><use href="#pf-netflix"></use></svg><figcaption>Netflix</figcaption></figure></div>
-  <p class="small muted">Dopo il download tocca il file <strong>ProtezioneFigli-2.5.apk</strong> e installalo. Se Android chiede di consentire l’installazione da questa fonte, è normale per un’app fuori dal Play Store: consenti e continua. Si installa anche sopra una versione precedente, conservando permessi e regole.</p>
+  <p class="small muted">Dopo il download tocca il file <strong>ProtezioneFigli-2.6.apk</strong> e installalo. Se Android chiede di consentire l’installazione da questa fonte, è normale per un’app fuori dal Play Store: consenti e continua. Si installa anche sopra una versione precedente, conservando permessi e regole.</p>
   <h3>Installa la webapp Genitori su questo telefono</h3>
   <div class="row"><button type="button" class="green btn-install-pwa hidden">Installa webapp Genitori</button></div>
   <p class="small muted"><strong>Android (Chrome):</strong> tocca «Installa webapp Genitori» se compare, oppure menu ⋮ → «Installa app» / «Aggiungi a schermata Home». <strong>iPhone (Safari):</strong> tocca Condividi → «Aggiungi alla schermata Home». Si aprirà come «PF Genitori», a tutto schermo, sulla scheda Oggi.</p>
@@ -1132,6 +1132,7 @@ grant execute on function public.pf_report_usage(text, text, date, integer, json
       <li>Senza i permessi indicati sopra, il blocco <strong>non è attivo</strong>.</li>
       <li>Se i permessi vengono revocati o l’app viene disinstallata, tuo figlio può aggirare i limiti: controlla ogni tanto che l’app sia ancora attiva.</li>
       <li>Questa non è Google Family Link e non la sostituisce in tutto: è uno strumento semplice, pensato per accordi chiari in famiglia.</li>
+      <li><strong>Blocco permanente:</strong> con il permesso <strong>Mostra sopra altre app</strong> concesso sul telefono del figlio, la schermata di blocco è uno scudo fisso sopra l’app bloccata e la Home: swipe, Home, Recents e Indietro non la tolgono, l’app sotto non è visibile né toccabile e lo scudo si rimuove solo quando il blocco finisce, sblocchi con il PIN o concedi un’autorizzazione. Senza quel permesso si usa la schermata classica, che può essere tolta per un istante: concedilo in Area genitore (PIN) → Guida permessi, insieme ad <strong>Accesso ai dati di utilizzo</strong> e <strong>Batteria senza restrizioni</strong> (diagnosi visibile nell’app figlio). Le superfici di sistema Android (Recents, tendina, spegnimento, gesture Home) restano sopra a qualsiasi app senza controllo totale del dispositivo (Device Owner / Google Family Link): lo scudo però resta fisso sotto e l’app bloccata non si usa. Per un blocco assoluto anche contro il sistema servirebbe la strada Device Owner/kiosk, da valutare a parte.</li>
       <li>Con la sincronizzazione attiva, le regole salvate qui arrivano al telefono del figlio entro circa un minuto a schermo acceso e con connessione; senza connessione restano attive le ultime regole ricevute. Sul server il PIN sta solo come codice hash e la chiave di sincronizzazione solo come hash. Il Calcolatore giornaliero invia al tuo account solo i minuti di oggi per app e l’elenco delle app installate avviabili (nome, pacchetto, data di installazione; oggi e ieri sul server, poi cancellati): nessun contenuto, posizione o cronologia. Una nuova app installata compare nella scheda App entro circa un minuto (telefono acceso e con connessione) o aprendo Protezione Figli sul suo telefono.</li>
     </ul>
   </div>
@@ -1463,14 +1464,14 @@ function pfVersionLessThan(version, major, minor){
 }
 function pfChildDiagText(child){
   if (!child || !lastUsage || lastUsage.childId !== child.id) {
-    return "Telefono figlio: diagnosi non ancora ricevuta. Apri Protezione Figli 2.5 sul suo telefono e tocca «Aggiorna regole ora» e «Aggiorna calcolatore».";
+    return "Telefono figlio: diagnosi non ancora ricevuta. Apri Protezione Figli 2.6 sul suo telefono e tocca «Aggiorna regole ora» e «Aggiorna calcolatore».";
   }
   var meta = lastUsage.meta || pfChildMeta(lastUsage.apps);
   var when = lastUsage.updatedAt ? fmtTime(lastUsage.updatedAt) : "—";
   var stale = lastUsage.updatedAt && pfUsageStale(lastUsage.updatedAt);
   if (!meta) {
     return "⚠ Telefono figlio: versione app non comunicata (app precedente alla 2.5 o dati vecchi) · aggiornato " + when +
-      ". Aggiorna l’app figlio alla 2.5, poi apri Protezione Figli sul suo telefono." +
+      ". Aggiorna l’app figlio alla 2.6, poi apri Protezione Figli sul suo telefono." +
       (stale ? " ⚠ Dati vecchi: il telefono non comunica da oltre 30 minuti." : "");
   }
   var mode = pfInstallModeLabel(meta.installMode === "controlled" ? "controlled" : "free");
@@ -1822,7 +1823,7 @@ function installedAppsNote(){
   var apps = (lastUsage && Array.isArray(lastUsage.apps)) ? lastUsage.apps : null;
   var installed = apps ? apps.filter(function(a){ return a && a.installed; }) : [];
   if (!apps || !installed.length) {
-    el.textContent = "⚠ Elenco app installate non ancora ricevuto: serve Protezione Figli 2.5 sul telefono del figlio, poi apri l’app sul suo telefono (o tocca «Aggiorna calcolatore») con connessione attiva. Finché non arriva, qui sotto vedi solo le app note: l’elenco non è completo.";
+    el.textContent = "⚠ Elenco app installate non ancora ricevuto: serve Protezione Figli 2.6 sul telefono del figlio, poi apri l’app sul suo telefono (o tocca «Aggiorna calcolatore») con connessione attiva. Finché non arriva, qui sotto vedi solo le app note: l’elenco non è completo.";
     return;
   }
   var nuove = installed.filter(function(a){ return pfIsNewApp(a.installedAt, Date.now()); }).length;
@@ -2415,7 +2416,7 @@ function loadUsage(){
     if (!rows || !rows.length) {
       if (calcDayOffset === 0) lastUsage = null;
       box.innerHTML = '<p class="muted">Nessun dato per ' + dayWord + ' per ' + esc(child.name) +
-        '. Apri l’app Protezione Figli 2.5 sul suo telefono (con sincronizzazione attiva): ' +
+        '. Apri l’app Protezione Figli 2.6 sul suo telefono (con sincronizzazione attiva): ' +
         'i minuti compariranno qui entro pochi minuti.</p>';
       if (calcDayOffset === 0) refreshAppsFromUsage();
       renderOggi();
@@ -3516,10 +3517,10 @@ btn.addEventListener("click", function(){
       var blob = new Blob(chunks, {type: "application/vnd.android.package-archive"});
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
-      a.href = url; a.download = "ProtezioneFigli-2.5.apk";
+      a.href = url; a.download = "ProtezioneFigli-2.6.apk";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
-      status.textContent = "Download avviato: ProtezioneFigli-2.5.apk. Se Android chiede conferma per installare da questa fonte, consenti l’installazione.";
+      status.textContent = "Download avviato: ProtezioneFigli-2.6.apk. Se Android chiede conferma per installare da questa fonte, consenti l’installazione.";
     })
     .catch(function(e){
       status.textContent = "Download non riuscito: " + e.message + ". Se il file dell’app non è ancora stato pubblicato, riprova più tardi.";
