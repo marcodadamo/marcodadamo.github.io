@@ -1,6 +1,6 @@
 {
   "downloadUrl": "https://marcodadamo.github.io/protezione-figli/",
-  "message": "Versione 2.9: protezione forte Device Owner senza computer via QR dopo reset (generatore QR in Webapp Genitori scheda Altro, Wi-Fi solo locale, APK pubblico con checksum provisioning, attivita' GET_PROVISIONING_MODE/ADMIN_POLICY_COMPLIANCE, restrizione installazioni attiva dal primo avvio). Reset cancella dati: backup e password account Google prima. Nessun SQL nuovo.",
-  "versionCode": 20,
-  "versionName": "2.9"
+  "message": "Versione 3.0: avvisi richiesta installazione/sito anche a Webapp Genitori chiusa via ntfy (canale segreto generato in scheda Oggi, sincronizzato al telefono figlio, disattivabile/rigenerabile; solo nome profilo e app/sito richiesto). Polling richieste anche in background, notifica non segnata vista se non mostrata, stato permessi e prova notifica in Oggi. Nessun SQL nuovo, nessun reset.",
+  "versionCode": 21,
+  "versionName": "3.0"
 }

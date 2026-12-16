@@ -552,3 +552,8 @@ payload ufficiale con componente AdminReceiver, APK pubblico temporaneo (connett
 GET_PROVISIONING_MODE / ADMIN_POLICY_COMPLIANCE (Android 12+), restrizione
 installazioni attiva dal primo avvio. Reset cancella dati: backup e
 password account Google (FRP) prima, non procedere alla cieca.
+
+
+## 3.0 (versionCode 21) — avvisi richiesta affidabili
+
+Richiesta installazione/sito: polling webapp anche in background, notifica segnata vista solo se mostrata, card Oggi con stato permesso/prova. Canale ntfy facoltativo: topic casuale lungo generato in webapp, sincronizzato nelle regole, figlio POST a ntfy.sh solo nome profilo e app/sito; genitore si iscrive con app ntfy. Disattivabile/rigenerabile, nessun SQL nuovo, nessun reset.
