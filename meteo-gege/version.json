@@ -1,8 +1,8 @@
 {
-  "versionCode": 14,
-  "versionName": "2.3",
-  "message": "Novità: nella scheda Oggi trovi i consigli su come vestirsi oggi, in base a tempo, temperature, pioggia e vento.",
+  "versionCode": 15,
+  "versionName": "2.4",
+  "message": "Novità: con la Posizione attuale compare il nome del tuo paese o città, con la regione a fianco e «Posizione attuale» in piccolo sotto.",
   "downloadUrl": "https://marcodadamo.github.io/meteo-gege/",
   "apkUrl": "https://marcodadamo.github.io/meteo-gege/MeteoGeGe.apk.b64",
-  "apkFileName": "MeteoGeGe-2.3.apk"
+  "apkFileName": "MeteoGeGe-2.4.apk"
 }
