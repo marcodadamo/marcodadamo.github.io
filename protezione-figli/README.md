@@ -563,3 +563,10 @@ Richiesta installazione/sito: polling webapp anche in background, notifica segna
 - Card richiesta ripristinata, notifica inviata prima del rendering, polling legge anche richieste recenti per diagnosi.
 - Scheda Oggi: ultimo controllo, ultima richiesta ricevuta nome/stato, canale ntfy confermato o non confermato sul telefono figlio, ultimo avviso inviato/fallito, forza sincronizzazione canale, prova guidata.
 - App figlio: diagnosi canale avvisi e ultimo avviso; meta sincronizzata senza SQL nuovo.
+
+## 3.2 (versionCode 23) — campi richiesta leggibili
+
+- Scudo installazioni figlio (overlay e schermata classica): etichette visibili sopra i campi «Nome esatto dell’app *» e «Link Play Store (facoltativo)», hint «Es. WhatsApp» e «Incolla il link, se lo hai», testo digitato scuro su bianco, hint grigio leggibile, bordo e focus oro, altezza minima 56 dp.
+- Con tastiera aperta la schermata scorrevole porta campo e pulsante «Invia richiesta al genitore» nello schermo.
+- Stesso stile leggibile per PIN genitore, barra Browser PF, dialogo richiesta in app figlio e campi Area genitore.
+- Download `ProtezioneFigli-3.2.apk`, `version.json` 3.2/versionCode 23, service worker cache v31. Nessun SQL nuovo, nessun reset.
