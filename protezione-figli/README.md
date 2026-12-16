@@ -509,3 +509,11 @@ la schermata torna quasi subito; Screen Pinning non attivato (senza
 Device Owner si esce con gesture+PIN dispositivo). Nessuna Accessibilità,
 nessun SQL nuovo. Download `ProtezioneFigli-2.6.apk`, `version.json`
 2.6/versionCode 17, service worker cache v24.
+Nome app installazione (stessa 2.6): niente richiesta generica
+automatica; nello scudo/schermata blocco il figlio scrive nome esatto
+app (obbligatorio, pulsante attivo solo col nome) e link Play facoltativo,
+perche' Play Store non comunica a PF l'app visualizzata. Webapp mostra
+in grande nome dichiarato in notifica/banner/card, richieste generiche
+2.5 etichettate "nome app non indicato (versione precedente)", banner
+rimosso quando ultimo controllo non ha richieste in attesa, badge in
+scheda App se nuova app diversa dal nome approvato.

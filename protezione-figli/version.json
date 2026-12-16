@@ -1,6 +1,6 @@
 {
   "downloadUrl": "https://marcodadamo.github.io/protezione-figli/",
-  "message": "Versione 2.6: blocco permanente. Con permesso Mostra sopra altre app la schermata di blocco e' uno scudo fisso sopra app bloccata e Home: swipe, Home, Recents e Indietro non la tolgono, app sotto non visibile ne' toccabile finche' il blocco e' attivo. Senza quel permesso fallback schermata classica e avviso di concederlo. Diagnosi permessi nell'app figlio. Nessun SQL nuovo.",
+  "message": "Versione 2.6: blocco permanente a scudo fisso sopra app bloccata e Home (permesso Mostra sopra altre app; swipe/Home/Recents/Indietro non lo tolgono). Richiesta installazione col nome esatto dell'app scritto dal figlio (obbligatorio, link Play facoltativo): il genitore vede cosa approva, niente richieste generiche. Nessun SQL nuovo.",
   "versionCode": 17,
   "versionName": "2.6"
 }

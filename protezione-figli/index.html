@@ -423,7 +423,7 @@ input:disabled{background:#eef2f7;color:var(--muted)}
 
     <div class="rule-block" aria-labelledby="install-title">
     <h3 id="install-title">📲 Installazioni app</h3>
-    <p class="small muted">Come tuo figlio può installare <strong>nuove app</strong> sul suo telefono. In <strong>Libere</strong> installa senza chiedere conferma (le nuove app compaiono comunque nella scheda App con badge 🆕 Nuova). In <strong>Sotto controllo</strong> gli store e gli installer vengono bloccati e la richiesta di autorizzazione parte <strong>automaticamente</strong> appena tuo figlio li apre: ricevi notifica e richiesta qui nella webapp (schede Oggi e Regole) e l’installazione non può partire finché non <strong>confermi</strong>; la conferma apre una <strong>finestra di 15 minuti</strong> per installare. Per attivarlo scegli <strong>Sotto controllo</strong> qui sotto e tocca <strong>«Salva regole e sincronizza»</strong>: senza salvare non cambia nulla sul suo telefono.</p>
+    <p class="small muted">Come tuo figlio può installare <strong>nuove app</strong> sul suo telefono. In <strong>Libere</strong> installa senza chiedere conferma (le nuove app compaiono comunque nella scheda App con badge 🆕 Nuova). In <strong>Sotto controllo</strong> gli store e gli installer vengono bloccati e tuo figlio deve scrivere il <strong>nome esatto dell’app</strong> che vuole installare (Play Store non lo comunica a Protezione Figli) e inviare la richiesta: ricevi notifica con il nome qui nella webapp (schede Oggi e Regole) e l’installazione non può partire finché non <strong>confermi</strong>; la conferma apre una <strong>finestra di 15 minuti</strong> per installare. Per attivarlo scegli <strong>Sotto controllo</strong> qui sotto e tocca <strong>«Salva regole e sincronizza»</strong>: senza salvare non cambia nulla sul suo telefono.</p>
     <label class="radio-card"><input type="radio" name="c-install-mode" value="free" checked><strong>Libere</strong> — installa nuove app senza richiesta di autorizzazione.</label>
     <label class="radio-card"><input type="radio" name="c-install-mode" value="controlled"><strong>Sotto controllo</strong> — ogni installazione richiede la tua conferma; la conferma apre una finestra di 15 minuti.</label>
     <p class="small muted">Limite onesto: senza Device Owner/ADB Protezione Figli non può impedire in assoluto ogni installazione (ad esempio da fonti alternative o se i permessi vengono revocati) e non controlla gli <strong>aggiornamenti automatici</strong> delle app già installate. In Sotto controllo blocca store/installer noti e ti segnala nella scheda App le app installate senza autorizzazione (badge ⚠️), così puoi limitarle o bloccarle.</p>
@@ -1068,7 +1068,7 @@ grant execute on function public.pf_report_usage(text, text, date, integer, json
 <!-- DOWNLOAD APK PUBBLICO (senza login) -->
 <section class="card download-card" id="download-apk-card" aria-labelledby="download-apk-title">
   <h2 id="download-apk-title">App Android per il telefono del figlio</h2>
-  <p class="muted">Scarica qui l’app <strong>Protezione Figli</strong> da installare sullo smartphone di tuo figlio. <strong>Versione 2.6</strong> — Novità: <strong>blocco permanente</strong>: la schermata di blocco è uno scudo fisso sopra l’app bloccata e la Home (permesso «Mostra sopra altre app»): swipe, Home, Recents e Indietro non la tolgono e l’app sotto non è visibile né toccabile finché il blocco è attivo. Senza quel permesso si usa la schermata classica: concedilo sul telefono del figlio in Area genitore → Guida permessi. Restano <strong>📲 Installazioni app Libere o Sotto controllo</strong> (scheda Regole): in Sotto controllo, appena tuo figlio apre Play Store o un installer, la richiesta di autorizzazione parte automaticamente e l’installazione non può partire finché non confermi; la tua conferma apre una finestra di 15 minuti. Diagnosi visibile su telefono figlio e webapp (versione app, modalità installazioni, sblocco PIN). Se non lo hai ancora fatto, riesegui una volta il SQL aggiornato 2.4 dal pannello in scheda Regole (non cancella dati). Browser libero o sotto controllo con autorizzazione per ogni nuovo sito; vedi tutte le app installate nella scheda App con badge 🆕 Nuova — non serve accedere per scaricarla: puoi farlo da questo telefono e passargliela, oppure aprire questa pagina direttamente sul suo telefono.</p>
+  <p class="muted">Scarica qui l’app <strong>Protezione Figli</strong> da installare sullo smartphone di tuo figlio. <strong>Versione 2.6</strong> — Novità: <strong>blocco permanente</strong>: la schermata di blocco è uno scudo fisso sopra l’app bloccata e la Home (permesso «Mostra sopra altre app»): swipe, Home, Recents e Indietro non la tolgono e l’app sotto non è visibile né toccabile finché il blocco è attivo. Senza quel permesso si usa la schermata classica: concedilo sul telefono del figlio in Area genitore → Guida permessi. Restano <strong>📲 Installazioni app Libere o Sotto controllo</strong> (scheda Regole): in Sotto controllo tuo figlio scrive il nome esatto dell’app da installare e invia la richiesta: la notifica ti mostra quel nome e l’installazione non può partire finché non confermi; la tua conferma apre una finestra di 15 minuti. Diagnosi visibile su telefono figlio e webapp (versione app, modalità installazioni, sblocco PIN). Se non lo hai ancora fatto, riesegui una volta il SQL aggiornato 2.4 dal pannello in scheda Regole (non cancella dati). Browser libero o sotto controllo con autorizzazione per ogni nuovo sito; vedi tutte le app installate nella scheda App con badge 🆕 Nuova — non serve accedere per scaricarla: puoi farlo da questo telefono e passargliela, oppure aprire questa pagina direttamente sul suo telefono.</p>
   <div class="row">
     <button type="button" class="btn-download-apk" data-status="apk-status-public">⬇ Scarica l’app Android figlio (APK)</button>
   </div>
@@ -1581,6 +1581,24 @@ function pfScopeLabel(scope){
     : scope === "today" ? "Questo sito per oggi"
     : scope === "always" ? "Questo sito sempre" : scope;
 }
+/* Nome app dichiarato dal figlio (2.6): query della richiesta install.
+   Richieste generiche 2.5 (fonte Play Store/installer) -> "" e la
+   webapp scrive "nome app non indicato (versione precedente)". */
+function pfInstallAppName(req){
+  var q = String((req && req.query) || "").trim();
+  if (!q) return "";
+  if (/com\.android\.vending|packageinstaller|Google Play Store \(|Protezione Figli \(richiesta/i.test(q)) return "";
+  return q.slice(0, 80);
+}
+function pfNormAppName(name){
+  return String(name || "").toLowerCase().normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+}
+function pfAppNamesMatch(declared, installed){
+  var a = pfNormAppName(declared), b = pfNormAppName(installed);
+  if (!a || !b) return false;
+  return a === b || b.indexOf(a) >= 0 || a.indexOf(b) >= 0;
+}
 /* PF-PURE-END */
 
 var session = null;          // {access_token, refresh_token, expires_at, user}
@@ -1860,7 +1878,15 @@ function buildAppsInputs(values, meta){
         esc(String(app.name || "?").trim().charAt(0).toUpperCase()) + '</div>';
     var profRec = (editingId ? children.find(function(c){ return c.id === editingId; }) : selectedChild());
     var unauthVisible = pfUnauthorizedVisible(app, profRec ? profRec.recognizedInstalls : {}, v);
+    var approvedInstall = null;
+    try { approvedInstall = JSON.parse(localStorage.getItem("pf_last_approved_install") || "null"); } catch(e){}
+    var mismatch = !!(approvedInstall && app.isNew && app.installedAt &&
+      app.installedAt >= approvedInstall.at - 60000 &&
+      app.installedAt <= approvedInstall.at + 20 * 60000 &&
+      !pfAppNamesMatch(approvedInstall.name, app.name));
     var badges = (app.isNew ? '<span class="badge badge-new">🆕 Nuova</span>' : '') +
+      (mismatch ? '<span class="badge badge-unauth">⚠️ Diversa dall’app approvata «' +
+        esc(approvedInstall.name) + '»</span>' : '') +
       (app.system ? '<span class="badge">Sistema</span>' : '') +
       '<span id="app-unauth-' + i + '"' + (unauthVisible ? '' : ' class="hidden"') + '>' +
       '<span class="badge badge-unauth">⚠️ Installata senza autorizzazione</span>' +
@@ -3094,21 +3120,16 @@ function childForRequest(req){
   }) || null;
 }
 function pfRequestLabel(req){
-  return req.query || req.host || req.url || "una nuova app";
-}
-function browserRequestHtml(req, container){
-  var child = childForRequest(req);
-  var when = req.created_at ? new Date(req.created_at) : null;
-  var whenTxt = when ? when.toLocaleTimeString("it-IT", {hour:"2-digit", minute:"2-digit"}) : "";
-  var name = child ? child.name : "Tuo figlio";
   if (pfRequestKind(req) === "install") {
+    var appName = pfInstallAppName(req);
     return '<div class="browser-req is-install" data-req="' + esc(req.id) + '">' +
-      '<h4>📲 ' + esc(name) + ' chiede di installare app: ' + esc(pfRequestLabel(req)) + '</h4>' +
-      '<p class="small">Richiesta di <strong>installazione</strong>: se confermi si apre una <strong>finestra di 15 minuti</strong> per installare sul suo telefono. Se rifiuti, non si apre nessuna finestra.</p>' +
-      (req.url && req.url !== pfRequestLabel(req)
-        ? '<p class="small muted" style="word-break:break-all">' + esc(req.url) + '</p>' : '') +
-      (req.host && req.host !== pfRequestLabel(req)
-        ? '<p class="small muted" style="word-break:break-all">' + esc(req.host) + '</p>' : '') +
+      '<h4>📲 ' + esc(name) + ' chiede di installare: ' + esc(pfRequestLabel(req)) + '</h4>' +
+      '<p class="small">' + (appName
+        ? 'Nome app <strong>dichiarato da ' + esc(name) + '</strong> (Play Store non comunica a Protezione Figli quale app sta guardando). '
+        : 'Richiesta partita da una <strong>versione precedente</strong> senza nome app: chiedi a ' + esc(name) + ' cosa vuole installare prima di confermare, oppure rifiuta e fai reinviare la richiesta con il nome. ') +
+      'Se confermi si apre una <strong>finestra di 15 minuti</strong> per installare sul suo telefono; dopo, la nuova app compare in scheda App e se è diversa dal nome approvato viene segnalata. Se rifiuti, non si apre nessuna finestra.</p>' +
+      (req.url && /^https:\/\/play\.google\.com\//.test(req.url)
+        ? '<p class="small" style="word-break:break-all">Link Play Store dichiarato: <a href="' + esc(req.url) + '" target="_blank" rel="noopener">' + esc(req.url) + '</a></p>' : '') +
       '<p class="small muted">Richiesta delle ' + esc(whenTxt) +
         ' · scade dopo 10 minuti senza risposta.</p>' +
       '<div class="row">' +
@@ -3182,6 +3203,7 @@ function renderBrowserRequests(){
   var pending = browserRequests.filter(function(r){
     return pfRequestPending(r, Date.now());
   });
+  clearStaleBrowserAlert(pending);
   var badge = $("nav-browser-badge");
   if (badge) {
     badge.textContent = pending.length;
@@ -3270,9 +3292,10 @@ function notifyBrowserRequest(req){
   var isInstall = pfRequestKind(req) === "install";
   var alertEl = $("browser-alert");
   if (alertEl) {
+    browserAlertReqId = req.id;
     alertEl.textContent = isInstall
       ? "📲 Nuova richiesta di installazione: " + name +
-        " chiede di installare app: " + pfRequestLabel(req) +
+        " chiede di installare: " + pfRequestLabel(req) +
         ". Conferma (apre 15 minuti) o rifiuta qui sotto nella scheda Oggi (o in Regole)."
       : "🌐 Nuova richiesta browser: " + name + " chiede di aprire " + req.host +
         ". Conferma o rifiuta qui sotto nella scheda Oggi (o in Regole).";
@@ -3283,7 +3306,7 @@ function notifyBrowserRequest(req){
     isInstall ? "Protezione Figli: richiesta installazione app"
               : "Protezione Figli: richiesta browser",
     isInstall
-      ? name + " chiede di installare app: " + pfRequestLabel(req) +
+      ? name + " chiede di installare: " + pfRequestLabel(req) +
         ". Tocca per confermare (apre 15 minuti) o rifiutare."
       : name + " chiede di aprire " + req.host +
         (req.query ? " (ricerca: " + req.query + ")" : "") +
@@ -3393,8 +3416,17 @@ function decideBrowserRequest(id, approve, scope){
       return loadBrowserRequests();
     }
     browserRequests = browserRequests.filter(function(r){ return r.id !== id; });
-    var alertEl = $("browser-alert");
-    if (alertEl && !browserRequests.length) alertEl.classList.add("hidden");
+    if (isInstall && approve && pfInstallAppName(req)) {
+      try {
+        localStorage.setItem("pf_last_approved_install", JSON.stringify({
+          name: pfInstallAppName(req), at: Date.now(),
+          childKey: req.child_key || ""
+        }));
+      } catch(e){}
+    }
+    clearStaleBrowserAlert(browserRequests.filter(function(r){
+      return pfRequestPending(r, Date.now());
+    }));
     renderBrowserRequests();
     var child = childForRequest(req);
     if (approve && !isInstall && child && (scope === "today" || scope === "always")) {
@@ -3412,7 +3444,7 @@ function decideBrowserRequest(id, approve, scope){
     }
     showMsg(isInstall
       ? (approve
-        ? "✅ Installazione confermata: finestra di 15 minuti aperta sul telefono di " +
+        ? "✅ Installazione di «" + pfRequestLabel(req) + "» confermata: finestra di 15 minuti aperta sul telefono di " +
           (child ? child.name : "tuo figlio") + "."
         : "❌ Richiesta di installazione rifiutata: nessuna finestra aperta.")
       : approve
