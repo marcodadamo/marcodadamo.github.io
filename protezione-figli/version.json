@@ -1,6 +1,6 @@
 {
   "downloadUrl": "https://marcodadamo.github.io/protezione-figli/",
-  "message": "Versione 3.0: avvisi richiesta installazione/sito anche a Webapp Genitori chiusa via ntfy (canale segreto generato in scheda Oggi, sincronizzato al telefono figlio, disattivabile/rigenerabile; solo nome profilo e app/sito richiesto). Polling richieste anche in background, notifica non segnata vista se non mostrata, stato permessi e prova notifica in Oggi. Nessun SQL nuovo, nessun reset.",
-  "versionCode": 21,
-  "versionName": "3.0"
+  "message": "Versione 3.1: corretta notifica richiesta installazione in PF Genitori (card richiesta che si bloccava), diagnosi Oggi con ultimo controllo, ultima richiesta e conferma canale ntfy sul telefono figlio, forza sincronizzazione canale e prova guidata. Nessun SQL nuovo, nessun reset.",
+  "versionCode": 22,
+  "versionName": "3.1"
 }

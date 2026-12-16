@@ -557,3 +557,9 @@ password account Google (FRP) prima, non procedere alla cieca.
 ## 3.0 (versionCode 21) — avvisi richiesta affidabili
 
 Richiesta installazione/sito: polling webapp anche in background, notifica segnata vista solo se mostrata, card Oggi con stato permesso/prova. Canale ntfy facoltativo: topic casuale lungo generato in webapp, sincronizzato nelle regole, figlio POST a ntfy.sh solo nome profilo e app/sito; genitore si iscrive con app ntfy. Disattivabile/rigenerabile, nessun SQL nuovo, nessun reset.
+## 3.1 (versionCode 22) — notifica richiesta corretta
+
+- Causa trovata: in PF Genitori la funzione che disegnava la card richiesta installazione si richiamava da sola (ricorsione) e bloccava rendering e notifica, anche con app figlio 3.0.
+- Card richiesta ripristinata, notifica inviata prima del rendering, polling legge anche richieste recenti per diagnosi.
+- Scheda Oggi: ultimo controllo, ultima richiesta ricevuta nome/stato, canale ntfy confermato o non confermato sul telefono figlio, ultimo avviso inviato/fallito, forza sincronizzazione canale, prova guidata.
+- App figlio: diagnosi canale avvisi e ultimo avviso; meta sincronizzata senza SQL nuovo.
