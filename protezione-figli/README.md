@@ -6,7 +6,7 @@ genitore, limiti per singola app) **sincronizzazione automatica** delle regole s
 generazione del **codice di collegamento PF2** (primo collegamento e
 riserva offline; i vecchi PF1 restano accettati dall'app).
 Include anche il pulsante pubblico «Scarica l'app Android figlio (APK)»
-(versione 2.6, file scaricato `ProtezioneFigli-2.6.apk`), scaricabile
+(versione 2.7, file scaricato `ProtezioneFigli-2.7.apk`), scaricabile
 anche senza login (scheda Oggi da non loggati e scheda Altro).
 
 Indirizzo previsto: https://marcodadamo.github.io/protezione-figli/
@@ -28,11 +28,11 @@ Questo progetto è una visione di Marco D'Adamo.
   famiglia, lucchetto, testo «Protezione Figli»); le maskable hanno padding
   in zona sicura su fondo blu coerente.
 - `version.json` — versione corrente dell'app Android figlio
-  (aggiornamento a 2.6: blocco continuo rinforzato).
+  (aggiornamento a 2.7: finestra uso singolo, quarantena, watchdog).
 - `ProtezioneFigli.apk.b64` — APK figlio codificato base64 (snapshot
   GitHub solo UTF-8). Il pulsante di download lo scarica con
   `cache: no-store` + timestamp anti-cache, lo decodifica a chunk e lo
-  salva come `ProtezioneFigli-2.6.apk`.
+  salva come `ProtezioneFigli-2.7.apk`.
 - `attivazione-calcolatore.sql` — SQL una tantum per il Calcolatore
   giornaliero (tabella `pf_usage` + RPC `pf_report_usage`); stesso codice
   nel pannello di attivazione della dashboard.
@@ -517,3 +517,30 @@ in grande nome dichiarato in notifica/banner/card, richieste generiche
 2.5 etichettate "nome app non indicato (versione precedente)", banner
 rimosso quando ultimo controllo non ha richieste in attesa, badge in
 scheda App se nuova app diversa dal nome approvato.
+
+## Installazione senza conferma: finestra uso singolo + quarantena (2.7, 16/12/2026)
+
+Foto Marco 21:05: Play Store installava «1 2 3 4 Player Games - Offline»
+al 10% senza schermata PF, con 2.5 Sotto controllo confermata alle 15:38
+(2.6 consegnata 20:58, installazione non confermata). Cause plausibili
+nel codice e correzioni 2.7:
+- finestra approvata generica 15 minuti riusabile per altre app:
+  ora si chiude immediatamente alla prima nuova app installata
+  (PackageChangeReceiver), nome installato confrontato col nome
+  approvato; diversa/senza nome approvato = quarantena;
+- app senza autorizzazione prima solo segnalata: ora bloccata in
+  quarantena (scudo) finche' il genitore in webapp la riconosce
+  (recognizedInstalls sincronizzato nelle regole, nessun SQL nuovo),
+  la limita o la blocca; aggiornamenti esistenti mai quarantena;
+- rilevamento foreground a ultimo evento: chiudendo PF sopra Play,
+  Play risultava non rilevata e restava scoperta; ora pila
+  RESUMED/PAUSED (BlockMath.foregroundFromEvents);
+- scudo overlay che falliva in silenzio senza fallback: tryShow con
+  esito reale, errore in diagnosi, fallback BlockActivity;
+- watchdog AlarmManager ~10 minuti + riavvio servizio a boot, apertura
+  app, installazione/rimozione; diagnosi figlio/genitore con servizio,
+  ultimo controllo HH:MM:SS, app rilevata, motivo non blocco, permessi,
+  finestra/PIN, quarantena, ultimo segnale webapp (ambra >5 min,
+  rosso >30 min, senza falsi allarmi telefono spento).
+Download `ProtezioneFigli-2.7.apk`, `version.json` 2.7/versionCode 18,
+service worker cache v25. Nessun SQL nuovo.
