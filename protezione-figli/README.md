@@ -576,3 +576,9 @@ Richiesta installazione/sito: polling webapp anche in background, notifica segna
 - Con tastiera aperta la schermata scorrevole porta campo e pulsante «Invia richiesta al genitore» nello schermo.
 - Stesso stile leggibile per PIN genitore, barra Browser PF, dialogo richiesta in app figlio e campi Area genitore.
 - Download `ProtezioneFigli-3.2.apk`, `version.json` 3.2/versionCode 23, service worker cache v31. Nessun SQL nuovo, nessun reset.
+
+## Webapp 2026-12-17 — errore controllo richieste corretto (app figlio resta 3.3)
+- Causa: `browserAlertReqId` assegnata senza dichiarazione in strict mode e `clearStaleBrowserAlert` chiamata ma mai definita: con una richiesta sito/installazione in attesa il polling/notifica si interrompeva (`browserAlertReqId is not defined`).
+- Dichiarata la variabile, definita la pulizia dell'avviso stale, rendering card isolato dalla notifica (uno non blocca l'altro), errori tecnici tradotti in italiano con dettaglio solo in diagnosi, ID SVG duplicato `pf-games` rinominato.
+- Test Node `tests/pf-genitori-requests.test.js`: polling simulato con richiesta sito + installazione, card Conferma/Rifiuta in Oggi/Regole, notifiche, banner stale, errori.
+- Service worker cache v33. Nessuna nuova app Android, nessun SQL nuovo.
