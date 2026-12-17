@@ -439,6 +439,7 @@ header .subtitle{margin-top:3px;font-size:.9rem}
         <button type="button" class="secondary" id="btn-ntfy-enable">Attiva avvisi anche a webapp chiusa (ntfy)</button>
       </div>
       <p class="small muted" id="ntfy-status"></p>
+      <p class="small" id="device-status-oggi" aria-live="polite">🔋 Batteria e 📶 ricezione: in attesa dei dati dal telefono figlio (serve app 3.4).</p>
       <p class="small" id="notify-diag">Diagnosi richieste: in attesa del primo controllo…</p>
       <div class="row"><button type="button" class="secondary" id="btn-comm-refresh">🔄 Aggiorna ora</button><button type="button" class="secondary" id="btn-notify-force-sync">🔄 Forza sincronizzazione canale al telefono figlio</button><button type="button" class="secondary" id="btn-notify-guided-test">🧪 Prova guidata richiesta dal telefono figlio</button></div>
       <div class="row hidden" id="ntfy-actions">
@@ -1206,7 +1207,7 @@ grant execute on function public.pf_report_usage(text, text, date, integer, json
 <!-- DOWNLOAD APK PUBBLICO (senza login) -->
 <section class="card download-card" id="download-apk-card" aria-labelledby="download-apk-title">
   <h2 id="download-apk-title">App Android per il telefono del figlio</h2>
-  <p class="muted">Scarica qui l’app <strong>Protezione Figli</strong> da installare sullo smartphone di tuo figlio. <strong>Versione 3.4</strong> — Novità: <strong>tastiere in elenco genitore</strong> (anche senza icona in Home, badge ⌨️ Tastiera, minuti non conteggiati) <strong>ricerca diretta app Google coperta da scudo</strong> in Browser Sotto controllo e <strong>scheda Play traslucida coperta da scudo</strong> (la scheda di installazione suggerita dal cassetto app non salta più Protezione Figli; diagnosi guardia con pacchetto/classe e motivo); restano test comunicazione bidirezionale figlio ↔ PF Genitori, campi richiesta leggibili, notifica richiesta corretta e diagnosi canale avvisi; restano <strong>avvisi anche a webapp chiusa via ntfy</strong> (attivali in scheda Oggi) e richiesta in attesa evidente con nome app. Prima: <strong>tap veloce su Installa non basta più</strong>: con Installazioni Sotto controllo il controllo gira ogni <strong>250 ms</strong> e lo scudo compare subito appena Play Store o un installatore viene in primo piano (prima il controllo da Home era ogni 1,5 secondi). Se attivi la <strong>protezione forte Device Owner</strong> (guida con avvisi in Area genitore del telefono figlio: può richiedere reset di fabbrica o rimozione account/ADB, backup prima, non farlo alla cieca), è Android stesso a vietare le installazioni fuori dalla finestra che approvi. Senza Device Owner resta la protezione standard: scudo rapido + quarantena, ma un download già partito in background non è fermabile in assoluto. Restano: la finestra approvata si chiude alla prima app installata, un’app diversa o senza autorizzazione va in <strong>quarantena bloccata</strong> finché non la riconosci/limiti/blocchi in scheda App, watchdog che riavvia il servizio e diagnosi con ultimo segnale. Resta il <strong>blocco permanente</strong>: la schermata di blocco è uno scudo fisso sopra l’app bloccata e la Home (permesso «Mostra sopra altre app»): swipe, Home, Recents e Indietro non la tolgono e l’app sotto non è visibile né toccabile finché il blocco è attivo. Senza quel permesso si usa la schermata classica: concedilo sul telefono del figlio in Area genitore → Guida permessi. Restano <strong>📲 Installazioni app Libere o Sotto controllo</strong> (scheda Regole): in Sotto controllo tuo figlio scrive il nome esatto dell’app da installare e invia la richiesta: la notifica ti mostra quel nome e l’installazione non può partire finché non confermi; la tua conferma apre una finestra di 15 minuti a uso singolo. Diagnosi visibile su telefono figlio e webapp (versione app, modalità installazioni, sblocco PIN). Se non lo hai ancora fatto, riesegui una volta il SQL aggiornato 2.4 dal pannello in scheda Regole (non cancella dati). Browser libero o sotto controllo con autorizzazione per ogni nuovo sito; vedi tutte le app installate nella scheda App con badge 🆕 Nuova — non serve accedere per scaricarla: puoi farlo da questo telefono e passargliela, oppure aprire questa pagina direttamente sul suo telefono.</p>
+  <p class="muted">Scarica qui l’app <strong>Protezione Figli</strong> da installare sullo smartphone di tuo figlio. <strong>Versione 3.4</strong> — Novità: <strong>tastiere in elenco genitore</strong> (anche senza icona in Home, badge ⌨️ Tastiera, minuti non conteggiati) <strong>batteria e ricezione del telefono figlio</strong> in Dashboard e Oggi, <strong>ricerca diretta app Google coperta da scudo</strong> in Browser Sotto controllo e <strong>scheda Play traslucida coperta da scudo</strong> (la scheda di installazione suggerita dal cassetto app non salta più Protezione Figli; diagnosi guardia con pacchetto/classe e motivo); restano test comunicazione bidirezionale figlio ↔ PF Genitori, campi richiesta leggibili, notifica richiesta corretta e diagnosi canale avvisi; restano <strong>avvisi anche a webapp chiusa via ntfy</strong> (attivali in scheda Oggi) e richiesta in attesa evidente con nome app. Prima: <strong>tap veloce su Installa non basta più</strong>: con Installazioni Sotto controllo il controllo gira ogni <strong>250 ms</strong> e lo scudo compare subito appena Play Store o un installatore viene in primo piano (prima il controllo da Home era ogni 1,5 secondi). Se attivi la <strong>protezione forte Device Owner</strong> (guida con avvisi in Area genitore del telefono figlio: può richiedere reset di fabbrica o rimozione account/ADB, backup prima, non farlo alla cieca), è Android stesso a vietare le installazioni fuori dalla finestra che approvi. Senza Device Owner resta la protezione standard: scudo rapido + quarantena, ma un download già partito in background non è fermabile in assoluto. Restano: la finestra approvata si chiude alla prima app installata, un’app diversa o senza autorizzazione va in <strong>quarantena bloccata</strong> finché non la riconosci/limiti/blocchi in scheda App, watchdog che riavvia il servizio e diagnosi con ultimo segnale. Resta il <strong>blocco permanente</strong>: la schermata di blocco è uno scudo fisso sopra l’app bloccata e la Home (permesso «Mostra sopra altre app»): swipe, Home, Recents e Indietro non la tolgono e l’app sotto non è visibile né toccabile finché il blocco è attivo. Senza quel permesso si usa la schermata classica: concedilo sul telefono del figlio in Area genitore → Guida permessi. Restano <strong>📲 Installazioni app Libere o Sotto controllo</strong> (scheda Regole): in Sotto controllo tuo figlio scrive il nome esatto dell’app da installare e invia la richiesta: la notifica ti mostra quel nome e l’installazione non può partire finché non confermi; la tua conferma apre una finestra di 15 minuti a uso singolo. Diagnosi visibile su telefono figlio e webapp (versione app, modalità installazioni, sblocco PIN). Se non lo hai ancora fatto, riesegui una volta il SQL aggiornato 2.4 dal pannello in scheda Regole (non cancella dati). Browser libero o sotto controllo con autorizzazione per ogni nuovo sito; vedi tutte le app installate nella scheda App con badge 🆕 Nuova — non serve accedere per scaricarla: puoi farlo da questo telefono e passargliela, oppure aprire questa pagina direttamente sul suo telefono.</p>
   <div class="row">
     <button type="button" class="btn-download-apk" data-status="apk-status-public">⬇ Scarica l’app Android figlio (APK)</button>
   </div>
@@ -1244,7 +1245,7 @@ grant execute on function public.pf_report_usage(text, text, date, integer, json
   <div class="row"><button type="button" class="green btn-install-pwa hidden">Installa webapp Genitori</button></div>
   <p class="small muted"><strong>Android (Chrome):</strong> pulsante qui sopra se compare, oppure menu ⋮ → «Installa app» / «Aggiungi a schermata Home». <strong>iPhone (Safari):</strong> Condividi → «Aggiungi alla schermata Home». Nome sull’icona: «PF Genitori».</p>
   <h3>Privacy</h3>
-  <p class="small muted">Il Calcolatore riceve dal telefono del figlio <strong>solo i minuti giornalieri per app e l’elenco delle app installate avviabili</strong> (nome, pacchetto, data di installazione; oggi e ieri sul server, poi cancellati): nessun contenuto, posizione, messaggi o cronologia. Sul server il PIN sta solo come codice hash e la chiave di sincronizzazione solo come hash.</p>
+  <p class="small muted">Il Calcolatore riceve dal telefono del figlio <strong>solo i minuti giornalieri per app, l’elenco delle app installate</strong> (nome, pacchetto, data di installazione, incluse le tastiere; oggi e ieri sul server, poi cancellati) <strong>e lo stato del dispositivo</strong> (percentuale batteria e stato di carica, livello di ricezione derivato dai dBm e tipo di connessione Wi-Fi/rete mobile): nessun contenuto, posizione, messaggi o cronologia. Il livello di ricezione è derivato dai dBm senza permessi di posizione/telefono, quindi può differire dalle tacche esatte dell’operatore. Sul server il PIN sta solo come codice hash e la chiave di sincronizzazione solo come hash.</p>
   <p><strong>Questo progetto è una visione di Marco D'Adamo</strong></p>
 </section>
 
@@ -3026,6 +3027,59 @@ function renderOggi(){
    dato non ancora ricevuto = «—» / «in attesa dei dati». Ogni card al tocco
    apre la scheda pertinente. Aggiornata da renderOggi, renderBrowserRequests
    e renderNotifyCard, senza chiamare altri render (niente loop). */
+/* --- Stato dispositivo figlio (3.4): batteria e ricezione dal meta.
+   Livello/tacche derivati dai dBm sul telefono figlio (niente permessi
+   posizione/telefono): non sono le tacche esatte dell'operatore. --- */
+function pfBatteryText(meta){
+  if (!meta || meta.batteryPercent === undefined || meta.batteryPercent === null
+      || Number(meta.batteryPercent) < 0) return null;
+  var pct = Math.max(0, Math.min(100, Math.round(Number(meta.batteryPercent))));
+  var icon = (meta.batteryCharging || meta.batteryFull) ? "⚡"
+    : pct <= 20 ? "🪫" : "🔋";
+  return { pct: pct, icon: icon,
+    value: icon + " " + pct + "%",
+    label: icon + " Batteria " + pct + "% · " +
+      (meta.batteryFull ? "carica completa"
+        : meta.batteryCharging ? "in carica" : "non in carica") +
+      (meta.batterySaver ? " · risparmio energetico attivo" : ""),
+    low: pct <= 20 && !meta.batteryCharging && !meta.batteryFull };
+}
+function pfSignalText(meta){
+  if (!meta || !meta.connectionType) return null;
+  var bars = (meta.signalBars === undefined || meta.signalBars === null)
+    ? -1 : Number(meta.signalBars);
+  var glyphs = ["▂", "▄", "▆", "█"], barTxt = "";
+  if (bars >= 0) {
+    for (var i = 0; i < 4; i++) barTxt += i < bars ? glyphs[i] : "_";
+  }
+  var conn = meta.connectionType === "wifi" ? "Wi-Fi"
+    : meta.connectionType === "mobile" ? "rete mobile"
+    : meta.connectionType === "ethernet" ? "ethernet"
+    : meta.connectionType === "none" ? "nessuna connessione"
+    : "connessione non rilevata";
+  var level = meta.signalLevel || "non rilevata";
+  var dbm = (meta.signalDbm === undefined || meta.signalDbm === null)
+    ? null : Number(meta.signalDbm);
+  return { bars: bars, level: level,
+    value: "📶 " + level + (barTxt ? " " + barTxt : ""),
+    label: "📶 Ricezione " + level + (barTxt ? " " + barTxt : "") +
+      " (" + conn + (dbm !== null && meta.connectionType !== "none"
+        ? ", " + dbm + " dBm" : "") + ")",
+    weak: meta.connectionType === "none" || (bars >= 0 && bars <= 1) };
+}
+function pfDeviceStatusLine(meta, updatedAt){
+  var batt = pfBatteryText(meta), sig = pfSignalText(meta);
+  if (!batt && !sig) {
+    return "🔋 Batteria e 📶 ricezione: in attesa della 3.4 sul telefono figlio.";
+  }
+  var at = meta && Number(meta.deviceStatusAt) > 0
+    ? Number(meta.deviceStatusAt) : updatedAt;
+  var stale = at && pfUsageStale(at);
+  return [batt ? batt.label : "🔋 Batteria —",
+          sig ? sig.label : "📶 Ricezione —"].join(" · ") +
+    (at ? " · aggiornato alle " + fmtTime(at) : "") +
+    (stale ? " · ⚠ dati vecchi di oltre 30 minuti" : "");
+}
 function renderDashboard(){
   var guest = $("dash-guest"), main = $("dash-main");
   if (!guest || !main) return;
@@ -3208,7 +3262,27 @@ function renderDashboard(){
     dashCard("oggi", "📡 Comunicazione",
       hasUsage && lastUsage.updatedAt ? fmtTime(lastUsage.updatedAt) : "—",
       signalTxt + " · " + versionTxt,
-      usageStale ? "is-alert" : "");
+      usageStale ? "is-alert" : "") +
+    (function(){
+      var batt = pfBatteryText(meta), sig = pfSignalText(meta);
+      var at = meta && Number(meta.deviceStatusAt) > 0
+        ? Number(meta.deviceStatusAt)
+        : (hasUsage ? lastUsage.updatedAt : 0);
+      var staleTxt = at && pfUsageStale(at)
+        ? " · ⚠ dati vecchi di oltre 30 minuti" : "";
+      var updTxt = at ? "Aggiornato alle " + fmtTime(at) + staleTxt
+        : "In attesa dei dati dal telefono figlio";
+      return dashCard("oggi", "🔋 Batteria telefono figlio",
+          batt ? batt.value : "—",
+          batt ? batt.label.replace(/^\S+ Batteria /, "") + " · " + updTxt
+               : "In attesa della 3.4 sul telefono figlio",
+          batt && batt.low ? "is-alert" : "") +
+        dashCard("oggi", "📶 Ricezione telefono figlio",
+          sig ? sig.value : "—",
+          sig ? sig.label.replace(/^📶 Ricezione /, "") + " · " + updTxt
+              : "In attesa della 3.4 sul telefono figlio",
+          sig && sig.weak ? "is-alert" : "");
+    })();
 
   document.querySelectorAll("[data-dash-goto]").forEach(function(b){
     b.addEventListener("click", function(){ showPanel(b.getAttribute("data-dash-goto")); });
@@ -4291,6 +4365,9 @@ function renderNotifyCard(){
     var pingTxt=pfLastPingAck ? " · 🧪 test comunicazione "+pfLastPingAck.code+" ricevuto "+new Date(pfLastPingAck.receivedAt).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit",second:"2-digit"})+", conferma inviata "+new Date(pfLastPingAck.ackAt).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit",second:"2-digit"}) : " · 🧪 test comunicazione: mai ricevuto (dal telefono figlio: Protezione Figli → Test comunicazione)";
     diag.textContent="Comunicazione: ultimo controllo richieste "+check+signalTxt+" · "+lastTxt+sendTxt+pingTxt+(browserLastError?" · ⚠ "+browserLastError:"");
   }
+  var devEl=$("device-status-oggi");
+  if(devEl) devEl.textContent=pfDeviceStatusLine(meta,
+    (lastUsage && child && lastUsage.childId===child.id) ? lastUsage.updatedAt : 0);
   renderDashboard();
 }
 function setNotifyTopic(topic){

@@ -1,6 +1,6 @@
 {
   "downloadUrl": "https://marcodadamo.github.io/protezione-figli/",
-  "message": "Versione 3.4: tastiere/IME in elenco genitore con badge Tastiera (minuti non conteggiati), scheda Play traslucida sopra il launcher rilevata e coperta da scudo, ricerca diretta app Google coperta da scudo in Browser Sotto controllo, diagnosi guardia installazioni con pacchetto/classe e motivo, avviso genitore per app installata senza autorizzazione in quarantena. Nessun SQL nuovo, nessun reset.",
+  "message": "Versione 3.4: tastiere/IME in elenco genitore con badge Tastiera (minuti non conteggiati), scheda Play traslucida sopra il launcher e ricerca diretta app Google coperte da scudo, batteria e ricezione del telefono figlio in Dashboard e Oggi, diagnosi guardia installazioni con pacchetto/classe e motivo, avviso genitore per app installata senza autorizzazione in quarantena. Nessun SQL nuovo, nessun reset.",
   "versionCode": 25,
   "versionName": "3.4"
 }
