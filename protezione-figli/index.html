@@ -389,7 +389,7 @@ header .subtitle{margin-top:3px;font-size:.9rem}
     <p>Accedi con l’account genitore per vedere la Dashboard: stato adesso, tempo usato oggi, app più usate, richieste in attesa e comunicazione con il telefono del figlio.</p>
     <div class="row">
       <button type="button" data-goto="impostazioni">Accedi / Registrati</button>
-      <button type="button" class="btn-download-apk" data-status="apk-status-dash">⬇ Scarica l’app Android figlio 3.3 (APK)</button>
+      <button type="button" class="btn-download-apk" data-status="apk-status-dash">⬇ Scarica l’app Android figlio 3.4 (APK)</button>
       <button type="button" class="green btn-install-pwa hidden">Installa webapp Genitori</button>
     </div>
     <p class="small muted" id="apk-status-dash" aria-live="polite"></p>
@@ -415,7 +415,7 @@ header .subtitle{margin-top:3px;font-size:.9rem}
     <p>Accedi con l’account genitore per vedere lo stato di oggi e usare le azioni rapide (pausa, minuti extra, blocco per stasera).</p>
     <div class="row">
       <button type="button" data-goto="impostazioni">Accedi / Registrati</button>
-      <button type="button" class="btn-download-apk" data-status="apk-status-oggi">⬇ Scarica l’app Android figlio 3.3 (APK)</button>
+      <button type="button" class="btn-download-apk" data-status="apk-status-oggi">⬇ Scarica l’app Android figlio 3.4 (APK)</button>
       <button type="button" class="green btn-install-pwa hidden">Installa webapp Genitori</button>
     </div>
     <p class="small muted" id="apk-status-oggi" aria-live="polite"></p>
@@ -552,9 +552,9 @@ header .subtitle{margin-top:3px;font-size:.9rem}
 
     
     <h3>🌐 Browser e internet</h3>
-    <p class="small muted">Come tuo figlio usa i browser per cercare pagine su internet. In <strong>Libero</strong> naviga senza chiedere conferma (nel Browser di Protezione Figli e negli altri browser, secondo i loro limiti app). In <strong>Sotto controllo</strong> Chrome e gli altri browser vengono <strong>bloccati</strong> e tuo figlio naviga solo dal Browser di Protezione Figli, dove per ogni nuovo sito serve la tua autorizzazione: ricevi la richiesta qui nella webapp e puoi <strong>confermare</strong> (solo questa volta, per oggi o sempre) o <strong>rifiutare</strong>. Senza Accessibilità non si possono intercettare le pagine dentro Chrome: per questo in Sotto controllo Chrome viene bloccato. Ricerca con SafeSearch rigoroso; download e app esterne bloccati nel Browser PF.</p>
+    <p class="small muted">Come tuo figlio usa i browser per cercare pagine su internet. In <strong>Libero</strong> naviga senza chiedere conferma (nel Browser di Protezione Figli e negli altri browser, secondo i loro limiti app). In <strong>Sotto controllo</strong> Chrome, gli altri browser e anche la <strong>ricerca diretta nell’app Google</strong> (barra Google in Home e ricerca app Google) vengono <strong>coperti dallo scudo</strong> e tuo figlio cerca e naviga solo dal Browser di Protezione Figli, dove per ogni nuovo sito serve la tua autorizzazione: ricevi la richiesta qui nella webapp e puoi <strong>confermare</strong> (solo questa volta, per oggi o sempre) o <strong>rifiutare</strong>. Senza Accessibilità non si possono intercettare le pagine dentro Chrome: per questo in Sotto controllo Chrome viene bloccato. Ricerca con SafeSearch rigoroso; download e app esterne bloccati nel Browser PF.</p>
     <label class="radio-card"><input type="radio" name="c-browser-mode" value="free" checked><strong>Libero</strong> — navigazione libera, nessuna richiesta, nessuna cronologia inviata a te.</label>
-    <label class="radio-card"><input type="radio" name="c-browser-mode" value="controlled"><strong>Sotto controllo</strong> — ogni nuovo sito richiede la tua autorizzazione; altri browser bloccati.</label>
+    <label class="radio-card"><input type="radio" name="c-browser-mode" value="controlled"><strong>Sotto controllo</strong> — ogni nuovo sito richiede la tua autorizzazione; altri browser e ricerca app Google coperti da scudo.</label>
     <h4>Siti approvati (per oggi / sempre)</h4>
     <p class="small muted">Valgono per il sito esatto e il suo equivalente con/senza «www». I sottodomini diversi richiedono una loro autorizzazione. Togli un sito e salva per revocarlo.</p>
     <div id="browser-approved-list"></div>
@@ -975,7 +975,7 @@ grant execute on function public.pf_get_rules(text, text) to anon, authenticated
 </section>
 <section class="card" data-requires-login aria-labelledby="app-title">
   <h2 id="app-title">Limiti per app</h2>
-  <p class="muted">Qui vedi le app note e <strong>tutte le app installate sul telefono di tuo figlio</strong> (dalla 1.9): quando ne installa una nuova compare in elenco con il badge <strong>🆕 Nuova</strong>, anche se non l’ha ancora usata, e puoi limitarla o bloccarla subito. Se le installazioni sono <strong>Sotto controllo</strong> e un’app risulta installata senza autorizzazione, compare il badge <strong>⚠️ Installata senza autorizzazione</strong> e l’app resta <strong>bloccata in quarantena</strong> sul telefono del figlio finché non la riconosci, la limiti o la blocchi qui (il riconoscimento si sincronizza subito). Cerca un’app, ordinala e usa le scorciatoie Libera / 15 / 30 / 60 / Bloccata: segnano la modifica, poi salva e sincronizza con il pulsante ben visibile qui sotto. Vuoto = nessun limite specifico; 0 = bloccata. «Giochi (categoria)» resta una voce generica: i singoli giochi installati compaiono qui sotto e vanno limitati uno per uno.</p>
+  <p class="muted">Qui vedi le app note e <strong>tutte le app installate sul telefono di tuo figlio</strong> (dalla 1.9): quando ne installa una nuova compare in elenco con il badge <strong>🆕 Nuova</strong>, anche se non l’ha ancora usata, e puoi limitarla o bloccarla subito. Se le installazioni sono <strong>Sotto controllo</strong> e un’app risulta installata senza autorizzazione, compare il badge <strong>⚠️ Installata senza autorizzazione</strong> e l’app resta <strong>bloccata in quarantena</strong> sul telefono del figlio finché non la riconosci, la limiti o la blocchi qui (il riconoscimento si sincronizza subito). Cerca un’app, ordinala e usa le scorciatoie Libera / 15 / 30 / 60 / Bloccata: segnano la modifica, poi salva e sincronizza con il pulsante ben visibile qui sotto. Vuoto = nessun limite specifico; 0 = bloccata. «Giochi (categoria)» resta una voce generica: i singoli giochi installati compaiono qui sotto e vanno limitati uno per uno. Anche le <strong>tastiere</strong> installate compaiono in elenco con badge <strong>⌨️ Tastiera</strong> (anche senza icona in Home) e puoi limitarle o bloccarle: il blocco agisce sull’app/impostazioni della tastiera quando viene aperta, non sul pannello tastiera già aperto sopra un’altra app; i minuti delle tastiere non vengono conteggiati.</p>
   <p class="note small" id="apps-installed-note">Elenco app installate: in attesa dei dati dal telefono del figlio.</p>
   <div class="grid">
     <div><label for="app-search">Cerca app</label><input id="app-search" type="search" placeholder="Es. YouTube" autocomplete="off"></div>
@@ -1206,13 +1206,13 @@ grant execute on function public.pf_report_usage(text, text, date, integer, json
 <!-- DOWNLOAD APK PUBBLICO (senza login) -->
 <section class="card download-card" id="download-apk-card" aria-labelledby="download-apk-title">
   <h2 id="download-apk-title">App Android per il telefono del figlio</h2>
-  <p class="muted">Scarica qui l’app <strong>Protezione Figli</strong> da installare sullo smartphone di tuo figlio. <strong>Versione 3.3</strong> — Novità: <strong>test comunicazione bidirezionale</strong> figlio ↔ PF Genitori con conferma di ricezione, invii con timeout/retry ed errore leggibile, card Comunicazione in Oggi con ultimo segnale e precedenza pausa/fascia notte/PIN; restano campi richiesta leggibili, notifica richiesta corretta e diagnosi canale avvisi; restano <strong>avvisi anche a webapp chiusa via ntfy</strong> (attivali in scheda Oggi) e richiesta in attesa evidente con nome app. Prima: <strong>tap veloce su Installa non basta più</strong>: con Installazioni Sotto controllo il controllo gira ogni <strong>250 ms</strong> e lo scudo compare subito appena Play Store o un installatore viene in primo piano (prima il controllo da Home era ogni 1,5 secondi). Se attivi la <strong>protezione forte Device Owner</strong> (guida con avvisi in Area genitore del telefono figlio: può richiedere reset di fabbrica o rimozione account/ADB, backup prima, non farlo alla cieca), è Android stesso a vietare le installazioni fuori dalla finestra che approvi. Senza Device Owner resta la protezione standard: scudo rapido + quarantena, ma un download già partito in background non è fermabile in assoluto. Restano: la finestra approvata si chiude alla prima app installata, un’app diversa o senza autorizzazione va in <strong>quarantena bloccata</strong> finché non la riconosci/limiti/blocchi in scheda App, watchdog che riavvia il servizio e diagnosi con ultimo segnale. Resta il <strong>blocco permanente</strong>: la schermata di blocco è uno scudo fisso sopra l’app bloccata e la Home (permesso «Mostra sopra altre app»): swipe, Home, Recents e Indietro non la tolgono e l’app sotto non è visibile né toccabile finché il blocco è attivo. Senza quel permesso si usa la schermata classica: concedilo sul telefono del figlio in Area genitore → Guida permessi. Restano <strong>📲 Installazioni app Libere o Sotto controllo</strong> (scheda Regole): in Sotto controllo tuo figlio scrive il nome esatto dell’app da installare e invia la richiesta: la notifica ti mostra quel nome e l’installazione non può partire finché non confermi; la tua conferma apre una finestra di 15 minuti a uso singolo. Diagnosi visibile su telefono figlio e webapp (versione app, modalità installazioni, sblocco PIN). Se non lo hai ancora fatto, riesegui una volta il SQL aggiornato 2.4 dal pannello in scheda Regole (non cancella dati). Browser libero o sotto controllo con autorizzazione per ogni nuovo sito; vedi tutte le app installate nella scheda App con badge 🆕 Nuova — non serve accedere per scaricarla: puoi farlo da questo telefono e passargliela, oppure aprire questa pagina direttamente sul suo telefono.</p>
+  <p class="muted">Scarica qui l’app <strong>Protezione Figli</strong> da installare sullo smartphone di tuo figlio. <strong>Versione 3.4</strong> — Novità: <strong>tastiere in elenco genitore</strong> (anche senza icona in Home, badge ⌨️ Tastiera, minuti non conteggiati) <strong>ricerca diretta app Google coperta da scudo</strong> in Browser Sotto controllo e <strong>scheda Play traslucida coperta da scudo</strong> (la scheda di installazione suggerita dal cassetto app non salta più Protezione Figli; diagnosi guardia con pacchetto/classe e motivo); restano test comunicazione bidirezionale figlio ↔ PF Genitori, campi richiesta leggibili, notifica richiesta corretta e diagnosi canale avvisi; restano <strong>avvisi anche a webapp chiusa via ntfy</strong> (attivali in scheda Oggi) e richiesta in attesa evidente con nome app. Prima: <strong>tap veloce su Installa non basta più</strong>: con Installazioni Sotto controllo il controllo gira ogni <strong>250 ms</strong> e lo scudo compare subito appena Play Store o un installatore viene in primo piano (prima il controllo da Home era ogni 1,5 secondi). Se attivi la <strong>protezione forte Device Owner</strong> (guida con avvisi in Area genitore del telefono figlio: può richiedere reset di fabbrica o rimozione account/ADB, backup prima, non farlo alla cieca), è Android stesso a vietare le installazioni fuori dalla finestra che approvi. Senza Device Owner resta la protezione standard: scudo rapido + quarantena, ma un download già partito in background non è fermabile in assoluto. Restano: la finestra approvata si chiude alla prima app installata, un’app diversa o senza autorizzazione va in <strong>quarantena bloccata</strong> finché non la riconosci/limiti/blocchi in scheda App, watchdog che riavvia il servizio e diagnosi con ultimo segnale. Resta il <strong>blocco permanente</strong>: la schermata di blocco è uno scudo fisso sopra l’app bloccata e la Home (permesso «Mostra sopra altre app»): swipe, Home, Recents e Indietro non la tolgono e l’app sotto non è visibile né toccabile finché il blocco è attivo. Senza quel permesso si usa la schermata classica: concedilo sul telefono del figlio in Area genitore → Guida permessi. Restano <strong>📲 Installazioni app Libere o Sotto controllo</strong> (scheda Regole): in Sotto controllo tuo figlio scrive il nome esatto dell’app da installare e invia la richiesta: la notifica ti mostra quel nome e l’installazione non può partire finché non confermi; la tua conferma apre una finestra di 15 minuti a uso singolo. Diagnosi visibile su telefono figlio e webapp (versione app, modalità installazioni, sblocco PIN). Se non lo hai ancora fatto, riesegui una volta il SQL aggiornato 2.4 dal pannello in scheda Regole (non cancella dati). Browser libero o sotto controllo con autorizzazione per ogni nuovo sito; vedi tutte le app installate nella scheda App con badge 🆕 Nuova — non serve accedere per scaricarla: puoi farlo da questo telefono e passargliela, oppure aprire questa pagina direttamente sul suo telefono.</p>
   <div class="row">
     <button type="button" class="btn-download-apk" data-status="apk-status-public">⬇ Scarica l’app Android figlio (APK)</button>
   </div>
   <p class="small muted" id="apk-status-public" aria-live="polite"></p>
 <p class="small muted" style="margin:16px 0 0"><strong>Le app che puoi limitare, con i loro loghi:</strong></p><div class="logo-strip" aria-label="App limitabili"><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo YouTube"><use href="#pf-youtube"></use></svg><figcaption>YouTube</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo TikTok"><use href="#pf-tiktok"></use></svg><figcaption>TikTok</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Instagram"><use href="#pf-instagram"></use></svg><figcaption>Instagram</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo WhatsApp"><use href="#pf-whatsapp"></use></svg><figcaption>WhatsApp</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Telegram"><use href="#pf-telegram"></use></svg><figcaption>Telegram</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Chrome"><use href="#pf-chrome"></use></svg><figcaption>Chrome</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Roblox"><use href="#pf-roblox"></use></svg><figcaption>Roblox</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Minecraft"><use href="#pf-minecraft"></use></svg><figcaption>Minecraft</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Snapchat"><use href="#pf-snapchat"></use></svg><figcaption>Snapchat</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Facebook"><use href="#pf-facebook"></use></svg><figcaption>Facebook</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Netflix"><use href="#pf-netflix"></use></svg><figcaption>Netflix</figcaption></figure></div>
-  <p class="small muted">Dopo il download tocca il file <strong>ProtezioneFigli-3.3.apk</strong> e installalo. Se Android chiede di consentire l’installazione da questa fonte, è normale per un’app fuori dal Play Store: consenti e continua. Si installa anche sopra una versione precedente, conservando permessi e regole.</p>
+  <p class="small muted">Dopo il download tocca il file <strong>ProtezioneFigli-3.4.apk</strong> e installalo. Se Android chiede di consentire l’installazione da questa fonte, è normale per un’app fuori dal Play Store: consenti e continua. Si installa anche sopra una versione precedente, conservando permessi e regole.</p>
   <h3>Installa la webapp Genitori su questo telefono</h3>
   <div class="row"><button type="button" class="green btn-install-pwa hidden">Installa webapp Genitori</button></div>
   <p class="small muted"><strong>Android (Chrome):</strong> tocca «Installa webapp Genitori» se compare, oppure menu ⋮ → «Installa app» / «Aggiungi a schermata Home». <strong>iPhone (Safari):</strong> tocca Condividi → «Aggiungi alla schermata Home». Si aprirà come «PF Genitori», a tutto schermo, sulla scheda Oggi.</p>
@@ -1546,7 +1546,7 @@ function pfDynamicApps(fixedApps, usageApps, childApps, appMeta, nowMs){
   (fixedApps || []).forEach(function(app){
     var e = { key: app.name, name: app.name, icon: app.icon || null,
       pkg: app.pkg || "", installed: false, installedAt: 0, system: false,
-      usedMinutes: null, isNew: false, known: true, unauthorized: false };
+      usedMinutes: null, isNew: false, known: true, unauthorized: false, keyboard: false };
     out.push(e); byKey[e.key] = e;
     if (e.pkg) byPkg[e.pkg] = e;
   });
@@ -1558,7 +1558,7 @@ function pfDynamicApps(fixedApps, usageApps, childApps, appMeta, nowMs){
       if (!a.installed && min < 1) return;
       e = { key: "pkg:" + a.pkg, name: a.name || a.pkg, icon: null,
         pkg: a.pkg, installed: false, installedAt: 0, system: false,
-        usedMinutes: null, isNew: false, known: false, unauthorized: false };
+        usedMinutes: null, isNew: false, known: false, unauthorized: false, keyboard: false };
       out.push(e); byKey[e.key] = e; byPkg[e.pkg] = e;
     }
     if (a.installed) {
@@ -1566,6 +1566,7 @@ function pfDynamicApps(fixedApps, usageApps, childApps, appMeta, nowMs){
       e.installedAt = Number(a.installedAt) || e.installedAt || 0;
       e.system = !!a.system;
       e.unauthorized = !!a.unauthorized;
+      e.keyboard = !!a.keyboard;
       if (!e.known && a.name) e.name = a.name;
     }
     if (min > 0 || e.usedMinutes === null) e.usedMinutes = min;
@@ -1578,7 +1579,7 @@ function pfDynamicApps(fixedApps, usageApps, childApps, appMeta, nowMs){
     var e = { key: key, name: meta.name || pkg, icon: null, pkg: pkg,
       installed: false, installedAt: Number(meta.installedAt) || 0,
       system: !!meta.system, usedMinutes: null, isNew: false, known: false,
-      unauthorized: !!meta.unauthorized };
+      unauthorized: !!meta.unauthorized, keyboard: !!meta.keyboard };
     out.push(e); byKey[key] = e; byPkg[pkg] = e;
   });
   out.forEach(function(e){ e.isNew = pfIsNewApp(e.installedAt, nowMs); });
@@ -1668,7 +1669,7 @@ function pfVersionLessThan(version, major, minor){
 }
 function pfChildDiagText(child){
   if (!child || !lastUsage || lastUsage.childId !== child.id) {
-    return "Telefono figlio: diagnosi non ancora ricevuta. Apri Protezione Figli 3.3 sul suo telefono e tocca «Aggiorna regole ora» e «Aggiorna calcolatore».";
+    return "Telefono figlio: diagnosi non ancora ricevuta. Apri Protezione Figli 3.4 sul suo telefono e tocca «Aggiorna regole ora» e «Aggiorna calcolatore».";
   }
   var meta = lastUsage.meta || pfChildMeta(lastUsage.apps);
   var when = lastUsage.updatedAt ? fmtTime(lastUsage.updatedAt) : "—";
@@ -1694,7 +1695,8 @@ function pfChildDiagText(child){
   }
   if (meta.monitorLastCheckAt) {
     txt += " Servizio blocco: ultimo controllo " + fmtTime(Number(meta.monitorLastCheckAt)) +
-      (meta.monitorForeground ? " · app rilevata " + meta.monitorForeground : "") +
+      (meta.monitorForeground ? " · app rilevata " + meta.monitorForeground +
+        (meta.monitorForegroundClass ? " / " + meta.monitorForegroundClass : "") : "") +
       (meta.monitorNoBlockReason ? " · motivo non blocco: " + meta.monitorNoBlockReason : "") + ".";
   }
   if (meta.overlayPermitted === false) txt += " ⚠ Permesso «Mostra sopra altre app» MANCANTE sul telefono figlio.";
@@ -1709,16 +1711,19 @@ function pfChildDiagText(child){
   } else if (meta.pfVersion && !pfVersionLessThan(meta.pfVersion, 3, 1)) {
     txt += " Protezione standard (non Device Owner): scudo rapido 250 ms + quarantena; tap velocissimo/download già partito non impedibile in assoluto — per la protezione forte vedi «Attiva protezione forte» nell’Area genitore del telefono figlio (può richiedere reset: non farlo alla cieca).";
   }
+  if (meta.installGuardReason) txt += " Guardia installazioni: " + meta.installGuardReason + ".";
   if (Number(meta.lastInstallerDetectedAt) > 0) {
-    txt += " Ultimo Play/installatore rilevato " + fmtTime(Number(meta.lastInstallerDetectedAt)) +
-      (meta.lastInstallerPackage ? " (" + meta.lastInstallerPackage + ")" : "") +
-      (Number(meta.lastShieldLatencyMs) >= 0 ? " · scudo in " + Number(meta.lastShieldLatencyMs) + " ms" : "") + ".";
+    txt += " Ultimo Play/scheda installazione rilevati " + fmtTime(Number(meta.lastInstallerDetectedAt)) +
+      (meta.lastInstallerPackage ? " (" + meta.lastInstallerPackage +
+        (meta.lastInstallerClass ? " / " + meta.lastInstallerClass : "") + ")" : "") +
+      (meta.lastShieldShown !== undefined ? " · scudo " + (meta.lastShieldShown ? "mostrato" : "NON mostrato (vedi guardia)") : "") +
+      (Number(meta.lastShieldLatencyMs) >= 0 ? " in " + Number(meta.lastShieldLatencyMs) + " ms" : "") + ".";
   }
   if (meta.lastInstallOutcome) txt += " Ultima installazione: " + meta.lastInstallOutcome + ".";
-  txt += meta.notifyTopicActive ? " 🔔 Canale avvisi ntfy confermato sul telefono figlio." : " ⚠ Canale avvisi ntfy NON confermato sul telefono figlio (attivalo/forza sync in Oggi, app 3.3).";
+  txt += meta.notifyTopicActive ? " 🔔 Canale avvisi ntfy confermato sul telefono figlio." : " ⚠ Canale avvisi ntfy NON confermato sul telefono figlio (attivalo/forza sync in Oggi, app 3.4).";
   if (Number(meta.notifyLastAt) > 0) txt += " Ultimo avviso richieste " + fmtTime(Number(meta.notifyLastAt)) + ": " + (meta.notifyLastOk ? "inviato ✅." : "fallito ⛔" + (meta.notifyLastError ? " (" + meta.notifyLastError + ")" : "") + ".");
-  if (pfVersionLessThan(meta.pfVersion, 3, 1)) {
-    txt += " ⚠ Aggiorna l’app figlio alla 3.3 (test comunicazione, notifica richiesta corretta e diagnosi canale avvisi).";
+  if (pfVersionLessThan(meta.pfVersion, 3, 4)) {
+    txt += " ⚠ Aggiorna l’app figlio alla 3.4 (tastiere in elenco genitore, scheda Play traslucida coperta da scudo, diagnosi guardia).";
   }
   if (stale) {
     txt += " 🔴 Ultimo segnale oltre 30 minuti fa (" + when + "): telefono spento, senza connessione o servizio fermo — diagnosi non attuale.";
@@ -2106,7 +2111,7 @@ function buildAppsInputs(values, meta){
     if (a && a.pkg && a.installed) {
       currentAppMeta[a.pkg] = { name: a.name || a.pkg,
         installedAt: Number(a.installedAt) || 0, system: !!a.system,
-        unauthorized: !!a.unauthorized };
+        unauthorized: !!a.unauthorized, keyboard: !!a.keyboard };
     }
   });
   currentAppList = pfDynamicApps(APPS, usageApps, values, currentAppMeta, Date.now());
@@ -2126,13 +2131,16 @@ function buildAppsInputs(values, meta){
       app.installedAt <= approvedInstall.at + 20 * 60000 &&
       !pfAppNamesMatch(approvedInstall.name, app.name));
     var badges = (app.isNew ? '<span class="badge badge-new">🆕 Nuova</span>' : '') +
+      (app.keyboard ? '<span class="badge">⌨️ Tastiera</span>' : '') +
       (mismatch ? '<span class="badge badge-unauth">⚠️ Diversa dall’app approvata «' +
         esc(approvedInstall.name) + '»</span>' : '') +
       (app.system ? '<span class="badge">Sistema</span>' : '') +
       '<span id="app-unauth-' + i + '"' + (unauthVisible ? '' : ' class="hidden"') + '>' +
       '<span class="badge badge-unauth">⚠️ Installata senza autorizzazione</span>' +
       '<button type="button" class="secondary btn-recognize" data-recognize="' + i + '">Riconosci</button></span>';
-    var used = (app.usedMinutes !== null && app.usedMinutes > 0)
+    var used = app.keyboard
+      ? '<span class="app-used">Tastiera · minuti non conteggiati</span>'
+      : (app.usedMinutes !== null && app.usedMinutes > 0)
       ? '<span class="app-used">Usata oggi: ' + fmtMinutes(app.usedMinutes) + '</span>'
       : (app.installed ? '<span class="app-used">Installata · non usata oggi</span>' : '');
     return '<div class="app-row' + (blocked ? ' is-blocked' : '') + '" id="app-row-' + i + '" data-app-idx="' + i + '">' +
@@ -2212,7 +2220,7 @@ function readAppMeta(){
   currentAppList.forEach(function(app){
     if (app.pkg && !app.known) {
       out[app.pkg] = { name: app.name, installedAt: app.installedAt || 0,
-        system: !!app.system, unauthorized: !!app.unauthorized };
+        system: !!app.system, unauthorized: !!app.unauthorized, keyboard: !!app.keyboard };
     }
   });
   Object.keys(currentAppMeta).forEach(function(pkg){
@@ -2686,7 +2694,7 @@ function loadUsage(){
     if (!rows || !rows.length) {
       if (calcDayOffset === 0) lastUsage = null;
       box.innerHTML = '<p class="muted">Nessun dato per ' + dayWord + ' per ' + esc(child.name) +
-        '. Apri l’app Protezione Figli 3.3 sul suo telefono (con sincronizzazione attiva): ' +
+        '. Apri l’app Protezione Figli 3.4 sul suo telefono (con sincronizzazione attiva): ' +
         'i minuti compariranno qui entro pochi minuti.</p>';
       if (calcDayOffset === 0) refreshAppsFromUsage();
       renderOggi();
@@ -4268,7 +4276,7 @@ function renderNotifyCard(){
     "Avvisi ntfy: non attivi. Tocca «Attiva avvisi anche a webapp chiusa (ntfy)»." :
     childHasTopic ?
     "Avvisi ntfy: ✅ canale attivo e CONFERMATO sul telefono di "+child.name+" (app "+(meta.pfVersion||"?")+"). Installa ntfy, apri il canale e iscriviti; poi prova dal telefono figlio." :
-    "Avvisi ntfy: ⚠ canale creato qui ma NON ancora confermato sul telefono di "+child.name+". Tocca «Forza sincronizzazione», apri Protezione Figli 3.3 sul suo telefono, attendi circa un minuto e ricontrolla.";
+    "Avvisi ntfy: ⚠ canale creato qui ma NON ancora confermato sul telefono di "+child.name+". Tocca «Forza sincronizzazione», apri Protezione Figli 3.4 sul suo telefono, attendi circa un minuto e ricontrolla.";
   var act=$("ntfy-actions"); if(act) act.classList.toggle("hidden",!topic);
   var sub=$("ntfy-subscribe"); if(sub&&topic) sub.href="https://ntfy.sh/"+topic;
   var en=$("btn-ntfy-enable"); if(en) en.textContent=topic?"Canale ntfy già attivo":"Attiva avvisi anche a webapp chiusa (ntfy)";
@@ -4278,7 +4286,7 @@ function renderNotifyCard(){
     var last=realReqs.length ? realReqs[0] : null;
     var check=browserLastCheckAt ? new Date(browserLastCheckAt).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit",second:"2-digit"}) : "mai";
     var lastTxt=last ? ("Ultima richiesta ricevuta "+(last.created_at?new Date(last.created_at).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"}):"")+" · "+(pfRequestKind(last)==="install"?"📲 "+pfRequestLabel(last):"🌐 "+(last.host||""))+" · stato "+last.status) : "Ultima richiesta ricevuta: nessuna";
-    var sendTxt=meta && Number(meta.notifyLastAt)>0 ? (" · ultimo avviso dal telefono figlio "+new Date(Number(meta.notifyLastAt)).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"})+": "+(meta.notifyLastOk?"✅ inviato":"⛔ fallito"+(meta.notifyLastError?" ("+meta.notifyLastError+")":""))) : " · ultimo avviso dal telefono figlio: non comunicato (serve app 3.3)";
+    var sendTxt=meta && Number(meta.notifyLastAt)>0 ? (" · ultimo avviso dal telefono figlio "+new Date(Number(meta.notifyLastAt)).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"})+": "+(meta.notifyLastOk?"✅ inviato":"⛔ fallito"+(meta.notifyLastError?" ("+meta.notifyLastError+")":""))) : " · ultimo avviso dal telefono figlio: non comunicato (serve app 3.4)";
     var signalTxt=(lastUsage && child && lastUsage.childId===child.id && lastUsage.updatedAt) ? " · ultimo segnale telefono figlio "+new Date(lastUsage.updatedAt).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"}) : " · ultimo segnale telefono figlio: nessun dato";
     var pingTxt=pfLastPingAck ? " · 🧪 test comunicazione "+pfLastPingAck.code+" ricevuto "+new Date(pfLastPingAck.receivedAt).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit",second:"2-digit"})+", conferma inviata "+new Date(pfLastPingAck.ackAt).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit",second:"2-digit"}) : " · 🧪 test comunicazione: mai ricevuto (dal telefono figlio: Protezione Figli → Test comunicazione)";
     diag.textContent="Comunicazione: ultimo controllo richieste "+check+signalTxt+" · "+lastTxt+sendTxt+pingTxt+(browserLastError?" · ⚠ "+browserLastError:"");
@@ -4288,7 +4296,7 @@ function renderNotifyCard(){
 function setNotifyTopic(topic){
   var child=selectedNotifyChild(); if(!child){showMsg("Prima crea/seleziona un profilo figlio.","warn");return;}
   child.notifyTopic=topic; persistChildren(); renderNotifyCard();
-  syncChild(child).then(function(ok){showMsg(ok?"Canale avvisi aggiornato e sincronizzato al telefono di "+child.name+" (app 3.3).":"Canale salvato qui; sincronizzazione da riprovare.",ok?"ok":"warn");});
+  syncChild(child).then(function(ok){showMsg(ok?"Canale avvisi aggiornato e sincronizzato al telefono di "+child.name+" (app 3.4).":"Canale salvato qui; sincronizzazione da riprovare.",ok?"ok":"warn");});
 }
 $("btn-notify-oggi").addEventListener("click",function(){ $("btn-browser-notifications").click(); setTimeout(renderNotifyCard,800); });
 $("btn-notify-test-oggi").addEventListener("click",function(){ $("btn-browser-test-notification").click(); });
@@ -4307,10 +4315,10 @@ $("btn-ntfy-test").addEventListener("click",function(){
   var child=selectedNotifyChild(); if(!child||!child.notifyTopic){showMsg("Prima attiva il canale ntfy.","warn");return;}
   /* ntfy.sh blocca la pubblicazione fetch da pagine web di altri siti
      (Failed to fetch): la prova vera parte dal telefono figlio con
-     «Invia avviso di prova al genitore» in Protezione Figli 3.3.
+     «Invia avviso di prova al genitore» in Protezione Figli 3.4.
      Qui apriamo solo il link diretto di pubblicazione GET. */
   var url="https://ntfy.sh/"+encodeURIComponent(child.notifyTopic)+"/publish?message="+encodeURIComponent("Prova avviso Protezione Figli: se vedi questo, il canale ntfy funziona.")+"&title="+encodeURIComponent("Protezione Figli: prova avviso")+"&priority=5&click="+encodeURIComponent(location.href.split("?")[0]+"?scheda=oggi");
-  showMsg("ntfy blocca l’invio diretto dalle pagine web: apro il link di prova. La prova affidabile è dal telefono figlio: Protezione Figli 3.3 → «Invia avviso di prova al genitore». La richiesta in Oggi arriva da Supabase anche se ntfy fallisce.","ok");
+  showMsg("ntfy blocca l’invio diretto dalle pagine web: apro il link di prova. La prova affidabile è dal telefono figlio: Protezione Figli 3.4 → «Invia avviso di prova al genitore». La richiesta in Oggi arriva da Supabase anche se ntfy fallisce.","ok");
   window.open(url,"_blank","noopener");
 });
 
@@ -4318,7 +4326,7 @@ $("btn-notify-force-sync").addEventListener("click",function(){
   var child=selectedNotifyChild(); if(!child){showMsg("Prima crea/seleziona un profilo figlio.","warn");return;}
   if(!/^pf-[0-9a-f]{32,64}$/.test(child.notifyTopic||"")){showMsg("Prima attiva il canale ntfy qui sopra.","warn");return;}
   persistChildren();
-  syncChild(child).then(function(ok){showMsg(ok?"Canale reinviato: apri Protezione Figli 3.3 sul telefono di "+child.name+", attendi circa un minuto, poi torna qui e controlla «CONFERMATO».":"Sincronizzazione non riuscita: riprova.",ok?"ok":"warn"); renderNotifyCard();});
+  syncChild(child).then(function(ok){showMsg(ok?"Canale reinviato: apri Protezione Figli 3.4 sul telefono di "+child.name+", attendi circa un minuto, poi torna qui e controlla «CONFERMATO».":"Sincronizzazione non riuscita: riprova.",ok?"ok":"warn"); renderNotifyCard();});
 });
 $("btn-comm-refresh").addEventListener("click",function(){
   showMsg("Aggiorno comunicazione: controllo richieste e segnale telefono figlio…","ok");
@@ -4355,10 +4363,10 @@ btn.addEventListener("click", function(){
       var blob = new Blob(chunks, {type: "application/vnd.android.package-archive"});
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
-      a.href = url; a.download = "ProtezioneFigli-3.3.apk";
+      a.href = url; a.download = "ProtezioneFigli-3.4.apk";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
-      status.textContent = "Download avviato: ProtezioneFigli-3.3.apk. Se Android chiede conferma per installare da questa fonte, consenti l’installazione.";
+      status.textContent = "Download avviato: ProtezioneFigli-3.4.apk. Se Android chiede conferma per installare da questa fonte, consenti l’installazione.";
     })
     .catch(function(e){
       status.textContent = "Download non riuscito: " + e.message + ". Se il file dell’app non è ancora stato pubblicato, riprova più tardi.";
