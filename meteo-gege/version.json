@@ -1,8 +1,8 @@
 {
-  "versionCode": 15,
-  "versionName": "2.4",
-  "message": "Novità: con la Posizione attuale compare il nome del tuo paese o città, con la regione a fianco e «Posizione attuale» in piccolo sotto.",
+  "versionCode": 16,
+  "versionName": "2.5",
+  "message": "Novità: la pagina Meteo GeGe ora è adattabile e responsive anche su PC desktop e tablet, con layout largo a due colonne; sul telefono e nell'app non cambia nulla.",
   "downloadUrl": "https://marcodadamo.github.io/meteo-gege/",
   "apkUrl": "https://marcodadamo.github.io/meteo-gege/MeteoGeGe.apk.b64",
-  "apkFileName": "MeteoGeGe-2.4.apk"
+  "apkFileName": "MeteoGeGe-2.5.apk"
 }
