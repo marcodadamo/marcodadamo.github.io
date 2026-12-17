@@ -13,6 +13,45 @@ Indirizzo previsto: https://marcodadamo.github.io/protezione-figli/
 
 Questo progetto è una visione di Marco D'Adamo.
 
+## Versione 3.5 (2026-12-17)
+
+- **Elenco app sincronizzato (caso Amaze):** Amaze disinstallata dal
+  telefono figlio restava nell'elenco PF Genitori perché la webapp
+  fondeva app fisse note, regole salvate e righe minuti con l'inventario.
+  Ora la scheda App mostra **solo le app attualmente installate**
+  secondo l'ultimo inventario ricevuto (elenco sostituito integralmente,
+  riga «Elenco aggiornato alle HH:MM · N app installate», pulsante
+  «🔄 Aggiorna elenco», avviso se dati vecchi oltre 30 minuti). I minuti
+  di oggi di un'app disinstallata restano nel Calcolatore con badge
+  «disinstallata»; il limite salvato resta e si riapplica se l'app viene
+  reinstallata. L'app figlio invia subito il report a
+  installazione/disinstallazione (receiver manifest
+  `PACKAGE_FULLY_REMOVED` + controllo impronta inventario a ogni ciclo,
+  correzione entro circa un minuto a schermo acceso). Se il telefono
+  figlio è spento/offline, la webapp mostra l'ultimo elenco con la sua
+  ora: non può sapere in tempo reale.
+- **Autorizzazione installazione immediata per una sola app:** niente
+  finestra a minuti, niente conto alla rovescia, nessun tempo in UI.
+  Il genitore conferma e il figlio installa **subito quell'app** in
+  questa sessione («✅ Autorizzato ora: installa [app]» su schermata
+  principale, scudo/schermata di richiesta e notifica). L'autorizzazione
+  si chiude quando quell'app viene installata, quando viene installata
+  un'app diversa (quarantena bloccata + avviso), quando il figlio esce
+  stabilmente dall'installer senza installarla (Home/altra app;
+  transizioni brevi e sheet di sistema durante download/installazione
+  non chiudono), o se il genitore la annulla da PF Genitori
+  (card «Autorizzazione in corso» in Oggi/Regole, revoca sincronizzata
+  al ciclo successivo). Per un'altra app serve sempre un'altra
+  richiesta. Limite tecnico onesto: senza Accessibilità non si legge
+  quale pagina app è aperta in Play, quindi con autorizzazione attiva
+  Play è utilizzabile e il controllo decisivo è sul nome dell'app
+  effettivamente installata. Device Owner: la restrizione Android si
+  apre solo con autorizzazione attiva per una specifica app o PIN.
+  Migrazione: un'eventuale finestra precedente ancora attiva con nome
+  approvato diventa autorizzazione per quell'app in sessione immediata.
+- Cache webapp v39, `version.json` 3.5/26. Nessun SQL nuovo, nessun
+  reset, nessuna Accessibilità.
+
 ## File
 
 - `index.html` — pagina autonoma (CSS/JS inline, italiano, mobile-first).

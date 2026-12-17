@@ -1,6 +1,6 @@
 {
   "downloadUrl": "https://marcodadamo.github.io/protezione-figli/",
-  "message": "Versione 3.4: tastiere/IME in elenco genitore con badge Tastiera (minuti non conteggiati), scheda Play traslucida sopra il launcher e ricerca diretta app Google coperte da scudo, batteria e ricezione del telefono figlio in Dashboard e Oggi, diagnosi guardia installazioni con pacchetto/classe e motivo, avviso genitore per app installata senza autorizzazione in quarantena. Nessun SQL nuovo, nessun reset.",
-  "versionCode": 25,
-  "versionName": "3.4"
+  "message": "Versione 3.5: elenco app sincronizzato (app disinstallata sparisce dalla scheda App del genitore, minuti di oggi nel Calcolatore come disinstallata, limite salvato si riapplica alla reinstallazione) e autorizzazione installazione immediata per una sola app (conferma del genitore = installa subito quell'app in questa sessione, nessun tempo/finestra; app diversa in quarantena e autorizzazione chiusa, uscita dall'installer senza installare chiude l'autorizzazione, annullamento dal genitore in PF Genitori). Include tutto il contenuto 3.4. Nessun SQL nuovo, nessun reset.",
+  "versionCode": 26,
+  "versionName": "3.5"
 }
