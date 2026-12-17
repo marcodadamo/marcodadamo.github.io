@@ -587,3 +587,9 @@ Richiesta installazione/sito: polling webapp anche in background, notifica segna
 - I limiti giornaliero lun–ven, weekend e per singola app si impostano toccando il campo: si apre un selettore a quadrante (ore 0–23 su due anelli + 24 h, minuti ogni 5 con regolazione −1/+1), con Annulla/Conferma e opzione speciale «Nessun limite» / «Come lun–ven» / «Libera» per le app (0:00 confermato = app bloccata).
 - I valori salvati restano minuti totali 0–1440 con la stessa semantica (0 lun–ven = nessun limite, 0 weekend = come lun–ven, vuoto app = libera): salvataggio, sincronizzazione e Supabase invariati, nessun SQL, nessun nuovo APK.
 - Service worker cache v34.
+
+## Webapp 2026-12-17 — richieste in attesa divise per tipo (app figlio resta 3.3)
+- In PF Genitori, scheda Oggi e scheda Regole, le richieste in attesa sono ora in due sezioni separate e ben distinguibili: «🌐 Siti da approvare e revisionare» con il conteggio dei siti in attesa e sotto solo le card dei siti, e «📲 App da approvare e revisionare» con il conteggio delle app in attesa e sotto solo le card delle installazioni. Singolare/plurale corretto (1 sito / 2 siti, 1 app / 2 app) e conteggio sempre coerente con le card mostrate.
+- In Regole le due sezioni si vedono sempre, anche a zero («Nessun sito in attesa di approvazione.» / «Nessuna app in attesa di approvazione.»). In Oggi le due sezioni compaiono quando c'è almeno una richiesta (anche con 0 nell'altra categoria); senza richieste la scheda Oggi resta pulita.
+- Card Conferma/Rifiuta, ambito siti, badge di navigazione, notifiche e diagnosi invariati. Solo webapp: nessun SQL, nessun nuovo APK, app figlio resta 3.3.
+- Service worker cache v35.

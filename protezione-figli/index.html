@@ -131,6 +131,15 @@ footer{font-weight:650}
 .nav-badge{display:inline-block;background:#c62828;color:#fff;border-radius:999px;min-width:20px;padding:0 6px;font-size:.8rem;font-weight:800;margin-left:4px}
 .browser-req{border:2px solid #f2b705;background:#fff8e1;border-radius:16px;padding:14px;margin:12px 0}
 .browser-req h4{margin:0 0 6px;color:var(--blue-dark)}
+/* Richieste in attesa: sezioni separate siti / app con conteggio */
+.req-section{border:1.5px solid #b9d6f2;border-radius:18px;padding:14px;margin:14px 0;background:linear-gradient(180deg,#f4f9ff,#fff);max-width:100%;overflow:hidden;box-sizing:border-box}
+.req-section-apps{border-color:#e6c65c;background:linear-gradient(180deg,#fff8e1,#fff)}
+.req-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.req-section-head h4{margin:0;color:var(--navy);font-size:1.08rem;min-width:0;overflow-wrap:anywhere}
+.req-count{display:inline-block;flex:0 0 auto;background:var(--navy);color:#fff;border-radius:999px;padding:3px 12px;font-weight:850;font-size:.92rem;white-space:nowrap}
+.req-section-apps .req-count{background:#7a5600}
+.req-empty{color:var(--muted);margin:10px 0 2px}
+.req-section .browser-req:last-child{margin-bottom:2px}
 .radio-card{display:block;border:2px solid #c9d9ea;border-radius:16px;padding:12px 14px;margin:10px 0;cursor:pointer}
 .radio-card input{margin-right:8px}
 .approved-row{display:flex;gap:8px;align-items:center;justify-content:space-between;border:1px solid #d7e4f2;border-radius:12px;padding:8px 12px;margin:8px 0}
@@ -508,8 +517,8 @@ input:disabled{background:#eef2f7;color:var(--muted)}
   </form>
 
 
-  <h3>🔔 Richieste in attesa: 🌐 siti e 📲 installazioni</h3>
-  <p class="muted">Quando il browser è <strong>Sotto controllo</strong> e tuo figlio chiede di aprire un nuovo sito (🌐), oppure le installazioni sono <strong>Sotto controllo</strong> e tuo figlio scrive il nome esatto dell’app e invia la richiesta (📲), la richiesta compare qui e nella scheda Oggi. Per un sito conferma con l’ambito che preferisci; per un’installazione la conferma apre una finestra di <strong>15 minuti a uso singolo</strong> (si chiude alla prima app installata). Puoi sempre rifiutare. Le richieste scadono dopo 10 minuti senza risposta.</p>
+  <h3>🔔 Richieste in attesa, divise per tipo</h3>
+  <p class="muted">Qui sotto trovi <strong>due sezioni separate, ciascuna con il suo conteggio</strong>: prima 🌐 i siti da approvare e revisionare, poi 📲 le app da approvare e revisionare. Quando il browser è <strong>Sotto controllo</strong> e tuo figlio chiede di aprire un nuovo sito (🌐), oppure le installazioni sono <strong>Sotto controllo</strong> e tuo figlio scrive il nome esatto dell’app e invia la richiesta (📲), la richiesta compare qui e nella scheda Oggi. Per un sito conferma con l’ambito che preferisci; per un’installazione la conferma apre una finestra di <strong>15 minuti a uso singolo</strong> (si chiude alla prima app installata). Puoi sempre rifiutare. Le richieste scadono dopo 10 minuti senza risposta.</p>
   <div class="row">
     <button type="button" class="secondary" id="btn-browser-notifications">🔔 Attiva notifiche richieste (siti e installazioni)</button>
     <button type="button" class="secondary" id="btn-browser-test-notification">Prova notifica</button>
@@ -3540,36 +3549,64 @@ function renderBrowserStatus(){
       "Limite onesto: a webapp completamente chiusa la notifica non è garantita senza un’app genitore nativa; la richiesta resta comunque in attesa qui e scade dopo 10 minuti.";
   }
 }
+function pfRequestCountLabel(n, singular, plural){
+  return n + " " + (n === 1 ? singular : plural);
+}
+function pfRequestSectionHtml(kind, list, container){
+  var isInstall = kind === "install";
+  var title = isInstall
+    ? "📲 App da approvare e revisionare"
+    : "🌐 Siti da approvare e revisionare";
+  var countLabel = isInstall
+    ? pfRequestCountLabel(list.length, "app", "app")
+    : pfRequestCountLabel(list.length, "sito", "siti");
+  var emptyText = isInstall
+    ? "Nessuna app in attesa di approvazione."
+    : "Nessun sito in attesa di approvazione.";
+  return '<section class="req-section ' +
+      (isInstall ? "req-section-apps" : "req-section-sites") +
+      '" aria-label="' + title + '">' +
+    '<div class="req-section-head"><h4>' + title + '</h4>' +
+    '<span class="req-count" aria-label="' + countLabel +
+      ' in attesa di approvazione">' + countLabel + '</span></div>' +
+    (list.length
+      ? list.map(function(r){ return browserRequestHtml(r, container); }).join("")
+      : '<p class="req-empty">' + emptyText + '</p>') +
+    '</section>';
+}
 function renderBrowserRequests(){
   var pending = browserRequests.filter(function(r){
     return pfRequestPending(r, Date.now());
+  });
+  var siteRequests = pending.filter(function(r){
+    return pfRequestKind(r) !== "install";
+  });
+  var appRequests = pending.filter(function(r){
+    return pfRequestKind(r) === "install";
   });
   clearStaleBrowserAlert(pending);
   var badge = $("nav-browser-badge");
   if (badge) {
     badge.textContent = pending.length;
     badge.classList.toggle("hidden", pending.length === 0);
-    var nInstall = pending.filter(function(r){ return pfRequestKind(r) === "install"; }).length;
     badge.setAttribute("aria-label", pending.length + " richieste in attesa: " +
-      (pending.length - nInstall) + " siti, " + nInstall + " installazioni");
+      pfRequestCountLabel(siteRequests.length, "sito", "siti") + ", " +
+      pfRequestCountLabel(appRequests.length, "app", "app"));
     badge.title = badge.getAttribute("aria-label");
   }
   var oggi = $("oggi-browser-requests");
   if (oggi) {
     oggi.innerHTML = pending.length
-      ? '<h3>🔔 Richieste in attesa (' + pending.length + '): 🌐 ' +
-        pending.filter(function(r){ return pfRequestKind(r) !== "install"; }).length +
-        ' siti · 📲 ' +
-        pending.filter(function(r){ return pfRequestKind(r) === "install"; }).length +
-        ' installazioni</h3>' +
-        pending.map(function(r){ return browserRequestHtml(r, "oggi"); }).join("")
+      ? '<h3>🔔 Richieste in attesa</h3>' +
+        pfRequestSectionHtml("browser", siteRequests, "oggi") +
+        pfRequestSectionHtml("install", appRequests, "oggi")
       : "";
   }
   var list = $("browser-requests-list");
   if (list) {
-    list.innerHTML = pending.length
-      ? pending.map(function(r){ return browserRequestHtml(r, "regole"); }).join("")
-      : '<p class="muted">Nessuna richiesta in attesa.</p>';
+    list.innerHTML =
+      pfRequestSectionHtml("browser", siteRequests, "regole") +
+      pfRequestSectionHtml("install", appRequests, "regole");
   }
   document.querySelectorAll("[data-browser-approve]").forEach(function(b){
     b.addEventListener("click", function(){
