@@ -582,3 +582,8 @@ Richiesta installazione/sito: polling webapp anche in background, notifica segna
 - Dichiarata la variabile, definita la pulizia dell'avviso stale, rendering card isolato dalla notifica (uno non blocca l'altro), errori tecnici tradotti in italiano con dettaglio solo in diagnosi, ID SVG duplicato `pf-games` rinominato.
 - Test Node `tests/pf-genitori-requests.test.js`: polling simulato con richiesta sito + installazione, card Conferma/Rifiuta in Oggi/Regole, notifiche, banner stale, errori.
 - Service worker cache v33. Nessuna nuova app Android, nessun SQL nuovo.
+
+## Webapp 2026-12-17 — limiti con orologio (app figlio resta 3.3)
+- I limiti giornaliero lun–ven, weekend e per singola app si impostano toccando il campo: si apre un selettore a quadrante (ore 0–23 su due anelli + 24 h, minuti ogni 5 con regolazione −1/+1), con Annulla/Conferma e opzione speciale «Nessun limite» / «Come lun–ven» / «Libera» per le app (0:00 confermato = app bloccata).
+- I valori salvati restano minuti totali 0–1440 con la stessa semantica (0 lun–ven = nessun limite, 0 weekend = come lun–ven, vuoto app = libera): salvataggio, sincronizzazione e Supabase invariati, nessun SQL, nessun nuovo APK.
+- Service worker cache v34.

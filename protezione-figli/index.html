@@ -252,6 +252,36 @@ input:disabled{background:#eef2f7;color:var(--muted)}
   .app-edit input{width:56px;padding:9px 4px}
   .app-unit{font-size:.78rem}
 }
+
+/* Selettore durata a orologio (limiti giornalieri e per app) */
+.dur-btn{width:100%;display:flex;align-items:center;gap:10px;justify-content:flex-start;background:#fbfdff;color:var(--navy);border:1.5px solid #b3c8de;box-shadow:none;font-size:1.15rem;padding:14px 16px;text-align:left}
+.dur-btn:hover{background:#eef6ff}
+.dur-btn .dur-ico{font-size:1.3rem;line-height:1}
+.dur-btn .dur-sub{display:block;font-size:.82rem;font-weight:600;color:var(--muted)}
+.app-edit .dur-btn{width:auto;padding:10px 12px;font-size:1rem;white-space:nowrap}
+.clock-backdrop{position:fixed;inset:0;background:rgba(5,42,92,.55);z-index:90;display:flex;align-items:flex-end;justify-content:center;padding:0}
+.clock-backdrop.hidden{display:none}
+.clock-sheet{background:#fff;width:100%;max-width:440px;max-height:94dvh;overflow-y:auto;border-radius:24px 24px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));box-sizing:border-box}
+@media(min-width:560px){.clock-backdrop{align-items:center;padding:16px}.clock-sheet{border-radius:24px}}
+.clock-sheet h3{margin:0 0 2px;color:var(--navy);font-size:1.15rem}
+.clock-display{display:flex;align-items:baseline;justify-content:center;gap:4px;margin:8px 0 2px;color:var(--navy)}
+.clock-display button{background:#e9f2fc;color:var(--navy);box-shadow:none;font-size:2.4rem;font-weight:850;padding:2px 14px;border-radius:14px;min-width:92px}
+.clock-display button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.clock-display .clock-colon{font-size:2.2rem;font-weight:850}
+.clock-unit{text-align:center;color:var(--muted);font-weight:650;font-size:.9rem;margin:0 0 6px}
+.clock-dial{position:relative;width:min(272px,78vw);aspect-ratio:1;margin:6px auto;border-radius:50%;background:radial-gradient(circle,#f4f9ff 0 58%,#e3eefb 59% 100%);border:2px solid #b3c8de;touch-action:manipulation}
+.clock-num{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;padding:0;border-radius:50%;background:transparent;color:var(--navy);box-shadow:none;font-size:1.02rem;font-weight:750}
+.clock-num:hover{background:#d7e8f8;transform:translate(-50%,-50%)}
+.clock-num.inner{width:38px;height:38px;font-size:.88rem;color:#33526e}
+.clock-num.sel{background:var(--gold);color:#3a2a00}
+.clock-hand{position:absolute;left:50%;top:50%;width:3px;height:38%;background:var(--blue);border-radius:3px;transform-origin:50% 100%;pointer-events:none}
+.clock-center{position:absolute;left:50%;top:50%;width:12px;height:12px;border-radius:50%;background:var(--blue);transform:translate(-50%,-50%);pointer-events:none}
+.clock-fine{display:flex;gap:8px;justify-content:center;align-items:center;margin:8px 0}
+.clock-fine button{padding:9px 16px}
+.clock-zero{width:100%;margin:8px 0 0}
+.clock-actions{display:flex;gap:10px;margin-top:14px}
+.clock-actions button{flex:1}
+.clock-note{text-align:center}
 </style>
 </head>
 <body>
@@ -384,20 +414,22 @@ input:disabled{background:#eef2f7;color:var(--muted)}
 
     <div class="rule-block" aria-labelledby="limit-title">
       <h3 id="limit-title">⏱️ Limite giornaliero — quanto tempo al giorno</h3>
-      <p class="small muted">È il totale di minuti di smartphone consentiti in un giorno. Raggiunto il limite, le app si bloccano fino a domani. Non decide <em>quando</em> usare il telefono: per gli orari c’è la fascia notte qui sotto. Esempio per i giorni di scuola: <strong>120</strong> nei giorni di scuola/lavoro e <strong>180</strong> nel weekend.</p>
+      <p class="small muted">È il tempo totale di smartphone consentito in un giorno. Tocca il campo e scegli ore e minuti sull’orologio. Raggiunto il limite, le app si bloccano fino a domani. Non decide <em>quando</em> usare il telefono: per gli orari c’è la fascia notte qui sotto. Esempio per i giorni di scuola: <strong>2 h</strong> nei giorni di scuola/lavoro e <strong>3 h</strong> nel weekend.</p>
       <div class="grid">
         <div>
-          <label for="c-daily">Giorni di scuola/lavoro, lun–ven (minuti al giorno)</label>
-          <input id="c-daily" type="number" min="0" max="1440" step="1" required placeholder="Es. 120" aria-describedby="c-daily-help">
+          <label for="c-daily-btn">Giorni di scuola/lavoro, lun–ven (tempo al giorno)</label>
+          <input id="c-daily" type="hidden" value="120">
+          <button type="button" class="dur-btn" id="c-daily-btn" aria-describedby="c-daily-help" aria-haspopup="dialog"><span class="dur-ico" aria-hidden="true">🕐</span><span><span id="c-daily-label">2 h</span><span class="dur-sub">Tocca per scegliere sull’orologio</span></span></button>
           <p class="field-help" id="c-daily-help" aria-live="polite"></p>
         </div>
         <div>
-          <label for="c-weekend">Weekend, sab–dom (minuti al giorno)</label>
-          <input id="c-weekend" type="number" min="0" max="1440" step="1" required placeholder="Es. 180" aria-describedby="c-weekend-help">
+          <label for="c-weekend-btn">Weekend, sab–dom (tempo al giorno)</label>
+          <input id="c-weekend" type="hidden" value="180">
+          <button type="button" class="dur-btn" id="c-weekend-btn" aria-describedby="c-weekend-help" aria-haspopup="dialog"><span class="dur-ico" aria-hidden="true">🕐</span><span><span id="c-weekend-label">3 h</span><span class="dur-sub">Tocca per scegliere sull’orologio</span></span></button>
           <p class="field-help" id="c-weekend-help" aria-live="polite"></p>
         </div>
       </div>
-      <p class="small muted">Attenzione al valore <strong>0</strong>: nei giorni di scuola/lavoro significa <strong>nessun limite totale</strong> (non telefono bloccato). Nel weekend, 0 significa che viene usato il limite dei giorni di scuola/lavoro.</p>
+      <p class="small muted">Sull’orologio trovi anche l’opzione speciale: nei giorni di scuola/lavoro <strong>«Nessun limite»</strong> (non telefono bloccato); nel weekend <strong>«Come lun–ven»</strong>, cioè viene usato il limite dei giorni di scuola/lavoro.</p>
     </div>
 
     <div class="rule-block" id="night-block" aria-labelledby="night-title">
@@ -870,8 +902,8 @@ grant execute on function public.pf_get_rules(text, text) to anon, authenticated
         <option value="limite">Limite (bloccate prima, libere in fondo)</option>
       </select></div>
   </div>
-<h3>Limiti per singola app (minuti al giorno)</h3>
-    <p class="small muted">Lascia vuoto = nessun limite specifico per quell’app (vale il limite generale). <strong>0 = app bloccata.</strong></p>
+<h3>Limiti per singola app (tempo al giorno)</h3>
+    <p class="small muted">Tocca il tempo di un’app per sceglierlo sull’orologio. <strong>Libera</strong> = nessun limite specifico per quell’app (vale il limite generale). <strong>Bloccata</strong> (0:00 confermato) = app bloccata.</p>
     <div class="apps" id="apps"></div>
   <div class="save-bar" id="app-save-bar">
     <strong id="app-save-note">Modifiche app da salvare?</strong>
@@ -1196,6 +1228,31 @@ grant execute on function public.pf_report_usage(text, text, date, integer, json
 </footer>
 </div>
 
+
+<!-- Selettore durata a orologio: scrive i minuti totali nel campo nascosto -->
+<div class="clock-backdrop hidden" id="clock-backdrop">
+  <div class="clock-sheet" role="dialog" aria-modal="true" aria-labelledby="clock-title">
+    <h3 id="clock-title">Scegli il tempo</h3>
+    <div class="clock-display">
+      <button type="button" id="clock-h" aria-pressed="true" aria-label="Ore">2</button>
+      <span class="clock-colon" aria-hidden="true">:</span>
+      <button type="button" id="clock-m" aria-pressed="false" aria-label="Minuti">00</button>
+    </div>
+    <p class="clock-unit" id="clock-unit">ore — tocca un numero sul quadrante</p>
+    <div class="clock-dial" id="clock-dial"></div>
+    <div class="clock-fine" id="clock-fine">
+      <button type="button" class="secondary" id="clock-minus">−1 min</button>
+      <span class="muted small">regola i minuti uno a uno</span>
+      <button type="button" class="secondary" id="clock-plus">+1 min</button>
+    </div>
+    <button type="button" class="secondary clock-zero" id="clock-zero">Nessun limite</button>
+    <p class="small muted clock-note" id="clock-note"></p>
+    <div class="clock-actions">
+      <button type="button" class="secondary" id="clock-cancel">Annulla</button>
+      <button type="button" id="clock-ok">Conferma</button>
+    </div>
+  </div>
+</div>
 <script>
 "use strict";
 /* Schermata stabile: blocca pinch-zoom e gesti di zoom iOS senza
@@ -1268,22 +1325,32 @@ function pfMinutesLabel(min){
   var h = Math.floor(min / 60), m = min % 60;
   return h + " h" + (m ? " " + (m < 10 ? "0" : "") + m + " min" : "");
 }
+function pfDurationToHM(min){
+  min = Math.round(Number(min));
+  if (!isFinite(min)) min = 0;
+  min = Math.max(0, Math.min(1440, min));
+  return { h: Math.floor(min / 60), m: min % 60 };
+}
+function pfHMToMinutes(h, m){
+  h = Math.round(Number(h)) || 0; m = Math.round(Number(m)) || 0;
+  return Math.max(0, Math.min(1440, h * 60 + m));
+}
 function pfDailyLimitText(daily){
   daily = parseInt(daily, 10);
-  if (!isFinite(daily)) return "Scrivi i minuti: ad esempio 120 = 2 ore al giorno.";
-  if (daily === 0) return "0 minuti = nessun limite totale nei giorni di scuola/lavoro.";
-  return daily + " minuti = " + pfMinutesLabel(daily) + " al giorno" +
+  if (!isFinite(daily)) return "Tocca il campo e scegli il tempo sull’orologio: ad esempio 2 h al giorno.";
+  if (daily === 0) return "Nessun limite totale nei giorni di scuola/lavoro.";
+  return pfMinutesLabel(daily) + " al giorno" +
     (daily >= 900 ? ": limite altissimo, praticamente nessun limite." : ".");
 }
 function pfWeekendLimitText(weekend, daily){
   weekend = parseInt(weekend, 10); daily = parseInt(daily, 10);
-  if (!isFinite(weekend)) return "Scrivi i minuti: ad esempio 180 = 3 ore al giorno.";
+  if (!isFinite(weekend)) return "Tocca il campo e scegli il tempo sull’orologio: ad esempio 3 h al giorno.";
   if (weekend === 0) {
     return isFinite(daily) && daily > 0
-      ? "0 minuti = nel weekend vale il limite dei giorni di scuola/lavoro (" + pfMinutesLabel(daily) + " al giorno)."
-      : "0 minuti = nel weekend vale il limite dei giorni di scuola/lavoro, quindi nessun limite totale.";
+      ? "Come lun–ven: nel weekend vale il limite dei giorni di scuola/lavoro (" + pfMinutesLabel(daily) + " al giorno)."
+      : "Come lun–ven: nel weekend vale il limite dei giorni di scuola/lavoro, quindi nessun limite totale.";
   }
-  return weekend + " minuti = " + pfMinutesLabel(weekend) + " al giorno" +
+  return pfMinutesLabel(weekend) + " al giorno" +
     (weekend >= 900 ? ": limite altissimo, praticamente nessun limite." : ".");
 }
 function pfRulesSummary(daily, weekend, nightEnabled, nightStart, nightEnd, paused){
@@ -1914,10 +1981,15 @@ $("btn-logout").addEventListener("click", function(){
 });
 
 /* ---------- Profili figli ---------- */
+function pfAppDurLabel(v){
+  if (v === null || v === undefined || v === "") return "Libera";
+  if (Number(v) === 0) return "Bloccata";
+  return pfMinutesLabel(v);
+}
 function appChip(v){
   if (v === null || v === undefined || v === "") return '<span class="chip chip-free">Libera</span>';
   if (Number(v) === 0) return '<span class="chip chip-blocked">\u{1F512} Bloccata</span>';
-  return '<span class="chip chip-limited">Max ' + esc(v) + ' min/giorno</span>';
+  return '<span class="chip chip-limited">Max ' + esc(pfMinutesLabel(v)) + '/giorno</span>';
 }
 function installedAppsNote(){
   var el = $("apps-installed-note");
@@ -1984,10 +2056,10 @@ function buildAppsInputs(values, meta){
       (app.pkg ? '<span class="pkg" title="' + esc(app.pkg) + '">' + esc(app.pkg) + '</span>' : '<span class="pkg">categoria</span>') +
       used +
       '<span id="app-chip-' + i + '">' + appChip(v) + '</span></div>' +
-      '<div class="app-edit"><input id="app-' + i + '" type="number" min="0" max="1440" step="1" inputmode="numeric" placeholder="—" value="' +
-      (v === null || v === undefined ? "" : esc(v)) + '" aria-label="Minuti al giorno per ' + esc(app.name) + '"><span class="app-unit">min</span></div>' +
+      '<div class="app-edit"><input id="app-' + i + '" type="hidden" value="' +
+      (v === null || v === undefined ? "" : esc(v)) + '"><button type="button" class="dur-btn" id="app-btn-' + i + '" data-clock-app="' + i + '" aria-haspopup="dialog" aria-label="Scegli sull’orologio il tempo al giorno per ' + esc(app.name) + '"><span aria-hidden="true">🕐</span><span id="app-label-' + i + '">' + esc(pfAppDurLabel(v)) + '</span></button></div>' +
       '<div class="app-shortcuts" role="group" aria-label="Scorciatoie limite ' + esc(app.name) + '">' +
-      [["","Libera"],["15","15"],["30","30"],["60","60"],["0","Bloccata"]].map(function(opt){
+      [["","Libera"],["15","15 min"],["30","30 min"],["60","1 h"],["0","Bloccata"]].map(function(opt){
         var pressed = (opt[0] === "" && (v === null || v === undefined)) || (opt[0] !== "" && Number(v) === Number(opt[0]));
         return '<button type="button" data-app-shortcut="' + i + '" data-val="' + opt[0] + '" aria-pressed="' + pressed + '">' + opt[1] + '</button>';
       }).join("") + '</div></div>';
@@ -1996,6 +2068,8 @@ function buildAppsInputs(values, meta){
     $("app-" + i).addEventListener("input", function(){
       formDirty = true;
       var raw = this.value.trim();
+      var lbl = $("app-label-" + i);
+      if (lbl) lbl.textContent = pfAppDurLabel(raw === "" ? null : parseInt(raw, 10));
       $("app-chip-" + i).innerHTML = appChip(raw === "" ? null : parseInt(raw, 10));
       var unauthEl = $("app-unauth-" + i);
       if (unauthEl) {
@@ -2235,13 +2309,13 @@ $("child-form").addEventListener("submit", function(ev){
   if (!name) { showMsg("Scrivi il nome del figlio.", "err"); return; }
   if (!(age >= 1 && age <= 18)) { showMsg("L’età deve essere tra 1 e 18 anni.", "err"); return; }
   if (!(daily >= 0 && daily <= 1440) || !(weekend >= 0 && weekend <= 1440)) {
-    showMsg("I limiti giornalieri devono essere tra 0 e 1440 minuti.", "err"); return;
+    showMsg("I limiti giornalieri devono essere tra 0 e 24 ore.", "err"); return;
   }
   if (!/^\d{4,6}$/.test(pin)) { showMsg("Imposta un PIN genitore di 4–6 cifre (solo numeri).", "err"); return; }
   var apps = readAppsInputs();
   for (var k in apps) {
     if (apps[k] !== null && !(apps[k] >= 0 && apps[k] <= 1440)) {
-      showMsg("Il limite per " + k + " deve essere tra 0 e 1440 minuti, oppure vuoto.", "err"); return;
+      showMsg("Il limite per " + k + " deve essere tra 0 e 24 ore, oppure Libera.", "err"); return;
     }
   }
   var child = {
@@ -2902,6 +2976,9 @@ function updateRulesHelp(){
   if (!daily || !weekend) return;
   $("c-daily-help").textContent = pfDailyLimitText(daily.value);
   $("c-weekend-help").textContent = pfWeekendLimitText(weekend.value, daily.value);
+  var dl = $("c-daily-label"), wl = $("c-weekend-label");
+  if (dl) dl.textContent = parseInt(daily.value, 10) === 0 ? "Nessun limite" : pfMinutesLabel(daily.value);
+  if (wl) wl.textContent = parseInt(weekend.value, 10) === 0 ? "Come lun–ven" : pfMinutesLabel(weekend.value);
   var nightOn = $("c-night-enabled").checked;
   $("c-night-start").disabled = !nightOn;
   $("c-night-end").disabled = !nightOn;
@@ -2917,6 +2994,136 @@ function updateRulesHelp(){
     $(id).addEventListener("input", updateRulesHelp);
     $(id).addEventListener("change", updateRulesHelp);
   });
+
+
+/* ---------- Selettore durata a orologio ----------
+   Il campo nascosto continua a contenere i minuti totali (0-1440,
+   vuoto = libera per le app): salvataggio e sincronizzazione invariati. */
+var clockState = { targetId: null, mode: "h", h: 2, m: 0, allowEmpty: false };
+function clockPad(n){ return (n < 10 ? "0" : "") + n; }
+function openClock(inputId, title, zeroLabel, note, allowEmpty, defaultMin){
+  var input = $(inputId);
+  if (!input) return;
+  var raw = String(input.value || "").trim();
+  var min = raw === "" ? defaultMin : parseInt(raw, 10);
+  if (!isFinite(min) || min === 0) min = defaultMin;
+  var hm = pfDurationToHM(min);
+  clockState = { targetId: inputId, mode: "h", h: hm.h, m: hm.m, allowEmpty: !!allowEmpty };
+  $("clock-title").textContent = title;
+  $("clock-zero").textContent = zeroLabel;
+  $("clock-note").textContent = note || "";
+  $("clock-backdrop").classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+  renderClock();
+}
+function closeClock(){
+  $("clock-backdrop").classList.add("hidden");
+  document.body.style.overflow = "";
+  clockState.targetId = null;
+}
+function clockSetValue(value){
+  var input = $(clockState.targetId);
+  if (!input) return;
+  input.value = value;
+  input.dispatchEvent(new Event("input", { bubbles: true }));
+  input.dispatchEvent(new Event("change", { bubbles: true }));
+}
+function renderClock(){
+  var st = clockState;
+  $("clock-h").textContent = st.h;
+  $("clock-m").textContent = clockPad(st.m);
+  $("clock-h").setAttribute("aria-pressed", st.mode === "h" ? "true" : "false");
+  $("clock-m").setAttribute("aria-pressed", st.mode === "m" ? "true" : "false");
+  $("clock-unit").textContent = st.mode === "h"
+    ? "ore — tocca un numero sul quadrante (fuori 0–11, dentro 12–23)"
+    : "minuti — tocca un numero sul quadrante, poi regola con −1/+1";
+  var dial = $("clock-dial");
+  var angle = st.mode === "h" ? (st.h % 12) * 30 : st.m * 6;
+  var html = '<div class="clock-hand" style="transform:translate(-50%,-100%) rotate(' + angle + 'deg)"></div>' +
+    '<div class="clock-center"></div>';
+  function numBtn(val, label, radiusPct, inner, selected){
+    var a = (val % 12) * 30 * Math.PI / 180;
+    var x = 50 + radiusPct * Math.sin(a), y = 50 - radiusPct * Math.cos(a);
+    return '<button type="button" class="clock-num' + (inner ? " inner" : "") +
+      (selected ? " sel" : "") + '" data-clock-num="' + val +
+      '" style="left:' + x.toFixed(1) + '%;top:' + y.toFixed(1) + '%" aria-label="' +
+      label + '">' + label + '</button>';
+  }
+  var i;
+  if (st.mode === "h") {
+    for (i = 0; i < 12; i++) html += numBtn(i, i, 41, false, st.h === i);
+    for (i = 12; i < 24; i++) html += numBtn(i, i, 27, true, st.h === i);
+  } else {
+    for (i = 0; i < 12; i++) html += numBtn(i * 5, clockPad(i * 5), 41, false, st.m === i * 5);
+  }
+  dial.innerHTML = html;
+  dial.querySelectorAll("[data-clock-num]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var v = parseInt(b.getAttribute("data-clock-num"), 10);
+      if (clockState.mode === "h") {
+        clockState.h = v;
+        if (v >= 24) clockState.m = 0;
+        clockState.mode = "m";
+      } else {
+        clockState.m = clockState.h >= 24 ? 0 : v;
+      }
+      renderClock();
+    });
+  });
+  var fine = $("clock-fine");
+  if (st.mode === "h") {
+    fine.innerHTML = '<button type="button" class="secondary" id="clock-24">24 h (tutto il giorno)</button>';
+    $("clock-24").addEventListener("click", function(){
+      clockState.h = 24; clockState.m = 0; clockState.mode = "m"; renderClock();
+    });
+  } else {
+    fine.innerHTML = '<button type="button" class="secondary" id="clock-minus">−1 min</button>' +
+      '<span class="muted small">regola i minuti uno a uno</span>' +
+      '<button type="button" class="secondary" id="clock-plus">+1 min</button>';
+    $("clock-minus").addEventListener("click", function(){ clockStep(-1); });
+    $("clock-plus").addEventListener("click", function(){ clockStep(1); });
+  }
+}
+function clockStep(delta){
+  var total = pfHMToMinutes(clockState.h, clockState.m) + delta;
+  total = Math.max(0, Math.min(1440, total));
+  var hm = pfDurationToHM(total);
+  clockState.h = hm.h; clockState.m = hm.m;
+  renderClock();
+}
+$("clock-h").addEventListener("click", function(){ clockState.mode = "h"; renderClock(); });
+$("clock-m").addEventListener("click", function(){ clockState.mode = "m"; renderClock(); });
+$("clock-cancel").addEventListener("click", closeClock);
+$("clock-backdrop").addEventListener("click", function(ev){
+  if (ev.target === this) closeClock();
+});
+document.addEventListener("keydown", function(ev){
+  if (ev.key === "Escape" && !$("clock-backdrop").classList.contains("hidden")) closeClock();
+});
+$("clock-zero").addEventListener("click", function(){
+  clockSetValue(clockState.allowEmpty ? "" : "0");
+  closeClock();
+});
+$("clock-ok").addEventListener("click", function(){
+  clockSetValue(String(pfHMToMinutes(clockState.h, clockState.m)));
+  closeClock();
+});
+$("c-daily-btn").addEventListener("click", function(){
+  openClock("c-daily", "Tempo al giorno — lun–ven", "Nessun limite",
+    "«Nessun limite» toglie il limite totale nei giorni di scuola/lavoro.", false, 120);
+});
+$("c-weekend-btn").addEventListener("click", function(){
+  openClock("c-weekend", "Tempo al giorno — weekend", "Come lun–ven",
+    "«Come lun–ven» usa nel weekend lo stesso limite dei giorni di scuola/lavoro.", false, 180);
+});
+document.addEventListener("click", function(ev){
+  var b = ev.target.closest ? ev.target.closest("[data-clock-app]") : null;
+  if (!b) return;
+  var i = b.getAttribute("data-clock-app");
+  var app = currentAppList[Number(i)];
+  openClock("app-" + i, "Tempo al giorno — " + (app ? app.name : "app"), "Libera (nessun limite per questa app)",
+    "«Libera» toglie il limite di questa app. Con 0:00 e Conferma l’app resta bloccata.", true, 60);
+});
 
 /* Stato extra/pausa nella scheda Regole */
 function renderExtraStatus(){
@@ -2995,7 +3202,7 @@ document.querySelectorAll("[data-preset]").forEach(function(btn){
     var box = $("preset-preview");
     box.classList.remove("hidden");
     box.innerHTML = "<strong>Anteprima preset «" + esc(preset.label) + "»</strong> (età " + age + " anni): " +
-      "giorni di scuola/lavoro " + preset.dailyMinutes + " min, weekend " + preset.weekendMinutes + " min, notte " +
+      "giorni di scuola/lavoro " + pfMinutesLabel(preset.dailyMinutes) + ", weekend " + pfMinutesLabel(preset.weekendMinutes) + ", notte " +
       preset.nightStart + "–" + preset.nightEnd + ", limiti app aggiornati nella scheda App. Browser e Installazioni app restano come li hai scelti tu (il preset non li cambia). " +
       "<strong>Non è ancora salvato.</strong>" +
       '<div class="row"><button type="button" id="btn-preset-apply">Applica, salva e sincronizza</button>' +
