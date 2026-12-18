@@ -1,8 +1,8 @@
 {
-  "versionCode": 22,
-  "versionName": "2.11",
-  "message": "Novità: Letizia e Potito si presentano prima di leggere Bollettino Protezione Civile e Consigli per il tuo settore: «Ciao, sono Letizia/Potito, la voce di Meteo GeGe, un progetto creato da Marco D'Adamo», con il nome del tuo profilo. La funzione parlante è riservata agli utenti con account collegato: registrati o accedi per ascoltarla. Serve internet per la voce umana.",
+  "versionCode": 23,
+  "versionName": "2.12",
+  "message": "Novità: Bollettino Protezione Civile e Consigli per il tuo settore sono visibili soltanto con l'accesso al tuo account Meteo GeGe. Da scollegato vedi il lucchetto con Registrati / Accedi; con l'account collegato trovi fase previsionale, vigilanza, consigli di settore e voci umane Letizia e Potito. Meteo, località e Come vestirsi oggi restano visibili senza account.",
   "downloadUrl": "https://marcodadamo.github.io/meteo-gege/",
   "apkUrl": "https://marcodadamo.github.io/meteo-gege/MeteoGeGe.apk.b64",
-  "apkFileName": "MeteoGeGe-2.11.apk"
+  "apkFileName": "MeteoGeGe-2.12.apk"
 }
