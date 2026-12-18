@@ -606,6 +606,24 @@
     #app .wrap,#app .bar-in{max-width:1280px}
   }
 
+  /* Amministrazione direzione centrale (2.14, solo amministratore) */
+  .admin-box{border:3px solid #b8860b;border-radius:20px;padding:18px;margin:16px 0;
+    background:linear-gradient(155deg,#fff8e1,#eaf5ff)}
+  .admin-box h3{margin:0 0 6px;font-size:19px;font-weight:900}
+  .admin-box h4{margin:16px 0 8px;font-size:16.5px;font-weight:900}
+  .admin-counts{font-weight:900;line-height:1.6;margin:8px 0}
+  .admin-user{border:2px solid var(--line);border-radius:16px;padding:13px 14px;
+    margin:0 0 10px;background:var(--bg)}
+  .admin-user .au-name{font-weight:900;font-size:16px;overflow-wrap:anywhere}
+  .admin-user .au-meta{color:var(--muted);font-weight:700;font-size:13.5px;
+    line-height:1.5;overflow-wrap:anywhere}
+  .admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .admin-actions .btn{flex:1;min-width:min(170px,100%);min-height:52px;font-size:16px}
+  .admin-empty{font-weight:700;color:var(--muted);line-height:1.55}
+  .admin-warn{border:2px solid #f59e0b;background:#fffbeb;color:#78350f;
+    border-radius:16px;padding:14px;font-weight:800;line-height:1.6}
+  @media (prefers-color-scheme:dark){.admin-warn{background:#3a2c07;color:#fde68a}}
+
   /* Bollettino Protezione Civile (Impostazioni) */
   .boll-btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;border:0;
     border-radius:16px;padding:16px 18px;min-height:60px;background:var(--blue);color:#fff;
@@ -782,7 +800,9 @@
     <p class="hint">Registrati con email e password: account e profilo (nome ed email) sono
       salvati sul server e li ritrovi anche cambiando telefono. Le località restano salvate
       solo su questo dispositivo: preferite e località di apertura non vengono inviate al
-      server, nemmeno quando sei collegato. La password non viene mai salvata nell'app.</p>
+      server, nemmeno quando sei collegato. La password non viene mai salvata nell'app. Le nuove registrazioni devono essere
+      approvate dall'<b>amministratore direzione centrale</b> prima di usare Bollettino,
+      Consigli per il tuo settore e le voci Letizia e Potito.</p>
     <p class="auth-msg info" id="authMsg" role="status" aria-live="polite" hidden></p>
 
     <div class="sector-box" id="sectorBox">
@@ -900,7 +920,7 @@
           <div class="profile-places" id="profilePlaces"></div>
         </div>
       </div>
-      <p class="local-note" role="status">Sei collegato al tuo account Meteo GeGe.
+      <p class="local-note" id="profileStatusNote" role="status">Sei collegato al tuo account Meteo GeGe.
         Le località restano salvate solo su questo dispositivo. Bollettino Protezione
         Civile, Consigli per il tuo settore, funzione parlante e domande vocali
         a Letizia e Potito sono attivi per il tuo account.</p>
@@ -915,6 +935,34 @@
         <button class="btn blue" id="btnSaveProfileName" type="button">Salva nome nel profilo</button>
         <button class="btn soft" id="btnLogout" type="button">Esci</button>
       </div>
+    </div>
+
+    <div class="admin-box" id="adminPanel" hidden>
+      <h3>👑 Amministrazione — Direzione centrale</h3>
+      <p class="hint" style="margin:0">Pannello visibile solo a te, amministratore
+        direzione centrale (marcodadamo17@gmail.com). Qui approvi o rifiuti le
+        richieste di registrazione e vedi l'elenco degli utenti registrati e
+        autorizzati. Nessun altro utente vede questo pannello o l'elenco.</p>
+      <p class="admin-counts" id="adminCounts" role="status"></p>
+      <div class="admin-warn" id="adminSetupWarn" hidden>
+        ⚠️ Attivazione amministrazione da completare in Supabase: la tabella dei
+        profili non è ancora attiva. Esegui una sola volta il file SQL ricevuto
+        in chat (<b>attivazione-amministratore-meteo-gege.sql</b>): da telefono
+        apri supabase.com, entra nel tuo progetto Meteo GeGe, tocca
+        <b>SQL Editor</b> → <b>New query</b>, incolla tutto il testo del file e
+        tocca <b>Run</b>. Poi torna qui e tocca «Aggiorna elenco». Non condividere
+        mai la chiave service_role o la tua password.
+      </div>
+      <div class="profile-actions">
+        <button class="btn blue" id="btnAdminRefresh" type="button">↻ Aggiorna elenco</button>
+      </div>
+      <p class="voice-status" id="adminStatus" role="status" aria-live="polite"></p>
+      <h4>⏳ Richieste in attesa</h4>
+      <div id="adminPendingList"></div>
+      <h4>✅ Utenti registrati e autorizzati</h4>
+      <div id="adminApprovedList"></div>
+      <h4>⛔ Richieste rifiutate</h4>
+      <div id="adminRejectedList"></div>
     </div>
 
   </section>
@@ -953,7 +1001,7 @@
     <div class="sector-card" id="sectorCard" aria-live="polite">
       <h3 id="sectorCardTitle">🧭 Consigli per il tuo settore</h3>
       <div class="voice-lock" id="sectorLock">
-        <p>🔒 Consigli per il tuo settore — visibili solo con l'accesso. Registrati o
+        <p id="sectorLockText">🔒 Consigli per il tuo settore — visibili solo con l'accesso. Registrati o
           accedi per ricevere consigli per agricolo, pescatore, commerciante o muratore
           e ascoltare Letizia e Potito.</p>
         <button class="voice-btn" type="button" data-account-go>Registrati / Accedi</button>
@@ -1067,7 +1115,7 @@
       <b>Letizia</b> o <b>Potito</b> ti risponde a voce e la risposta compare anche scritta.
       Funzione <b>solo con account attivo</b>.</p>
     <div class="voice-lock" id="askLock">
-      <p>🔒 Funzione per utenti con account: registrati o accedi per chiedere le previsioni a Letizia e Potito.</p>
+      <p id="askLockText">🔒 Funzione per utenti con account: registrati o accedi per chiedere le previsioni a Letizia e Potito.</p>
       <button class="voice-btn" type="button" data-account-go>Registrati / Accedi</button>
     </div>
     <div id="askWrap" hidden>
@@ -1114,7 +1162,7 @@
       del Dipartimento della Protezione Civile per la località indicata o individuata dalla
       posizione, in qualunque regione italiana. <b>Visibile solo con l'accesso</b> al tuo account.</p>
     <div class="voice-lock" id="bollettinoLock">
-      <p>🔒 Bollettino Protezione Civile — visibile solo con l'accesso. Registrati o
+      <p id="bollettinoLockText">🔒 Bollettino Protezione Civile — visibile solo con l'accesso. Registrati o
         accedi per vedere fase previsionale e vigilanza meteorologica della tua località.</p>
       <button class="voice-btn" type="button" data-account-go>Registrati / Accedi</button>
     </div>
@@ -1213,7 +1261,7 @@
     </div>
     <div class="ways">
       <div class="way">
-        <h3>App Android nativa Meteo GeGe (widget vero, indipendente da Muse) <span class="version-pill">Versione 2.13</span></h3>
+        <h3>App Android nativa Meteo GeGe (widget vero, indipendente da Muse) <span class="version-pill">Versione 2.14</span></h3>
         <p>È l'app Android vera di Meteo GeGe: installandola hai il <b>widget responsive</b>
           piccolo, medio e grande sulla Home, con logo, località, temperatura, prossime ore e
           prossimi giorni, senza passare da Muse. Toccando il widget si apre Meteo GeGe.</p>
@@ -1223,8 +1271,8 @@
         </button>
         <p class="apk-msg" role="status" aria-live="polite"></p>
         <ol>
-          <li>Scarica il file <b>MeteoGeGe-2.13.apk</b> (versione 2.13, solo per telefoni Android).</li>
-          <li>Tocca proprio il file <b>MeteoGeGe-2.13.apk</b> appena scaricato (non vecchi file
+          <li>Scarica il file <b>MeteoGeGe-2.14.apk</b> (versione 2.14, solo per telefoni Android).</li>
+          <li>Tocca proprio il file <b>MeteoGeGe-2.14.apk</b> appena scaricato (non vecchi file
             MeteoGeGe.apk già presenti nei Download) e consenti l'installazione quando
             Android la chiede (è normale: l'app non viene dal Play Store).</li>
           <li>Vai nella Home, tieni premuto uno spazio vuoto, tocca <b>Widget</b>, cerca
@@ -1241,7 +1289,7 @@
     <p class="hint">Sul telefono Meteo GeGe si usa con l'app Android nativa: la scarichi da qui,
       la installi e aggiungi il suo widget responsive alla schermata Home.</p>
     <div class="native-app">
-      <h3>App Android nativa con widget <span class="version-pill">Versione 2.13</span></h3>
+      <h3>App Android nativa con widget <span class="version-pill">Versione 2.14</span></h3>
       <p>L'app Android vera di Meteo GeGe, con <b>widget responsive</b> piccolo, medio e grande
         sulla Home, indipendente da Muse: toccando il widget si apre Meteo GeGe.</p>
       <button class="apk-btn js-apk-download" type="button">
@@ -1251,8 +1299,8 @@
       <p class="apk-msg" role="status" aria-live="polite"></p>
     </div>
     <ol class="steps">
-      <li>Scarica il file <b>MeteoGeGe-2.13.apk</b> (versione 2.13, solo per telefoni Android).</li>
-      <li>Tocca proprio il file <b>MeteoGeGe-2.13.apk</b> appena scaricato (non vecchi file
+      <li>Scarica il file <b>MeteoGeGe-2.14.apk</b> (versione 2.14, solo per telefoni Android).</li>
+      <li>Tocca proprio il file <b>MeteoGeGe-2.14.apk</b> appena scaricato (non vecchi file
         MeteoGeGe.apk già presenti nei Download) e consenti l'installazione quando
         Android la chiede (è normale: l'app non viene dal Play Store).</li>
       <li>Vai in <b>Home &gt; Widget &gt; Meteo GeGe</b>, aggiungi il widget alla schermata Home
@@ -1516,7 +1564,17 @@ function sectorMetrics(data){
 (function(){try{var ss=store("gege_supabase_session");
   window.__gegeAuthUser=ss&&ss.user?ss.user:null;}
   catch(e){window.__gegeAuthUser=null;}})();
-function accountActive(){return !!window.__gegeAuthUser;}
+window.__gegeAdminEmail="marcodadamo17@gmail.com";
+function isAdminEmail(email){
+  return String(email||"").trim().toLowerCase()===window.__gegeAdminEmail;
+}
+/* Account attivo = collegato E approvato dall'amministratore direzione
+   centrale. L'amministratore e' sempre approvato; per gli altri lo stato
+   arriva dalla tabella profiles (window.__gegeApproved lo aggiorna
+   updateAccountGate dopo la verifica sul server). */
+window.__gegeApproved=!!(window.__gegeAuthUser&&
+  isAdminEmail(window.__gegeAuthUser.email));
+function accountActive(){return !!window.__gegeApproved;}
 function clearSectorLocked(){
   $("sectorCardTitle").textContent="🧭 Consigli per il tuo settore";
   $("sectorLock").hidden=false;
@@ -1867,7 +1925,7 @@ function renderSectorChoice(){
   $("sectorChosen").textContent=(sector?("Settore scelto: "+SECTORS[sector]+
     ". I consigli sono nella scheda Oggi, sotto «Come vestirsi oggi».")
     :"Nessun settore scelto: nessun consiglio di settore nella scheda Oggi.")+
-    (accountActive()?"":" I consigli sono visibili solo con l'accesso al tuo account.");
+    (accountActive()?"":" I consigli sono visibili solo con account approvato dall'amministratore direzione centrale.");
   Array.prototype.forEach.call(document.querySelectorAll("[data-agri]"),function(group){
     var k=group.getAttribute("data-agri");
     Array.prototype.forEach.call(group.querySelectorAll(".agri-opt"),function(b){
@@ -2191,11 +2249,11 @@ $("searchForm").addEventListener("submit",function(ev){
 /* download app Android nativa: il file MeteoGeGe.apk.b64 sta nella stessa
    cartella di questa pagina (su GitHub Pages: meteo-gege/MeteoGeGe.apk.b64);
    viene decodificato nel browser e scaricato con la versione nel nome
-   (MeteoGeGe-2.13.apk), cosi non si confonde con download vecchi.
+   (MeteoGeGe-2.14.apk), cosi non si confonde con download vecchi.
    La fetch e sempre anti-cache (cache:"no-store" + parametro ?v= con
    versione e timestamp): senza, il telefono puo riusare dalla cache
    l'APK della versione precedente e l'aggiornamento non avviene. */
-var APK_VERSION="2.13";
+var APK_VERSION="2.14";
 var APK_FILENAME="MeteoGeGe-"+APK_VERSION+".apk";
 var apkDownloading=false;
 function apkSetMsg(text){
@@ -2286,6 +2344,41 @@ var SUPABASE_KEY="sb_publishable_IeABxglckqzV4uywuhJX8A_QfB3riMl";
 var AUTH_REDIRECT="https://marcodadamo.github.io/meteo-gege/";
 var authSession=store("gege_supabase_session")||null;
 var authUser=authSession&&authSession.user?authSession.user:null;
+var ADMIN_EMAIL=window.__gegeAdminEmail;
+/* Stato registrazione dalla tabella public.profiles:
+   pending | approved | rejected | unavailable (tabella non ancora
+   attivata in Supabase) | loading | null (scollegato). */
+var profileStatus=authUser?(isAdminEmail(authUser.email)?"approved":"loading"):null;
+var profileRow=null,adminRows=null,adminTableReady=null;
+function isAdmin(){return !!(authUser&&isAdminEmail(authUser.email));}
+function accountApproved(){
+  return !!(authUser&&(isAdmin()||profileStatus==="approved"));
+}
+function lockReasonText(kind){
+  if(authUser&&profileStatus==="pending")
+    return "⏳ Registrazione in attesa di approvazione dell'amministratore "+
+      "direzione centrale. Appena verrai approvato potrai usare Bollettino, "+
+      "Consigli per il tuo settore e le voci Letizia e Potito.";
+  if(authUser&&profileStatus==="rejected")
+    return "⛔ Richiesta di registrazione non approvata. Contatta "+
+      "l'amministratore direzione centrale.";
+  if(authUser&&profileStatus==="unavailable")
+    return "⏳ Funzioni riservate in attesa di attivazione: l'amministratore "+
+      "direzione centrale deve completare l'attivazione in Supabase. "+
+      "Il meteo di base resta visibile a tutti.";
+  if(authUser)
+    return "⏳ Verifica della registrazione in corso…";
+  if(kind==="bollettino")
+    return "🔒 Bollettino Protezione Civile — visibile solo con account "+
+      "approvato. Registrati o accedi: le nuove registrazioni devono essere "+
+      "approvate dall'amministratore direzione centrale.";
+  if(kind==="settore")
+    return "🔒 Consigli per il tuo settore — visibili solo con account "+
+      "approvato. Registrati o accedi per ricevere consigli per agricolo, "+
+      "pescatore, commerciante o muratore e ascoltare Letizia e Potito.";
+  return "🔒 Funzione per utenti con account approvato: registrati o accedi "+
+    "per chiedere le previsioni a Letizia e Potito.";
+}
 
 function authMsg(text,kind){
   var el=$("authMsg");
@@ -2297,6 +2390,8 @@ function authMsg(text,kind){
 }
 function displayNameOf(u){
   if(!u)return "";
+  if(profileRow&&profileRow.id===u.id&&profileRow.full_name)
+    return profileRow.full_name;
   var m=u.user_metadata||{};
   return m.display_name||m.full_name||m.name||(u.email?u.email.split("@")[0]:"");
 }
@@ -2313,7 +2408,8 @@ function saveSession(data){
   return true;
 }
 function clearSession(){
-  authSession=null;authUser=null;
+  authSession=null;authUser=null;profileStatus=null;profileRow=null;
+  adminRows=null;window.__gegeApproved=false;
   try{localStorage.removeItem("gege_supabase_session");}catch(e){}
 }
 function sbFetch(path,opts){
@@ -2376,8 +2472,33 @@ function renderAuth(){
     var meta=authUser.user_metadata||{};
     var inp=$("profileNameInput");
     if(inp&&document.activeElement!==inp)
-      inp.value=meta.display_name||meta.full_name||meta.name||"";
+      inp.value=(profileRow&&profileRow.full_name)||
+        meta.display_name||meta.full_name||meta.name||"";
+    var note=$("profileStatusNote");
+    if(note){
+      if(isAdmin())note.textContent="👑 Sei collegato come amministratore "+
+        "direzione centrale. In questa pagina, sotto il profilo, trovi il "+
+        "pannello Amministrazione per approvare o rifiutare le registrazioni "+
+        "e vedere gli utenti registrati e autorizzati.";
+      else if(profileStatus==="approved")note.textContent="✅ Registrazione "+
+        "approvata: Bollettino Protezione Civile, Consigli per il tuo settore, "+
+        "funzione parlante e domande vocali a Letizia e Potito sono attivi "+
+        "per il tuo account. Le località restano solo su questo dispositivo.";
+      else if(profileStatus==="pending")note.textContent="⏳ Registrazione in "+
+        "attesa di approvazione dell'amministratore direzione centrale. "+
+        "Il meteo di base è già visibile; Bollettino, Consigli settore e "+
+        "voci Letizia/Potito si attiveranno dopo l'approvazione.";
+      else if(profileStatus==="rejected")note.textContent="⛔ Richiesta di "+
+        "registrazione non approvata. Contatta l'amministratore direzione "+
+        "centrale. Il meteo di base resta visibile.";
+      else if(profileStatus==="unavailable")note.textContent="⏳ Funzioni "+
+        "riservate in attesa di attivazione da parte dell'amministratore "+
+        "direzione centrale. Il meteo di base resta visibile.";
+      else note.textContent="Verifica della registrazione in corso…";
+    }
   }
+  var panel=$("adminPanel");
+  if(panel)panel.hidden=!isAdmin();
   window.__gegeAuthUser=authUser;
   if(window.__gegeAccountGate)window.__gegeAccountGate();
 }
@@ -2437,7 +2558,155 @@ function afterLogin(welcomeMsg){
   renderAuth();
   updateProfilePlaces();
   if(welcomeMsg)authMsg(welcomeMsg,"ok");
+  refreshProfileStatus();
 }
+/* Legge il proprio profilo (stato approvazione) da public.profiles.
+   Se la tabella non esiste ancora, stato "unavailable": l'app non si
+   rompe, l'admin vede l'avviso di attivazione, gli altri le funzioni
+   riservate in attesa. La protezione vera e' la RLS sul server. */
+function refreshProfileStatus(){
+  if(!authUser){profileStatus=null;profileRow=null;renderAuth();return;}
+  if(isAdmin()&&profileStatus!=="approved")profileStatus="approved";
+  var uid=authUser.id;
+  ensureFreshSession().then(function(){
+    return sbFetch("/rest/v1/profiles?id=eq."+encodeURIComponent(uid)+
+      "&select=id,email,full_name,status,created_at,decided_at",
+      {auth:true});
+  }).then(function(res){
+    if(!authUser||authUser.id!==uid)return;
+    if(res.ok&&Array.isArray(res.data)&&res.data.length){
+      profileRow=res.data[0];
+      profileStatus=isAdmin()?"approved":profileRow.status;
+      adminTableReady=true;
+    }else if(res.ok&&Array.isArray(res.data)){
+      /* Profilo assente (utente precedente all'attivazione senza backfill):
+         crealo in attesa; la RLS impedisce di auto-approvarsi. */
+      adminTableReady=true;
+      return sbFetch("/rest/v1/profiles",{method:"POST",auth:true,
+        prefer:"return=representation",
+        body:{id:uid,email:authUser.email||"",
+          full_name:displayNameOf(authUser)||"",
+          status:isAdmin()?"approved":"pending"}
+      }).then(function(r2){
+        if(r2.ok&&Array.isArray(r2.data)&&r2.data.length){
+          profileRow=r2.data[0];
+          profileStatus=isAdmin()?"approved":profileRow.status;
+        }else if(!isAdmin())profileStatus="pending";
+      });
+    }else{
+      adminTableReady=false;
+      if(!isAdmin())profileStatus="unavailable";
+    }
+  }).catch(function(){
+    if(authUser&&authUser.id===uid&&!isAdmin()&&
+       profileStatus==="loading")profileStatus="unavailable";
+  }).finally(function(){
+    if(authUser&&authUser.id===uid){
+      renderAuth();
+      if(isAdmin())loadAdminUsers();
+    }
+  });
+}
+function adminDateLabel(iso){
+  if(!iso)return "";
+  try{return new Date(iso).toLocaleString("it-IT",
+    {day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"});}
+  catch(e){return "";}
+}
+function adminUserHtml(u){
+  var name=u.full_name||"(nome non indicato)";
+  var h='<div class="admin-user"><div class="au-name">'+esc(name)+'</div>'+
+    '<div class="au-meta">'+esc(u.email||"")+'<br>Richiesta: '+
+    esc(adminDateLabel(u.created_at)||"data non disponibile");
+  if(u.decided_at)h+='<br>Decisione: '+esc(adminDateLabel(u.decided_at));
+  h+='</div><div class="admin-actions">';
+  if(u.status==="pending"){
+    h+='<button class="btn blue" type="button" data-admin-decide="approved" '+
+       'data-admin-id="'+esc(u.id)+'">✅ Approva</button>'+
+       '<button class="btn soft" type="button" data-admin-decide="rejected" '+
+       'data-admin-id="'+esc(u.id)+'">⛔ Rifiuta</button>';
+  }else if(u.status==="approved"&&!isAdminEmail(u.email)){
+    h+='<button class="btn soft" type="button" data-admin-decide="rejected" '+
+       'data-admin-id="'+esc(u.id)+'">⛔ Revoca autorizzazione</button>';
+  }else if(u.status==="rejected"){
+    h+='<button class="btn blue" type="button" data-admin-decide="approved" '+
+       'data-admin-id="'+esc(u.id)+'">✅ Approva ora</button>';
+  }
+  return h+'</div></div>';
+}
+function renderAdminPanel(){
+  if(!isAdmin())return;
+  var warn=$("adminSetupWarn");
+  if(warn)warn.hidden=adminTableReady!==false;
+  var rows=adminRows||[];
+  var pend=rows.filter(function(u){return u.status==="pending";});
+  var appr=rows.filter(function(u){return u.status==="approved";});
+  var rej=rows.filter(function(u){return u.status==="rejected";});
+  $("adminCounts").textContent=adminTableReady===false
+    ?"Attivazione da completare in Supabase (vedi avviso sotto)."
+    :"⏳ In attesa: "+pend.length+" · ✅ Autorizzati: "+appr.length+
+     " · ⛔ Rifiutati: "+rej.length;
+  $("adminPendingList").innerHTML=pend.length?pend.map(adminUserHtml).join("")
+    :'<p class="admin-empty">Nessuna richiesta in attesa.</p>';
+  $("adminApprovedList").innerHTML=appr.length?appr.map(adminUserHtml).join("")
+    :'<p class="admin-empty">Nessun utente autorizzato oltre a te.</p>';
+  $("adminRejectedList").innerHTML=rej.length?rej.map(adminUserHtml).join("")
+    :'<p class="admin-empty">Nessuna richiesta rifiutata.</p>';
+}
+function loadAdminUsers(){
+  if(!isAdmin())return;
+  var st=$("adminStatus");
+  if(st)st.textContent="Carico l'elenco utenti…";
+  ensureFreshSession().then(function(){
+    return sbFetch("/rest/v1/profiles?select=id,email,full_name,status,"+
+      "created_at,decided_at&order=created_at.asc",{auth:true});
+  }).then(function(res){
+    if(res.ok&&Array.isArray(res.data)){
+      adminRows=res.data;adminTableReady=true;
+      if(st)st.textContent="Elenco aggiornato: "+res.data.length+" utenti registrati.";
+    }else{
+      adminRows=null;adminTableReady=false;
+      if(st)st.textContent="Elenco non ancora disponibile: completa "+
+        "l'attivazione in Supabase, poi tocca «Aggiorna elenco».";
+    }
+    renderAdminPanel();
+  }).catch(function(){
+    if(st)st.textContent="Collegamento non riuscito: controlla internet e riprova.";
+  });
+}
+function decideUser(id,status){
+  if(!isAdmin())return;
+  var u=(adminRows||[]).filter(function(x){return x.id===id;})[0];
+  var who=u?((u.full_name||"")+" ("+(u.email||"")+")"):"questo utente";
+  if(status==="rejected"&&!window.confirm(
+      "Rifiutare/revocare l'autorizzazione per "+who+"?"))return;
+  var st=$("adminStatus");
+  if(st)st.textContent="Salvo la decisione…";
+  ensureFreshSession().then(function(){
+    return sbFetch("/rest/v1/profiles?id=eq."+encodeURIComponent(id),
+      {method:"PATCH",auth:true,prefer:"return=representation",
+       body:{status:status,decided_at:new Date().toISOString(),
+             decided_by:authUser.id}});
+  }).then(function(res){
+    if(res.ok){
+      if(st)st.textContent=status==="approved"
+        ?"✅ Approvato: "+who+". Ora può usare Bollettino, Consigli settore e voci."
+        :"⛔ Rifiutato/revocato: "+who+".";
+      loadAdminUsers();
+    }else if(st)st.textContent="Decisione non salvata: riprova tra poco.";
+  }).catch(function(){
+    if(st)st.textContent="Collegamento non riuscito: controlla internet e riprova.";
+  });
+}
+document.addEventListener("click",function(ev){
+  var b=ev.target&&ev.target.closest?ev.target.closest("[data-admin-decide]"):null;
+  if(b)decideUser(b.getAttribute("data-admin-id"),
+                  b.getAttribute("data-admin-decide"));
+});
+var btnAdminRefresh=$("btnAdminRefresh");
+if(btnAdminRefresh)btnAdminRefresh.addEventListener("click",function(){
+  refreshProfileStatus();loadAdminUsers();
+});
 
 $("loginForm").addEventListener("submit",function(ev){
   ev.preventDefault();
@@ -2474,7 +2743,9 @@ $("registerForm").addEventListener("submit",function(ev){
     $("regPassword").value="";$("regPassword2").value="";
     var d=res.data||{};
     if(res.ok&&d.access_token&&saveSession(d)){
-      afterLogin("Account creato, "+name+"! Sei già collegato al tuo account Meteo GeGe.");
+      afterLogin("Richiesta di registrazione inviata, "+name+"! Sei collegato, ma "+
+        "l'amministratore direzione centrale deve approvarla: riceverai accesso a "+
+        "Bollettino, Consigli settore e voci Letizia/Potito dopo l'approvazione.");
       return;
     }
     if(res.ok&&(d.id||d.user)){
@@ -2484,9 +2755,12 @@ $("registerForm").addEventListener("submit",function(ev){
         return;
       }
       showAuthTab("login");$("loginEmail").value=email;
-      authMsg("Account creato, "+name+"! Ti abbiamo inviato un'email di conferma a "+email+
-        ": aprila, tocca il link di conferma e poi accedi qui con email e password. "+
-        "Se non la vedi, controlla anche la cartella Spam.","ok");
+      authMsg("Richiesta di registrazione inviata, "+name+"! Ti abbiamo inviato "+
+        "un'email di conferma a "+email+": aprila, tocca il link di conferma e poi "+
+        "accedi qui con email e password. L'amministratore direzione centrale deve "+
+        "approvare la richiesta: riceverai accesso a Bollettino, Consigli settore e "+
+        "voci Letizia/Potito dopo l'approvazione. Se non vedi l'email, controlla "+
+        "anche la cartella Spam.","ok");
       return;
     }
     authMsg(authErrorText(res,"Registrazione non riuscita: riprova tra poco."),"err");
@@ -2551,6 +2825,9 @@ $("btnSaveProfileName").addEventListener("click",function(){
       }
       if(authSession){authSession.user=authUser;
         store("gege_supabase_session",authSession);}
+      if(profileRow)profileRow.full_name=name;
+      sbFetch("/rest/v1/profiles?id=eq."+encodeURIComponent(authUser.id),
+        {method:"PATCH",auth:true,body:{full_name:name}}).catch(function(){});
       renderAuth();
       authMsg("Nome salvato nel profilo: Letizia e Potito ti saluteranno come "+
         name.split(" ")[0]+".","ok");
@@ -2565,7 +2842,7 @@ $("btnLogout").addEventListener("click",function(){
   ensureFreshSession().then(function(){
     return sbFetch("/auth/v1/logout",{method:"POST",auth:true,body:{}});
   }).catch(function(){}).finally(function(){
-    clearSession();renderAuth();showAuthTab("login");
+    clearSession();profileStatus=null;renderAuth();showAuthTab("login");
     authMsg("Sei uscito dal tuo account. "+
       "Le località restano salvate solo su questo dispositivo.","ok");
     btn.disabled=false;
@@ -2988,6 +3265,8 @@ function firstNameOf(raw){
 }
 function profileVoiceName(){
   if(!authUser)return "";
+  if(profileRow&&profileRow.id===authUser.id&&profileRow.full_name)
+    return firstNameOf(profileRow.full_name);
   var m=authUser.user_metadata||{};
   /* Mai l'email: solo il nome del profilo, se presente. */
   return firstNameOf(m.display_name||m.full_name||m.name||"");
@@ -3001,7 +3280,7 @@ function voiceIntro(gender){
   return "Ciao"+(n?" "+n:"")+", sono "+(gender==="maschile"?"Potito":"Letizia")+
     ", la voce di Meteo GeGe, un progetto creato da Marco D'Adamo.";
 }
-function voiceAccountActive(){return !!authUser;}
+function voiceAccountActive(){return accountApproved();}
 function updateVoiceGate(){
   var logged=voiceAccountActive();
   Array.prototype.forEach.call(document.querySelectorAll("[data-voice-lock]"),
@@ -3023,11 +3302,15 @@ window.__gegeVoiceGate=updateVoiceGate;
    pagina; settore, risposte e voce salvati restano sul dispositivo. */
 function updateAccountGate(){
   window.__gegeAuthUser=authUser;
-  var logged=!!authUser;
+  var logged=accountApproved();
+  window.__gegeApproved=logged;
   $("bollettinoLock").hidden=logged;
   $("bollettinoWrap").hidden=!logged;
   if($("askLock"))$("askLock").hidden=logged;
   if($("askWrap"))$("askWrap").hidden=!logged;
+  var bl=$("bollettinoLockText");if(bl)bl.textContent=lockReasonText("bollettino");
+  var sl=$("sectorLockText");if(sl)sl.textContent=lockReasonText("settore");
+  var al=$("askLockText");if(al)al.textContent=lockReasonText("ask");
   if(!logged&&window.__gegeAskStop)window.__gegeAskStop(true);
   if(!logged){
     bollOpen=false;bollLoadedKey="";

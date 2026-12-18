@@ -1,8 +1,8 @@
 {
-  "versionCode": 24,
-  "versionName": "2.13",
-  "message": "Novità: in Impostazioni, in alto, «Chiedi le previsioni meteorologiche vocali»: chiedi a voce (o scrivi) e Letizia o Potito ti risponde a voce, con presentazione. Funzione solo con account attivo; al primo uso l'app chiede il permesso microfono. Bollettino e Consigli settore restano visibili solo con l'accesso; meteo, località e Come vestirsi oggi restano visibili senza account.",
+  "versionCode": 25,
+  "versionName": "2.14",
+  "message": "Novità: amministratore direzione centrale marcodadamo17@gmail.com. Le nuove registrazioni devono essere approvate dall'amministratore: solo dopo l'approvazione si attivano Bollettino, Consigli per il tuo settore e voci Letizia/Potito. Solo l'amministratore vede richieste in attesa ed elenco utenti registrati e autorizzati (Impostazioni → Account → Amministrazione). Attivazione una tantum in Supabase con il file SQL ricevuto in chat.",
   "downloadUrl": "https://marcodadamo.github.io/meteo-gege/",
   "apkUrl": "https://marcodadamo.github.io/meteo-gege/MeteoGeGe.apk.b64",
-  "apkFileName": "MeteoGeGe-2.13.apk"
+  "apkFileName": "MeteoGeGe-2.14.apk"
 }
