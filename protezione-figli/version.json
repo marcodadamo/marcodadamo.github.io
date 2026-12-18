@@ -1,6 +1,6 @@
 {
   "downloadUrl": "https://marcodadamo.github.io/protezione-figli/",
-  "message": "Versione 3.8: ricezione telefono figlio robusta (tutte le reti, VPN ignorata, fallback RSSI Wi-Fi; se il telefono e' connesso ma non fornisce il livello, la Home lo dice chiaramente), memoria del telefono figlio in Home (utilizzata, disponibile e totale in GB con barra e avviso quasi piena; solo totali aggregati) e statistica ultimi 7 giorni nel Calcolatore (grafico giornaliero, media, giorno di massimo utilizzo e principali app per giorno, stesso metodo credibile di oggi/ieri). Nessun SQL nuovo (resta necessario una volta il SQL aggiornato 3.6 se non ancora eseguito). Include tutto il contenuto 3.7. Nessun reset.",
-  "versionCode": 29,
-  "versionName": "3.8"
+  "message": "Versione 3.9: barra orizzontale fissa in fondo alla schermata principale dell'app figlio, con i pulsanti principali uno a fianco all'altro (Aggiorna, Browser, Installa, Genitore), sempre visibili mentre il contenuto scorre sopra; stesse azioni e stessi stati, doppioni rimossi dalle card, Installa nascosto se installazioni libere. Include tutto il contenuto 3.8 (ricezione robusta, memoria in Home, ultimi 7 giorni, app adesso, offline con blocchi attivi). Nessun SQL nuovo (resta necessario una volta il SQL aggiornato 3.6 se non ancora eseguito). Nessun reset.",
+  "versionCode": 30,
+  "versionName": "3.9"
 }

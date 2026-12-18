@@ -13,6 +13,34 @@ Indirizzo previsto: https://marcodadamo.github.io/protezione-figli/
 
 Questo progetto è una visione di Marco D'Adamo.
 
+## 3.9 — 2026-12-18: barra fissa in fondo all'app figlio (webapp v48)
+
+- **Barra orizzontale fissa in fondo allo schermo** nella schermata
+  principale dell'app figlio, fuori dal contenuto scorrevole: i pulsanti
+  principali stanno **uno a fianco all'altro**, a larghezza uguale e sempre
+  visibili mentre scorri: **🔄 Aggiorna** (aggiorna regole ora),
+  **🌐 Browser** (apri il Browser Protezione Figli), **📲 Installa**
+  (chiedi autorizzazione installazione) e **🔑 Genitore** (Area genitore
+  con PIN; diventa **🔓 Chiudi** quando l'area è aperta).
+- **Stesse azioni e stessi stati di prima, niente doppioni:** i pulsanti
+  sono stati spostati dalle card alla barra (resta «Aggiorna calcolatore»
+  nella sua card, azione contestuale diversa). **Installa** compare solo
+  con installazioni sotto controllo e nessuna autorizzazione immediata
+  attiva; durante la richiesta mostra **⏳ Invio… / ✅ In attesa**; con
+  installazioni libere sparisce e gli altri pulsanti si allargano.
+  Regole figlio in sola lettura e Area genitore protetta da PIN invariati;
+  schermata di blocco/scudo invariata.
+- Tema blu/oro, etichette brevi su due righe (icona sopra, parola sotto),
+  area tocco ampia, descrizioni accessibili, inset di navigazione rispettato
+  e tastiera gestita con `adjustResize` (la barra non copre i campi).
+  Logica stati pura in `BottomBarMath` con test JVM dedicato.
+- Solo testo/download versione in webapp: cache **v48**, app figlio
+  **3.9 (versionCode 30)**, nessun SQL nuovo. Include tutto il contenuto 3.8.
+- **Prova per Marco (non ancora provato sul telefono reale):** installa la
+  **3.9** sopra la 3.8 sul telefono figlio, scorri la schermata principale:
+  la barra in fondo deve restare fissa con Aggiorna/Browser/Installa/
+  Genitore affiancati e funzionanti.
+
 ## Webapp v47 — 2026-12-18: correzione grafica striscia gialla
 
 - **Barra memoria/tempo usato in Home corretta:** `.dash-bar` era uno
