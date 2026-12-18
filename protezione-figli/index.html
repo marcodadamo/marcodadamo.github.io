@@ -1844,11 +1844,28 @@ function pfValidTimeExtra(minutes){
   var n = Math.round(Number(minutes) || 0);
   return (n === 15 || n === 30) ? n : 0;
 }
-function pfApplyTimeApproval(child, minutes, todayStr){
+/* Stato blocchi al momento dell'approvazione tempo: la pausa totale
+   manuale e il blocco per stasera vengono tolti approvando (il
+   genitore vuole far usare il telefono ora); la fascia notte
+   automatica NON viene bypassata: resta attiva fino al suo orario. */
+function pfTimeApprovalBlockInfo(child, nowMs){
+  var ps = pfPauseState(child, nowMs || Date.now());
+  var night = !!(child && child.nightEnabled &&
+    pfIsNightNow(child, new Date(nowMs || Date.now())));
+  return { paused: ps.paused, tonight: ps.pauseUntilActive,
+    pauseUntil: ps.pauseUntil, blocked: ps.blocked,
+    night: night, nightEnd: child ? String(child.nightEnd || "") : "" };
+}
+function pfApplyTimeApproval(child, minutes, todayStr, nowMs){
   var n = pfValidTimeExtra(minutes);
-  if (!child || !n) return 0;
+  var out = { minutes: 0, clearedPaused: false, clearedTonight: false };
+  if (!child || !n) return out;
+  var info = pfTimeApprovalBlockInfo(child, nowMs);
   pfAddExtra(child, n, todayStr);
-  return n;
+  out.minutes = n;
+  if (info.paused) { child.paused = false; out.clearedPaused = true; }
+  if (info.tonight) { child.pauseUntil = 0; out.clearedTonight = true; }
+  return out;
 }
 function pfIsKindMissingError(e){
   if (!e) return false;
@@ -4105,16 +4122,30 @@ function browserRequestHtml(req, container){
         : 'Usato oggi <strong>' + esc(fmtMinutes(used)) + '</strong> su limite <strong>' + esc(fmtMinutes(lim.total)) + '</strong>' +
           (lim.extra ? ' (inclusi +' + lim.extra + ' min extra già concessi)' : '') + '. ')
       : (used === null ? '' : 'Usato oggi <strong>' + esc(fmtMinutes(used)) + '</strong>, nessun limite giornaliero attivo. ');
+    var blk = child ? pfTimeApprovalBlockInfo(child, Date.now())
+      : { paused:false, tonight:false, blocked:false, night:false, nightEnd:"" };
+    var blkWarn = "";
+    if (blk.paused) blkWarn += '⚠ <strong>Pausa totale attiva:</strong> approvando +15/+30 minuti la pausa viene tolta e il telefono si sblocca. ';
+    else if (blk.tonight) blkWarn += '⚠ <strong>Blocco per stasera attivo:</strong> approvando +15/+30 minuti il blocco per stasera viene tolto e il telefono si sblocca. ';
+    if (blk.night) blkWarn += '🌙 <strong>Fascia notte attiva fino alle ' + esc(blk.nightEnd) +
+      ':</strong> i minuti extra valgono per oggi, ma il telefono resta in pausa notturna fino ad allora (la fascia notte non viene bypassata). ';
+    var unlockLbl = (blk.blocked && !blk.night) ? ' minuti e sblocca' : ' minuti oggi';
     return '<div class="browser-req is-time" data-req="' + esc(req.id) + '">' +
       '<h4>⏳ ' + esc(name) + ' chiede più tempo per oggi</h4>' +
       (req.query ? '<p class="small">' + esc(req.query) + '</p>' : '') +
       '<p class="small">' + usageTxt +
-      'Se approvi, aggiungi minuti extra <strong>solo per oggi</strong> (scadono a mezzanotte) e il blocco per limite si solleva sul suo telefono alla sincronizzazione. Se rifiuti, nessuna modifica.</p>' +
+      'Se approvi, aggiungi minuti extra <strong>solo per oggi</strong> (scadono a mezzanotte)' +
+      (blk.blocked ? ' e togli ' + (blk.paused ? 'la pausa totale' : 'il blocco per stasera') +
+        ', così il telefono si sblocca alla sincronizzazione' :
+        ' e il blocco per limite si solleva sul suo telefono alla sincronizzazione') +
+      (blk.night ? ', restando attiva la fascia notte fino alle ' + esc(blk.nightEnd) : '') +
+      '. Se rifiuti, nessuna modifica.</p>' +
+      (blkWarn ? '<p class="small">' + blkWarn + '</p>' : '') +
       '<p class="small muted">Richiesta delle ' + esc(whenTxt) +
         ' · scade dopo 60 minuti senza risposta.</p>' +
       '<div class="row">' +
-        '<button type="button" data-browser-approve="' + esc(req.id) + '" data-time-minutes="15">✅ +15 minuti oggi</button>' +
-        '<button type="button" data-browser-approve="' + esc(req.id) + '" data-time-minutes="30">✅ +30 minuti oggi</button>' +
+        '<button type="button" data-browser-approve="' + esc(req.id) + '" data-time-minutes="15">✅ +15' + unlockLbl + '</button>' +
+        '<button type="button" data-browser-approve="' + esc(req.id) + '" data-time-minutes="30">✅ +30' + unlockLbl + '</button>' +
         '<button type="button" class="danger" data-browser-reject="' + esc(req.id) + '">❌ Rifiuta</button>' +
       '</div></div>';
   }
@@ -4636,12 +4667,23 @@ function decideBrowserRequest(id, approve, scope, timeMinutes){
     browserRequests = browserRequests.filter(function(r){ return r.id !== id; });
     var child = childForRequest(req);
     var timeSync = null;
+    var timeApplied = null;
+    var timeNight = !!(isTime && approve && child &&
+      pfTimeApprovalBlockInfo(child, Date.now()).night);
     if (isTime && approve && child) {
-      /* Extra aggiunto una sola volta: la PATCH vale solo da pending
-         e pfDecidingIds blocca il doppio tocco. */
-      pfApplyTimeApproval(child, extraMinutes, pfLocalDateStr(new Date()));
+      /* Extra aggiunto una sola volta e pausa/blocco per stasera
+         tolti insieme all'approvazione: la PATCH vale solo da
+         pending e pfDecidingIds blocca il doppio tocco. La fascia
+         notte non viene toccata. */
+      timeApplied = pfApplyTimeApproval(child, extraMinutes,
+        pfLocalDateStr(new Date()), Date.now());
       persistChildren();
+      if (typeof editingId !== "undefined" && editingId === child.id) {
+        var pausedBox = $("c-paused");
+        if (pausedBox) pausedBox.checked = !!child.paused;
+      }
       if (typeof renderOggi === "function") renderOggi();
+      if (typeof renderDashboard === "function") renderDashboard();
       timeSync = syncChild(child);
     }
     if (isInstall && approve && pfInstallAppName(req)) {
@@ -4673,7 +4715,14 @@ function decideBrowserRequest(id, approve, scope, timeMinutes){
       var timeMsg = approve
         ? "✅ +" + extraMinutes + " minuti extra per oggi concessi a " +
           (child ? child.name : "tuo figlio") +
-          ": il blocco per limite si solleva sul suo telefono alla sincronizzazione (circa un minuto)."
+          (timeApplied && (timeApplied.clearedPaused || timeApplied.clearedTonight)
+            ? ": " + (timeApplied.clearedPaused ? "pausa totale tolta" : "blocco per stasera tolto") +
+              ", il telefono si sblocca alla sincronizzazione (circa un minuto)"
+            : ": il blocco per limite si solleva sul suo telefono alla sincronizzazione (circa un minuto)") +
+          (timeNight
+            ? ". Fascia notte attiva fino alle " + child.nightEnd +
+              ": resta in pausa notturna fino ad allora."
+            : ".")
         : "❌ Richiesta di più tempo rifiutata: nessuna modifica al limite di oggi.";
       if (timeSync) {
         return timeSync.then(function(ok){

@@ -15,6 +15,24 @@ Questo progetto è una visione di Marco D'Adamo.
 
 ## Versione 3.6 (2026-12-18)
 
+- **Correzione 2026-12-18 sera (solo webapp, cache v42, app figlio
+  invariata 3.6, nessun SQL/APK):** approvando una richiesta
+  «Tempo in più» (+15/+30) mentre è attiva la **pausa totale
+  manuale** o il **blocco per stasera**, l'approvazione toglie
+  anche quella pausa/blocco e il telefono si sblocca davvero con i
+  minuti concessi (prima restava «in pausa» nonostante i +30
+  concessi). La card richiesta avvisa prima dell'approvazione
+  («⚠ Pausa totale attiva: approvando +15/+30 minuti la pausa viene
+  tolta e il telefono si sblocca», pulsanti «✅ +15/+30 minuti e
+  sblocca»). La **fascia notte automatica non viene bypassata**:
+  se è attiva, la card lo dice («fascia notte attiva fino alle
+  HH:MM: i minuti extra valgono ma il telefono resta in pausa
+  notturna fino ad allora») e l'approvazione aggiunge solo gli
+  extra. Rifiuto: nessuna modifica, pausa inclusa. Extra e
+  rimozione pausa una sola volta (PATCH solo da `pending` + guardia
+  doppio tocco), sincronizzati insieme al figlio; Dashboard/Home e
+  Oggi coerenti dopo l'approvazione.
+
 - **«Chiedi più tempo» vera, niente codice:** dalla schermata di blocco
   (classica e scudo overlay, in tutti i blocchi dove compare il
   pulsante: limite giornaliero, limite per app, pausa, fascia notte)
