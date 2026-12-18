@@ -336,6 +336,12 @@ header .subtitle{margin-top:3px;font-size:.9rem}
 .dash-top-row{display:flex;justify-content:space-between;gap:10px;font-weight:650;color:var(--ink);padding:3px 0}
 .dash-top-row span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dash-top-row span:last-child{flex:0 0 auto;color:var(--navy);font-weight:800}
+.dash-hourglass{display:flex;align-items:center;gap:10px;margin-top:9px;min-width:0}
+.dash-hourglass svg{flex:0 0 40px;display:block}
+.dash-remaining{font-weight:850;color:var(--navy);font-size:.95rem;overflow-wrap:anywhere;min-width:0}
+.dash-remaining.is-low{color:#b45309}
+.dash-remaining.is-empty{color:#b42318}
+.dash-remaining.is-waiting{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -3194,6 +3200,67 @@ function pfDeviceStatusLine(meta, updatedAt){
     (at ? " · aggiornato alle " + fmtTime(at) : "") +
     (stale ? " · ⚠ dati vecchi di oltre 30 minuti" : "");
 }
+/* Clessidra tempo rimanente di oggi (Home, card Limite di oggi).
+   Sabbia proporzionale a residuo/limite totale (base+extra): piena a
+   inizio giornata, si svuota con l'uso. Solo dati reali gia' calcolati
+   in Dashboard: nessun valore inventato. */
+function pfHourglassState(total, used){
+  total = Math.max(0, Math.round(Number(total) || 0));
+  if (total <= 0) return { kind: "unlimited", fraction: 1, pct: 100,
+    remaining: null, low: false, text: "Nessun limite oggi" };
+  if (used === null || used === undefined || isNaN(Number(used)))
+    return { kind: "waiting", fraction: null, pct: null,
+      remaining: null, low: false,
+      text: "Tempo rimanente in attesa dei dati dal telefono del figlio" };
+  var remaining = Math.max(0, total - Math.max(0, Number(used) || 0));
+  var fraction = remaining / total;
+  if (remaining <= 0) return { kind: "reached", fraction: 0, pct: 0,
+    remaining: 0, low: false,
+    text: "Tempo rimanente: 0 min · limite raggiunto" };
+  return { kind: "active", fraction: fraction,
+    pct: Math.round(fraction * 100), remaining: remaining,
+    low: remaining <= 30,
+    text: "Tempo rimanente: " + fmtMinutes(remaining) };
+}
+function pfHourglassHtml(total, used){
+  var st = pfHourglassState(total, used);
+  var sand = st.kind === "waiting" ? "#b8c4d0"
+    : (st.low || st.kind === "reached") ? "#e07b1f" : "#f2b705";
+  var frame = st.kind === "waiting" ? "#8fa3b5" : "#123a6d";
+  var topH = st.fraction === null ? 0 : 22 * st.fraction;
+  var botH = st.fraction === null ? 0 : 22 * (1 - st.fraction);
+  function n(v){ return Math.round(v * 10) / 10; }
+  var stream = (st.kind === "active" && st.fraction > 0 && st.fraction < 1)
+    ? '<line x1="24" y1="30" x2="24" y2="' + n(56 - botH) +
+      '" stroke="' + sand + '" stroke-width="1.6"/>' : "";
+  var symbol = st.kind === "unlimited"
+    ? '<text x="24" y="38" text-anchor="middle" font-size="15" font-weight="800" fill="#123a6d">∞</text>'
+    : st.kind === "waiting"
+    ? '<text x="24" y="38" text-anchor="middle" font-size="13" font-weight="800" fill="#8fa3b5">…</text>'
+    : "";
+  var svg = '<svg width="40" height="54" viewBox="0 0 48 64" aria-hidden="true" focusable="false">' +
+    '<defs>' +
+    '<clipPath id="pf-hg-top-clip"><polygon points="11,9 37,9 24,30"/></clipPath>' +
+    '<clipPath id="pf-hg-bot-clip"><polygon points="24,34 37,55 11,55"/></clipPath>' +
+    '</defs>' +
+    '<rect class="pf-hg-sand-top" x="10" y="' + n(30 - topH) + '" width="28" height="' + n(topH) +
+      '" fill="' + sand + '" clip-path="url(#pf-hg-top-clip)"/>' +
+    '<rect class="pf-hg-sand-bottom" x="10" y="' + n(56 - botH) + '" width="28" height="' + n(botH) +
+      '" fill="' + sand + '" clip-path="url(#pf-hg-bot-clip)"/>' +
+    stream +
+    '<polygon points="11,9 37,9 24,30" fill="rgba(18,58,109,.06)" stroke="' + frame + '" stroke-width="2" stroke-linejoin="round"/>' +
+    '<polygon points="24,34 37,55 11,55" fill="rgba(18,58,109,.06)" stroke="' + frame + '" stroke-width="2" stroke-linejoin="round"/>' +
+    '<line x1="10" y1="7" x2="10" y2="57" stroke="' + frame + '" stroke-width="2"/>' +
+    '<line x1="38" y1="7" x2="38" y2="57" stroke="' + frame + '" stroke-width="2"/>' +
+    '<rect x="6" y="2" width="36" height="5" rx="2" fill="#c99700"/>' +
+    '<rect x="6" y="57" width="36" height="5" rx="2" fill="#c99700"/>' +
+    symbol + '</svg>';
+  var cls = st.kind === "reached" ? " is-empty"
+    : st.kind === "waiting" ? " is-waiting" : st.low ? " is-low" : "";
+  return '<span class="dash-hourglass" data-hourglass="' + st.kind +
+    '" data-remaining-pct="' + (st.pct === null ? "" : st.pct) + '">' + svg +
+    '<span class="dash-remaining' + cls + '">' + esc(st.text) + '</span></span>';
+}
 function renderDashboard(){
   var guest = $("dash-guest"), main = $("dash-main");
   if (!guest || !main) return;
@@ -3267,9 +3334,9 @@ function renderDashboard(){
           "; residuo oggi " + fmtMinutes(residuo) + ".");
   }
 
-  function dashCard(goto, label, value, sub, cls, extraHtml){
+  function dashCard(goto, label, value, sub, cls, extraHtml, ariaExtra){
     return '<button type="button" class="dash-card' + (cls ? " " + cls : "") +
-      '" data-dash-goto="' + goto + '" aria-label="' + esc(label + ": " + value + ". " + sub) + '">' +
+      '" data-dash-goto="' + goto + '" aria-label="' + esc(label + ": " + value + ". " + sub + (ariaExtra ? ". " + ariaExtra : "")) + '">' +
       '<span class="dash-label">' + esc(label) + '</span>' +
       '<span class="dash-value">' + esc(value) + '</span>' +
       '<span class="dash-sub">' + esc(sub) + '</span>' + (extraHtml || "") + '</button>';
@@ -3296,7 +3363,10 @@ function renderDashboard(){
         : "Limite " + fmtMinutes(lim.base) + (extra ? " + " + extra + " min extra" : "") +
           (used === null ? " · usato non ancora ricevuto" : " · usato " + fmtMinutes(used)) +
           (usageStale ? " · ⚠ dato vecchio delle " + fmtTime(lastUsage.updatedAt) : ""),
-      limitReached ? "is-blocked" : "") +
+      limitReached ? "is-blocked"
+        : (residuo !== null && lim.total > 0 && residuo <= 30) ? "is-alert" : "",
+      pfHourglassHtml(lim.total, used),
+      pfHourglassState(lim.total, used).text) +
     dashCard("oggi", "🔓 Sblocco PIN",
       pinActive ? "Attivo fino alle " + fmtTime(pinUntil) : meta ? "Non attivo" : "—",
       pinActive ? "Prevale su pausa e fascia notte" : meta ? "Nessuno sblocco temporaneo in corso" : "In attesa dei dati dal telefono figlio",

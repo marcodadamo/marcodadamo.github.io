@@ -52,6 +52,26 @@ Questo progetto è una visione di Marco D'Adamo.
 - Cache webapp v39, `version.json` 3.5/26. Nessun SQL nuovo, nessun
   reset, nessuna Accessibilità.
 
+
+## Webapp 2026-12-18 — clessidra tempo rimanente in Home (app figlio resta 3.5)
+- Nella Home/Dashboard PF Genitori, dentro il quadrato «⏱️ Limite di
+  oggi», è stata aggiunta una **clessidra** (disegno SVG blu/oro, nessuna
+  libreria/immagine esterna) che mostra il tempo rimanente di oggi: la
+  sabbia nella parte alta è proporzionale al residuo rispetto al limite
+  totale di oggi (base + minuti extra), piena a inizio giornata e si
+  svuota man mano che il tempo viene usato, con testo «Tempo rimanente:
+  X h Y min» accanto. Residuo basso (≤30 min) evidenziato in arancio in
+  modo sobrio; la card resta toccabile e apre il Calcolatore.
+- Stati onesti da dati reali, mai valori inventati: limite raggiunto =
+  clessidra vuota e «Tempo rimanente: 0 min · limite raggiunto»; nessun
+  limite (0 minuti) = clessidra piena con simbolo ∞ e «Nessun limite
+  oggi», senza tempo rimanente numerico; dati usato non ancora ricevuti
+  = clessidra neutra «in attesa dei dati dal telefono del figlio»; dati
+  vecchi oltre 30 minuti = avviso ⚠ già presente, rimanente dall'ultimo
+  dato ricevuto. Aria-label della card aggiornato con il tempo rimanente.
+- Solo webapp: app figlio invariata 3.5, nessun APK/SQL, cache service
+  worker v40.
+
 ## File
 
 - `index.html` — pagina autonoma (CSS/JS inline, italiano, mobile-first).
