@@ -1,8 +1,8 @@
 {
-  "versionCode": 25,
-  "versionName": "2.14",
-  "message": "Novità: amministratore direzione centrale marcodadamo17@gmail.com. Le nuove registrazioni devono essere approvate dall'amministratore: solo dopo l'approvazione si attivano Bollettino, Consigli per il tuo settore e voci Letizia/Potito. Solo l'amministratore vede richieste in attesa ed elenco utenti registrati e autorizzati (Impostazioni → Account → Amministrazione). Attivazione una tantum in Supabase con il file SQL ricevuto in chat.",
+  "versionCode": 26,
+  "versionName": "2.15",
+  "message": "Novità: ripulito sito e app da ogni scritta non Meteo GeGe: nome, icona, widget e testi sono solo Meteo GeGe, un progetto di Marco D'Adamo. Restano amministratore direzione centrale marcodadamo17@gmail.com con approvazione delle registrazioni, Bollettino, Consigli per il tuo settore e voci Letizia/Potito solo per utenti approvati.",
   "downloadUrl": "https://marcodadamo.github.io/meteo-gege/",
   "apkUrl": "https://marcodadamo.github.io/meteo-gege/MeteoGeGe.apk.b64",
-  "apkFileName": "MeteoGeGe-2.14.apk"
+  "apkFileName": "MeteoGeGe-2.15.apk"
 }
