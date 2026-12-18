@@ -13,6 +13,19 @@ Indirizzo previsto: https://marcodadamo.github.io/protezione-figli/
 
 Questo progetto è una visione di Marco D'Adamo.
 
+## Webapp v47 — 2026-12-18: correzione grafica striscia gialla
+
+- **Barra memoria/tempo usato in Home corretta:** `.dash-bar` era uno
+  `<span>` inline senza `display:block`, quindi il riempimento giallo
+  con `height:100%` si allungava in verticale sopra testo e footer
+  (foto di Marco del 18/12/2026). Ora contenitore e riempimento sono
+  `display:block`, barra orizzontale alta 10px larga quanto la card,
+  riempimento in percentuale (memoria 19% nella foto). Stessa
+  correzione per la barra «Tempo usato oggi»; audit delle altre barre
+  (Calcolatore minuti/app su `<div>`, Ultimi 7 giorni in contenitore
+  flex) con `display:block` esplicito dove serviva. Solo webapp,
+  cache v47, app figlio invariata 3.8.
+
 ## 3.8 — 2026-12-18: ricezione robusta, memoria in Home, ultimi 7 giorni nel Calcolatore
 
 - **📶 Ricezione non più «non rilevata» senza motivo:** prima si leggeva
