@@ -1,6 +1,6 @@
 {
   "downloadUrl": "https://marcodadamo.github.io/protezione-figli/",
-  "message": "Versione 3.6: «Chiedi piu' tempo» vera dalla schermata di blocco (niente codice da dire al genitore: la richiesta arriva in PF Genitori con notifica ntfy se attiva, il genitore approva +15 o +30 minuti extra per oggi oppure rifiuta, il blocco per limite si solleva alla sincronizzazione). Serve eseguire una volta il SQL aggiornato 3.6 in Supabase (pannello in PF Genitori scheda Regole, non cancella dati). Include tutto il contenuto 3.5. Nessun reset.",
-  "versionCode": 27,
-  "versionName": "3.6"
+  "message": "Versione 3.7: in PF Genitori scheda Calcolatore, in alto, l'applicazione utilizzata adesso dal figlio (nome, pacchetto, ora; aggiornamento entro pochi secondi a schermo acceso con internet). La webapp Genitori si apre sempre dalla scheda Home, anche dalla vecchia icona installata. Offline: sul telefono figlio tutti i blocchi restano attivi con le ultime regole ricevute anche in modalita' aereo e dopo riavvio senza internet; richieste tempo/sito/installazione create offline restano in coda e partono da sole al ritorno della connessione; report minuti/inventario/batteria/app adesso si aggiornano al ritorno online (anche i minuti di ieri se la mezzanotte passa offline). Webapp Genitori offline: ultimi dati con avviso, modifiche in coda inviate al ritorno online. Nessun SQL nuovo (resta necessario una volta il SQL aggiornato 3.6 se non ancora eseguito). Include tutto il contenuto 3.6. Nessun reset.",
+  "versionCode": 28,
+  "versionName": "3.7"
 }

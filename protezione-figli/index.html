@@ -153,6 +153,13 @@ footer{font-weight:650}
 @media(max-width:480px){.app-row{grid-template-columns:48px 1fr auto;padding:10px}.app-logo{width:44px;height:44px}.app-edit input{width:64px}.logo{width:72px;height:72px}}
 
 /* Calcolatore giornaliero */
+.calc-now{border:1.5px solid var(--gold);background:linear-gradient(180deg,#fff8e1,#fff);border-radius:18px;padding:14px;margin:12px 0}
+.calc-now-label{font-size:.85rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.calc-now-name{font-size:1.6rem;font-weight:900;color:var(--navy);margin:4px 0 2px;overflow-wrap:anywhere}
+.calc-now-pkg{font-size:.85rem;color:var(--muted);overflow-wrap:anywhere}
+.calc-now-fresh{margin-top:8px;font-weight:700}
+.offline-banner{position:sticky;top:64px;z-index:40;margin:10px 14px 0;padding:10px 14px;border-radius:14px;background:#fff3cd;border:1px solid #e6c65c;color:#5c4a00;font-weight:600;font-size:.95rem}
+.calc-now.is-stale{border-color:var(--line);background:linear-gradient(180deg,#fff,#f6faff)}
 .calc-total{font-size:1.35rem;font-weight:850;color:var(--navy);margin:10px 0 4px}
 .calc-row{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:10px 13px;margin:8px 0;background:linear-gradient(180deg,#fff,#f6faff)}
 .calc-bar{height:9px;border-radius:99px;background:#e2ecf6;overflow:hidden;margin-top:6px}
@@ -398,6 +405,7 @@ header .subtitle{margin-top:3px;font-size:.9rem}
   </div>
 </header>
 
+<div id="offline-banner" class="offline-banner hidden" role="status" aria-live="polite"></div>
 <div id="msg" class="msg" role="status" aria-live="polite"></div>
 <nav class="pf-nav" id="pf-nav" aria-label="Schede Protezione Figli Genitori">
   <button type="button" data-scheda="oggi" aria-label="Scheda Oggi"><span class="pf-nav-ico" aria-hidden="true">☀️</span>Oggi<span class="nav-badge hidden" id="nav-browser-badge" aria-label="Richieste in attesa (browser e installazioni)">0</span></button>
@@ -417,7 +425,7 @@ header .subtitle{margin-top:3px;font-size:.9rem}
     <p>Accedi con l’account genitore per vedere la Dashboard: stato adesso, tempo usato oggi, app più usate, richieste in attesa e comunicazione con il telefono del figlio.</p>
     <div class="row">
       <button type="button" data-goto="impostazioni">Accedi / Registrati</button>
-      <button type="button" class="btn-download-apk" data-status="apk-status-dash">⬇ Scarica l’app Android figlio 3.6 (APK)</button>
+      <button type="button" class="btn-download-apk" data-status="apk-status-dash">⬇ Scarica l’app Android figlio 3.7 (APK)</button>
       <button type="button" class="green btn-install-pwa hidden">Installa webapp Genitori</button>
     </div>
     <p class="small muted" id="apk-status-dash" aria-live="polite"></p>
@@ -443,7 +451,7 @@ header .subtitle{margin-top:3px;font-size:.9rem}
     <p>Accedi con l’account genitore per vedere lo stato di oggi e usare le azioni rapide (pausa, minuti extra, blocco per stasera).</p>
     <div class="row">
       <button type="button" data-goto="impostazioni">Accedi / Registrati</button>
-      <button type="button" class="btn-download-apk" data-status="apk-status-oggi">⬇ Scarica l’app Android figlio 3.6 (APK)</button>
+      <button type="button" class="btn-download-apk" data-status="apk-status-oggi">⬇ Scarica l’app Android figlio 3.7 (APK)</button>
       <button type="button" class="green btn-install-pwa hidden">Installa webapp Genitori</button>
     </div>
     <p class="small muted" id="apk-status-oggi" aria-live="polite"></p>
@@ -1120,12 +1128,18 @@ grant execute on function public.pf_get_rules(text, text) to anon, authenticated
 </section>
 <section class="card" data-requires-login aria-labelledby="calc-title">
   <h2 id="calc-title">Calcolatore</h2>
+  <div class="calc-now is-stale" id="calc-now" aria-live="polite">
+    <div class="calc-now-label">📱 Adesso sta usando</div>
+    <div class="calc-now-name" id="calc-now-name">In attesa dei dati…</div>
+    <div class="calc-now-pkg" id="calc-now-pkg"></div>
+    <div class="calc-now-fresh small" id="calc-now-fresh">Con l’app figlio 3.7 qui compare in tempo reale l’applicazione utilizzata adesso.</div>
+  </div>
   <div class="seg" role="group" aria-label="Giorno calcolatore">
     <button type="button" class="secondary" id="calc-day-today" aria-pressed="true">Oggi</button>
     <button type="button" class="secondary" id="calc-day-yesterday" aria-pressed="false">Ieri</button>
   </div>
 <h3>🧮 Minuti per app</h3>
-  <p class="muted">Quanto tempo tuo figlio ha usato oggi su ogni singola app, dalla più usata alla meno usata. Dalla 1.8 conta solo il tempo reale a schermo acceso e telefono sbloccato, senza doppi conteggi e senza Home/sistema/tastiera. Il suo telefono invia <strong>solo i minuti giornalieri per app e l’elenco delle app installate</strong> (nome, pacchetto e data di installazione, per vederle nella scheda App; aggiornamento circa ogni 15 minuti a schermo acceso e subito quando un’app viene installata o disinstallata): nessun contenuto, posizione o cronologia. Qui sotto compaiono solo le app usate oggi. Sul server restano solo oggi e ieri, poi vengono cancellati.</p>
+  <p class="muted">Quanto tempo tuo figlio ha usato oggi su ogni singola app, dalla più usata alla meno usata. Dalla 1.8 conta solo il tempo reale a schermo acceso e telefono sbloccato, senza doppi conteggi e senza Home/sistema/tastiera. Il suo telefono invia <strong>solo i minuti giornalieri per app, l’elenco delle app installate</strong> (nome, pacchetto e data di installazione, per vederle nella scheda App) <strong>e il nome dell’app in uso adesso</strong> (nome, pacchetto e ora, aggiornato al cambio di app e circa ogni minuto a schermo acceso, solo al tuo account genitore): nessun contenuto, posizione o cronologia. Qui sotto compaiono solo le app usate oggi. Sul server restano solo oggi e ieri, poi vengono cancellati.</p>
   <p id="calc-status" class="note small" aria-live="polite">Calcolatore: seleziona un figlio per vedere i dati di oggi.</p>
   <div id="calc-box"></div>
   <div class="row">
@@ -1311,13 +1325,13 @@ grant execute on function public.pf_report_usage(text, text, date, integer, json
 <!-- DOWNLOAD APK PUBBLICO (senza login) -->
 <section class="card download-card" id="download-apk-card" aria-labelledby="download-apk-title">
   <h2 id="download-apk-title">App Android per il telefono del figlio</h2>
-  <p class="muted">Scarica qui l’app <strong>Protezione Figli</strong> da installare sullo smartphone di tuo figlio. <strong>Versione 3.6</strong> — Novità: <strong>«Chiedi più tempo» vera</strong> (dalla schermata di blocco tuo figlio invia la richiesta al genitore: niente codice da dire a voce, ti arriva la notifica e approvi <strong>+15 o +30 minuti extra per oggi</strong> oppure rifiuti; serve eseguire una volta il <strong>SQL aggiornato 3.6</strong> dal pannello in scheda Regole, non cancella dati) e <strong>schermata di blocco fissa senza scorrimento</strong> (trascinando su/giù non si muove, contenuto dimensionato per stare tutto nello schermo); dalla 3.5: <strong>autorizzazione installazione immediata per una sola app</strong> (confermi e tuo figlio installa subito quell’app: niente finestra a minuti, per un’altra app serve un’altra richiesta; puoi annullare l’autorizzazione in corso da Oggi/Regole) e <strong>elenco app sincronizzato</strong> (un’app disinstallata sparisce dalla scheda App del genitore; minuti di oggi nel Calcolatore come «disinstallata», limite salvato si riapplica alla reinstallazione); dalla 3.4: <strong>tastiere in elenco genitore</strong> (anche senza icona in Home, badge ⌨️ Tastiera, minuti non conteggiati) <strong>batteria e ricezione del telefono figlio</strong> in Dashboard e Oggi, <strong>ricerca diretta app Google coperta da scudo</strong> in Browser Sotto controllo e <strong>scheda Play traslucida coperta da scudo</strong> (la scheda di installazione suggerita dal cassetto app non salta più Protezione Figli; diagnosi guardia con pacchetto/classe e motivo); restano test comunicazione bidirezionale figlio ↔ PF Genitori, campi richiesta leggibili, notifica richiesta corretta e diagnosi canale avvisi; restano <strong>avvisi anche a webapp chiusa via ntfy</strong> (attivali in scheda Oggi) e richiesta in attesa evidente con nome app. Prima: <strong>tap veloce su Installa non basta più</strong>: con Installazioni Sotto controllo il controllo gira ogni <strong>250 ms</strong> e lo scudo compare subito appena Play Store o un installatore viene in primo piano (prima il controllo da Home era ogni 1,5 secondi). Se attivi la <strong>protezione forte Device Owner</strong> (guida con avvisi in Area genitore del telefono figlio: può richiedere reset di fabbrica o rimozione account/ADB, backup prima, non farlo alla cieca), è Android stesso a vietare le installazioni senza un’autorizzazione attiva per una specifica app. Senza Device Owner resta la protezione standard: scudo rapido + quarantena, ma un download già partito in background non è fermabile in assoluto. Restano: l’autorizzazione vale solo per l’app richiesta e per installarla subito (si chiude a installazione avvenuta, se viene installata un’app diversa o se tuo figlio esce dall’installer senza installarla), un’app diversa o senza autorizzazione va in <strong>quarantena bloccata</strong> finché non la riconosci/limiti/blocchi in scheda App, watchdog che riavvia il servizio e diagnosi con ultimo segnale. Resta il <strong>blocco permanente</strong>: la schermata di blocco è uno scudo fisso sopra l’app bloccata e la Home (permesso «Mostra sopra altre app»): swipe, Home, Recents e Indietro non la tolgono e l’app sotto non è visibile né toccabile finché il blocco è attivo. Senza quel permesso si usa la schermata classica: concedilo sul telefono del figlio in Area genitore → Guida permessi. Restano <strong>📲 Installazioni app Libere o Sotto controllo</strong> (scheda Regole): in Sotto controllo tuo figlio scrive il nome esatto dell’app da installare e invia la richiesta: la notifica ti mostra quel nome e l’installazione non può partire finché non confermi; la tua conferma autorizza solo quell’app, da installare subito in quella sessione; per un’altra app serve un’altra richiesta. Diagnosi visibile su telefono figlio e webapp (versione app, modalità installazioni, sblocco PIN). Se non lo hai ancora fatto, esegui una volta il SQL aggiornato 3.6 dal pannello in scheda Regole (non cancella dati): senza, «Chiedi più tempo» non è attivo sul server. Browser libero o sotto controllo con autorizzazione per ogni nuovo sito; vedi tutte le app installate nella scheda App con badge 🆕 Nuova — non serve accedere per scaricarla: puoi farlo da questo telefono e passargliela, oppure aprire questa pagina direttamente sul suo telefono.</p>
+  <p class="muted">Scarica qui l’app <strong>Protezione Figli</strong> da installare sullo smartphone di tuo figlio. <strong>Versione 3.7</strong> — Novità: <strong>app utilizzata adesso in cima al Calcolatore</strong> (nome app, pacchetto e ora di aggiornamento, solo al tuo account genitore), <strong>apertura sempre dalla scheda Home</strong> anche dalla vecchia icona installata e <strong>funzionamento offline</strong>: sul telefono del figlio tutti i blocchi restano attivi con le ultime regole ricevute anche in modalità aereo e dopo riavvio senza internet, le richieste create offline partono da sole al ritorno della connessione; nella webapp Genitori offline vedi gli ultimi dati con avviso e le modifiche restano in coda fino al ritorno online. Dalla 3.6: <strong>«Chiedi più tempo» vera</strong> (dalla schermata di blocco tuo figlio invia la richiesta al genitore: niente codice da dire a voce, ti arriva la notifica e approvi <strong>+15 o +30 minuti extra per oggi</strong> oppure rifiuti; serve eseguire una volta il <strong>SQL aggiornato 3.6</strong> dal pannello in scheda Regole, non cancella dati) e <strong>schermata di blocco fissa senza scorrimento</strong> (trascinando su/giù non si muove, contenuto dimensionato per stare tutto nello schermo); dalla 3.5: <strong>autorizzazione installazione immediata per una sola app</strong> (confermi e tuo figlio installa subito quell’app: niente finestra a minuti, per un’altra app serve un’altra richiesta; puoi annullare l’autorizzazione in corso da Oggi/Regole) e <strong>elenco app sincronizzato</strong> (un’app disinstallata sparisce dalla scheda App del genitore; minuti di oggi nel Calcolatore come «disinstallata», limite salvato si riapplica alla reinstallazione); dalla 3.4: <strong>tastiere in elenco genitore</strong> (anche senza icona in Home, badge ⌨️ Tastiera, minuti non conteggiati) <strong>batteria e ricezione del telefono figlio</strong> in Dashboard e Oggi, <strong>ricerca diretta app Google coperta da scudo</strong> in Browser Sotto controllo e <strong>scheda Play traslucida coperta da scudo</strong> (la scheda di installazione suggerita dal cassetto app non salta più Protezione Figli; diagnosi guardia con pacchetto/classe e motivo); restano test comunicazione bidirezionale figlio ↔ PF Genitori, campi richiesta leggibili, notifica richiesta corretta e diagnosi canale avvisi; restano <strong>avvisi anche a webapp chiusa via ntfy</strong> (attivali in scheda Oggi) e richiesta in attesa evidente con nome app. Prima: <strong>tap veloce su Installa non basta più</strong>: con Installazioni Sotto controllo il controllo gira ogni <strong>250 ms</strong> e lo scudo compare subito appena Play Store o un installatore viene in primo piano (prima il controllo da Home era ogni 1,5 secondi). Se attivi la <strong>protezione forte Device Owner</strong> (guida con avvisi in Area genitore del telefono figlio: può richiedere reset di fabbrica o rimozione account/ADB, backup prima, non farlo alla cieca), è Android stesso a vietare le installazioni senza un’autorizzazione attiva per una specifica app. Senza Device Owner resta la protezione standard: scudo rapido + quarantena, ma un download già partito in background non è fermabile in assoluto. Restano: l’autorizzazione vale solo per l’app richiesta e per installarla subito (si chiude a installazione avvenuta, se viene installata un’app diversa o se tuo figlio esce dall’installer senza installarla), un’app diversa o senza autorizzazione va in <strong>quarantena bloccata</strong> finché non la riconosci/limiti/blocchi in scheda App, watchdog che riavvia il servizio e diagnosi con ultimo segnale. Resta il <strong>blocco permanente</strong>: la schermata di blocco è uno scudo fisso sopra l’app bloccata e la Home (permesso «Mostra sopra altre app»): swipe, Home, Recents e Indietro non la tolgono e l’app sotto non è visibile né toccabile finché il blocco è attivo. Senza quel permesso si usa la schermata classica: concedilo sul telefono del figlio in Area genitore → Guida permessi. Restano <strong>📲 Installazioni app Libere o Sotto controllo</strong> (scheda Regole): in Sotto controllo tuo figlio scrive il nome esatto dell’app da installare e invia la richiesta: la notifica ti mostra quel nome e l’installazione non può partire finché non confermi; la tua conferma autorizza solo quell’app, da installare subito in quella sessione; per un’altra app serve un’altra richiesta. Diagnosi visibile su telefono figlio e webapp (versione app, modalità installazioni, sblocco PIN). Se non lo hai ancora fatto, esegui una volta il SQL aggiornato 3.6 dal pannello in scheda Regole (non cancella dati): senza, «Chiedi più tempo» non è attivo sul server. Browser libero o sotto controllo con autorizzazione per ogni nuovo sito; vedi tutte le app installate nella scheda App con badge 🆕 Nuova — non serve accedere per scaricarla: puoi farlo da questo telefono e passargliela, oppure aprire questa pagina direttamente sul suo telefono.</p>
   <div class="row">
     <button type="button" class="btn-download-apk" data-status="apk-status-public">⬇ Scarica l’app Android figlio (APK)</button>
   </div>
   <p class="small muted" id="apk-status-public" aria-live="polite"></p>
 <p class="small muted" style="margin:16px 0 0"><strong>Le app che puoi limitare, con i loro loghi:</strong></p><div class="logo-strip" aria-label="App limitabili"><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo YouTube"><use href="#pf-youtube"></use></svg><figcaption>YouTube</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo TikTok"><use href="#pf-tiktok"></use></svg><figcaption>TikTok</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Instagram"><use href="#pf-instagram"></use></svg><figcaption>Instagram</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo WhatsApp"><use href="#pf-whatsapp"></use></svg><figcaption>WhatsApp</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Telegram"><use href="#pf-telegram"></use></svg><figcaption>Telegram</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Chrome"><use href="#pf-chrome"></use></svg><figcaption>Chrome</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Roblox"><use href="#pf-roblox"></use></svg><figcaption>Roblox</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Minecraft"><use href="#pf-minecraft"></use></svg><figcaption>Minecraft</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Snapchat"><use href="#pf-snapchat"></use></svg><figcaption>Snapchat</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Facebook"><use href="#pf-facebook"></use></svg><figcaption>Facebook</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Netflix"><use href="#pf-netflix"></use></svg><figcaption>Netflix</figcaption></figure></div>
-  <p class="small muted">Dopo il download tocca il file <strong>ProtezioneFigli-3.6.apk</strong> e installalo. Se Android chiede di consentire l’installazione da questa fonte, è normale per un’app fuori dal Play Store: consenti e continua. Si installa anche sopra una versione precedente, conservando permessi e regole.</p>
+  <p class="small muted">Dopo il download tocca il file <strong>ProtezioneFigli-3.7.apk</strong> e installalo. Se Android chiede di consentire l’installazione da questa fonte, è normale per un’app fuori dal Play Store: consenti e continua. Si installa anche sopra una versione precedente, conservando permessi e regole.</p>
   <h3>Installa la webapp Genitori su questo telefono</h3>
   <div class="row"><button type="button" class="green btn-install-pwa hidden">Installa webapp Genitori</button></div>
   <p class="small muted"><strong>Android (Chrome):</strong> tocca «Installa webapp Genitori» se compare, oppure menu ⋮ → «Installa app» / «Aggiungi a schermata Home». <strong>iPhone (Safari):</strong> tocca Condividi → «Aggiungi alla schermata Home». Si aprirà come «PF Genitori», a tutto schermo, sulla scheda Home (Dashboard).</p>
@@ -1349,7 +1363,7 @@ grant execute on function public.pf_report_usage(text, text, date, integer, json
   <div class="row"><button type="button" class="green btn-install-pwa hidden">Installa webapp Genitori</button></div>
   <p class="small muted"><strong>Android (Chrome):</strong> pulsante qui sopra se compare, oppure menu ⋮ → «Installa app» / «Aggiungi a schermata Home». <strong>iPhone (Safari):</strong> Condividi → «Aggiungi alla schermata Home». Nome sull’icona: «PF Genitori».</p>
   <h3>Privacy</h3>
-  <p class="small muted">Il Calcolatore riceve dal telefono del figlio <strong>solo i minuti giornalieri per app, l’elenco delle app installate</strong> (nome, pacchetto, data di installazione, incluse le tastiere; oggi e ieri sul server, poi cancellati) <strong>e lo stato del dispositivo</strong> (percentuale batteria e stato di carica, livello di ricezione derivato dai dBm e tipo di connessione Wi-Fi/rete mobile): nessun contenuto, posizione, messaggi o cronologia. Il livello di ricezione è derivato dai dBm senza permessi di posizione/telefono, quindi può differire dalle tacche esatte dell’operatore. Sul server il PIN sta solo come codice hash e la chiave di sincronizzazione solo come hash.</p>
+  <p class="small muted">Il Calcolatore riceve dal telefono del figlio <strong>solo i minuti giornalieri per app, l’elenco delle app installate</strong> (nome, pacchetto, data di installazione, incluse le tastiere; oggi e ieri sul server, poi cancellati) <strong>e il nome dell’app in uso adesso</strong> (nome, pacchetto e ora, al solo account genitore) <strong>e lo stato del dispositivo</strong> (percentuale batteria e stato di carica, livello di ricezione derivato dai dBm e tipo di connessione Wi-Fi/rete mobile): nessun contenuto, posizione, messaggi o cronologia. Il livello di ricezione è derivato dai dBm senza permessi di posizione/telefono, quindi può differire dalle tacche esatte dell’operatore. Sul server il PIN sta solo come codice hash e la chiave di sincronizzazione solo come hash.</p>
   <p><strong>Questo progetto è una visione di Marco D'Adamo</strong></p>
 </section>
 
@@ -1889,10 +1903,10 @@ function pfChildDiagText(child){
       (Number(meta.lastShieldLatencyMs) >= 0 ? " in " + Number(meta.lastShieldLatencyMs) + " ms" : "") + ".";
   }
   if (meta.lastInstallOutcome) txt += " Ultima installazione: " + meta.lastInstallOutcome + ".";
-  txt += meta.notifyTopicActive ? " 🔔 Canale avvisi ntfy confermato sul telefono figlio." : " ⚠ Canale avvisi ntfy NON confermato sul telefono figlio (attivalo/forza sync in Oggi, app 3.6).";
+  txt += meta.notifyTopicActive ? " 🔔 Canale avvisi ntfy confermato sul telefono figlio." : " ⚠ Canale avvisi ntfy NON confermato sul telefono figlio (attivalo/forza sync in Oggi, app 3.7).";
   if (Number(meta.notifyLastAt) > 0) txt += " Ultimo avviso richieste " + fmtTime(Number(meta.notifyLastAt)) + ": " + (meta.notifyLastOk ? "inviato ✅." : "fallito ⛔" + (meta.notifyLastError ? " (" + meta.notifyLastError + ")" : "") + ".");
   if (pfVersionLessThan(meta.pfVersion, 3, 6)) {
-    txt += " ⚠ Aggiorna l’app figlio alla 3.6 («Chiedi più tempo» vera con notifica al genitore, niente codice).";
+    txt += " ⚠ Aggiorna l’app figlio alla 3.7 (app utilizzata adesso nel Calcolatore, blocchi attivi anche offline, richieste in coda senza internet).";
   }
   if (stale) {
     txt += " 🔴 Ultimo segnale oltre 30 minuti fa (" + when + "): telefono spento, senza connessione o servizio fermo — diagnosi non attuale.";
@@ -2288,19 +2302,23 @@ function renderAuthState(){
     var name = (u.user_metadata && (u.user_metadata.full_name || u.user_metadata.name)) || "";
     $("profile-line").innerHTML = (name ? "<strong>" + esc(name) + "</strong><br>" : "") + esc(u.email || "");
     loadChildren();
+    pfRestoreLastData();
     renderChildren();
     var sel = selectedChild();
     if (sel && !formDirty) openChildForm(sel.id, {silent:true});
     probeSync();
+    pfFlushActionQueue();
     loadUsage();
     loadBrowserRequests();
+    pfUpdateOfflineBanner();
     startBrowserPolling();
   }
   renderOggi();
 }
 
 $("form-register").addEventListener("submit", function(ev){
-  ev.preventDefault(); clearMsg();
+  ev.preventDefault();
+  if (!navigator.onLine) { showMsg("📴 Sei offline: accesso, registrazione e recupero password richiedono internet. Se hai già effettuato l’accesso su questo dispositivo, i tuoi dati e le modifiche in coda restano disponibili.", "warn"); return; } clearMsg();
   var name = $("reg-name").value.trim();
   var email = $("reg-email").value.trim();
   var pw = $("reg-password").value, pw2 = $("reg-password2").value;
@@ -2319,7 +2337,8 @@ $("form-register").addEventListener("submit", function(ev){
 });
 
 $("form-login").addEventListener("submit", function(ev){
-  ev.preventDefault(); clearMsg();
+  ev.preventDefault();
+  if (!navigator.onLine) { showMsg("📴 Sei offline: accesso, registrazione e recupero password richiedono internet. Se hai già effettuato l’accesso su questo dispositivo, i tuoi dati e le modifiche in coda restano disponibili.", "warn"); return; } clearMsg();
   api("/auth/v1/token?grant_type=password", {
     method:"POST", body:{email: $("login-email").value.trim(), password: $("login-password").value}
   }).then(function(data){
@@ -2333,7 +2352,8 @@ $("form-login").addEventListener("submit", function(ev){
 });
 
 $("form-recover").addEventListener("submit", function(ev){
-  ev.preventDefault(); clearMsg();
+  ev.preventDefault();
+  if (!navigator.onLine) { showMsg("📴 Sei offline: accesso, registrazione e recupero password richiedono internet. Se hai già effettuato l’accesso su questo dispositivo, i tuoi dati e le modifiche in coda restano disponibili.", "warn"); return; } clearMsg();
   api("/auth/v1/recover?redirect_to=" + encodeURIComponent(REDIRECT_URL), {
     method:"POST", body:{email: $("recover-email").value.trim()}
   }).then(function(){
@@ -2856,7 +2876,7 @@ function buildSyncRules(child, pinHash){
   payload.pinHash = pinHash;
   return payload;
 }
-function syncChild(child){
+function syncChildNow(child){
   if (!child) return Promise.resolve(false);
   if (!session || !session.user || !session.user.id) {
     setSyncStatus("Stato sincronizzazione: accedi con l’account genitore per sincronizzare le regole sul server.");
@@ -2896,6 +2916,25 @@ function syncChild(child){
         " Le regole restano salvate su questo dispositivo; riprova con «Sincronizza ora».");
     }
     return false;
+  });
+}
+
+/* 3.7 offline: salvataggi/regole/pausa/extra in coda sul dispositivo,
+   invio automatico al ritorno online, mai falso «sincronizzato». */
+function syncChild(child){
+  if (!child) return Promise.resolve(false);
+  if (!navigator.onLine) {
+    pfActionQueue = pfQueueAdd(pfActionQueue,
+      {type:"sync", childId:child.id, at:Date.now()});
+    pfSaveQueue();
+    setSyncStatus("Stato sincronizzazione: 📴 offline — modifiche di " +
+      child.name + " in attesa di invio, partiranno da sole appena " +
+      "torna internet. Non sono ancora sul server.");
+    return Promise.resolve(false);
+  }
+  return syncChildNow(child).then(function(ok){
+    if (!ok && !navigator.onLine) return syncChild(child);
+    return ok;
   });
 }
 function probeSync(){
@@ -2978,25 +3017,216 @@ function isCalcNotReady(e){
   return /pf_usage|pf_report_usage|PGRST20[45]|schema cache|does not exist|Could not find/i.test(m)
       || (e && e.status === 404);
 }
-function loadUsage(){
+/* --- App utilizzata adesso (3.7), in cima al Calcolatore --- */
+function pfFmtTimeSec(ms){
+  return new Date(ms).toLocaleTimeString("it-IT",
+    {hour:"2-digit", minute:"2-digit", second:"2-digit"});
+}
+function pfCurrentAppState(meta, nowMs, offline){
+  nowMs = nowMs || Date.now();
+  var at = meta ? Number(meta.currentAppAt) || 0 : 0;
+  var kind = meta ? String(meta.currentAppState || "") : "";
+  if (!meta || !at || !kind) {
+    return {kind:"absent", name:"In attesa della 3.7", pkg:"",
+      at:0, ageMs:null, fresh:false, offline:!!offline};
+  }
+  var ageMs = Math.max(0, nowMs - at);
+  var name = String(meta.currentAppName || "");
+  if (!name) {
+    name = kind === "locked" ? "Telefono bloccato / schermo spento"
+      : kind === "home" ? "Schermata Home"
+      : kind === "pf" ? "Protezione Figli"
+      : kind === "unknown" ? "Non rilevata"
+      : String(meta.currentAppPkg || "App");
+  }
+  return {kind:kind, name:name,
+    pkg:String(meta.currentAppPkg || ""), at:at, ageMs:ageMs,
+    fresh:ageMs <= 120000 && !offline, offline:!!offline};
+}
+function pfCurrentAppFreshText(state){
+  if (!state || state.kind === "absent") {
+    return "Installa Protezione Figli 3.7 sul telefono del figlio: " +
+      "qui compare in tempo reale l’applicazione utilizzata adesso.";
+  }
+  if (state.fresh) {
+    return "🟢 In tempo reale · aggiornato alle " +
+      pfFmtTimeSec(state.at);
+  }
+  if (state.offline) {
+    return "📴 Offline: ultimo dato delle " + pfFmtTimeSec(state.at) +
+      ", non in tempo reale.";
+  }
+  return "⚠ Ultimo dato delle " + pfFmtTimeSec(state.at) +
+    ": telefono forse spento o senza internet.";
+}
+/* --- Offline (3.7): ultimi dati + coda azioni sul dispositivo --- */
+function pfOfflineBannerText(online, lastDataAt, queueCount){
+  if (!online) {
+    return "📴 Offline: stai vedendo gli ultimi dati" +
+      (lastDataAt ? " delle " + pfFmtTimeSec(lastDataAt) : "") +
+      "; le modifiche partiranno appena torna internet" +
+      (queueCount ? " (" + queueCount + " in attesa di invio)" : "") + ".";
+  }
+  if (queueCount) {
+    return "⏳ " + queueCount + (queueCount === 1
+      ? " modifica in attesa di invio…" : " modifiche in attesa di invio…");
+  }
+  return "";
+}
+function pfQueueKey(item){
+  return item.type === "decide" ? "decide|" + item.requestId
+    : "sync|" + item.childId;
+}
+function pfQueueAdd(queue, item){
+  var key = pfQueueKey(item);
+  var out = (queue || []).filter(function(x){ return pfQueueKey(x) !== key; });
+  out.push(item);
+  return out;
+}
+function pfQueueRemove(queue, item){
+  var key = pfQueueKey(item);
+  return (queue || []).filter(function(x){ return pfQueueKey(x) !== key; });
+}
+var pfLastDataAt = 0;
+var pfActionQueue = [];
+try { pfActionQueue = JSON.parse(localStorage.getItem("pf_action_queue_v1") || "[]") || []; }
+catch(e){ pfActionQueue = []; }
+function pfSaveQueue(){
+  try { localStorage.setItem("pf_action_queue_v1", JSON.stringify(pfActionQueue)); } catch(e){}
+  pfUpdateOfflineBanner();
+}
+function pfQueueHasSync(childId){
+  return pfActionQueue.some(function(x){
+    return x.type === "sync" && x.childId === childId; });
+}
+function pfUpdateOfflineBanner(){
+  var el = $("offline-banner"); if (!el) return;
+  var text = pfOfflineBannerText(navigator.onLine, pfLastDataAt,
+    pfActionQueue.length);
+  el.textContent = text;
+  el.classList.toggle("hidden", !text);
+}
+function pfLastDataKey(){
+  var uid = (session && session.user && (session.user.id || session.user.email)) || "anon";
+  return "pf_last_data_v1_" + uid;
+}
+function pfPersistLastData(){
+  if (!session) return;
+  pfLastDataAt = Date.now();
+  try {
+    localStorage.setItem(pfLastDataKey(), JSON.stringify({
+      at: pfLastDataAt,
+      lastUsage: (typeof lastUsage !== "undefined") ? lastUsage : null,
+      browserAllRequests: (typeof browserAllRequests !== "undefined")
+        ? browserAllRequests : []
+    }));
+  } catch(e){}
+  pfUpdateOfflineBanner();
+}
+function pfRestoreLastData(){
+  try {
+    var raw = JSON.parse(localStorage.getItem(pfLastDataKey()) || "null");
+    if (!raw) return;
+    pfLastDataAt = Number(raw.at) || 0;
+    if (raw.lastUsage && !lastUsage) lastUsage = raw.lastUsage;
+    if (Array.isArray(raw.browserAllRequests) && raw.browserAllRequests.length &&
+        !browserAllRequests.length) {
+      browserAllRequests = raw.browserAllRequests;
+      browserRequests = browserAllRequests.filter(function(r){
+        return pfRequestPending(r, Date.now()) && !pfIsPingRequest(r) &&
+          !pfActionQueue.some(function(x){
+            return x.type === "decide" && x.requestId === r.id; });
+      });
+    }
+  } catch(e){}
+  pfUpdateOfflineBanner();
+}
+var pfFlushingQueue = false;
+function pfFlushActionQueue(){
+  if (pfFlushingQueue || !navigator.onLine || !session ||
+      !pfActionQueue.length) return Promise.resolve(false);
+  pfFlushingQueue = true;
+  var items = pfActionQueue.slice();
+  var sent = 0;
+  var chain = Promise.resolve();
+  items.forEach(function(item){
+    chain = chain.then(function(){
+      if (!navigator.onLine) return null;
+      var job = null;
+      if (item.type === "sync") {
+        var child = children.find(function(c){ return c.id === item.childId; });
+        if (!child) { pfActionQueue = pfQueueRemove(pfActionQueue, item); return null; }
+        job = syncChildNow(child);
+      } else if (item.type === "decide") {
+        job = pfDecideNow(item.requestId, item.approve, item.scope,
+          item.timeMinutes, item.req, true);
+      }
+      if (!job) return null;
+      return job.then(function(ok){
+        if (ok) { sent++; pfActionQueue = pfQueueRemove(pfActionQueue, item); }
+      });
+    });
+  });
+  return chain.then(function(){
+    pfFlushingQueue = false;
+    pfSaveQueue();
+    if (sent) {
+      showMsg("✅ Di nuovo online: " + sent +
+        (sent === 1 ? " modifica in coda inviata." : " modifiche in coda inviate."), "ok");
+      loadUsage(true); loadBrowserRequests();
+    } else if (pfActionQueue.length) {
+      showMsg("⚠ Modifiche ancora in attesa di invio: riprovo da sola appena la connessione torna stabile.", "warn");
+    }
+    return sent > 0;
+  }, function(){
+    pfFlushingQueue = false; pfSaveQueue(); return false;
+  });
+}
+window.addEventListener("offline", function(){
+  pfUpdateOfflineBanner(); renderCurrentApp();
+});
+window.addEventListener("online", function(){
+  pfUpdateOfflineBanner(); renderCurrentApp();
+  pfFlushActionQueue();
+  if (session) { loadUsage(true); loadBrowserRequests(); }
+});
+function renderCurrentApp(){
+  var card = $("calc-now");
+  if (!card) return;
+  var child = (typeof selectedChild === "function") ? selectedChild() : null;
+  var meta = (child && typeof lastUsage !== "undefined" && lastUsage &&
+    lastUsage.childId === child.id)
+    ? (lastUsage.meta || pfChildMeta(lastUsage.apps)) : null;
+  var state = pfCurrentAppState(meta, Date.now(), !navigator.onLine);
+  var icon = state.kind === "locked" ? "🔒 "
+    : state.kind === "home" ? "🏠 "
+    : state.kind === "pf" ? "🛡️ " : "";
+  $("calc-now-name").textContent = icon + state.name;
+  $("calc-now-pkg").textContent = state.pkg || "";
+  $("calc-now-fresh").textContent = pfCurrentAppFreshText(state);
+  card.classList.toggle("is-stale", !state.fresh);
+}
+function loadUsage(quiet){
   var box = $("calc-box");
   if (!box) return Promise.resolve(false);
   var child = children.find(function(c){ return c.id === selectedId; });
   if (!session || !session.user || !session.user.id) {
     setCalcStatus("Calcolatore: accedi con l’account genitore per vedere i minuti di oggi.");
     box.innerHTML = "";
+    renderCurrentApp();
     return Promise.resolve(false);
   }
   if (!child) {
     setCalcStatus("Calcolatore: crea e seleziona un profilo figlio per vedere i dati di oggi.");
     box.innerHTML = "";
+    renderCurrentApp();
     return Promise.resolve(false);
   }
   var childKey = child.syncChildKey || child.id;
   var targetDate = new Date(); targetDate.setDate(targetDate.getDate() - calcDayOffset);
   var targetStr = pfLocalDateStr(targetDate);
   var dayWord = calcDayOffset === 0 ? "oggi" : "ieri";
-  setCalcStatus("Calcolatore: carico i dati di " + dayWord + " di " + child.name + "…");
+  if (!quiet) setCalcStatus("Calcolatore: carico i dati di " + dayWord + " di " + child.name + "…");
   return ensureFreshSession().then(function(ok){
     if (!ok || !session) throw new Error("Sessione scaduta: accedi di nuovo.");
     return api("/rest/v1/pf_usage?select=day,total_minutes,apps,updated_at" +
@@ -3004,16 +3234,17 @@ function loadUsage(){
       "&day=eq." + encodeURIComponent(targetStr) +
       "&order=day.desc&limit=1", {token: session.access_token});
   }).then(function(rows){
-    setCalcStatus("Calcolatore attivo: il telefono di " + child.name +
+    if (!quiet) setCalcStatus("Calcolatore attivo: il telefono di " + child.name +
       " invia i minuti di oggi circa ogni 15 minuti a schermo acceso e " +
       "l’elenco delle app installate appena cambia. Conta solo il tempo " +
       "reale a schermo acceso e telefono sbloccato, senza doppi conteggi.", false);
     if (!rows || !rows.length) {
       if (calcDayOffset === 0) lastUsage = null;
       box.innerHTML = '<p class="muted">Nessun dato per ' + dayWord + ' per ' + esc(child.name) +
-        '. Apri l’app Protezione Figli 3.5 sul suo telefono (con sincronizzazione attiva): ' +
+        '. Apri l’app Protezione Figli 3.7 sul suo telefono (con sincronizzazione attiva): ' +
         'i minuti compariranno qui entro pochi minuti.</p>';
       if (calcDayOffset === 0) refreshAppsFromUsage();
+      renderCurrentApp();
       renderOggi();
       return true;
     }
@@ -3070,7 +3301,8 @@ function loadUsage(){
         '<div class="calc-pct">' + pct + '% del totale</div></div></div>';
     }).join("");
     box.innerHTML = htmlOut;
-    if (calcDayOffset === 0) refreshAppsFromUsage();
+    if (calcDayOffset === 0) { refreshAppsFromUsage(); pfPersistLastData(); }
+    renderCurrentApp();
     renderOggi();
     renderInstallStatus();
     return true;
@@ -3079,14 +3311,34 @@ function loadUsage(){
       setCalcStatus("Calcolatore: in attesa di attivazione sul server. Esegui una volta il codice SQL qui sotto in Supabase → SQL Editor, poi tocca «Aggiorna calcolatore».", true);
       box.innerHTML = "";
     } else if (e.network) {
-      setCalcStatus("Calcolatore: servizio non raggiungibile ora. Riprova con «Aggiorna calcolatore»: nessun dato inventato.");
+      setCalcStatus("Calcolatore: 📴 offline o servizio non raggiungibile. " +
+        (lastUsage ? "Stai vedendo gli ultimi dati ricevuti, non in tempo reale." :
+          "Nessun dato salvato su questo dispositivo."));
+      if (lastUsage && calcDayOffset === 0) {
+        box.innerHTML = '<p class="calc-total">Totale oggi di ' + esc(child.name) +
+          ': ' + fmtMinutes(lastUsage.total) + '</p>' +
+          '<p class="note small">Ultimi dati delle ' +
+          (lastUsage.updatedAt ? fmtTime(lastUsage.updatedAt) : "—") +
+          ' (offline): minuti per app e app adesso si aggiornano al ritorno di internet.</p>';
+      }
     } else {
       setCalcStatus("Calcolatore: errore — " + e.message);
     }
+    renderCurrentApp();
     return false;
   });
 }
 $("btn-calc-refresh").addEventListener("click", function(){ loadUsage(); });
+/* 3.7: con la scheda Calcolatore aperta e pagina visibile, aggiorna
+   «Adesso sta usando» ogni 12 secondi in modo sobrio (quiet: niente
+   messaggi di caricamento, pagina ferma, sezioni intatte). */
+setInterval(function(){
+  if (typeof currentScheda !== "undefined" &&
+      currentScheda === "calcolatore" && session && !document.hidden) {
+    renderCurrentApp();
+    loadUsage(true);
+  }
+}, 12000);
 $("btn-refresh-apps").addEventListener("click", function(){
   var btn = this;
   btn.disabled = true;
@@ -3108,7 +3360,7 @@ $("btn-refresh-apps").addEventListener("click", function(){
           ? " ⚠ È l’ultimo elenco ricevuto: se il suo telefono è spento/offline, accendilo/sbloccalo e riprova tra circa un minuto."
           : ""), at && pfUsageStale(at) ? "warn" : "ok");
     } else {
-      showMsg("Elenco non ancora ricevuto dal telefono del figlio: apri Protezione Figli 3.5 sul suo telefono con connessione attiva, attendi circa un minuto e riprova.", "warn");
+      showMsg("Elenco non ancora ricevuto dal telefono del figlio: apri Protezione Figli 3.7 sul suo telefono con connessione attiva, attendi circa un minuto e riprova.", "warn");
     }
   });
 });
@@ -3219,6 +3471,18 @@ function pfNormalizeScheda(name){
   if (name === "dashboard") return "home";
   return SCHEDE.indexOf(name) >= 0 ? name : "home";
 }
+/* Apertura robusta da Home (3.7): la vecchia icona installata puo'
+   partire da ?scheda=oggi (start_url precedente): senza marcatore
+   esplicito richieste=1 (link notifiche) si apre sempre Home.
+   Le altre schede esplicite restano rispettate. */
+function pfInitialScheda(search){
+  var params;
+  try { params = new URLSearchParams(search || ""); }
+  catch(e){ return "home"; }
+  var scheda = pfNormalizeScheda(params.get("scheda"));
+  if (scheda === "oggi" && params.get("richieste") !== "1") return "home";
+  return scheda;
+}
 var currentScheda = "home";
 var calcDayOffset = 0;              // 0 = oggi, 1 = ieri
 var lastUsage = null;               // {childId, day, total, apps, updatedAt}
@@ -3243,6 +3507,7 @@ function showPanel(name){
   try {
     var url = new URL(window.location.href);
     url.searchParams.set("scheda", name);
+    url.searchParams.delete("richieste");
     history.replaceState(null, "", url.pathname + url.search);
   } catch(e){}
   var settingsBtn = $("btn-header-settings");
@@ -3747,6 +4012,7 @@ function quickAction(mutator, doneText){
   syncChild(child).then(function(ok){
     renderOggi();
     if (ok) oggiFeedback(doneText + " Sincronizzato: il telefono di " + child.name + " lo riceve entro circa un minuto.", "ok");
+    else if (pfQueueHasSync(child.id)) oggiFeedback(doneText + " 📴 Offline: in attesa di invio, partirà da sola appena torna internet.", "warn");
     else oggiFeedback(doneText + " Salvato in locale, ma la sincronizzazione non è riuscita: controlla la connessione e tocca «Sincronizza ora».", "warn");
   });
 }
@@ -4633,8 +4899,8 @@ function showSystemNotification(title, body, tag){
   try { iconUrl = new URL("icon-192.png", window.location.href).href; }
   catch(e){ iconUrl = "icon-192.png"; }
   var targetUrl;
-  try { targetUrl = new URL("?scheda=oggi", window.location.href).href; }
-  catch(e){ targetUrl = "?scheda=oggi"; }
+  try { targetUrl = new URL("?scheda=oggi&richieste=1", window.location.href).href; }
+  catch(e){ targetUrl = "?scheda=oggi&richieste=1"; }
   var options = {
     body: body,
     icon: iconUrl,
@@ -4786,6 +5052,7 @@ function loadBrowserRequests(){
       } catch(e) { pfSetBrowserError(e); renderBrowserStatus(); }
     });
     renderNotifyCard();
+    pfPersistLastData();
     return true;
   }).catch(function(e){
     browserCheckInFlight = false;
@@ -4819,8 +5086,8 @@ function startBrowserPolling(){
   });
 }
 var pfDecidingIds = {};
-function decideBrowserRequest(id, approve, scope, timeMinutes){
-  var req = browserRequests.find(function(r){ return r.id === id; });
+function pfDecideNow(id, approve, scope, timeMinutes, queuedReq, fromQueue){
+  var req = browserRequests.find(function(r){ return r.id === id; }) || queuedReq;
   if (!req || pfDecidingIds[id]) return Promise.resolve(false);
   var isInstall = pfRequestKind(req) === "install";
   var isTime = pfRequestKind(req) === "time";
@@ -4934,9 +5201,38 @@ function decideBrowserRequest(id, approve, scope, timeMinutes){
     return loadBrowserRequests();
   }).catch(function(e){
     delete pfDecidingIds[id];
+    if (e.network && !fromQueue) {
+      pfActionQueue = pfQueueAdd(pfActionQueue, {type:"decide",
+        requestId:id, approve:approve, scope:scope,
+        timeMinutes:timeMinutes || 0, req:req, at:Date.now()});
+      pfSaveQueue();
+      browserRequests = browserRequests.filter(function(r){ return r.id !== id; });
+      renderBrowserRequests();
+      showMsg("📴 Offline: decisione in attesa di invio, partirà da sola appena torna internet. Non è ancora stata inviata.", "warn");
+      return false;
+    }
     if (isBrowserNotReady(e) || pfIsKindMissingError(e)) $("browser-activation").classList.remove("hidden");
     showMsg("Decisione non salvata: " + pfFriendlyRequestError(e) + " (dettaglio diagnosi: " + String((e && e.message) || e || "") + ")", "err");
   });
+}
+
+function decideBrowserRequest(id, approve, scope, timeMinutes){
+  var req = browserRequests.find(function(r){ return r.id === id; });
+  if (!req) return Promise.resolve(false);
+  if (!navigator.onLine) {
+    var isInstall = pfRequestKind(req) === "install";
+    var isTime = pfRequestKind(req) === "time";
+    var sc = approve ? (isTime ? "today" : isInstall ? "session" : (scope || "session")) : "";
+    pfActionQueue = pfQueueAdd(pfActionQueue, {type:"decide",
+      requestId:id, approve:approve, scope:sc,
+      timeMinutes:timeMinutes || 0, req:req, at:Date.now()});
+    pfSaveQueue();
+    browserRequests = browserRequests.filter(function(r){ return r.id !== id; });
+    renderBrowserRequests();
+    showMsg("📴 Offline: decisione in attesa di invio, partirà da sola appena torna internet. Non è ancora stata inviata.", "warn");
+    return Promise.resolve(false);
+  }
+  return pfDecideNow(id, approve, scope, timeMinutes, null, false);
 }
 $("btn-browser-refresh").addEventListener("click", function(){ loadBrowserRequests(); });
 $("btn-browser-notifications").addEventListener("click", function(){
@@ -5067,7 +5363,7 @@ $("btn-ntfy-test").addEventListener("click",function(){
      (Failed to fetch): la prova vera parte dal telefono figlio con
      «Invia avviso di prova al genitore» in Protezione Figli 3.4.
      Qui apriamo solo il link diretto di pubblicazione GET. */
-  var url="https://ntfy.sh/"+encodeURIComponent(child.notifyTopic)+"/publish?message="+encodeURIComponent("Prova avviso Protezione Figli: se vedi questo, il canale ntfy funziona.")+"&title="+encodeURIComponent("Protezione Figli: prova avviso")+"&priority=5&click="+encodeURIComponent(location.href.split("?")[0]+"?scheda=oggi");
+  var url="https://ntfy.sh/"+encodeURIComponent(child.notifyTopic)+"/publish?message="+encodeURIComponent("Prova avviso Protezione Figli: se vedi questo, il canale ntfy funziona.")+"&title="+encodeURIComponent("Protezione Figli: prova avviso")+"&priority=5&click="+encodeURIComponent(location.href.split("?")[0]+"?scheda=oggi&richieste=1");
   showMsg("ntfy blocca l’invio diretto dalle pagine web: apro il link di prova. La prova affidabile è dal telefono figlio: Protezione Figli 3.5 → «Invia avviso di prova al genitore». La richiesta in Oggi arriva da Supabase anche se ntfy fallisce.","ok");
   window.open(url,"_blank","noopener");
 });
@@ -5113,10 +5409,10 @@ btn.addEventListener("click", function(){
       var blob = new Blob(chunks, {type: "application/vnd.android.package-archive"});
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
-      a.href = url; a.download = "ProtezioneFigli-3.6.apk";
+      a.href = url; a.download = "ProtezioneFigli-3.7.apk";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
-      status.textContent = "Download avviato: ProtezioneFigli-3.6.apk. Se Android chiede conferma per installare da questa fonte, consenti l’installazione.";
+      status.textContent = "Download avviato: ProtezioneFigli-3.7.apk. Se Android chiede conferma per installare da questa fonte, consenti l’installazione.";
     })
     .catch(function(e){
       status.textContent = "Download non riuscito: " + e.message + ". Se il file dell’app non è ancora stato pubblicato, riprova più tardi.";
@@ -5154,11 +5450,9 @@ if ("serviceWorker" in navigator) {
   try { localStorage.removeItem("pf_theme"); } catch(e){}
   buildAppsInputs({});
   applyAppFilterSort();
-  var schedaParam = null;
-  try { schedaParam = new URLSearchParams(window.location.search).get("scheda"); } catch(e){}
   pfInitFolds();
   pfUpdateRulesFoldSummaries();
-  showPanel(schedaParam || "home");
+  showPanel(pfInitialScheda(window.location.search));
   var hash = window.location.hash ? window.location.hash.slice(1) : "";
   var params = new URLSearchParams(hash);
   var type = params.get("type");

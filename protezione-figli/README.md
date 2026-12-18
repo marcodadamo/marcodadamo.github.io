@@ -13,6 +13,85 @@ Indirizzo previsto: https://marcodadamo.github.io/protezione-figli/
 
 Questo progetto è una visione di Marco D'Adamo.
 
+## 3.7 — 2026-12-18: Home all'apertura, app adesso nel Calcolatore, offline con blocchi attivi
+
+- **Apertura dalla scheda HOME (robusta):** la webapp Genitori si apre
+  sempre su **Home** — icona installata (anche vecchia, con
+  `?scheda=oggi` salvato), ricarica e login. L'URL viene ripulito a
+  `?scheda=home` senza ricaricare. Solo le **notifiche richieste**
+  aprono Oggi, con marcatore esplicito `?scheda=oggi&richieste=1`
+  (service worker, notifiche webapp, click ntfy da webapp e app
+  figlio, scorciatoia Oggi del manifest). Link espliciti ad altre
+  schede rispettati; manifest `start_url`/`id` su `?scheda=home`.
+- **📱 Adesso sta usando (Calcolatore, in alto):** l'app figlio 3.7
+  rileva l'app in primo piano con gli eventi di utilizzo esistenti
+  (niente Accessibilità) e invia nome app, pacchetto e ora nel meta
+  del report `pf_usage` esistente — **nessun SQL nuovo**. Invio al
+  cambio app con debounce 12 secondi + heartbeat 60 secondi a
+  schermo acceso. Schermo spento/bloccato, Schermata Home e
+  Protezione Figli sono rappresentati onestamente; la tastiera non
+  risulta come app usata. In PF Genitori: nome grande, pacchetto,
+  «aggiornato alle HH:MM:SS», «🟢 In tempo reale» se il dato ha meno
+  di 2 minuti, altrimenti avviso con l'ora dell'ultimo dato; senza
+  3.7 sul figlio: «In attesa della 3.7». Polling sobrio ogni
+  12 secondi solo con scheda Calcolatore aperta e pagina visibile.
+  Privacy: al solo account genitore arrivano nome/pacchetto/ora
+  dell'app in uso adesso; nessun contenuto, posizione o cronologia.
+- **Offline — blocchi attivi sul figlio:** senza internet (modalità
+  aereo, Wi-Fi/dati spenti, rete persa) **tutti i blocchi restano
+  attivi** con le ultime regole ricevute e salvate sul telefono:
+  limite giornaliero e per app, pausa totale, blocco per stasera,
+  fascia notte, Browser/Installazioni Sotto controllo, quarantena,
+  scudo permanente e schermata fissa. Anche **dopo riavvio senza
+  internet** regole e monitoraggio ripartono da soli (boot, sblocco
+  utente, aggiornamento app, watchdog). Sblocco offline solo a fine
+  naturale del blocco, con PIN genitore o con autorizzazione già
+  ricevuta prima di andare offline.
+- **Offline — richieste e report figlio:** richieste Tempo in più,
+  sito e installazione create offline restano **in coda sul
+  telefono** («in attesa di connessione», mai «inviata» falsa) e
+  partono da sole al ritorno della rete, una sola volta, con
+  deduplica; se scadono in coda (10 minuti siti/installazioni,
+  60 minuti tempo) l'esito è dichiarato. Report minuti, inventario,
+  batteria/ricezione e app adesso si aggiornano al ritorno online;
+  se la mezzanotte passa offline, i minuti di ieri vengono inviati
+  il giorno dopo. Indicatore in app: «📴 Offline: Protezione Figli
+  continua con le regole già ricevute; tutti i blocchi restano
+  attivi».
+- **Offline — webapp Genitori:** si apre dall'icona da cache
+  (service worker precache pagina/manifest/icone/logo), mostra gli
+  **ultimi dati ricevuti** (Home con clessidra, Oggi, Regole, App,
+  Calcolatore con app adesso marcata non in tempo reale) con avviso
+  permanente «📴 Offline: stai vedendo gli ultimi dati delle
+  HH:MM:SS; le modifiche partiranno appena torna internet».
+  Modifiche regole/limiti, pausa/Riprendi, minuti extra e decisioni
+  su richieste già visibili fatte offline restano **in coda sul
+  dispositivo** e vengono inviate una sola volta al ritorno online,
+  con esito visibile; mai falso «salvato/sincronizzato». Login già
+  effettuato utilizzabile offline; nuovo login/registrazione/
+  recupero password richiedono internet (detto in pagina). Al
+  ritorno online: coda sincronizzata, dati aggiornati, avviso
+  «Di nuovo online: modifiche in coda inviate».
+- **Limite onesto:** offline i due telefoni non possono parlarsi in
+  tempo reale: niente notifiche istantanee, niente app-adesso
+  aggiornata, regole nuove e approvazioni arrivano solo alla
+  risincronizzazione quando entrambi sono online. Protezione locale
+  sul figlio e consultazione/modifiche in coda sul genitore invece
+  funzionano.
+- **Prova in modalità aereo:** 1) sul figlio attiva un blocco (pausa
+  o limite raggiunto), metti modalità aereo: il blocco deve restare;
+  riavvia il telefono in modalità aereo: blocco ancora attivo;
+  chiedi più tempo offline: deve dire «in attesa di connessione»;
+  togli la modalità aereo: la richiesta parte da sola e arriva in
+  PF Genitori. 2) In PF Genitori apri l'icona, poi modalità aereo e
+  riapri: deve aprirsi su Home con avviso offline e ultimi dati;
+  tocca Pausa offline («in attesa di invio»), togli la modalità
+  aereo: la modifica viene inviata e il telefono figlio si blocca
+  entro circa un minuto.
+- App figlio **3.7 (versionCode 28)**, webapp cache **v45**,
+  `version.json` 3.7/28. Nessun SQL nuovo (resta necessario una
+  volta il SQL aggiornato 3.6 se non ancora eseguito).
+
 ## Webapp 2026-12-18 sera — sezioni comprimibili Oggi e Regole (app figlio resta 3.6)
 
 - Su richiesta di Marco («nelle schede Oggi e Regole crea sezioni

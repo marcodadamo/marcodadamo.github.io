@@ -2,7 +2,7 @@
 /* Protezione Figli — Genitori (webapp PWA) — service worker.
    Cache solo dell'app shell statica. Mai in cache: dati di autenticazione,
    chiamate a Supabase, version.json e il file APK (.b64/.apk). */
-var CACHE = "protezione-figli-genitori-v44";
+var CACHE = "protezione-figli-genitori-v45";
 var SHELL = [
   "./",
   "./index.html",
@@ -105,7 +105,7 @@ self.addEventListener("fetch", function (event) {
 self.addEventListener("notificationclick", function (event) {
   event.notification.close();
   var target = (event.notification.data && event.notification.data.url) ||
-    new URL("./?scheda=oggi", self.registration.scope).href;
+    new URL("./?scheda=oggi&richieste=1", self.registration.scope).href;
   event.waitUntil(
     self.clients.matchAll({ type: "window", includeUncontrolled: true })
       .then(function (clientList) {
