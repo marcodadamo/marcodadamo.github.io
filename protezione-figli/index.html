@@ -159,6 +159,17 @@ footer{font-weight:650}
 .calc-now-pkg{font-size:.85rem;color:var(--muted);overflow-wrap:anywhere}
 .calc-now-fresh{margin-top:8px;font-weight:700}
 .offline-banner{position:sticky;top:64px;z-index:40;margin:10px 14px 0;padding:10px 14px;border-radius:14px;background:#fff3cd;border:1px solid #e6c65c;color:#5c4a00;font-weight:600;font-size:.95rem}
+.week-box{border:1.5px solid var(--line);background:#fff;border-radius:18px;padding:14px;margin:12px 0}
+.week-title{font-size:1rem;font-weight:900;color:var(--navy);margin:0 0 4px}
+.week-chart{display:flex;align-items:flex-end;gap:6px;margin:14px 0 6px}
+.week-day{flex:1;min-width:0;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit}
+.week-barwrap{height:110px;display:flex;align-items:flex-end;background:#eef4fb;border-radius:10px;overflow:hidden}
+.week-bar{width:100%;background:linear-gradient(180deg,#ffc400,#f09a00);border-radius:10px 10px 0 0}
+.week-day.is-today .week-bar{background:linear-gradient(180deg,#0b4f9c,#073763)}
+.week-day.is-selected .week-barwrap{outline:2px solid var(--navy)}
+.week-day.is-missing .week-bar{background:repeating-linear-gradient(45deg,#d7e1ec,#d7e1ec 6px,#eef4fb 6px,#eef4fb 12px)}
+.week-daylabel{display:block;font-size:.72rem;font-weight:800;margin-top:5px;text-transform:capitalize}
+.week-daytotal{display:block;font-size:.72rem;color:var(--muted);font-weight:700}
 .calc-now.is-stale{border-color:var(--line);background:linear-gradient(180deg,#fff,#f6faff)}
 .calc-total{font-size:1.35rem;font-weight:850;color:var(--navy);margin:10px 0 4px}
 .calc-row{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:10px 13px;margin:8px 0;background:linear-gradient(180deg,#fff,#f6faff)}
@@ -425,7 +436,7 @@ header .subtitle{margin-top:3px;font-size:.9rem}
     <p>Accedi con l’account genitore per vedere la Dashboard: stato adesso, tempo usato oggi, app più usate, richieste in attesa e comunicazione con il telefono del figlio.</p>
     <div class="row">
       <button type="button" data-goto="impostazioni">Accedi / Registrati</button>
-      <button type="button" class="btn-download-apk" data-status="apk-status-dash">⬇ Scarica l’app Android figlio 3.7 (APK)</button>
+      <button type="button" class="btn-download-apk" data-status="apk-status-dash">⬇ Scarica l’app Android figlio 3.8 (APK)</button>
       <button type="button" class="green btn-install-pwa hidden">Installa webapp Genitori</button>
     </div>
     <p class="small muted" id="apk-status-dash" aria-live="polite"></p>
@@ -451,7 +462,7 @@ header .subtitle{margin-top:3px;font-size:.9rem}
     <p>Accedi con l’account genitore per vedere lo stato di oggi e usare le azioni rapide (pausa, minuti extra, blocco per stasera).</p>
     <div class="row">
       <button type="button" data-goto="impostazioni">Accedi / Registrati</button>
-      <button type="button" class="btn-download-apk" data-status="apk-status-oggi">⬇ Scarica l’app Android figlio 3.7 (APK)</button>
+      <button type="button" class="btn-download-apk" data-status="apk-status-oggi">⬇ Scarica l’app Android figlio 3.8 (APK)</button>
       <button type="button" class="green btn-install-pwa hidden">Installa webapp Genitori</button>
     </div>
     <p class="small muted" id="apk-status-oggi" aria-live="polite"></p>
@@ -1132,14 +1143,18 @@ grant execute on function public.pf_get_rules(text, text) to anon, authenticated
     <div class="calc-now-label">📱 Adesso sta usando</div>
     <div class="calc-now-name" id="calc-now-name">In attesa dei dati…</div>
     <div class="calc-now-pkg" id="calc-now-pkg"></div>
-    <div class="calc-now-fresh small" id="calc-now-fresh">Con l’app figlio 3.7 qui compare in tempo reale l’applicazione utilizzata adesso.</div>
+    <div class="calc-now-fresh small" id="calc-now-fresh">Con l’app figlio 3.8 qui compare in tempo reale l’applicazione utilizzata adesso.</div>
+  </div>
+  <div class="week-box" id="calc-week" aria-live="polite">
+    <p class="week-title">📊 Ultimi 7 giorni</p>
+    <div id="calc-week-body"><p class="muted small">In attesa della 3.8 sul telefono figlio.</p></div>
   </div>
   <div class="seg" role="group" aria-label="Giorno calcolatore">
     <button type="button" class="secondary" id="calc-day-today" aria-pressed="true">Oggi</button>
     <button type="button" class="secondary" id="calc-day-yesterday" aria-pressed="false">Ieri</button>
   </div>
 <h3>🧮 Minuti per app</h3>
-  <p class="muted">Quanto tempo tuo figlio ha usato oggi su ogni singola app, dalla più usata alla meno usata. Dalla 1.8 conta solo il tempo reale a schermo acceso e telefono sbloccato, senza doppi conteggi e senza Home/sistema/tastiera. Il suo telefono invia <strong>solo i minuti giornalieri per app, l’elenco delle app installate</strong> (nome, pacchetto e data di installazione, per vederle nella scheda App) <strong>e il nome dell’app in uso adesso</strong> (nome, pacchetto e ora, aggiornato al cambio di app e circa ogni minuto a schermo acceso, solo al tuo account genitore): nessun contenuto, posizione o cronologia. Qui sotto compaiono solo le app usate oggi. Sul server restano solo oggi e ieri, poi vengono cancellati.</p>
+  <p class="muted">Quanto tempo tuo figlio ha usato oggi su ogni singola app, dalla più usata alla meno usata. Dalla 1.8 conta solo il tempo reale a schermo acceso e telefono sbloccato, senza doppi conteggi e senza Home/sistema/tastiera. Il suo telefono invia <strong>solo i minuti giornalieri per app, l’elenco delle app installate</strong> (nome, pacchetto e data di installazione, per vederle nella scheda App) <strong>e il nome dell’app in uso adesso</strong> (nome, pacchetto e ora, aggiornato al cambio di app e circa ogni minuto a schermo acceso, solo al tuo account genitore): nessun contenuto, posizione o cronologia. Qui sotto compaiono solo le app usate oggi. La statistica «Ultimi 7 giorni» contiene solo totali giornalieri e principali app per giorno, calcolati sul telefono del figlio con lo stesso metodo; sul server restano le righe di oggi e ieri, poi vengono cancellate.</p>
   <p id="calc-status" class="note small" aria-live="polite">Calcolatore: seleziona un figlio per vedere i dati di oggi.</p>
   <div id="calc-box"></div>
   <div class="row">
@@ -1325,13 +1340,13 @@ grant execute on function public.pf_report_usage(text, text, date, integer, json
 <!-- DOWNLOAD APK PUBBLICO (senza login) -->
 <section class="card download-card" id="download-apk-card" aria-labelledby="download-apk-title">
   <h2 id="download-apk-title">App Android per il telefono del figlio</h2>
-  <p class="muted">Scarica qui l’app <strong>Protezione Figli</strong> da installare sullo smartphone di tuo figlio. <strong>Versione 3.7</strong> — Novità: <strong>app utilizzata adesso in cima al Calcolatore</strong> (nome app, pacchetto e ora di aggiornamento, solo al tuo account genitore), <strong>apertura sempre dalla scheda Home</strong> anche dalla vecchia icona installata e <strong>funzionamento offline</strong>: sul telefono del figlio tutti i blocchi restano attivi con le ultime regole ricevute anche in modalità aereo e dopo riavvio senza internet, le richieste create offline partono da sole al ritorno della connessione; nella webapp Genitori offline vedi gli ultimi dati con avviso e le modifiche restano in coda fino al ritorno online. Dalla 3.6: <strong>«Chiedi più tempo» vera</strong> (dalla schermata di blocco tuo figlio invia la richiesta al genitore: niente codice da dire a voce, ti arriva la notifica e approvi <strong>+15 o +30 minuti extra per oggi</strong> oppure rifiuti; serve eseguire una volta il <strong>SQL aggiornato 3.6</strong> dal pannello in scheda Regole, non cancella dati) e <strong>schermata di blocco fissa senza scorrimento</strong> (trascinando su/giù non si muove, contenuto dimensionato per stare tutto nello schermo); dalla 3.5: <strong>autorizzazione installazione immediata per una sola app</strong> (confermi e tuo figlio installa subito quell’app: niente finestra a minuti, per un’altra app serve un’altra richiesta; puoi annullare l’autorizzazione in corso da Oggi/Regole) e <strong>elenco app sincronizzato</strong> (un’app disinstallata sparisce dalla scheda App del genitore; minuti di oggi nel Calcolatore come «disinstallata», limite salvato si riapplica alla reinstallazione); dalla 3.4: <strong>tastiere in elenco genitore</strong> (anche senza icona in Home, badge ⌨️ Tastiera, minuti non conteggiati) <strong>batteria e ricezione del telefono figlio</strong> in Dashboard e Oggi, <strong>ricerca diretta app Google coperta da scudo</strong> in Browser Sotto controllo e <strong>scheda Play traslucida coperta da scudo</strong> (la scheda di installazione suggerita dal cassetto app non salta più Protezione Figli; diagnosi guardia con pacchetto/classe e motivo); restano test comunicazione bidirezionale figlio ↔ PF Genitori, campi richiesta leggibili, notifica richiesta corretta e diagnosi canale avvisi; restano <strong>avvisi anche a webapp chiusa via ntfy</strong> (attivali in scheda Oggi) e richiesta in attesa evidente con nome app. Prima: <strong>tap veloce su Installa non basta più</strong>: con Installazioni Sotto controllo il controllo gira ogni <strong>250 ms</strong> e lo scudo compare subito appena Play Store o un installatore viene in primo piano (prima il controllo da Home era ogni 1,5 secondi). Se attivi la <strong>protezione forte Device Owner</strong> (guida con avvisi in Area genitore del telefono figlio: può richiedere reset di fabbrica o rimozione account/ADB, backup prima, non farlo alla cieca), è Android stesso a vietare le installazioni senza un’autorizzazione attiva per una specifica app. Senza Device Owner resta la protezione standard: scudo rapido + quarantena, ma un download già partito in background non è fermabile in assoluto. Restano: l’autorizzazione vale solo per l’app richiesta e per installarla subito (si chiude a installazione avvenuta, se viene installata un’app diversa o se tuo figlio esce dall’installer senza installarla), un’app diversa o senza autorizzazione va in <strong>quarantena bloccata</strong> finché non la riconosci/limiti/blocchi in scheda App, watchdog che riavvia il servizio e diagnosi con ultimo segnale. Resta il <strong>blocco permanente</strong>: la schermata di blocco è uno scudo fisso sopra l’app bloccata e la Home (permesso «Mostra sopra altre app»): swipe, Home, Recents e Indietro non la tolgono e l’app sotto non è visibile né toccabile finché il blocco è attivo. Senza quel permesso si usa la schermata classica: concedilo sul telefono del figlio in Area genitore → Guida permessi. Restano <strong>📲 Installazioni app Libere o Sotto controllo</strong> (scheda Regole): in Sotto controllo tuo figlio scrive il nome esatto dell’app da installare e invia la richiesta: la notifica ti mostra quel nome e l’installazione non può partire finché non confermi; la tua conferma autorizza solo quell’app, da installare subito in quella sessione; per un’altra app serve un’altra richiesta. Diagnosi visibile su telefono figlio e webapp (versione app, modalità installazioni, sblocco PIN). Se non lo hai ancora fatto, esegui una volta il SQL aggiornato 3.6 dal pannello in scheda Regole (non cancella dati): senza, «Chiedi più tempo» non è attivo sul server. Browser libero o sotto controllo con autorizzazione per ogni nuovo sito; vedi tutte le app installate nella scheda App con badge 🆕 Nuova — non serve accedere per scaricarla: puoi farlo da questo telefono e passargliela, oppure aprire questa pagina direttamente sul suo telefono.</p>
+  <p class="muted">Scarica qui l’app <strong>Protezione Figli</strong> da installare sullo smartphone di tuo figlio. <strong>Versione 3.8</strong> — Novità: <strong>ricezione telefono figlio rilevata in modo robusto</strong> (tutte le reti presenti, fallback RSSI Wi-Fi senza leggere SSID/BSSID, niente permessi posizione/telefono; se il telefono è connesso ma non fornisce il livello, la Home lo dice chiaramente) <strong>statistica ultimi 7 giorni nel Calcolatore</strong> (grafico giornaliero, media, giorno massimo e principali app per giorno, stesso metodo credibile) e <strong>memoria del telefono figlio in Home</strong> (utilizzata, disponibile e totale in GB con barra; solo totali aggregati, nessun nome file). Dalla 3.7: <strong>app utilizzata adesso in cima al Calcolatore</strong> (nome app, pacchetto e ora di aggiornamento, solo al tuo account genitore), <strong>apertura sempre dalla scheda Home</strong> anche dalla vecchia icona installata e <strong>funzionamento offline</strong>: sul telefono del figlio tutti i blocchi restano attivi con le ultime regole ricevute anche in modalità aereo e dopo riavvio senza internet, le richieste create offline partono da sole al ritorno della connessione; nella webapp Genitori offline vedi gli ultimi dati con avviso e le modifiche restano in coda fino al ritorno online. Dalla 3.6: <strong>«Chiedi più tempo» vera</strong> (dalla schermata di blocco tuo figlio invia la richiesta al genitore: niente codice da dire a voce, ti arriva la notifica e approvi <strong>+15 o +30 minuti extra per oggi</strong> oppure rifiuti; serve eseguire una volta il <strong>SQL aggiornato 3.6</strong> dal pannello in scheda Regole, non cancella dati) e <strong>schermata di blocco fissa senza scorrimento</strong> (trascinando su/giù non si muove, contenuto dimensionato per stare tutto nello schermo); dalla 3.5: <strong>autorizzazione installazione immediata per una sola app</strong> (confermi e tuo figlio installa subito quell’app: niente finestra a minuti, per un’altra app serve un’altra richiesta; puoi annullare l’autorizzazione in corso da Oggi/Regole) e <strong>elenco app sincronizzato</strong> (un’app disinstallata sparisce dalla scheda App del genitore; minuti di oggi nel Calcolatore come «disinstallata», limite salvato si riapplica alla reinstallazione); dalla 3.4: <strong>tastiere in elenco genitore</strong> (anche senza icona in Home, badge ⌨️ Tastiera, minuti non conteggiati) <strong>batteria e ricezione del telefono figlio</strong> in Dashboard e Oggi, <strong>ricerca diretta app Google coperta da scudo</strong> in Browser Sotto controllo e <strong>scheda Play traslucida coperta da scudo</strong> (la scheda di installazione suggerita dal cassetto app non salta più Protezione Figli; diagnosi guardia con pacchetto/classe e motivo); restano test comunicazione bidirezionale figlio ↔ PF Genitori, campi richiesta leggibili, notifica richiesta corretta e diagnosi canale avvisi; restano <strong>avvisi anche a webapp chiusa via ntfy</strong> (attivali in scheda Oggi) e richiesta in attesa evidente con nome app. Prima: <strong>tap veloce su Installa non basta più</strong>: con Installazioni Sotto controllo il controllo gira ogni <strong>250 ms</strong> e lo scudo compare subito appena Play Store o un installatore viene in primo piano (prima il controllo da Home era ogni 1,5 secondi). Se attivi la <strong>protezione forte Device Owner</strong> (guida con avvisi in Area genitore del telefono figlio: può richiedere reset di fabbrica o rimozione account/ADB, backup prima, non farlo alla cieca), è Android stesso a vietare le installazioni senza un’autorizzazione attiva per una specifica app. Senza Device Owner resta la protezione standard: scudo rapido + quarantena, ma un download già partito in background non è fermabile in assoluto. Restano: l’autorizzazione vale solo per l’app richiesta e per installarla subito (si chiude a installazione avvenuta, se viene installata un’app diversa o se tuo figlio esce dall’installer senza installarla), un’app diversa o senza autorizzazione va in <strong>quarantena bloccata</strong> finché non la riconosci/limiti/blocchi in scheda App, watchdog che riavvia il servizio e diagnosi con ultimo segnale. Resta il <strong>blocco permanente</strong>: la schermata di blocco è uno scudo fisso sopra l’app bloccata e la Home (permesso «Mostra sopra altre app»): swipe, Home, Recents e Indietro non la tolgono e l’app sotto non è visibile né toccabile finché il blocco è attivo. Senza quel permesso si usa la schermata classica: concedilo sul telefono del figlio in Area genitore → Guida permessi. Restano <strong>📲 Installazioni app Libere o Sotto controllo</strong> (scheda Regole): in Sotto controllo tuo figlio scrive il nome esatto dell’app da installare e invia la richiesta: la notifica ti mostra quel nome e l’installazione non può partire finché non confermi; la tua conferma autorizza solo quell’app, da installare subito in quella sessione; per un’altra app serve un’altra richiesta. Diagnosi visibile su telefono figlio e webapp (versione app, modalità installazioni, sblocco PIN). Se non lo hai ancora fatto, esegui una volta il SQL aggiornato 3.6 dal pannello in scheda Regole (non cancella dati): senza, «Chiedi più tempo» non è attivo sul server. Browser libero o sotto controllo con autorizzazione per ogni nuovo sito; vedi tutte le app installate nella scheda App con badge 🆕 Nuova — non serve accedere per scaricarla: puoi farlo da questo telefono e passargliela, oppure aprire questa pagina direttamente sul suo telefono.</p>
   <div class="row">
     <button type="button" class="btn-download-apk" data-status="apk-status-public">⬇ Scarica l’app Android figlio (APK)</button>
   </div>
   <p class="small muted" id="apk-status-public" aria-live="polite"></p>
 <p class="small muted" style="margin:16px 0 0"><strong>Le app che puoi limitare, con i loro loghi:</strong></p><div class="logo-strip" aria-label="App limitabili"><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo YouTube"><use href="#pf-youtube"></use></svg><figcaption>YouTube</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo TikTok"><use href="#pf-tiktok"></use></svg><figcaption>TikTok</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Instagram"><use href="#pf-instagram"></use></svg><figcaption>Instagram</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo WhatsApp"><use href="#pf-whatsapp"></use></svg><figcaption>WhatsApp</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Telegram"><use href="#pf-telegram"></use></svg><figcaption>Telegram</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Chrome"><use href="#pf-chrome"></use></svg><figcaption>Chrome</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Roblox"><use href="#pf-roblox"></use></svg><figcaption>Roblox</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Minecraft"><use href="#pf-minecraft"></use></svg><figcaption>Minecraft</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Snapchat"><use href="#pf-snapchat"></use></svg><figcaption>Snapchat</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Facebook"><use href="#pf-facebook"></use></svg><figcaption>Facebook</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Netflix"><use href="#pf-netflix"></use></svg><figcaption>Netflix</figcaption></figure></div>
-  <p class="small muted">Dopo il download tocca il file <strong>ProtezioneFigli-3.7.apk</strong> e installalo. Se Android chiede di consentire l’installazione da questa fonte, è normale per un’app fuori dal Play Store: consenti e continua. Si installa anche sopra una versione precedente, conservando permessi e regole.</p>
+  <p class="small muted">Dopo il download tocca il file <strong>ProtezioneFigli-3.8.apk</strong> e installalo. Se Android chiede di consentire l’installazione da questa fonte, è normale per un’app fuori dal Play Store: consenti e continua. Si installa anche sopra una versione precedente, conservando permessi e regole.</p>
   <h3>Installa la webapp Genitori su questo telefono</h3>
   <div class="row"><button type="button" class="green btn-install-pwa hidden">Installa webapp Genitori</button></div>
   <p class="small muted"><strong>Android (Chrome):</strong> tocca «Installa webapp Genitori» se compare, oppure menu ⋮ → «Installa app» / «Aggiungi a schermata Home». <strong>iPhone (Safari):</strong> tocca Condividi → «Aggiungi alla schermata Home». Si aprirà come «PF Genitori», a tutto schermo, sulla scheda Home (Dashboard).</p>
@@ -1905,8 +1920,8 @@ function pfChildDiagText(child){
   if (meta.lastInstallOutcome) txt += " Ultima installazione: " + meta.lastInstallOutcome + ".";
   txt += meta.notifyTopicActive ? " 🔔 Canale avvisi ntfy confermato sul telefono figlio." : " ⚠ Canale avvisi ntfy NON confermato sul telefono figlio (attivalo/forza sync in Oggi, app 3.7).";
   if (Number(meta.notifyLastAt) > 0) txt += " Ultimo avviso richieste " + fmtTime(Number(meta.notifyLastAt)) + ": " + (meta.notifyLastOk ? "inviato ✅." : "fallito ⛔" + (meta.notifyLastError ? " (" + meta.notifyLastError + ")" : "") + ".");
-  if (pfVersionLessThan(meta.pfVersion, 3, 6)) {
-    txt += " ⚠ Aggiorna l’app figlio alla 3.7 (app utilizzata adesso nel Calcolatore, blocchi attivi anche offline, richieste in coda senza internet).";
+  if (pfVersionLessThan(meta.pfVersion, 3, 8)) {
+    txt += " ⚠ Aggiorna l’app figlio alla 3.8 (ricezione rilevata da tutte le reti con fallback RSSI Wi-Fi, app utilizzata adesso nel Calcolatore, blocchi attivi anche offline).";
   }
   if (stale) {
     txt += " 🔴 Ultimo segnale oltre 30 minuti fa (" + when + "): telefono spento, senza connessione o servizio fermo — diagnosi non attuale.";
@@ -3027,7 +3042,7 @@ function pfCurrentAppState(meta, nowMs, offline){
   var at = meta ? Number(meta.currentAppAt) || 0 : 0;
   var kind = meta ? String(meta.currentAppState || "") : "";
   if (!meta || !at || !kind) {
-    return {kind:"absent", name:"In attesa della 3.7", pkg:"",
+    return {kind:"absent", name:"In attesa della 3.8", pkg:"",
       at:0, ageMs:null, fresh:false, offline:!!offline};
   }
   var ageMs = Math.max(0, nowMs - at);
@@ -3045,7 +3060,7 @@ function pfCurrentAppState(meta, nowMs, offline){
 }
 function pfCurrentAppFreshText(state){
   if (!state || state.kind === "absent") {
-    return "Installa Protezione Figli 3.7 sul telefono del figlio: " +
+    return "Installa Protezione Figli 3.8 sul telefono del figlio: " +
       "qui compare in tempo reale l’applicazione utilizzata adesso.";
   }
   if (state.fresh) {
@@ -3205,6 +3220,87 @@ function renderCurrentApp(){
   $("calc-now-pkg").textContent = state.pkg || "";
   $("calc-now-fresh").textContent = pfCurrentAppFreshText(state);
   card.classList.toggle("is-stale", !state.fresh);
+  renderWeekStats();
+}
+
+var pfWeekSelectedDate = "";
+function renderWeekStats(){
+  var body = $("calc-week-body");
+  if (!body) return;
+  var child = (typeof selectedChild === "function") ? selectedChild() : null;
+  var meta = (child && typeof lastUsage !== "undefined" && lastUsage &&
+    lastUsage.childId === child.id)
+    ? (lastUsage.meta || pfChildMeta(lastUsage.apps)) : null;
+  var stats = pfWeekStats(meta);
+  if (!stats) {
+    body.innerHTML = '<p class="muted small">In attesa della 3.8 sul ' +
+      'telefono figlio: qui comparirà il tempo di utilizzo degli ' +
+      'ultimi 7 giorni, giorno per giorno.</p>';
+    return;
+  }
+  var todayStr = pfLocalDateStr(new Date());
+  var maxTotal = stats.maxDay ? Math.max(1, stats.maxDay.total) : 1;
+  var selected = null;
+  stats.days.forEach(function(d){
+    if (d.date === pfWeekSelectedDate) selected = d;
+  });
+  if (!selected) selected = stats.days[stats.days.length - 1];
+  var upd = (lastUsage && lastUsage.updatedAt)
+    ? " · aggiornato alle " + fmtTime(lastUsage.updatedAt) : "";
+  var offlineNote = !navigator.onLine
+    ? " · 📴 offline: ultimi dati ricevuti" : "";
+  var html = '<p class="small muted">Tempo reale a schermo acceso e ' +
+    'telefono sbloccato, stesso metodo del Calcolatore' + upd +
+    offlineNote + '. Tocca un giorno per le principali app.</p>' +
+    '<div class="week-chart" role="group" ' +
+    'aria-label="Utilizzo ultimi 7 giorni">' +
+    stats.days.map(function(d){
+      var h = d.available
+        ? Math.max(3, Math.round(d.total * 100 / maxTotal)) : 100;
+      var label = pfWeekDayLabel(d.date, todayStr);
+      var totalTxt = d.available ? fmtMinutes(d.total) : "non disponibile";
+      return '<button type="button" class="week-day' +
+        (d.date === todayStr ? " is-today" : "") +
+        (selected && d.date === selected.date ? " is-selected" : "") +
+        (d.available ? "" : " is-missing") +
+        '" data-week-date="' + esc(d.date) + '" aria-label="' +
+        esc(label + ": " + totalTxt) + '">' +
+        '<span class="week-barwrap"><span class="week-bar" ' +
+        'style="height:' + h + '%"></span></span>' +
+        '<span class="week-daylabel">' + esc(label) + '</span>' +
+        '<span class="week-daytotal">' + esc(totalTxt) + '</span>' +
+        '</button>';
+    }).join("") + '</div>';
+  if (stats.average !== null) {
+    html += '<p class="small"><strong>Media giornaliera:</strong> ' +
+      fmtMinutes(stats.average) + ' · <strong>giorno di massimo ' +
+      'utilizzo:</strong> ' +
+      esc(pfWeekDayLabel(stats.maxDay.date, todayStr)) + ' (' +
+      fmtMinutes(stats.maxDay.total) + ')' +
+      (stats.missing ? ' · ' + stats.missing +
+        (stats.missing === 1 ? ' giorno non disponibile' :
+          ' giorni non disponibili') +
+        ' (dati Android mancanti, non zero minuti)' : '') + '</p>';
+  }
+  if (selected) {
+    html += '<p class="small"><strong>Principali app — ' +
+      esc(pfWeekDayLabel(selected.date, todayStr)) + ':</strong> ' +
+      (!selected.available
+        ? 'dato non disponibile sul telefono del figlio.'
+        : selected.apps.length
+          ? selected.apps.map(function(a){
+              return esc(a.name || a.pkg) + ' ' +
+                fmtMinutes(Math.max(0, Number(a.minutes) || 0));
+            }).join(' · ')
+          : 'nessuna app conteggiata.') + '</p>';
+  }
+  body.innerHTML = html;
+  body.querySelectorAll("[data-week-date]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      pfWeekSelectedDate = btn.getAttribute("data-week-date") || "";
+      renderWeekStats();
+    });
+  });
 }
 function loadUsage(quiet){
   var box = $("calc-box");
@@ -3241,7 +3337,7 @@ function loadUsage(quiet){
     if (!rows || !rows.length) {
       if (calcDayOffset === 0) lastUsage = null;
       box.innerHTML = '<p class="muted">Nessun dato per ' + dayWord + ' per ' + esc(child.name) +
-        '. Apri l’app Protezione Figli 3.7 sul suo telefono (con sincronizzazione attiva): ' +
+        '. Apri l’app Protezione Figli 3.8 sul suo telefono (con sincronizzazione attiva): ' +
         'i minuti compariranno qui entro pochi minuti.</p>';
       if (calcDayOffset === 0) refreshAppsFromUsage();
       renderCurrentApp();
@@ -3360,7 +3456,7 @@ $("btn-refresh-apps").addEventListener("click", function(){
           ? " ⚠ È l’ultimo elenco ricevuto: se il suo telefono è spento/offline, accendilo/sbloccalo e riprova tra circa un minuto."
           : ""), at && pfUsageStale(at) ? "warn" : "ok");
     } else {
-      showMsg("Elenco non ancora ricevuto dal telefono del figlio: apri Protezione Figli 3.7 sul suo telefono con connessione attiva, attendi circa un minuto e riprova.", "warn");
+      showMsg("Elenco non ancora ricevuto dal telefono del figlio: apri Protezione Figli 3.8 sul suo telefono con connessione attiva, attendi circa un minuto e riprova.", "warn");
     }
   });
 });
@@ -3670,21 +3766,110 @@ function pfSignalText(meta){
     : meta.connectionType === "mobile" ? "rete mobile"
     : meta.connectionType === "ethernet" ? "ethernet"
     : meta.connectionType === "none" ? "nessuna connessione"
-    : "connessione non rilevata";
-  var level = meta.signalLevel || "non rilevata";
+    : "";
   var dbm = (meta.signalDbm === undefined || meta.signalDbm === null)
     ? null : Number(meta.signalDbm);
+  if (meta.connectionType === "none" ||
+      meta.signalReason === "no_connection") {
+    return { bars: 0, level: "nessuna connessione",
+      value: "📶 Nessuna connessione",
+      label: "📶 Ricezione: nessuna connessione",
+      weak: true };
+  }
+  if (bars < 0 || !meta.signalLevel ||
+      meta.signalLevel === "non rilevata") {
+    var connected = conn ? "Connesso " + conn : "Connesso";
+    return { bars: -1, level: "livello non fornito dal telefono",
+      value: "📶 " + connected +
+        " · livello non fornito dal telefono",
+      label: "📶 Ricezione: " + connected.toLowerCase() +
+        " · livello non fornito dal telefono",
+      weak: false };
+  }
+  var level = meta.signalLevel;
   return { bars: bars, level: level,
     value: "📶 " + level + (barTxt ? " " + barTxt : ""),
     label: "📶 Ricezione " + level + (barTxt ? " " + barTxt : "") +
-      " (" + conn + (dbm !== null && meta.connectionType !== "none"
-        ? ", " + dbm + " dBm" : "") + ")",
-    weak: meta.connectionType === "none" || (bars >= 0 && bars <= 1) };
+      " (" + (conn || "connessione") +
+      (dbm !== null ? ", " + dbm + " dBm" : "") + ")",
+    weak: bars >= 0 && bars <= 1 };
+}
+
+/* Memoria telefono figlio (3.8): solo aggregati totali dal meta,
+   nessun nome file o contenuto. GB decimali, virgola italiana. */
+function pfFormatGb(bytes){
+  var n = Number(bytes);
+  if (!isFinite(n) || n < 0) return "—";
+  return (n / 1000000000).toFixed(1).replace(".", ",") + " GB";
+}
+function pfStorageText(meta){
+  if (!meta || meta.storageTotalBytes === undefined ||
+      meta.storageTotalBytes === null ||
+      meta.storageFreeBytes === undefined ||
+      meta.storageFreeBytes === null) return null;
+  var total = Number(meta.storageTotalBytes);
+  var free = Number(meta.storageFreeBytes);
+  if (!isFinite(total) || !isFinite(free) || total <= 0 || free < 0) {
+    return null;
+  }
+  free = Math.min(free, total);
+  var used = Math.max(0, total - free);
+  var pct = Math.round(used * 100 / total);
+  var low = free < 1000000000 || free * 10 < total;
+  var extTotal = Number(meta.externalStorageTotalBytes);
+  var extFree = Number(meta.externalStorageFreeBytes);
+  var ext = (isFinite(extTotal) && isFinite(extFree) &&
+      extTotal > 0 && extFree >= 0)
+    ? " · SD rimovibile: disponibile " +
+      pfFormatGb(Math.min(extFree, extTotal)) + " su " +
+      pfFormatGb(extTotal)
+    : "";
+  return { total: total, free: free, used: used, pct: pct, low: low,
+    value: pfFormatGb(used) + " usata · " + pfFormatGb(free) +
+      " disponibile",
+    label: "💾 Memoria usata " + pfFormatGb(used) +
+      " · disponibile " + pfFormatGb(free) +
+      " · totale " + pfFormatGb(total) + " (" + pct + "%)" +
+      (low ? " · ⚠ memoria quasi piena" : "") + ext };
+}
+
+/* Ultimi 7 giorni (3.8): aggregati dal meta, giorno mancante
+   distinto da 0 minuti veri. */
+function pfWeekStats(meta){
+  if (!meta || !Array.isArray(meta.weekStats) ||
+      !meta.weekStats.length) return null;
+  var days = meta.weekStats.map(function(d){
+    var available = !!(d && d.available !== false &&
+      d.totalMinutes !== null && d.totalMinutes !== undefined);
+    return { date: d && d.date ? String(d.date) : "",
+      available: available,
+      total: available ? Math.max(0, Number(d.totalMinutes) || 0) : null,
+      apps: (d && Array.isArray(d.apps)) ? d.apps.slice(0, 5) : [] };
+  });
+  var withData = days.filter(function(d){ return d.available; });
+  var avg = withData.length ? Math.round(withData.reduce(
+    function(a, d){ return a + d.total; }, 0) / withData.length) : null;
+  var maxDay = null;
+  withData.forEach(function(d){
+    if (!maxDay || d.total > maxDay.total) maxDay = d;
+  });
+  return { days: days, average: avg, maxDay: maxDay,
+    missing: days.length - withData.length };
+}
+function pfWeekDayLabel(dateStr, todayStr){
+  var parts = String(dateStr || "").split("-");
+  if (parts.length !== 3) return dateStr || "—";
+  var d = new Date(Number(parts[0]), Number(parts[1]) - 1,
+    Number(parts[2]));
+  var names = ["dom", "lun", "mar", "mer", "gio", "ven", "sab"];
+  var label = names[d.getDay()] + " " + Number(parts[2]) + "/" +
+    Number(parts[1]);
+  return dateStr === todayStr ? label + " · oggi" : label;
 }
 function pfDeviceStatusLine(meta, updatedAt){
   var batt = pfBatteryText(meta), sig = pfSignalText(meta);
   if (!batt && !sig) {
-    return "🔋 Batteria e 📶 ricezione: in attesa della 3.5 sul telefono figlio.";
+    return "🔋 Batteria e 📶 ricezione: in attesa della 3.8 sul telefono figlio.";
   }
   var at = meta && Number(meta.deviceStatusAt) > 0
     ? Number(meta.deviceStatusAt) : updatedAt;
@@ -3950,7 +4135,8 @@ function renderDashboard(){
       signalTxt + " · " + versionTxt,
       usageStale ? "is-alert" : "") +
     (function(){
-      var batt = pfBatteryText(meta), sig = pfSignalText(meta);
+      var batt = pfBatteryText(meta), sig = pfSignalText(meta),
+          stor = pfStorageText(meta);
       var at = meta && Number(meta.deviceStatusAt) > 0
         ? Number(meta.deviceStatusAt)
         : (hasUsage ? lastUsage.updatedAt : 0);
@@ -3961,13 +4147,23 @@ function renderDashboard(){
       return dashCard("oggi", "🔋 Batteria telefono figlio",
           batt ? batt.value : "—",
           batt ? batt.label.replace(/^\S+ Batteria /, "") + " · " + updTxt
-               : "In attesa della 3.4 sul telefono figlio",
+               : "In attesa della 3.8 sul telefono figlio",
           batt && batt.low ? "is-alert" : "") +
         dashCard("oggi", "📶 Ricezione telefono figlio",
           sig ? sig.value : "—",
-          sig ? sig.label.replace(/^📶 Ricezione /, "") + " · " + updTxt
-              : "In attesa della 3.4 sul telefono figlio",
-          sig && sig.weak ? "is-alert" : "");
+          sig ? sig.label.replace(/^📶 Ricezione:? /, "") + " · " + updTxt
+              : "In attesa della 3.8 sul telefono figlio",
+          sig && sig.weak ? "is-alert" : "") +
+        dashCard("oggi", "💾 Memoria telefono figlio",
+          stor ? stor.value : "—",
+          stor ? stor.label.replace(/^💾 Memoria /, "") + " · " + updTxt
+               : "In attesa della 3.8 sul telefono figlio",
+          stor && stor.low ? "is-alert" : "",
+          stor ? '<span class="dash-bar" aria-hidden="true">' +
+            '<span class="dash-fill' + (stor.low ? " is-full" : "") +
+            '" style="display:block;width:' +
+            Math.max(2, Math.min(100, stor.pct)) + '%"></span></span>'
+            : "");
     })();
 
   document.querySelectorAll("[data-dash-goto]").forEach(function(b){
@@ -5409,10 +5605,10 @@ btn.addEventListener("click", function(){
       var blob = new Blob(chunks, {type: "application/vnd.android.package-archive"});
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
-      a.href = url; a.download = "ProtezioneFigli-3.7.apk";
+      a.href = url; a.download = "ProtezioneFigli-3.8.apk";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
-      status.textContent = "Download avviato: ProtezioneFigli-3.7.apk. Se Android chiede conferma per installare da questa fonte, consenti l’installazione.";
+      status.textContent = "Download avviato: ProtezioneFigli-3.8.apk. Se Android chiede conferma per installare da questa fonte, consenti l’installazione.";
     })
     .catch(function(e){
       status.textContent = "Download non riuscito: " + e.message + ". Se il file dell’app non è ancora stato pubblicato, riprova più tardi.";

@@ -13,6 +13,64 @@ Indirizzo previsto: https://marcodadamo.github.io/protezione-figli/
 
 Questo progetto è una visione di Marco D'Adamo.
 
+## 3.8 — 2026-12-18: ricezione robusta, memoria in Home, ultimi 7 giorni nel Calcolatore
+
+- **📶 Ricezione non più «non rilevata» senza motivo:** prima si leggeva
+  solo la rete attiva (`getActiveNetwork` +
+  `NetworkCapabilities.getSignalStrength()`); su molti telefoni quel
+  valore è «sconosciuto» per Wi-Fi e/o rete mobile, e la rete attiva
+  può essere una VPN senza segnale. Ora l'app figlio controlla
+  **tutte le reti disponibili** (`getAllNetworks`), preferisce
+  Wi-Fi/rete mobile con dBm validi, **ignora la VPN** come sorgente,
+  valida i dBm con intervalli plausibili (Wi-Fi −110…−20, mobile
+  −160…−30) e scarta le sentinelle (`MIN_VALUE`, `MAX_VALUE`, 0).
+  Fallback Wi-Fi: **RSSI della connessione corrente** da WifiManager
+  (permesso normale `ACCESS_WIFI_STATE` aggiunto; **SSID/BSSID mai
+  letti né mostrati**). Fallback mobile con TelephonyManager **non
+  usato**: su Android moderno richiede permessi sensibili
+  (telefonici/posizione), quindi niente posizione e niente
+  `READ_PHONE_STATE`. Se il telefono è connesso ma non fornisce il
+  livello, Home/Oggi dicono «Connesso Wi-Fi/rete mobile · livello non
+  fornito dal telefono» con l'ora; senza connessione «Nessuna
+  connessione»; con app vecchia «In attesa della 3.8». La diagnosi
+  nell'app figlio mostra ricezione locale con tipo, dBm, fonte o
+  motivo. Limite onesto: le tacche sono derivate dai dBm, non le
+  tacche esatte dell'operatore; niente 4G/5G senza permessi sensibili.
+- **💾 Memoria telefono figlio in Home:** nuova card con utilizzata e
+  disponibile in GB (una cifra decimale, virgola italiana), totale,
+  barra di riempimento, percentuale utilizzata e ora di
+  aggiornamento. Avviso «memoria quasi piena» se disponibile sotto
+  **1 GB** o sotto il **10%** del totale. Lettura da `StatFs` sulla
+  partizione dati, nessun permesso di accesso ai file; eventuale SD
+  rimovibile come dato separato etichettato. Solo totali aggregati al
+  solo account genitore, nessun nome file o contenuto. Confronto con
+  Impostazioni → Memoria del telefono figlio: possibili piccole
+  differenze di arrotondamento e spazio riservato al sistema.
+- **📊 Ultimi 7 giorni nel Calcolatore:** sotto «Adesso sta usando»,
+  grafico a barre degli ultimi 7 giorni (oggi incluso ed
+  evidenziato), totale h/min per giorno, media giornaliera sui
+  giorni con dato, giorno di massimo utilizzo; tocco su un giorno
+  mostra le principali app di quel giorno (top 5) con i minuti.
+  Stesso metodo credibile del Calcolatore 1.8 (solo schermo acceso e
+  telefono sbloccato, niente doppi conteggi, niente
+  Home/tastiera/servizi sistema/Protezione Figli): il totale di oggi
+  coincide col Calcolatore di oggi e ieri col dato di ieri. Giorni
+  chiusi da oltre un giorno in cache locale sul telefono figlio
+  (niente scansioni pesanti a ogni ciclo); giorno senza eventi
+  Android = «non disponibile», distinto da 0 minuti veri. Solo
+  aggregati giornalieri e top app nel meta del report esistente,
+  **nessun SQL nuovo**; gli invii rapidi app-adesso non cancellano
+  ricezione, memoria né statistica.
+- **Prova per Marco (non ancora provato sul telefono reale):**
+  installa la **3.8** sopra la 3.7 sul telefono figlio, apri PF
+  Genitori con `?v=46`: in **Home** la card Ricezione deve mostrare
+  livello/dBm oppure «Connesso… · livello non fornito dal telefono»
+  con l'ora, e la card Memoria utilizzata/disponibile da confrontare
+  con Impostazioni → Memoria del figlio; nel **Calcolatore**,
+  «Ultimi 7 giorni» con totale di oggi uguale al Calcolatore di oggi.
+  Se la ricezione resta senza livello, screenshot della diagnosi
+  nell'app figlio (ora mostra tipo/dBm/fonte o motivo).
+
 ## 3.7 — 2026-12-18: Home all'apertura, app adesso nel Calcolatore, offline con blocchi attivi
 
 - **Apertura dalla scheda HOME (robusta):** la webapp Genitori si apre
