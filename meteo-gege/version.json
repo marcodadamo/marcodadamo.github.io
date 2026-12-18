@@ -1,8 +1,8 @@
 {
-  "versionCode": 19,
-  "versionName": "2.8",
-  "message": "Novità: funzione parlante nel Bollettino Protezione Civile e nei Consigli per il tuo settore: la voce legge il testo, con scelta voce maschile o femminile salvata sul telefono.",
+  "versionCode": 20,
+  "versionName": "2.9",
+  "message": "Novità: voci umane italiane nella funzione parlante: Isabella (femminile) e Diego (maschile) leggono Bollettino Protezione Civile e Consigli per il tuo settore. Serve internet; se il servizio vocale non risponde, l'app usa la voce del telefono e te lo dice.",
   "downloadUrl": "https://marcodadamo.github.io/meteo-gege/",
   "apkUrl": "https://marcodadamo.github.io/meteo-gege/MeteoGeGe.apk.b64",
-  "apkFileName": "MeteoGeGe-2.8.apk"
+  "apkFileName": "MeteoGeGe-2.9.apk"
 }
