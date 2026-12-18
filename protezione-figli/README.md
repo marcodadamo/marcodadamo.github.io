@@ -13,6 +13,33 @@ Indirizzo previsto: https://marcodadamo.github.io/protezione-figli/
 
 Questo progetto è una visione di Marco D'Adamo.
 
+## Webapp 2026-12-18 sera — apertura dalla scheda Home (app figlio resta 3.6)
+
+- Su richiesta di Marco («Fai aprire la webapp genitori dalla scheda
+  HOME»): la webapp PF Genitori si apre sempre dalla scheda **Home**
+  (Dashboard). Causa precedente: `manifest.webmanifest` aveva
+  `start_url` e `id` su `./?scheda=oggi`, quindi la webapp installata
+  partiva da Oggi anche se l'apertura senza parametro e il login
+  portavano già alla Dashboard.
+- Correzione: manifest `start_url` e `id` su `./?scheda=home`,
+  scorciatoia **Home** come prima scorciatoia del manifest (seguono
+  Oggi, Regole, Calcolatore), testo di installazione aggiornato
+  («si aprirà … sulla scheda Home»). Apertura senza parametro
+  `scheda`, ricarica normale e dopo il login: Home, con la voce Home
+  evidenziata nella barra in basso; nessun ripristino dell'ultima
+  scheda visitata.
+- I link espliciti restano rispettati: `?scheda=oggi` (notifiche
+  richieste e campanella), `regole`, `app`, `calcolatore`,
+  `impostazioni` aprono quella scheda. Prima del login comportamento
+  invariato (accesso/download), dopo il login Home.
+- Solo webapp: app figlio invariata 3.6, nessun SQL/APK, cache
+  service worker v43. Nota: se l'icona già installata su Android
+  continua ad aprire Oggi, Android ha in cache il vecchio manifest:
+  aprire una volta il link aggiornato, chiudere e riaprire la
+  webapp; se ancora Oggi, disinstallare la scorciatoia PF Genitori
+  e reinstallarla dal browser (account e dati restano sul server,
+  basta riaccedere con la stessa email).
+
 ## Versione 3.6 (2026-12-18)
 
 - **Correzione 2026-12-18 sera (solo webapp, cache v42, app figlio
