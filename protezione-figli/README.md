@@ -48,6 +48,17 @@ Questo progetto è una visione di Marco D'Adamo.
 - Limite onesto invariato: senza avvisi ntfy attivi la notifica a
   webapp completamente chiusa non è garantita; la richiesta resta
   comunque visibile in PF Genitori all'apertura.
+- **Schermata di blocco fissa, niente scroll:** rimossa la
+  `ScrollView` da scudo overlay e schermata classica (tutte le
+  varianti: limite raggiunto, Browser sotto controllo, installazioni,
+  pausa/fascia notte, app bloccata/quarantena). Trascinare su/giù non
+  muove la pagina, nessun rimbalzo/overscroll; logo, titolo, nota e
+  margini si ridimensionano in base all'altezza schermo (variante
+  installazioni compatta con logo piccolo; con tastiera aperta sui
+  campi si nascondono gli elementi non essenziali) così i pulsanti
+  essenziali (Chiedi più tempo, Apri Browser PF, PIN genitore, uscite)
+  restano visibili senza scorrere, anche su schermi piccoli
+  (dimensioni simulate nei test: 320×560, 360×640, 360×800, 412×915).
 - Cache webapp v41, `version.json` 3.6/27, app figlio 3.6
   (versionCode 27) sopra la 3.5. Nessun reset, nessuna Accessibilità.
   Non ancora provata sui telefoni reali.
