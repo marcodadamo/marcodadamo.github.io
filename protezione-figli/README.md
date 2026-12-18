@@ -13,6 +13,39 @@ Indirizzo previsto: https://marcodadamo.github.io/protezione-figli/
 
 Questo progetto è una visione di Marco D'Adamo.
 
+## Webapp 2026-12-18 sera — sezioni comprimibili Oggi e Regole (app figlio resta 3.6)
+
+- Su richiesta di Marco («nelle schede Oggi e Regole crea sezioni
+  comprimibili così da mantenere più un ordine»): le schede **Oggi** e
+  **Regole** sono organizzate in sezioni apri/chiudi al tocco sul
+  titolo (freccia ▸/▾, `aria-expanded`/`aria-controls`, tema blu/oro).
+  Nel titolo chiuso resta un riassunto breve (conteggi richieste,
+  limite, fascia notte, pausa, modalità Browser/Installazioni).
+- **Oggi:** 📊 Stato di oggi (aperta), 🔔 Richieste in attesa
+  (aperta se c'è almeno una richiesta, conteggi ⏳/🌐/📲 nel titolo),
+  ⚡ Azioni rapide (chiusa), 📡 Comunicazione (chiusa). Saluto,
+  profilo, avviso richiesta e campanella invariati; la campanella
+  apre Oggi con la sezione richieste aperta.
+- **Regole:** 👤 Profilo figlio (aperta), ⏱️ Limite giornaliero,
+  🌙 Fascia notte automatica, ⏸️ Pausa immediata manuale,
+  🌐 Browser e internet, 📲 Installazioni app, 🎛️ Preset rapidi,
+  🔑 PIN genitore (chiuse), 🔔 Richieste in attesa (aperta se c'è
+  almeno una richiesta, sempre presente anche a zero con conteggi
+  nel titolo, pannello SQL 3.6 incluso), 🔄 Sincronizzazione
+  automatica (chiusa). Riepilogo regole sempre visibile; barra
+  **«Salva regole e sincronizza» fissa** in fondo alla scheda con
+  avviso «modifiche non salvate» sempre visibile fuori dalle sezioni.
+- Lo stato aperto/chiuso scelto dal genitore si conserva durante la
+  sessione, ai re-render dei dati (polling richieste) e sul
+  dispositivo (`localStorage`); una **nuova richiesta** apre da sola
+  le sezioni richieste di Oggi e Regole. Nessuna funzione persa o
+  duplicata: orologio minuti, preset, approvazioni (+15/+30 e
+  sblocca), Aggiorna richieste, test comunicazione intatti.
+  Home/Dashboard, App, Calcolatore, Impostazioni e apertura da Home
+  non toccati.
+- Solo webapp: app figlio invariata 3.6, nessun SQL/APK, cache
+  service worker v44.
+
 ## Webapp 2026-12-18 sera — apertura dalla scheda Home (app figlio resta 3.6)
 
 - Su richiesta di Marco («Fai aprire la webapp genitori dalla scheda
