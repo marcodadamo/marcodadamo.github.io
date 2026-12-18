@@ -657,6 +657,23 @@
   .agri-wait{background:#fef9c3;border:2px solid #eab308}
   .agri-stop{background:#fee2e2;border:2px solid #ef4444}
   .agri-result ul{margin:8px 0;padding-left:20px}
+
+  /* Funzione parlante (2.8): Bollettino + consigli di settore */
+  .voice-box{border:2px solid var(--line);border-radius:16px;padding:14px;margin:14px 0;
+    background:var(--bg)}
+  .sector-card .voice-box{background:rgba(255,255,255,.75)}
+  .voice-box p{margin:0 0 10px;font-weight:900;line-height:1.4}
+  .voice-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .voice-btn{border:0;border-radius:14px;padding:14px 18px;min-height:54px;cursor:pointer;
+    font-size:16px;font-weight:900;background:var(--blue);color:#fff;flex:1 1 200px}
+  .voice-btn.stop{background:#b91c1c;flex:0 1 150px}
+  .voice-gender{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;
+    font-weight:900}
+  .voice-opt{border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;
+    padding:11px 18px;min-height:48px;font-weight:900;font-size:15px;cursor:pointer}
+  .voice-opt.sel{border-color:var(--blue);background:#dbeafe;box-shadow:0 0 0 2px rgba(10,95,192,.3)}
+  .voice-note{margin:10px 0 0;font-size:13.5px;font-weight:700;color:var(--muted);line-height:1.5}
+  .voice-status{margin:8px 0 0;font-weight:800;line-height:1.45;min-height:1.2em}
   @media (min-width:1024px){
     #app .sector-card{grid-column:1/-1;margin:0}
     #app .sector-grid{grid-template-columns:repeat(4,1fr)}
@@ -942,6 +959,23 @@
         <div id="agriResult"></div>
       </div>
       <p class="sector-note" id="sectorNote"></p>
+      <div class="voice-box" data-voice-box="settore">
+        <p>🔊 Funzione parlante</p>
+        <div class="voice-row">
+          <button class="voice-btn" type="button" data-voice-listen="settore">🔊 Ascolta i consigli</button>
+          <button class="voice-btn stop" type="button" data-voice-stop="settore">⏹ Ferma</button>
+        </div>
+        <div class="voice-gender" role="group" aria-label="Scelta voce">
+          <span>Voce:</span>
+          <button class="voice-opt" type="button" data-voice-gender="maschile" aria-pressed="false">♂ Maschile</button>
+          <button class="voice-opt" type="button" data-voice-gender="femminile" aria-pressed="false">♀ Femminile</button>
+        </div>
+        <p class="voice-note">Voce predefinita: femminile. La scelta è la stessa per Bollettino e
+          consigli di settore e resta salvata solo su questo dispositivo. Se sul telefono è
+          disponibile una sola voce italiana, maschile e femminile si distinguono dal tono:
+          più grave per la maschile, più acuta per la femminile.</p>
+        <p class="voice-status" data-voice-status="settore" role="status" aria-live="polite"></p>
+      </div>
     </div>
     <div class="grid" id="details"></div>
   </section>
@@ -982,6 +1016,23 @@
       <span>Bollettino<small id="bollBtnPlace">per la località attuale</small></span></button>
     <div class="boll-panel" id="bollettinoPanel" hidden>
       <div id="bollettinoContent" aria-live="polite"></div>
+      <div class="voice-box" data-voice-box="bollettino">
+        <p>🔊 Funzione parlante</p>
+        <div class="voice-row">
+          <button class="voice-btn" type="button" data-voice-listen="bollettino">🔊 Ascolta il bollettino</button>
+          <button class="voice-btn stop" type="button" data-voice-stop="bollettino">⏹ Ferma</button>
+        </div>
+        <div class="voice-gender" role="group" aria-label="Scelta voce">
+          <span>Voce:</span>
+          <button class="voice-opt" type="button" data-voice-gender="maschile" aria-pressed="false">♂ Maschile</button>
+          <button class="voice-opt" type="button" data-voice-gender="femminile" aria-pressed="false">♀ Femminile</button>
+        </div>
+        <p class="voice-note">Voce predefinita: femminile. La scelta è la stessa per Bollettino e
+          consigli di settore e resta salvata solo su questo dispositivo. Se sul telefono è
+          disponibile una sola voce italiana, maschile e femminile si distinguono dal tono:
+          più grave per la maschile, più acuta per la femminile.</p>
+        <p class="voice-status" data-voice-status="bollettino" role="status" aria-live="polite"></p>
+      </div>
       <div class="boll-links">
         <button class="btn blue" id="btnBollettinoRetry" type="button">↻ Riprova / aggiorna</button>
         <a class="btn soft" href="https://rischi.protezionecivile.gov.it/it/meteo-idro/allertamento/"
@@ -1039,7 +1090,7 @@
     </div>
     <div class="ways">
       <div class="way">
-        <h3>App Android nativa Meteo GeGe (widget vero, indipendente da Muse) <span class="version-pill">Versione 2.7</span></h3>
+        <h3>App Android nativa Meteo GeGe (widget vero, indipendente da Muse) <span class="version-pill">Versione 2.8</span></h3>
         <p>È l'app Android vera di Meteo GeGe: installandola hai il <b>widget responsive</b>
           piccolo, medio e grande sulla Home, con logo, località, temperatura, prossime ore e
           prossimi giorni, senza passare da Muse. Toccando il widget si apre Meteo GeGe.</p>
@@ -1049,8 +1100,8 @@
         </button>
         <p class="apk-msg" role="status" aria-live="polite"></p>
         <ol>
-          <li>Scarica il file <b>MeteoGeGe-2.7.apk</b> (versione 2.6, solo per telefoni Android).</li>
-          <li>Tocca proprio il file <b>MeteoGeGe-2.7.apk</b> appena scaricato (non vecchi file
+          <li>Scarica il file <b>MeteoGeGe-2.8.apk</b> (versione 2.8, solo per telefoni Android).</li>
+          <li>Tocca proprio il file <b>MeteoGeGe-2.8.apk</b> appena scaricato (non vecchi file
             MeteoGeGe.apk già presenti nei Download) e consenti l'installazione quando
             Android la chiede (è normale: l'app non viene dal Play Store).</li>
           <li>Vai nella Home, tieni premuto uno spazio vuoto, tocca <b>Widget</b>, cerca
@@ -1067,7 +1118,7 @@
     <p class="hint">Sul telefono Meteo GeGe si usa con l'app Android nativa: la scarichi da qui,
       la installi e aggiungi il suo widget responsive alla schermata Home.</p>
     <div class="native-app">
-      <h3>App Android nativa con widget <span class="version-pill">Versione 2.7</span></h3>
+      <h3>App Android nativa con widget <span class="version-pill">Versione 2.8</span></h3>
       <p>L'app Android vera di Meteo GeGe, con <b>widget responsive</b> piccolo, medio e grande
         sulla Home, indipendente da Muse: toccando il widget si apre Meteo GeGe.</p>
       <button class="apk-btn js-apk-download" type="button">
@@ -1077,8 +1128,8 @@
       <p class="apk-msg" role="status" aria-live="polite"></p>
     </div>
     <ol class="steps">
-      <li>Scarica il file <b>MeteoGeGe-2.7.apk</b> (versione 2.6, solo per telefoni Android).</li>
-      <li>Tocca proprio il file <b>MeteoGeGe-2.7.apk</b> appena scaricato (non vecchi file
+      <li>Scarica il file <b>MeteoGeGe-2.8.apk</b> (versione 2.8, solo per telefoni Android).</li>
+      <li>Tocca proprio il file <b>MeteoGeGe-2.8.apk</b> appena scaricato (non vecchi file
         MeteoGeGe.apk già presenti nei Download) e consenti l'installazione quando
         Android la chiede (è normale: l'app non viene dal Play Store).</li>
       <li>Vai in <b>Home &gt; Widget &gt; Meteo GeGe</b>, aggiungi il widget alla schermata Home
@@ -1997,11 +2048,11 @@ $("searchForm").addEventListener("submit",function(ev){
 /* download app Android nativa: il file MeteoGeGe.apk.b64 sta nella stessa
    cartella di questa pagina (su GitHub Pages: meteo-gege/MeteoGeGe.apk.b64);
    viene decodificato nel browser e scaricato con la versione nel nome
-   (MeteoGeGe-2.7.apk), cosi non si confonde con download vecchi.
+   (MeteoGeGe-2.8.apk), cosi non si confonde con download vecchi.
    La fetch e sempre anti-cache (cache:"no-store" + parametro ?v= con
    versione e timestamp): senza, il telefono puo riusare dalla cache
    l'APK della versione precedente e l'aggiornamento non avviene. */
-var APK_VERSION="2.7";
+var APK_VERSION="2.8";
 var APK_FILENAME="MeteoGeGe-"+APK_VERSION+".apk";
 var apkDownloading=false;
 function apkSetMsg(text){
@@ -2714,6 +2765,7 @@ function bollLoad(force){
   });
 }
 function bollPlaceChanged(){
+  if(window.__gegeStopSpeech)window.__gegeStopSpeech();
   var el=$("bollBtnPlace");
   if(el)el.textContent="per "+current.name+(current.admin?" · "+current.admin:"");
   var link=$("bollRegionLink");
@@ -2725,11 +2777,190 @@ $("btnBollettino").addEventListener("click",function(){
   $("bollettinoPanel").hidden=!bollOpen;
   $("btnBollettino").setAttribute("aria-expanded",bollOpen?"true":"false");
   if(bollOpen)bollLoad(false);
+  else if(window.__gegeStopSpeech)window.__gegeStopSpeech();
 });
 $("btnBollettinoRetry").addEventListener("click",function(){
+  if(window.__gegeStopSpeech)window.__gegeStopSpeech();
   try{localStorage.removeItem("gege_boll_crit_stamp");}catch(e){}
   bollLoad(true);
 });
+
+/* ---- Funzione parlante (2.8): Bollettino + consigli di settore ----
+   Nell'app Android legge la voce nativa del telefono (TextToSpeech via
+   ponte MeteoGeGeNative.speak), affidabile nella WebView; nel browser
+   PC usa Web Speech API. Scelta maschile/femminile unica, salvata solo
+   su questo dispositivo (gege_voice_gender, predefinita femminile).
+   Se esiste una sola voce italiana, maschile/femminile si distingue
+   dal tono (pitch), come dichiarato in pagina. */
+var voiceGender=store("gege_voice_gender")==="maschile"?"maschile":"femminile";
+var speechKind=null,lastSpeech=null,browserUtterances=0;
+function voiceStatus(kind,msg){
+  Array.prototype.forEach.call(document.querySelectorAll("[data-voice-status]"),
+    function(el){el.textContent=(el.getAttribute("data-voice-status")===kind)?msg:"";});
+}
+function renderVoiceChoice(){
+  Array.prototype.forEach.call(document.querySelectorAll("[data-voice-gender]"),
+    function(b){
+      var on=b.getAttribute("data-voice-gender")===voiceGender;
+      b.classList.toggle("sel",on);b.setAttribute("aria-pressed",on?"true":"false");
+    });
+}
+function cleanSpeech(t){
+  t=String(t||"");
+  t=t.replace(/https?:\/\/\S+/g," ");
+  t=t.replace(/([\d]+(?:[.,][\d]+)?)\s*[–—-]\s*([\d]+(?:[.,][\d]+)?)/g,"da $1 a $2");
+  t=t.replace(/(\d)\s*°C/g,"$1 gradi").replace(/(\d)\s*°/g,"$1 gradi");
+  t=t.replace(/km\/h/g," chilometri orari").replace(/\bmm\b/g," millimetri")
+    .replace(/\bcm\b/g," centimetri");
+  t=t.replace(/%/g," per cento").replace(/(\d)\s*m\b/g,"$1 metri");
+  t=t.replace(/CC BY 4[.,]0/g,"licenza libera");
+  t=t.replace(/DPC\b/g,"Dipartimento della Protezione Civile");
+  t=t.replace(/[✅⚠️⛔🌾🎣🏪🧱🧭🛡️🌦️📍🔊⏹♂♀↻⌂🧥☀️🌤️⛅☁️🌧️⛈️❄️🌫️]/g," ");
+  t=t.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu," ");
+  t=t.replace(/[·•|/\\_#*<>«»“”"]/g,", ").replace(/\s*→\s*/g,", ");
+  t=t.replace(/\bda da\b/gi,"da").replace(/\s+[—–]\s+/g,", ");
+  t=t.replace(/\(\s*\)/g," ").replace(/\s+/g," ");
+  t=t.replace(/\s+([,.;:!?])/g,"$1").replace(/([.!?])\s*([.!?])+/g,"$1");
+  t=t.replace(/,\s*,/g,",").trim();
+  if(t&&!/[.!?]$/.test(t))t+=".";
+  return t;
+}
+function speechLines(el){
+  if(!el)return "";
+  return String(el.innerText||el.textContent||"").split(/\n+/)
+    .map(function(x){return x.trim();}).filter(Boolean).join(". ");
+}
+function bollettinoSpeechText(){
+  var box=$("bollettinoContent");
+  var raw=box?String(box.innerText||box.textContent||""):"";
+  if(!raw.trim()||/Carico i bollettini/i.test(raw))
+    return "Il bollettino non è ancora caricato. Apri il pannello Bollettino, "+
+      "aspetta che compaia il testo, poi tocca di nuovo Ascolta il bollettino.";
+  if(/non raggiungibil/i.test(raw)&&raw.length<400)
+    return "Bollettino della Protezione Civile non raggiungibile in questo momento. "+
+      "Nessun dato inventato: riprova tra poco con il pulsante Riprova.";
+  var clone=box.cloneNode(true);
+  Array.prototype.forEach.call(clone.querySelectorAll("details,a,button"),
+    function(n){n.remove();});
+  return cleanSpeech("Bollettino di Protezione Civile. "+speechLines(clone)+
+    ". Fonte: Dipartimento della Protezione Civile. Per decisioni di sicurezza "+
+    "fai riferimento ai canali ufficiali della Protezione Civile, della tua "+
+    "Regione e del tuo Comune.");
+}
+function sectorSpeechText(){
+  var title=speechLines($("sectorCardTitle"));
+  var head=speechLines($("sectorTitle"));
+  if(!head||/Caricamento consigli/i.test(head))
+    return "I consigli di settore non sono ancora caricati. Aspetta che compaiano "+
+      "nella scheda Oggi, poi tocca di nuovo Ascolta i consigli.";
+  var parts=[title,head,speechLines($("sectorWhy"))];
+  Array.prototype.forEach.call($("sectorList").querySelectorAll("li"),
+    function(li){parts.push(speechLines(li));});
+  if(sector==="agricolo")parts.push(speechLines($("agriResult")));
+  parts.push(speechLines($("sectorNote")));
+  return cleanSpeech(parts.filter(Boolean).join(". "));
+}
+function speechChunks(text,max){
+  var sentences=String(text).match(/[^.!?]+[.!?]+|\S[^.!?]*$/g)||[text],out=[],cur="";
+  sentences.forEach(function(sn){
+    sn=sn.trim();if(!sn)return;
+    while(sn.length>max){
+      var cut=sn.lastIndexOf(", ",max);
+      if(cut<80)cut=sn.lastIndexOf(" ",max);
+      if(cut<80)cut=max;
+      if(cur){out.push(cur);cur="";}
+      out.push(sn.slice(0,cut+1).trim());sn=sn.slice(cut+1).trim();
+    }
+    if((cur+" "+sn).length>max){if(cur)out.push(cur);cur=sn;}
+    else cur=cur?cur+" "+sn:sn;
+  });
+  if(cur)out.push(cur);
+  return out;
+}
+function browserVoice(gender){
+  if(!window.speechSynthesis||!speechSynthesis.getVoices)return {voice:null,matched:false};
+  var it=speechSynthesis.getVoices().filter(function(v){
+    return /^it/i.test(v.lang||"");});
+  if(!it.length)return {voice:null,matched:false};
+  var female=["elsa","alice","federica","giulia","francesca","chiara","female","femminile","donna"];
+  var male=["cosimo","luca","marco","giorgio","diego","male","maschile","uomo"];
+  var names=gender==="maschile"?male:female;
+  for(var i=0;i<it.length;i++){
+    var n=(it[i].name||"").toLowerCase();
+    if(names.some(function(k){return n.indexOf(k)>=0;}))
+      return {voice:it[i],matched:true};
+  }
+  return {voice:it[0],matched:false};
+}
+function stopSpeech(quiet){
+  speechKind=null;browserUtterances=0;
+  try{if(window.MeteoGeGeNative&&MeteoGeGeNative.stopSpeaking)
+    MeteoGeGeNative.stopSpeaking();}catch(e){}
+  try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}
+  if(!quiet)voiceStatus("","");
+}
+window.__gegeStopSpeech=function(){stopSpeech(false);};
+window.__gegeSpeechState=function(state,msg){
+  if(state==="done"||state==="stopped"){speechKind=null;voiceStatus("","");}
+  else if(state==="error"){speechKind=null;
+    voiceStatus(lastSpeech?lastSpeech.kind:"",msg||"Voce non disponibile.");}
+  else voiceStatus(lastSpeech?lastSpeech.kind:"",msg||"Sto leggendo…");
+};
+function speakText(kind,text){
+  stopSpeech(true);
+  lastSpeech={kind:kind,text:text};speechKind=kind;
+  voiceStatus(kind,"Sto leggendo con voce "+voiceGender+"… Tocca Ferma per interrompere.");
+  if(window.MeteoGeGeNative&&MeteoGeGeNative.speak){
+    try{MeteoGeGeNative.speak(text,voiceGender);return;}
+    catch(e){/* sotto: fallback browser */}
+  }
+  if(!window.speechSynthesis||typeof SpeechSynthesisUtterance==="undefined"){
+    speechKind=null;
+    voiceStatus(kind,"La lettura vocale non è disponibile in questo browser. "+
+      "Nell'app Android Meteo GeGe usa la voce italiana del telefono.");
+    return;
+  }
+  var sel=browserVoice(voiceGender);
+  var chunks=speechChunks(text,180);
+  browserUtterances=chunks.length;
+  chunks.forEach(function(chunk,idx){
+    var u=new SpeechSynthesisUtterance(chunk);
+    u.lang="it-IT";u.rate=0.97;
+    u.pitch=sel.matched?1.0:(voiceGender==="maschile"?0.72:1.12);
+    if(sel.voice)u.voice=sel.voice;
+    u.onend=u.onerror=function(){
+      if(--browserUtterances<=0&&speechKind===kind){
+        speechKind=null;voiceStatus(kind,"");}};
+    speechSynthesis.speak(u);
+  });
+  if(!sel.voice)voiceStatus(kind,"Nessuna voce italiana trovata in questo browser: "+
+    "provo con la voce predefinita. Nell'app Android usa la voce italiana del telefono.");
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-voice-listen]"),
+  function(b){b.addEventListener("click",function(){
+    var kind=b.getAttribute("data-voice-listen");
+    speakText(kind,kind==="bollettino"?bollettinoSpeechText():sectorSpeechText());
+  });});
+Array.prototype.forEach.call(document.querySelectorAll("[data-voice-stop]"),
+  function(b){b.addEventListener("click",function(){stopSpeech(false);});});
+Array.prototype.forEach.call(document.querySelectorAll("[data-voice-gender]"),
+  function(b){b.addEventListener("click",function(){
+    var g=b.getAttribute("data-voice-gender");
+    if(g===voiceGender)return;
+    voiceGender=g;store("gege_voice_gender",g);renderVoiceChoice();
+    /* Cambio voce durante la lettura: riparte subito con la nuova voce. */
+    if(speechKind&&lastSpeech)speakText(lastSpeech.kind,lastSpeech.text);
+  });});
+/* Stop prevedibile: cambio settore/risposte agricole, pagina nascosta. */
+Array.prototype.forEach.call(
+  document.querySelectorAll("[data-sector],.agri-opt"),
+  function(b){b.addEventListener("click",function(){stopSpeech(false);});});
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden)stopSpeech(false);});
+if(window.speechSynthesis&&speechSynthesis.addEventListener)
+  speechSynthesis.addEventListener("voiceschanged",renderVoiceChoice);
+renderVoiceChoice();
+
 bollPlaceChanged();
 
 /* Compatibilita: chi aveva salvato come predefinita/preferita la vecchia

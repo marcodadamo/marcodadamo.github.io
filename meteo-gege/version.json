@@ -1,8 +1,8 @@
 {
-  "versionCode": 18,
-  "versionName": "2.7",
-  "message": "Novità: nel profilo scegli la categoria di settore (agricolo, pescatore, commerciante, muratore) e in Oggi trovi consigli e soluzioni in base al meteo; per l'agricolo questionario su lavoro e terreno con stima di quando iniziare.",
+  "versionCode": 19,
+  "versionName": "2.8",
+  "message": "Novità: funzione parlante nel Bollettino Protezione Civile e nei Consigli per il tuo settore: la voce legge il testo, con scelta voce maschile o femminile salvata sul telefono.",
   "downloadUrl": "https://marcodadamo.github.io/meteo-gege/",
   "apkUrl": "https://marcodadamo.github.io/meteo-gege/MeteoGeGe.apk.b64",
-  "apkFileName": "MeteoGeGe-2.7.apk"
+  "apkFileName": "MeteoGeGe-2.8.apk"
 }
