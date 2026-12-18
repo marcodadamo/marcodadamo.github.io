@@ -1,8 +1,8 @@
 {
-  "versionCode": 17,
-  "versionName": "2.6",
-  "message": "Novità: in Impostazioni trovi il pulsante Bollettino con fase previsionale e bollettino di vigilanza meteorologica della Protezione Civile per la tua località, in qualunque regione italiana.",
+  "versionCode": 18,
+  "versionName": "2.7",
+  "message": "Novità: nel profilo scegli la categoria di settore (agricolo, pescatore, commerciante, muratore) e in Oggi trovi consigli e soluzioni in base al meteo; per l'agricolo questionario su lavoro e terreno con stima di quando iniziare.",
   "downloadUrl": "https://marcodadamo.github.io/meteo-gege/",
   "apkUrl": "https://marcodadamo.github.io/meteo-gege/MeteoGeGe.apk.b64",
-  "apkFileName": "MeteoGeGe-2.6.apk"
+  "apkFileName": "MeteoGeGe-2.7.apk"
 }

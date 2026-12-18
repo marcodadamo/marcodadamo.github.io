@@ -631,6 +631,37 @@
   .boll-err{border:2px solid #f59e0b;background:#fffbeb;color:#78350f;border-radius:16px;padding:14px;font-weight:700;line-height:1.55}
   @media (prefers-color-scheme:dark){.boll-err{background:#3a2c07;color:#fde68a}}
   @media (min-width:1024px){#app section[aria-labelledby="hBollettino"]{grid-column:1/-1}}
+
+  /* Settore nel profilo + consigli di settore (2.7) */
+  .sector-box{border:2px solid var(--line);border-radius:18px;padding:16px;margin:14px 0;background:var(--bg)}
+  .sector-box h3{margin:0 0 6px;font-size:17px;font-weight:900}
+  .sector-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 6px}
+  .sector-btn{border:2px solid var(--line);background:var(--chip);color:var(--ink);border-radius:16px;
+    padding:14px 10px;min-height:58px;font-weight:900;font-size:15.5px;cursor:pointer;line-height:1.3}
+  .sector-btn.sel{border-color:var(--blue);background:#dbeafe;box-shadow:0 0 0 2px rgba(10,95,192,.35)}
+  .sector-btn.wide{grid-column:1/-1;min-height:48px}
+  .sector-card{background:linear-gradient(155deg,#eaf7ea,#eaf5ff);border:2px solid #57a773;
+    border-radius:20px;padding:18px;margin:0 0 16px}
+  .sector-card h3{margin:0;font-size:18px;font-weight:900}
+  .sector-title{font-size:18px;font-weight:900;color:#14532d;line-height:1.35;margin:8px 0 6px}
+  .sector-why,.sector-note{line-height:1.55;font-weight:600;margin:0 0 10px}
+  .sector-card ul{margin:0 0 10px;padding-left:20px;line-height:1.6;font-weight:700}
+  .agri-q{margin:14px 0 0}
+  .agri-q p{margin:0 0 8px;font-weight:900;line-height:1.4}
+  .agri-opts{display:flex;flex-wrap:wrap;gap:8px}
+  .agri-opt{border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;
+    padding:10px 14px;min-height:46px;font-weight:800;font-size:14.5px;cursor:pointer}
+  .agri-opt.sel{border-color:#2e7d32;background:#cdeccd;box-shadow:0 0 0 2px rgba(46,125,50,.3)}
+  .agri-result{border-radius:16px;padding:14px;margin-top:14px;line-height:1.55;font-weight:700}
+  .agri-ok{background:#dcfce7;border:2px solid #22c55e}
+  .agri-wait{background:#fef9c3;border:2px solid #eab308}
+  .agri-stop{background:#fee2e2;border:2px solid #ef4444}
+  .agri-result ul{margin:8px 0;padding-left:20px}
+  @media (min-width:1024px){
+    #app .sector-card{grid-column:1/-1;margin:0}
+    #app .sector-grid{grid-template-columns:repeat(4,1fr)}
+    #app .sector-btn.wide{grid-column:1/-1}
+  }
 </style>
 </head>
 <body>
@@ -714,6 +745,22 @@
       solo su questo dispositivo: preferite e località di apertura non vengono inviate al
       server, nemmeno quando sei collegato. La password non viene mai salvata nell'app.</p>
     <p class="auth-msg info" id="authMsg" role="status" aria-live="polite" hidden></p>
+
+    <div class="sector-box" id="sectorBox">
+      <h3>🧭 Categoria di settore (profilo)</h3>
+      <p class="hint" style="margin:0">Scegli il tuo settore: nella scheda <b>Oggi</b> trovi
+        «Consigli per il tuo settore» con soluzioni pratiche in base al meteo della tua località.
+        Funziona anche senza account. La scelta resta salvata <b>solo su questo dispositivo</b>,
+        come le località: non viene inviata al server.</p>
+      <div class="sector-grid" role="group" aria-label="Categoria di settore">
+        <button class="sector-btn" type="button" data-sector="agricolo">🌾 Settore agricolo</button>
+        <button class="sector-btn" type="button" data-sector="pescatore">🎣 Pescatore</button>
+        <button class="sector-btn" type="button" data-sector="commerciante">🏪 Commerciante</button>
+        <button class="sector-btn" type="button" data-sector="muratore">🧱 Muratore</button>
+        <button class="sector-btn wide" type="button" data-sector="">Nessun settore</button>
+      </div>
+      <p class="hint" id="sectorChosen" role="status" style="margin:6px 0 0"></p>
+    </div>
 
     <div id="authLoggedOut">
       <div class="auth-tabs" role="group" aria-label="Accedi o registrati">
@@ -853,6 +900,49 @@
       <ul id="clothList"></ul>
       <p class="cloth-note" id="clothNote"></p>
     </div>
+    <div class="sector-card" id="sectorCard" aria-live="polite">
+      <h3 id="sectorCardTitle">🧭 Consigli per il tuo settore</h3>
+      <div class="sector-title" id="sectorTitle">Caricamento consigli…</div>
+      <p class="sector-why" id="sectorWhy"></p>
+      <ul id="sectorList"></ul>
+      <div id="agriBox" hidden>
+        <div class="agri-q"><p>1) Che lavoro devi fare?</p><div class="agri-opts" data-agri="work">
+          <button class="agri-opt" type="button" data-v="aratura">Aratura</button>
+          <button class="agri-opt" type="button" data-v="erpicatura">Erpicatura</button>
+          <button class="agri-opt" type="button" data-v="fresatura">Fresatura</button>
+          <button class="agri-opt" type="button" data-v="trattamento_fogliare">Trattamento fitosanitario fogliare</button>
+          <button class="agri-opt" type="button" data-v="trattamento_radicale">Trattamento fitosanitario radicale</button>
+          <button class="agri-opt" type="button" data-v="concime_fogliare">Concimazione fogliare</button>
+          <button class="agri-opt" type="button" data-v="concime_radicale">Concimazione radicale</button>
+        </div></div>
+        <div class="agri-q"><p>2) Che tipo di terreno hai?</p><div class="agri-opts" data-agri="soil">
+          <button class="agri-opt" type="button" data-v="argilloso">Argilloso / pesante</button>
+          <button class="agri-opt" type="button" data-v="medio">Medio / limoso</button>
+          <button class="agri-opt" type="button" data-v="sabbioso">Sabbioso / leggero</button>
+          <button class="agri-opt" type="button" data-v="nonso">Non so</button>
+        </div></div>
+        <div class="agri-q"><p>3) Come vedi il terreno adesso?</p><div class="agri-opts" data-agri="state">
+          <button class="agri-opt" type="button" data-v="asciutto">Asciutto</button>
+          <button class="agri-opt" type="button" data-v="umido">Umido</button>
+          <button class="agri-opt" type="button" data-v="bagnato">Bagnato / fangoso</button>
+          <button class="agri-opt" type="button" data-v="ristagni">Ristagni d'acqua</button>
+        </div></div>
+        <div class="agri-q"><p>4) Com'è il campo?</p><div class="agri-opts" data-agri="drain">
+          <button class="agri-opt" type="button" data-v="piano_ristagni">Piano, con ristagni</button>
+          <button class="agri-opt" type="button" data-v="piano_drenante">Piano, drenante</button>
+          <button class="agri-opt" type="button" data-v="pendenza">In pendenza</button>
+        </div></div>
+        <div class="agri-q"><p>5) Coltura (facoltativo, per trattamenti e concimazioni)</p><div class="agri-opts" data-agri="crop">
+          <button class="agri-opt" type="button" data-v="cereali">Cereali</button>
+          <button class="agri-opt" type="button" data-v="ortaggi">Ortaggi</button>
+          <button class="agri-opt" type="button" data-v="vigneto">Vigneto / frutteto</button>
+          <button class="agri-opt" type="button" data-v="olivo">Olivo</button>
+          <button class="agri-opt" type="button" data-v="nonso">Altro / non so</button>
+        </div></div>
+        <div id="agriResult"></div>
+      </div>
+      <p class="sector-note" id="sectorNote"></p>
+    </div>
     <div class="grid" id="details"></div>
   </section>
 
@@ -949,7 +1039,7 @@
     </div>
     <div class="ways">
       <div class="way">
-        <h3>App Android nativa Meteo GeGe (widget vero, indipendente da Muse) <span class="version-pill">Versione 2.6</span></h3>
+        <h3>App Android nativa Meteo GeGe (widget vero, indipendente da Muse) <span class="version-pill">Versione 2.7</span></h3>
         <p>È l'app Android vera di Meteo GeGe: installandola hai il <b>widget responsive</b>
           piccolo, medio e grande sulla Home, con logo, località, temperatura, prossime ore e
           prossimi giorni, senza passare da Muse. Toccando il widget si apre Meteo GeGe.</p>
@@ -959,8 +1049,8 @@
         </button>
         <p class="apk-msg" role="status" aria-live="polite"></p>
         <ol>
-          <li>Scarica il file <b>MeteoGeGe-2.6.apk</b> (versione 2.6, solo per telefoni Android).</li>
-          <li>Tocca proprio il file <b>MeteoGeGe-2.6.apk</b> appena scaricato (non vecchi file
+          <li>Scarica il file <b>MeteoGeGe-2.7.apk</b> (versione 2.6, solo per telefoni Android).</li>
+          <li>Tocca proprio il file <b>MeteoGeGe-2.7.apk</b> appena scaricato (non vecchi file
             MeteoGeGe.apk già presenti nei Download) e consenti l'installazione quando
             Android la chiede (è normale: l'app non viene dal Play Store).</li>
           <li>Vai nella Home, tieni premuto uno spazio vuoto, tocca <b>Widget</b>, cerca
@@ -977,7 +1067,7 @@
     <p class="hint">Sul telefono Meteo GeGe si usa con l'app Android nativa: la scarichi da qui,
       la installi e aggiungi il suo widget responsive alla schermata Home.</p>
     <div class="native-app">
-      <h3>App Android nativa con widget <span class="version-pill">Versione 2.6</span></h3>
+      <h3>App Android nativa con widget <span class="version-pill">Versione 2.7</span></h3>
       <p>L'app Android vera di Meteo GeGe, con <b>widget responsive</b> piccolo, medio e grande
         sulla Home, indipendente da Muse: toccando il widget si apre Meteo GeGe.</p>
       <button class="apk-btn js-apk-download" type="button">
@@ -987,8 +1077,8 @@
       <p class="apk-msg" role="status" aria-live="polite"></p>
     </div>
     <ol class="steps">
-      <li>Scarica il file <b>MeteoGeGe-2.6.apk</b> (versione 2.6, solo per telefoni Android).</li>
-      <li>Tocca proprio il file <b>MeteoGeGe-2.6.apk</b> appena scaricato (non vecchi file
+      <li>Scarica il file <b>MeteoGeGe-2.7.apk</b> (versione 2.6, solo per telefoni Android).</li>
+      <li>Tocca proprio il file <b>MeteoGeGe-2.7.apk</b> appena scaricato (non vecchi file
         MeteoGeGe.apk già presenti nei Download) e consenti l'installazione quando
         Android la chiede (è normale: l'app non viene dal Play Store).</li>
       <li>Vai in <b>Home &gt; Widget &gt; Meteo GeGe</b>, aggiungi il widget alla schermata Home
@@ -1215,6 +1305,400 @@ function dayLabel(iso,i){
    Calcolati dai dati reali appena caricati: temperatura attuale e
    percepita, minima/massima di oggi, pioggia (probabilita' e mm, anche
    nelle prossime ore), vento/raffiche, umidita' e condizione. */
+
+/* ---- Categoria di settore nel profilo + consigli di settore (2.7) ----
+   Settore e risposte agricole restano solo su questo dispositivo
+   (localStorage), come le localita: niente server. Consigli orientativi
+   da previsioni Open-Meteo; allerte ufficiali nel Bollettino. */
+var SECTORS={agricolo:"🌾 Settore agricolo",pescatore:"🎣 Pescatore",
+  commerciante:"🏪 Commerciante",muratore:"🧱 Muratore"};
+var sector=store("gege_sector")||"";
+var agri=store("gege_agri")||{work:"aratura",soil:"medio",state:"umido",drain:"piano_drenante",crop:"nonso"};
+var sectorToken=0,agriCache={},marineCache={};
+function sectorMetrics(data){
+  var cur=data.current,daily=data.daily,hourly=data.hourly;
+  function next(hours){
+    var mm=0,prob=0,wind=0,gust=0,n=0;
+    for(var i=0;i<hourly.time.length&&n<hours;i++){
+      if(hourly.time[i]<=cur.time)continue;n++;
+      if(hourly.precipitation&&hourly.precipitation[i]!=null)mm+=hourly.precipitation[i];
+      var pr=hourly.precipitation_probability?hourly.precipitation_probability[i]:null;
+      if(pr!=null&&pr>prob)prob=pr;
+      if(hourly.wind_speed_10m&&hourly.wind_speed_10m[i]>wind)wind=hourly.wind_speed_10m[i];
+      if(hourly.wind_gusts_10m&&hourly.wind_gusts_10m[i]>gust)gust=hourly.wind_gusts_10m[i];
+    }
+    return {mm:mm,prob:prob,wind:wind,gust:gust};
+  }
+  return {cur:cur,daily:daily,hourly:hourly,temp:cur.temperature_2m,
+    feel:cur.apparent_temperature!=null?cur.apparent_temperature:cur.temperature_2m,
+    tmin:daily.temperature_2m_min[0],tmax:daily.temperature_2m_max[0],
+    rainProb:daily.precipitation_probability_max[0],rainMm:daily.precipitation_sum[0],
+    wind:cur.wind_speed_10m||0,gust:cur.wind_gusts_10m||0,hum:cur.relative_humidity_2m,
+    code:cur.weather_code,n6:next(6),n12:next(12),n24:next(24)};
+}
+function setSectorCard(title,why,items,note){
+  $("sectorTitle").textContent=title;
+  $("sectorWhy").textContent=why||"";
+  $("sectorList").innerHTML=(items||[]).map(function(x){return "<li>"+esc(x)+"</li>";}).join("");
+  $("sectorNote").textContent=note||"";
+}
+var SECTOR_DISCLAIMER="Consigli orientativi basati sulle previsioni Open-Meteo per "+""+
+  "la tua località: non sostituiscono agronomo, esperto o allerte ufficiali. "+
+  "Per le allerte apri Impostazioni → Bollettino (Protezione Civile).";
+function sectorAdvice(data,fromSnapshot){
+  var token=++sectorToken;
+  $("sectorCardTitle").textContent=sector?("🧭 Consigli per il tuo settore · "+SECTORS[sector])
+    :"🧭 Consigli per il tuo settore";
+  $("agriBox").hidden=(sector!=="agricolo");
+  if(!sector){
+    setSectorCard("Scegli il tuo settore nel profilo",
+      "In Impostazioni → Categoria di settore puoi scegliere agricolo, pescatore, "+
+      "commerciante o muratore: qui compariranno consigli e soluzioni in base al meteo di "+current.name+".",
+      [],SECTOR_DISCLAIMER);
+    return;
+  }
+  var m=sectorMetrics(data);
+  var why="A "+current.name+" ora "+r0(m.temp)+"° (percepiti "+r0(m.feel)+"°), "+
+    cond(m.code,m.cur.is_day).label.toLowerCase()+", vento "+r0(m.wind)+" km/h "+
+    dirLabel(m.cur.wind_direction_10m)+" (raffiche "+r0(m.gust)+"), pioggia oggi "+
+    r0(m.rainProb)+"% ("+r1(m.rainMm)+" mm), min "+r0(m.tmin)+"° / max "+r0(m.tmax)+"°.";
+  var note=SECTOR_DISCLAIMER+(fromSnapshot?" Dati dall'ultimo aggiornamento salvato: tocca «Aggiorna».":"");
+  if(sector==="pescatore")return fisherAdvice(m,why,note,token);
+  if(sector==="commerciante")return shopAdvice(m,why,note);
+  if(sector==="muratore")return builderAdvice(m,why,note);
+  if(sector==="agricolo")return agriAdvice(m,why,note,token,fromSnapshot);
+}
+function fisherAdvice(m,why,note,token){
+  var items=[],title;
+  var storm=m.code>=95||m.n12.prob>=70;
+  if(storm||m.gust>=55||m.wind>=40){
+    title="⛔ Mare e vento pericolosi: rimanda l'uscita";
+    items.push("Vento "+r0(m.wind)+" km/h con raffiche fino a "+r0(m.gust)+" km/h nelle prossime ore: "+
+      "non uscire in barca e metti in sicurezza ormeggi e attrezzatura.");
+  }else if(m.wind>=25||m.gust>=40||m.n12.prob>=50){
+    title="⚠️ Uscita solo con molta prudenza, vicino alla costa";
+    items.push("Vento in rinforzo (fino a "+r0(m.n12.wind)+" km/h, raffiche "+r0(m.n12.gust)+
+      "): accorcia l'uscita, resta in zone riparate e rientra prima del peggioramento.");
+  }else{
+    title="✅ Condizioni tranquille per uscire";
+    items.push("Vento debole ("+r0(m.wind)+" km/h "+dirLabel(m.cur.wind_direction_10m)+
+      "): finestra buona, controlla comunque il bollettino prima di partire.");
+  }
+  if(m.n12.mm>=1||m.n12.prob>=50)items.push("Pioggia possibile nelle prossime 12 ore ("+
+    r1(m.n12.mm)+" mm, probabilità "+r0(m.n12.prob)+"%): cerata e contenitori chiusi per esche e pescato.");
+  items.push("Alba "+timeHM(m.daily.sunrise[0])+" · tramonto "+timeHM(m.daily.sunset[0])+
+    ": organizza uscita e rientro con luce sufficiente.");
+  if(m.feel<=8)items.push("Freddo percepito "+r0(m.feel)+"°: strati caldi e guanti, sul mare si sente di più.");
+  if(m.tmax>=30)items.push("Caldo fino a "+r0(m.tmax)+"°: acqua, cappello e ghiaccio per il pescato.");
+  setSectorCard(title,why,items,note);
+  /* Onde Open-Meteo Marine: solo se la localita e costiera (valori non nulli) */
+  var key=current.lat+","+current.lon;
+  function showWave(w){
+    if(token!==sectorToken||sector!=="pescatore")return;
+    var extra=w!=null?("Altezza onde prevista vicino alla costa: circa "+r1(w)+" m (Open-Meteo Marine).")
+      :"Altezza onde non disponibile per questa località (interna o fuori copertura): valuta vento e bollettino mare ufficiale.";
+    $("sectorNote").textContent=extra+" "+note;
+  }
+  if(marineCache[key]!==undefined){showWave(marineCache[key]);return;}
+  fetch("https://marine-api.open-meteo.com/v1/marine?latitude="+current.lat+"&longitude="+current.lon+
+    "&hourly=wave_height&forecast_days=2&timezone=auto")
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+    .then(function(d){
+      var vals=(d.hourly&&d.hourly.wave_height||[]).filter(function(x){return x!=null;});
+      marineCache[key]=vals.length?Math.max.apply(null,vals.slice(0,12)):null;
+      showWave(marineCache[key]);
+    }).catch(function(){marineCache[key]=null;showWave(null);});
+}
+function shopAdvice(m,why,note){
+  var items=[],title;
+  if(m.n12.prob>=60||m.n12.mm>=3){
+    title="🌧️ Pioggia in arrivo: proteggi merce ed esposizione";
+    items.push("Nelle prossime 12 ore pioggia probabile ("+r0(m.n12.prob)+"%, "+r1(m.n12.mm)+
+      " mm): ritira o copri merce e cartelloni fuori, controlla tende e grondaie, tappeto all'ingresso.");
+    items.push("Affluenza probabilmente più bassa nelle ore di pioggia: spingi consegne a domicilio e ordini telefonici/online.");
+  }else if(m.n12.prob>=35){
+    title="🌦️ Possibile pioggia: esposizione pronta a rientrare";
+    items.push("Probabilità pioggia "+r0(m.n12.prob)+"%: lascia fuori solo merce che puoi ritirare in pochi minuti.");
+  }else{
+    title="☀️ Giornata favorevole per esposizione e vetrina";
+    items.push("Pioggia improbabile oggi ("+r0(m.rainProb)+"%): buona giornata per esposizione fuori e vetrina curata.");
+  }
+  if(m.gust>=45||m.n12.gust>=55)items.push("Raffiche fino a "+r0(Math.max(m.gust,m.n12.gust))+
+    " km/h: chiudi o fissa tende da sole, insegne leggere e ombrelloni; attenzione a consegne con furgone leggero.");
+  if(m.tmax>=30)items.push("Caldo fino a "+r0(m.tmax)+"°: clima acceso prima dell'apertura, bevande fresche in evidenza, "+
+    "controlla frigoriferi e merce deperibile.");
+  else if(m.tmax>=26)items.push("Caldo moderato ("+r0(m.tmax)+"°): bevande e prodotti freschi in prima fila.");
+  if(m.tmin<=3)items.push("Freddo al mattino ("+r0(m.tmin)+"°): riscalda il locale prima dell'apertura e proteggi piante/prodotti sensibili fuori.");
+  if(m.code>=95)items.push("Temporali possibili: scollega apparecchi sensibili se possibile e tieni pronta una torcia.");
+  setSectorCard(title,why,items,note);
+}
+function builderAdvice(m,why,note){
+  var items=[],title;
+  var rainSoon=m.n12.prob>=60||m.n12.mm>=2;
+  if(m.code>=95||m.gust>=55){
+    title="⛔ Lavori in quota da fermare: vento/temporali";
+    items.push("Raffiche fino a "+r0(m.gust)+" km/h: niente ponteggi, gru e sollevamenti; metti in sicurezza materiali e teli.");
+  }else if(rainSoon){
+    title="🌧️ Pioggia in arrivo: rimanda intonaco e pittura esterni";
+    items.push("Nelle prossime 12 ore pioggia "+r0(m.n12.prob)+"% ("+r1(m.n12.mm)+
+      " mm): copri materiali, cemento e sabbia; meglio lavori interni o preparativi al coperto.");
+  }else if(m.tmin<=2){
+    title="🥶 Gelo possibile: attenzione a calcestruzzo e malte";
+    items.push("Minima "+r0(m.tmin)+"°: evita getti e malte nelle ore fredde, proteggi il fresco con teli e usa le ore centrali più calde.");
+  }else{
+    title="✅ Giornata adatta ai lavori esterni";
+    items.push("Pioggia improbabile ("+r0(m.rainProb)+"%) e temperature "+r0(m.tmin)+"°/"+r0(m.tmax)+
+      "°: finestra buona per muratura, intonaco e pittura, controllando sempre la scheda tecnica dei prodotti.");
+  }
+  if(m.wind>=30||m.n12.gust>=45)items.push("Vento forte previsto (raffiche "+r0(m.n12.gust)+
+    " km/h): fissa ponteggi, reti e materiali leggeri; prudenza con scale e carichi sospesi.");
+  if(m.tmax>=32)items.push("Caldo forte ("+r0(m.tmax)+"°): lavoro pesante al mattino presto, pause all'ombra, acqua e sali; "+
+    "bagni il supporto prima di intonaci/malte che asciugano troppo in fretta.");
+  else if(m.tmax>=28)items.push("Caldo ("+r0(m.tmax)+"°): idratazione e pause; malte e intonaci possono asciugare troppo in fretta al sole.");
+  if(m.hum!=null&&m.hum>=90)items.push("Umidità molto alta ("+r0(m.hum)+"%): pittura e finiture asciugano lentamente.");
+  items.push("Alba "+timeHM(m.daily.sunrise[0])+" · tramonto "+timeHM(m.daily.sunset[0])+
+    ": organizza le fasi che richiedono luce dentro queste ore.");
+  setSectorCard(title,why,items,note);
+}
+/* --- Agricolo: questionario + calcolo orientativo --- */
+var AGRI_WORK={aratura:"Aratura",erpicatura:"Erpicatura",fresatura:"Fresatura",
+  trattamento_fogliare:"Trattamento fitosanitario fogliare",
+  trattamento_radicale:"Trattamento fitosanitario radicale",
+  concime_fogliare:"Concimazione fogliare",
+  concime_radicale:"Concimazione radicale"};
+if(agri.work==="trattamento")agri.work="trattamento_fogliare";
+function agriFetch(place){
+  var key=place.lat+","+place.lon;
+  if(agriCache[key])return Promise.resolve(agriCache[key]);
+  var q=new URLSearchParams({latitude:place.lat,longitude:place.lon,
+    hourly:"precipitation,temperature_2m,relative_humidity_2m,wind_speed_10m,wind_gusts_10m,"+
+      "soil_moisture_0_to_1cm,soil_moisture_1_to_3cm,soil_moisture_3_to_9cm,soil_moisture_9_to_27cm,et0_fao_evapotranspiration",
+    past_days:"3",forecast_days:"7",timezone:"auto"});
+  return fetch("https://api.open-meteo.com/v1/forecast?"+q.toString())
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+    .then(function(d){agriCache[key]=d;return d;});
+}
+function agriAdvice(m,why,note,token,fromSnapshot){
+  setSectorCard("🌾 Rispondi alle domande qui sotto",
+    why+" Scegli lavoro, terreno e stato del campo: calcolo se puoi iniziare e fra quanto, "+
+    "con pioggia caduta e prevista, umidità del suolo e vento.",[],note);
+  $("agriResult").innerHTML='<div class="agri-result agri-wait">Calcolo in corso con i dati di '+
+    esc(current.name)+'…</div>';
+  agriFetch(current).then(function(d){
+    if(token!==sectorToken||sector!=="agricolo")return;
+    renderAgriResult(m,d,note);
+  }).catch(function(){
+    if(token!==sectorToken)return;
+    $("agriResult").innerHTML='<div class="agri-result agri-wait">⚠️ Non riesco a scaricare '+
+      'pioggia passata e umidità del suolo in questo momento: riprova con «Aggiorna». '+
+      'Intanto, se ha piovuto da poco, considera il terreno bagnato anche se ora non piove.</div>';
+  });
+}
+function renderAgriResult(m,d,note){
+  var h=d.hourly,nowIso=m.cur.time;
+  var past24=0,past48=0,past72=0,lastRainIdx=-1,soil=null,soilDeep=null,et0=0,maxHourMm=0;
+  for(var i=0;i<h.time.length;i++){
+    if(h.time[i]>nowIso)break;
+    var ageH=(new Date(nowIso)-new Date(h.time[i]))/36e5;
+    var mm=h.precipitation&&h.precipitation[i]!=null?h.precipitation[i]:0;
+    if(ageH<=72){past72+=mm;if(mm>maxHourMm)maxHourMm=mm;}
+    if(ageH<=48)past48+=mm;
+    if(ageH<=24)past24+=mm;
+    if(mm>0.1)lastRainIdx=i;
+    if(h.soil_moisture_0_to_1cm&&h.soil_moisture_0_to_1cm[i]!=null)
+      soil=h.soil_moisture_0_to_1cm[i];
+    if(h.soil_moisture_9_to_27cm&&h.soil_moisture_9_to_27cm[i]!=null)
+      soilDeep=h.soil_moisture_9_to_27cm[i];
+    if(ageH<=24&&h.et0_fao_evapotranspiration&&h.et0_fao_evapotranspiration[i]!=null)
+      et0+=h.et0_fao_evapotranspiration[i];
+  }
+  var sinceRain=lastRainIdx>=0?Math.max(0,(new Date(nowIso)-new Date(h.time[lastRainIdx]))/36e5-1):null;
+  var rainingNow=(m.cur.precipitation||0)>0||(m.code>=51&&m.code<=67)||(m.code>=80&&m.code<=82)||m.code>=95;
+  var work=agri.work,soilType=agri.soil,state=agri.state,drain=agri.drain;
+  var soilFactor=soilType==="argilloso"?1.45:soilType==="sabbioso"?0.55:soilType==="nonso"?1.1:1;
+  var drainFactor=drain==="piano_ristagni"?1.3:drain==="pendenza"?0.8:1;
+  var stateHours={asciutto:0,umido:10,bagnato:30,ristagni:60}[state];
+  var workFactor={aratura:1.2,fresatura:1.25,erpicatura:0.85,concime_radicale:0.7}[work]||1;
+  var rainHours=Math.min(48,past72*1.6+past24*1.1);
+  var dryNeeded=Math.max(stateHours,rainHours)*soilFactor*drainFactor*workFactor;
+  var waitH=Math.max(0,dryNeeded-(sinceRain==null?999:sinceRain));
+  if(state==="asciutto"&&past72<2)waitH=0;
+  var reasons=[];
+  reasons.push("Pioggia caduta: "+r1(past24)+" mm nelle ultime 24 ore, "+r1(past48)+" mm in 48 ore, "+
+    r1(past72)+" mm in 72 ore"+(maxHourMm>=2?", con intensità massima circa "+r1(maxHourMm)+" mm in un'ora":"")+
+    (sinceRain==null?"; nessuna pioggia rilevata negli ultimi 3 giorni."
+      :sinceRain<1?"; sta piovendo o ha appena smesso."
+      :"; ha smesso di piovere da circa "+r0(sinceRain)+" ore."));
+  if(sinceRain!=null&&sinceRain<24&&past72>=1)
+    reasons.push("Attenzione: anche se non piove più, il terreno può restare bagnato sotto la superficie.");
+  if(soil!=null)reasons.push("Umidità del suolo stimata (modello Open-Meteo): superficie "+r0(soil*100)+"%"+
+    (soilDeep!=null?", strato più profondo "+r0(soilDeep*100)+"%":"")+
+    (et0?"; evaporazione ultime 24 ore circa "+r1(et0)+" mm":"")+
+    ". Asciugano il terreno: temperatura "+r0(m.temp)+"°, vento "+r0(m.wind)+" km/h, umidità aria "+
+    (m.hum!=null?r0(m.hum)+"%":"–")+".");
+  /* Come si presenta il terreno dopo la pioggia */
+  var wetScore=(state==="ristagni"?3:state==="bagnato"?2:state==="umido"?1:0)+
+    (past72>=20?2:past72>=8?1:0)+(soil!=null&&soil>=0.38?1:0);
+  var presentation;
+  if(wetScore>=4){
+    presentation="Come si presenta probabilmente il terreno: parti basse con ristagni e pozze, "+
+      "fango che si attacca a ruote e attrezzi, trattore che slitta e lascia ruotate profonde. "+
+      (soilType==="argilloso"?"Su argilloso si impasta e si compatta: entrare ora rovina la struttura e crea zolle dure quando asciuga. ":"")+
+      "Non è in tempera.";
+  }else if(wetScore>=2){
+    presentation="Come si presenta probabilmente il terreno: superficie bagnata e molle, "+
+      (drain==="piano_ristagni"?"probabili ristagni nelle parti basse, ":"")+
+      (soilType==="argilloso"?"terra che si impasta e si attacca all'attrezzo, rischio compattamento; sotto può essere ancora più bagnato. "
+        :soilType==="sabbioso"?"ma il sabbioso drena in fretta: sotto la superficie può essere già più asciutto. "
+        :"fango leggero sulle ruote e impronte che restano; sotto la superficie più bagnato che sopra. ")+
+      "Non ancora in tempera piena.";
+  }else if(wetScore>=1){
+    presentation="Come si presenta probabilmente il terreno: umido in superficie, "+
+      (soilType==="argilloso"?"con possibile crosta superficiale se ha piovuto forte e poi è uscito il sole; ":"")+
+      "vicino alla tempera: lavorabile se la prova in campo conferma.";
+  }else{
+    presentation="Come si presenta probabilmente il terreno: asciutto o appena umido, in tempera per la maggior parte dei lavori, "+
+      "salvo zone basse o ombreggiate più bagnate.";
+  }
+  reasons.push(presentation);
+  reasons.push("Prova pratica prima di iniziare: prendi un pugno di terra a 10-15 cm di profondità e stringilo: "+
+    "se si sbriciola con una leggera pressione è in tempera; se resta una palla lucida, si attacca alle mani o lascia acqua, è troppo bagnato. "+
+    "Controlla anche impronta e attrezzo: impronta profonda con acqua o attrezzo impastato = aspetta.");
+  reasons.push("Prevista: "+r1(m.n12.mm)+" mm nelle prossime 12 ore (probabilità "+r0(m.n12.prob)+
+    "%), "+r1(m.n24.mm)+" mm in 24 ore; vento ora "+r0(m.wind)+" km/h, raffiche "+r0(m.gust)+".");
+  var level,title,when="";
+  var spray=(work==="trattamento_fogliare"||work==="concime_fogliare");
+  if(spray){
+    var windBad=m.wind>15||m.gust>25||m.n6.wind>18;
+    var rainBad=m.n6.mm>=1||m.n6.prob>=60;
+    if(rainingNow||rainBad){
+      level="stop";title="⛔ Non iniziare ora: pioggia/dilavamento";
+      when="Aspetta una finestra di almeno 6 ore senza pioggia prevista e con foglie asciutte.";
+    }else if(windBad){
+      level="stop";title="⛔ Non iniziare ora: vento e deriva";
+      when="Vento "+r0(m.wind)+" km/h (raffiche "+r0(m.gust)+"): rimanda a quando scende sotto circa 12-15 km/h, spesso mattina presto o sera.";
+    }else if(m.hum!=null&&m.hum>=90){
+      level="wait";title="⚠️ Aspetta che le foglie asciughino";
+      when="Umidità "+r0(m.hum)+"%: rugiada/bagnatura possibile. Ricontrolla tra 2-4 ore o nelle ore centrali.";
+    }else if(m.temp>=30){
+      level="wait";title="⚠️ Evita le ore calde";
+      when="Con "+r0(m.temp)+"° meglio mattina presto o tardo pomeriggio, seguendo etichetta del prodotto.";
+    }else{
+      level="ok";title="✅ Puoi iniziare, con le cautele di etichetta";
+      when="Vento contenuto e niente pioggia significativa nelle prossime 6 ore ("+r1(m.n6.mm)+" mm, "+r0(m.n6.prob)+"%).";
+    }
+    if(agri.crop!=="nonso")reasons.push("Coltura indicata: "+agri.crop+
+      ". Dose, tempi di rientro e intervallo pre-raccolta restano quelli dell'etichetta del prodotto.");
+  }else if(work==="concime_radicale"||work==="trattamento_radicale"){
+    var radicaleLabel=work==="concime_radicale"?"concimazione radicale":"trattamento fitosanitario radicale";
+    if(rainingNow||state==="ristagni"||m.n24.mm>=15){
+      level="stop";title="⛔ Rimanda: "+radicaleLabel;
+      when=m.n24.mm>=15?"Pioggia forte prevista ("+r1(m.n24.mm)+" mm in 24 ore): rischio lisciviazione, perdite e ruscellamento."
+        :"Terreno saturo o con ristagni: prodotto diluito/perso e mezzi che compattano e danneggiano il campo.";
+    }else if(waitH>18||state==="bagnato"){
+      level="wait";title="⚠️ Aspetta che il terreno porti i mezzi senza compattare";
+      when=waitText(waitH);
+    }else if(state==="asciutto"&&past72<1&&(soil==null||soil<0.15)){
+      level="wait";title="⚠️ Terreno troppo asciutto per l'assorbimento radicale";
+      when="Su terreno asciutto e duro il prodotto radicale si distribuisce e si assorbe male: "+
+        "meglio dopo una pioggia leggera o irrigazione, se prevista/possibile, seguendo l'etichetta.";
+    }else{
+      level="ok";title="✅ Puoi iniziare: "+radicaleLabel;
+      when=m.n24.mm>=2&&m.n24.mm<12?"Terreno umido al punto giusto e pioggia leggera/moderata prevista ("+r1(m.n24.mm)+
+        " mm) possono aiutare assorbimento e incorporazione, se non eccessiva per il tuo terreno."
+        :"Umidità del terreno favorevole e accesso al campo possibile senza compattare troppo.";
+    }
+  }else{
+    if(rainingNow||state==="ristagni"||waitH>36){
+      level="stop";title="⛔ Non iniziare ora: terreno troppo bagnato";
+      when=waitText(waitH);
+    }else if(waitH>4||state==="bagnato"||past24>=5){
+      level="wait";title="⚠️ Aspetta: terreno ancora bagnato";
+      when=waitText(waitH);
+    }else{
+      level="ok";title="✅ Puoi iniziare i lavori";
+      when="In base a risposte e dati il terreno dovrebbe portare i mezzi; fai prima una prova breve a bordo campo.";
+    }
+  }
+  var best=bestAgriWindow(m,spray,level==="ok"?0:waitH);
+  var alts=[];
+  if(level!=="ok"){
+    alts.push("Alternative intanto: preparazione e manutenzione macchine, controllo attrezzi, lavori leggeri su capezzagne asciutte.");
+    if(best)alts.push("Finestra migliore nei prossimi giorni: "+best+".");
+  }else if(best){
+    alts.push("Se rimandi, la finestra migliore vicina sembra: "+best+".");
+  }
+  alts.push("Stima orientativa da pioggia, terreno dichiarato e previsioni: la prova in campo (zolla che si sbriciola, niente fango sulle ruote) resta decisiva.");
+  $("agriResult").innerHTML='<div class="agri-result agri-'+level+'"><b>'+esc(AGRI_WORK[work])+
+    ' a '+esc(current.name)+': '+esc(title)+'</b><p style="margin:8px 0">'+esc(when)+'</p><ul>'+
+    reasons.concat(alts).map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+'</ul></div>';
+  setSectorCard(title,"Consiglio per "+AGRI_WORK[work].toLowerCase()+" a "+current.name+
+    " in base alle tue risposte e ai dati meteo.",[],note);
+}
+function waitText(waitH){
+  if(waitH<=4)return "Potresti iniziare tra poche ore: ricontrolla il terreno tra 3-6 ore.";
+  var lo=Math.max(2,Math.round(waitH*0.75)),hi=Math.max(lo+2,Math.round(waitH*1.25));
+  var days=lo>=20?("circa "+r1(lo/24).replace(".",",")+"-"+r1(hi/24).replace(".",",")+" giorni")
+    :(lo+"-"+hi+" ore");
+  return "Stima orientativa: potresti iniziare tra "+days+" da ora, se non piove ancora. "+
+    "Terreni argillosi e campi piani con ristagni asciugano più lentamente; sabbiosi e in pendenza prima.";
+}
+function bestAgriWindow(m,spray,minWaitH){
+  var hourly=m.hourly,best=null,bestScore=1e9;
+  for(var i=0;i<hourly.time.length;i++){
+    if(hourly.time[i]<=m.cur.time)continue;
+    if(minWaitH&&(new Date(hourly.time[i])-new Date(m.cur.time))/36e5<minWaitH)continue;
+    var hh=parseInt(hourly.time[i].slice(11,13),10);
+    if(hh<7||hh>15)continue;
+    var mm=0,prob=0,wind=0;
+    for(var j=i;j<Math.min(i+6,hourly.time.length);j++){
+      if(hourly.precipitation&&hourly.precipitation[j]!=null)mm+=hourly.precipitation[j];
+      var pr=hourly.precipitation_probability?hourly.precipitation_probability[j]:0;
+      if(pr>prob)prob=pr;
+      if(hourly.wind_speed_10m&&hourly.wind_speed_10m[j]>wind)wind=hourly.wind_speed_10m[j];
+    }
+    var score=mm*10+prob/10+(spray?Math.max(0,wind-12)*2:wind/10);
+    if(score<bestScore){bestScore=score;best={t:hourly.time[i],mm:mm,prob:prob,wind:wind};}
+  }
+  if(!best)return "";
+  var d=new Date(best.t);
+  var days=["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"];
+  return days[d.getDay()]+" "+d.getDate()+"/"+(d.getMonth()+1)+" dalle "+best.t.slice(11,16)+
+    " (pioggia 6 ore "+r1(best.mm)+" mm, probabilità "+r0(best.prob)+"%, vento fino a "+r0(best.wind)+" km/h)";
+}
+function renderSectorChoice(){
+  Array.prototype.forEach.call(document.querySelectorAll("[data-sector]"),function(b){
+    var on=b.getAttribute("data-sector")===sector;
+    b.classList.toggle("sel",on);b.setAttribute("aria-pressed",on?"true":"false");
+  });
+  $("sectorChosen").textContent=sector?("Settore scelto: "+SECTORS[sector]+
+    ". I consigli sono nella scheda Oggi, sotto «Come vestirsi oggi».")
+    :"Nessun settore scelto: nessun consiglio di settore nella scheda Oggi.";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-agri]"),function(group){
+    var k=group.getAttribute("data-agri");
+    Array.prototype.forEach.call(group.querySelectorAll(".agri-opt"),function(b){
+      var on=b.getAttribute("data-v")===agri[k];
+      b.classList.toggle("sel",on);b.setAttribute("aria-pressed",on?"true":"false");
+    });
+  });
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-sector]"),function(b){
+  b.addEventListener("click",function(){
+    sector=b.getAttribute("data-sector");store("gege_sector",sector);renderSectorChoice();
+    if(lastData)sectorAdvice(lastData,false);
+  });
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-agri]"),function(group){
+  var k=group.getAttribute("data-agri");
+  Array.prototype.forEach.call(group.querySelectorAll(".agri-opt"),function(b){
+    b.addEventListener("click",function(){
+      agri[k]=b.getAttribute("data-v");store("gege_agri",agri);renderSectorChoice();
+      if(lastData&&sector==="agricolo")sectorAdvice(lastData,false);
+    });
+  });
+});
+renderSectorChoice();
+
 function clothingAdvice(data,fromSnapshot){
   var cur=data.current,daily=data.daily,hourly=data.hourly;
   var feel=cur.apparent_temperature!=null?cur.apparent_temperature:cur.temperature_2m;
@@ -1372,6 +1856,7 @@ function render(data,fromSnapshot){
     else el.textContent=pv[k]||"";
   });
   clothingAdvice(data,fromSnapshot);
+  sectorAdvice(data,fromSnapshot);
   /* details */
   $("detailsHint").textContent=current.name+" — condizioni di adesso e valori previsti per oggi.";
   var tiles=[
@@ -1420,7 +1905,7 @@ function forecastUrl(p){
   var q=new URLSearchParams({
     latitude:p.lat,longitude:p.lon,
     current:"temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m",
-    hourly:"temperature_2m,precipitation_probability,precipitation,weather_code,wind_speed_10m",
+    hourly:"temperature_2m,precipitation_probability,precipitation,weather_code,wind_speed_10m,wind_gusts_10m,relative_humidity_2m",
     daily:"weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant",
     timezone:"auto",forecast_days:"7"
   });
@@ -1512,11 +1997,11 @@ $("searchForm").addEventListener("submit",function(ev){
 /* download app Android nativa: il file MeteoGeGe.apk.b64 sta nella stessa
    cartella di questa pagina (su GitHub Pages: meteo-gege/MeteoGeGe.apk.b64);
    viene decodificato nel browser e scaricato con la versione nel nome
-   (MeteoGeGe-2.6.apk), cosi non si confonde con download vecchi.
+   (MeteoGeGe-2.7.apk), cosi non si confonde con download vecchi.
    La fetch e sempre anti-cache (cache:"no-store" + parametro ?v= con
    versione e timestamp): senza, il telefono puo riusare dalla cache
    l'APK della versione precedente e l'aggiornamento non avviene. */
-var APK_VERSION="2.6";
+var APK_VERSION="2.7";
 var APK_FILENAME="MeteoGeGe-"+APK_VERSION+".apk";
 var apkDownloading=false;
 function apkSetMsg(text){
