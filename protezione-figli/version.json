@@ -1,6 +1,6 @@
 {
   "downloadUrl": "https://marcodadamo.github.io/protezione-figli/",
-  "message": "Versione 3.5: elenco app sincronizzato (app disinstallata sparisce dalla scheda App del genitore, minuti di oggi nel Calcolatore come disinstallata, limite salvato si riapplica alla reinstallazione) e autorizzazione installazione immediata per una sola app (conferma del genitore = installa subito quell'app in questa sessione, nessun tempo/finestra; app diversa in quarantena e autorizzazione chiusa, uscita dall'installer senza installare chiude l'autorizzazione, annullamento dal genitore in PF Genitori). Include tutto il contenuto 3.4. Nessun SQL nuovo, nessun reset.",
-  "versionCode": 26,
-  "versionName": "3.5"
+  "message": "Versione 3.6: «Chiedi piu' tempo» vera dalla schermata di blocco (niente codice da dire al genitore: la richiesta arriva in PF Genitori con notifica ntfy se attiva, il genitore approva +15 o +30 minuti extra per oggi oppure rifiuta, il blocco per limite si solleva alla sincronizzazione). Serve eseguire una volta il SQL aggiornato 3.6 in Supabase (pannello in PF Genitori scheda Regole, non cancella dati). Include tutto il contenuto 3.5. Nessun reset.",
+  "versionCode": 27,
+  "versionName": "3.6"
 }

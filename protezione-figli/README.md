@@ -13,6 +13,45 @@ Indirizzo previsto: https://marcodadamo.github.io/protezione-figli/
 
 Questo progetto è una visione di Marco D'Adamo.
 
+## Versione 3.6 (2026-12-18)
+
+- **«Chiedi più tempo» vera, niente codice:** dalla schermata di blocco
+  (classica e scudo overlay, in tutti i blocchi dove compare il
+  pulsante: limite giornaliero, limite per app, pausa, fascia notte)
+  il pulsante «⏳ Chiedi più tempo» invia una richiesta vera
+  (`kind=time`, host fisso `tempo`, contesto con motivo blocco e
+  usato/limite reali) invece di mostrare il vecchio codice
+  `PF-REQ-…` da dire a voce, rimosso ovunque. «Inviata» solo dopo la
+  risposta del server; errore leggibile e riprova se fallisce; una
+  sola richiesta tempo in attesa alla volta (deduplica server +
+  pulsante disabilitato), cooldown un minuto dopo rifiuto/scadenza.
+- **Notifica al genitore:** avviso ntfy «[nome] chiede più tempo per
+  oggi» anche a webapp chiusa (solo nome profilo e richiesta, canale
+  segreto mai esposto), campanella con badge che include le richieste
+  tempo, sezione «⏳ Tempo in più da approvare e revisionare» con
+  conteggio in Oggi e Regole (in Regole anche a zero), card Dashboard
+  Home coerente. Card con chi chiede, quando, contesto, usato/limite
+  di oggi dai dati reali, pulsanti «✅ +15 minuti oggi» /
+  «✅ +30 minuti oggi» (come le azioni rapide esistenti) e «❌ Rifiuta».
+- **Approvazione:** aggiunge minuti extra per oggi con il meccanismo
+  esistente (`extraMinutesToday`, scadenza mezzanotte), una sola volta
+  (PATCH solo da `pending` + guardia doppio tocco), sincronizza al
+  figlio; il blocco per limite si solleva alla sincronizzazione e il
+  figlio vede «✅ Il genitore ti ha dato +X minuti per oggi». Rifiuto:
+  «Il genitore non ha approvato più tempo per oggi», nessuna modifica.
+  Richiesta tempo in attesa valida 60 minuti (siti/installazioni 10).
+- **SQL da eseguire una volta:** `attivazione-browser.sql` aggiornato
+  3.6 (anche incorporato nel pannello in PF Genitori, scheda Regole):
+  aggiunge `kind='time'` e colonna `extra_minutes`, idempotente, non
+  cancella dati. Senza questo SQL il server rifiuta le richieste
+  tempo e l'app figlio lo dice chiaramente invece di fingere l'invio.
+- Limite onesto invariato: senza avvisi ntfy attivi la notifica a
+  webapp completamente chiusa non è garantita; la richiesta resta
+  comunque visibile in PF Genitori all'apertura.
+- Cache webapp v41, `version.json` 3.6/27, app figlio 3.6
+  (versionCode 27) sopra la 3.5. Nessun reset, nessuna Accessibilità.
+  Non ancora provata sui telefoni reali.
+
 ## Versione 3.5 (2026-12-17)
 
 - **Elenco app sincronizzato (caso Amaze):** Amaze disinstallata dal
