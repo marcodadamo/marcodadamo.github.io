@@ -680,6 +680,22 @@
   .voice-opt.sel{border-color:var(--blue);background:#dbeafe;box-shadow:0 0 0 2px rgba(10,95,192,.3)}
   .voice-note{margin:10px 0 0;font-size:13.5px;font-weight:700;color:var(--muted);line-height:1.5}
   .voice-status{margin:8px 0 0;font-weight:800;line-height:1.45;min-height:1.2em}
+  /* Chiedi le previsioni vocali (2.13, in alto in Impostazioni) */
+  .ask-btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;border:0;
+    border-radius:16px;padding:18px;min-height:64px;background:linear-gradient(135deg,var(--blue),#073f83);
+    color:#fff;font-size:clamp(17px,4.6vw,20px);font-weight:900;line-height:1.25;text-align:center;
+    box-shadow:0 8px 20px rgba(0,0,0,.22);cursor:pointer}
+  .ask-btn.listening{background:linear-gradient(135deg,#b91c1c,#7f1d1d)}
+  .ask-btn[disabled]{opacity:.45;cursor:not-allowed}
+  .ask-examples{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+  .ask-example{border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;
+    padding:10px 14px;min-height:46px;font-weight:800;font-size:14.5px;cursor:pointer}
+  .ask-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .ask-form input{flex:1 1 220px;min-height:54px;border:2px solid var(--line);border-radius:14px;
+    padding:12px 14px;font-size:16px;font-weight:700;color:var(--ink);background:#fff}
+  .ask-qa{border:2px solid var(--line);border-radius:16px;padding:14px;margin-top:12px;background:var(--bg)}
+  .ask-qa p{margin:0 0 8px;line-height:1.55;font-weight:700}
+  .ask-qa p:last-child{margin-bottom:0}
   @media (min-width:1024px){
     #app .sector-card{grid-column:1/-1;margin:0}
     #app .sector-grid{grid-template-columns:repeat(4,1fr)}
@@ -886,8 +902,8 @@
       </div>
       <p class="local-note" role="status">Sei collegato al tuo account Meteo GeGe.
         Le località restano salvate solo su questo dispositivo. Bollettino Protezione
-        Civile, Consigli per il tuo settore e funzione parlante con Letizia e Potito
-        sono attivi per il tuo account.</p>
+        Civile, Consigli per il tuo settore, funzione parlante e domande vocali
+        a Letizia e Potito sono attivi per il tuo account.</p>
       <div class="field" style="margin:12px 0">
         <label for="profileNameInput">Il tuo nome nel profilo (per il saluto di Letizia e Potito)</label>
         <input id="profileNameInput" type="text" autocomplete="given-name" maxlength="60"
@@ -1045,6 +1061,53 @@
   </section>
 
   
+  <section class="card" id="askVoice" aria-labelledby="hAskVoice">
+    <h2 id="hAskVoice">🎙️ Chiedi le previsioni meteorologiche vocali</h2>
+    <p class="hint">Tocca il pulsante e chiedi a voce, per esempio «Che tempo fa domani?»:
+      <b>Letizia</b> o <b>Potito</b> ti risponde a voce e la risposta compare anche scritta.
+      Funzione <b>solo con account attivo</b>.</p>
+    <div class="voice-lock" id="askLock">
+      <p>🔒 Funzione per utenti con account: registrati o accedi per chiedere le previsioni a Letizia e Potito.</p>
+      <button class="voice-btn" type="button" data-account-go>Registrati / Accedi</button>
+    </div>
+    <div id="askWrap" hidden>
+      <button class="ask-btn" id="btnAskVoice" type="button">🎙️ Chiedi le previsioni meteorologiche vocali</button>
+      <div class="voice-row" style="margin-top:10px">
+        <button class="voice-btn stop" type="button" id="btnAskStop">⏹ Ferma</button>
+      </div>
+      <div class="voice-gender" role="group" aria-label="Scelta voce">
+        <span>Voce:</span>
+        <button class="voice-opt" type="button" data-voice-gender="femminile" aria-pressed="false">♀ Letizia</button>
+        <button class="voice-opt" type="button" data-voice-gender="maschile" aria-pressed="false">♂ Potito</button>
+      </div>
+      <p class="hint" style="margin:12px 0 0">Esempi di domande (tocca per provarle):</p>
+      <div class="ask-examples">
+        <button class="ask-example" type="button" data-ask-example="Che tempo fa domani?">Che tempo fa domani?</button>
+        <button class="ask-example" type="button" data-ask-example="Pioverà questo fine settimana?">Pioverà questo fine settimana?</button>
+        <button class="ask-example" type="button" data-ask-example="Quanti gradi ci sono a Cerignola?">Quanti gradi ci sono a Cerignola?</button>
+        <button class="ask-example" type="button" data-ask-example="Come mi vesto oggi?">Come mi vesto oggi?</button>
+      </div>
+      <form class="ask-form" id="askForm">
+        <input id="askInput" type="text" autocomplete="off"
+          placeholder="Oppure scrivi la domanda… es. Pioverà domani a Bari?"
+          aria-label="Scrivi la domanda meteo" />
+        <button class="voice-btn" type="submit" style="flex:0 1 160px">Chiedi</button>
+      </form>
+      <div class="ask-qa" id="askQa" hidden>
+        <p id="askQuestion"></p>
+        <p id="askAnswer"></p>
+      </div>
+      <p class="voice-status" data-voice-status="ask" role="status" aria-live="polite"></p>
+      <p class="voice-note">Al primo uso l'app chiede il permesso del <b>microfono</b>, solo per
+        questa funzione: la voce viene riconosciuta dal servizio vocale del telefono (o del
+        browser su PC), nessuna registrazione viene salvata da Meteo GeGe. Se il microfono non
+        è disponibile puoi sempre scrivere la domanda. Letizia e Potito si presentano prima
+        della risposta, con il nome del tuo profilo. Su PC il riconoscimento vocale dipende
+        dal browser (funziona per esempio con Chrome); la risposta usa la voce naturale del
+        browser se disponibile, nell'app Android le voci umane Letizia e Potito.</p>
+    </div>
+  </section>
+
   <section class="card" id="bollettino" aria-labelledby="hBollettino">
     <h2 id="hBollettino">Protezione Civile</h2>
     <p class="hint">Fase previsionale (criticità/allerta) e bollettino di vigilanza meteorologica
@@ -1150,7 +1213,7 @@
     </div>
     <div class="ways">
       <div class="way">
-        <h3>App Android nativa Meteo GeGe (widget vero, indipendente da Muse) <span class="version-pill">Versione 2.12</span></h3>
+        <h3>App Android nativa Meteo GeGe (widget vero, indipendente da Muse) <span class="version-pill">Versione 2.13</span></h3>
         <p>È l'app Android vera di Meteo GeGe: installandola hai il <b>widget responsive</b>
           piccolo, medio e grande sulla Home, con logo, località, temperatura, prossime ore e
           prossimi giorni, senza passare da Muse. Toccando il widget si apre Meteo GeGe.</p>
@@ -1160,8 +1223,8 @@
         </button>
         <p class="apk-msg" role="status" aria-live="polite"></p>
         <ol>
-          <li>Scarica il file <b>MeteoGeGe-2.12.apk</b> (versione 2.12, solo per telefoni Android).</li>
-          <li>Tocca proprio il file <b>MeteoGeGe-2.12.apk</b> appena scaricato (non vecchi file
+          <li>Scarica il file <b>MeteoGeGe-2.13.apk</b> (versione 2.13, solo per telefoni Android).</li>
+          <li>Tocca proprio il file <b>MeteoGeGe-2.13.apk</b> appena scaricato (non vecchi file
             MeteoGeGe.apk già presenti nei Download) e consenti l'installazione quando
             Android la chiede (è normale: l'app non viene dal Play Store).</li>
           <li>Vai nella Home, tieni premuto uno spazio vuoto, tocca <b>Widget</b>, cerca
@@ -1178,7 +1241,7 @@
     <p class="hint">Sul telefono Meteo GeGe si usa con l'app Android nativa: la scarichi da qui,
       la installi e aggiungi il suo widget responsive alla schermata Home.</p>
     <div class="native-app">
-      <h3>App Android nativa con widget <span class="version-pill">Versione 2.12</span></h3>
+      <h3>App Android nativa con widget <span class="version-pill">Versione 2.13</span></h3>
       <p>L'app Android vera di Meteo GeGe, con <b>widget responsive</b> piccolo, medio e grande
         sulla Home, indipendente da Muse: toccando il widget si apre Meteo GeGe.</p>
       <button class="apk-btn js-apk-download" type="button">
@@ -1188,8 +1251,8 @@
       <p class="apk-msg" role="status" aria-live="polite"></p>
     </div>
     <ol class="steps">
-      <li>Scarica il file <b>MeteoGeGe-2.12.apk</b> (versione 2.12, solo per telefoni Android).</li>
-      <li>Tocca proprio il file <b>MeteoGeGe-2.12.apk</b> appena scaricato (non vecchi file
+      <li>Scarica il file <b>MeteoGeGe-2.13.apk</b> (versione 2.13, solo per telefoni Android).</li>
+      <li>Tocca proprio il file <b>MeteoGeGe-2.13.apk</b> appena scaricato (non vecchi file
         MeteoGeGe.apk già presenti nei Download) e consenti l'installazione quando
         Android la chiede (è normale: l'app non viene dal Play Store).</li>
       <li>Vai in <b>Home &gt; Widget &gt; Meteo GeGe</b>, aggiungi il widget alla schermata Home
@@ -2128,11 +2191,11 @@ $("searchForm").addEventListener("submit",function(ev){
 /* download app Android nativa: il file MeteoGeGe.apk.b64 sta nella stessa
    cartella di questa pagina (su GitHub Pages: meteo-gege/MeteoGeGe.apk.b64);
    viene decodificato nel browser e scaricato con la versione nel nome
-   (MeteoGeGe-2.12.apk), cosi non si confonde con download vecchi.
+   (MeteoGeGe-2.13.apk), cosi non si confonde con download vecchi.
    La fetch e sempre anti-cache (cache:"no-store" + parametro ?v= con
    versione e timestamp): senza, il telefono puo riusare dalla cache
    l'APK della versione precedente e l'aggiornamento non avviene. */
-var APK_VERSION="2.12";
+var APK_VERSION="2.13";
 var APK_FILENAME="MeteoGeGe-"+APK_VERSION+".apk";
 var apkDownloading=false;
 function apkSetMsg(text){
@@ -2908,7 +2971,7 @@ $("btnBollettinoRetry").addEventListener("click",function(){
   bollLoad(true);
 });
 
-/* ---- Funzione parlante (2.12): Bollettino + consigli di settore ----
+/* ---- Funzione parlante (2.13): Bollettino, consigli di settore e domande vocali ----
    Nell'app Android legge con voci umane neurali italiane distinte
    (Letizia femminile, Potito maschile) via ponte nativo, con fallback
    dichiarato alla voce del telefono; nel browser PC usa la voce
@@ -2963,6 +3026,9 @@ function updateAccountGate(){
   var logged=!!authUser;
   $("bollettinoLock").hidden=logged;
   $("bollettinoWrap").hidden=!logged;
+  if($("askLock"))$("askLock").hidden=logged;
+  if($("askWrap"))$("askWrap").hidden=!logged;
+  if(!logged&&window.__gegeAskStop)window.__gegeAskStop(true);
   if(!logged){
     bollOpen=false;bollLoadedKey="";
     $("bollettinoPanel").hidden=true;
@@ -3167,6 +3233,363 @@ document.addEventListener("visibilitychange",function(){
   if(document.hidden)stopSpeech(false);});
 if(window.speechSynthesis&&speechSynthesis.addEventListener)
   speechSynthesis.addEventListener("voiceschanged",renderVoiceChoice);
+/* ---- Chiedi le previsioni vocali (2.13, in alto in Impostazioni) ----
+   Domanda vocale (riconoscimento italiano nativo nell'app, Web Speech
+   nel browser) o scritta; risposta Letizia/Potito con presentazione.
+   Solo con account attivo. Comprensione con regole locali in italiano,
+   dati reali Open-Meteo aggiornati per localita'/giorno richiesti. */
+var askListening=false,askBusy=false,webRecognition=null,askToken=0;
+function askStatus(msg){voiceStatus("ask",msg||"");}
+function askSetListening(on){
+  askListening=!!on;
+  var b=$("btnAskVoice");
+  if(b){b.classList.toggle("listening",askListening);
+    b.innerHTML=askListening?"🎙️ Ti ascolto… parla ora":
+      "🎙️ Chiedi le previsioni meteorologiche vocali";}
+}
+function stopAskListening(){
+  if(webRecognition){try{webRecognition.abort();}catch(e){}webRecognition=null;}
+  try{if(window.MeteoGeGeNative&&MeteoGeGeNative.stopVoiceRecognition)
+    MeteoGeGeNative.stopVoiceRecognition();}catch(e){}
+  askSetListening(false);
+}
+window.__gegeAskStop=function(clear){
+  askToken++;askBusy=false;stopAskListening();stopSpeech(false);
+  if(clear&&$("askQa")){$("askQa").hidden=true;
+    $("askQuestion").textContent="";$("askAnswer").textContent="";}
+};
+function askNorm(t){
+  return String(t||"").toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[?!.,;:]/g," ").replace(/\s+/g," ").trim();
+}
+function askDay(q){
+  var part=null;
+  if(/\bmattina\b/.test(q))part=[6,12,"mattina"];
+  else if(/\bpomeriggio\b/.test(q))part=[12,18,"pomeriggio"];
+  else if(/\bsera\b|\bstasera\b/.test(q))part=[18,24,"sera"];
+  else if(/\bnotte\b/.test(q))part=[0,6,"notte"];
+  if(/fine settimana|weekend|week end/.test(q))
+    return {weekend:true,part:part,label:"questo fine settimana"};
+  if(/dopodomani/.test(q))return {idx:2,part:part,label:"dopodomani"};
+  if(/domani/.test(q))return {idx:1,part:part,label:"domani"};
+  var names=["domenica","lunedi","martedi","mercoledi","giovedi","venerdi","sabato"];
+  var todayDow=new Date().getDay();
+  for(var i=0;i<7;i++){
+    if(new RegExp("\\b"+names[i]+"\\b").test(q)){
+      var idx=(i-todayDow+7)%7;
+      return {idx:idx,part:part,label:i===todayDow?"oggi":names[i]};
+    }
+  }
+  return {idx:0,part:part,label:/stasera/.test(q)?"stasera":"oggi"};
+}
+function askKnownPlace(q){
+  var pool=[current,defaultPlace].concat(favorites||[],PREDEFINED)
+    .filter(Boolean),best=null,bestLen=0;
+  pool.forEach(function(pl){
+    var n=askNorm(pl.name);
+    if(n&&n!=="posizione attuale"&&n!=="la tua zona"&&q.indexOf(n)>=0&&n.length>bestLen){
+      best=pl;bestLen=n.length;}
+  });
+  return best;
+}
+function askPlaceCandidate(q){
+  var m=q.match(/\b(?:a|ad|in|per|su)\s+([a-z' -]{2,40})$/);
+  if(!m)return "";
+  var cand=m[1].replace(/\b(oggi|domani|dopodomani|stasera|questo|questa|fine|settimana|mattina|pomeriggio|sera|notte|lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica)\b.*$/,"").trim();
+  var stop=["casa","letizia","potito","me","te","noi","voi","loro","che","ora","adesso","questo","questa"];
+  if(!cand||stop.indexOf(cand)>=0)return "";
+  if(/settore|bollettino|protezione|civile|consigli|fine settimana/.test(cand))return "";
+  if(/^(che|come|quanti|quando|piove|piovera|tempo|gradi|vento|sole|pioggia)\b/.test(cand))return "";
+  return cand;
+}
+function askFetchPlace(name){
+  var url="https://geocoding-api.open-meteo.com/v1/search?"+new URLSearchParams(
+    {name:name,count:"5",language:"it",format:"json"}).toString();
+  return fetch(url).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+    .then(function(d){
+      var res=(d.results||[]).filter(function(r){return r.country_code==="IT";});
+      if(!res.length)res=d.results||[];
+      if(!res.length)return null;
+      var r=res[0];
+      return {name:r.name,lat:r.latitude,lon:r.longitude,admin:r.admin1||""};
+    });
+}
+function askDaySummary(data,idx,placeName,label){
+  var daily=data.daily;
+  if(idx>=daily.time.length)idx=daily.time.length-1;
+  var dl=dayLabel(daily.time[idx],idx);
+  return {idx:idx,text:"A "+placeName+" "+label+" ("+dl.date+") "+
+    cond(daily.weather_code[idx],1).label.toLowerCase()+", minima "+r0(daily.temperature_2m_min[idx])+
+    "° e massima "+r0(daily.temperature_2m_max[idx])+"°, pioggia al "+
+    r0(daily.precipitation_probability_max[idx])+"% ("+r1(daily.precipitation_sum[idx])+
+    " mm), vento fino a "+r0(daily.wind_speed_10m_max[idx])+" km/h (raffiche "+
+    r0(daily.wind_gusts_10m_max[idx])+" km/h)."};
+}
+function askPartSummary(data,idx,part,placeName,label){
+  var hourly=data.hourly,daily=data.daily,date=daily.time[idx];
+  var temps=[],prob=0,mm=0,wind=0,gust=0,codes={};
+  for(var i=0;i<hourly.time.length;i++){
+    if(hourly.time[i].slice(0,10)!==date)continue;
+    var h=parseInt(hourly.time[i].slice(11,13),10);
+    if(h<part[0]||h>=part[1])continue;
+    temps.push(hourly.temperature_2m[i]);
+    var pr=hourly.precipitation_probability?hourly.precipitation_probability[i]:null;
+    if(pr!=null&&pr>prob)prob=pr;
+    if(hourly.precipitation&&hourly.precipitation[i]!=null)mm+=hourly.precipitation[i];
+    if(hourly.wind_speed_10m&&hourly.wind_speed_10m[i]>wind)wind=hourly.wind_speed_10m[i];
+    if(hourly.wind_gusts_10m&&hourly.wind_gusts_10m[i]>gust)gust=hourly.wind_gusts_10m[i];
+    var c=hourly.weather_code[i];codes[c]=(codes[c]||0)+1;
+  }
+  if(!temps.length)return askDaySummary(data,idx,placeName,label).text;
+  var code=Object.keys(codes).sort(function(a,b){return codes[b]-codes[a];})[0];
+  return "A "+placeName+" "+label+" "+(part[2]==="sera"?"di sera":part[2]==="notte"?"di notte":"di "+part[2])+
+    " "+cond(+code,part[0]>=18?0:1).label.toLowerCase()+", tra "+
+    r0(Math.min.apply(null,temps))+"° e "+r0(Math.max.apply(null,temps))+
+    "°, pioggia al "+r0(prob)+"% ("+r1(mm)+" mm), vento fino a "+r0(wind)+
+    " km/h (raffiche "+r0(gust)+" km/h).";
+}
+function askAnswer(question,place,data){
+  var q=askNorm(question),daily=data.daily,cur=data.current;
+  var day=askDay(q),idx=day.idx||0;
+  var meteo=/(tempo|meteo|prevision|piov|pioggia|temporale|neve|sole|nuvol|gradi|temperatura|caldo|freddo|vento|umidita|alba|tramonto|vest|ombrello|allerta|bollettino|protezione civile|consigli|settore|lavoro|aratura|erpicatura|fresatura|trattamento|concim|meglio oggi|meglio domani|confront)/.test(q);
+  if(!meteo)return "Posso rispondere sulle previsioni del tempo. Prova a chiedermi: "+
+    "«Che tempo fa domani?», «Pioverà questo fine settimana?», "+
+    "«Quanti gradi ci sono a "+place.name+"?» oppure «Come mi vesto oggi?».";
+  if(/bollettino|allerta|protezione civile|criticita/.test(q)){
+    var raw=$("bollettinoContent")?String($("bollettinoContent").innerText||""):"";
+    var lines=raw.split(/\n+/).map(function(x){return x.trim();}).filter(function(x){
+      return /verde|gialla|arancione|rossa|allerta|nessuna/i.test(x);}).slice(0,3);
+    if(lines.length)return "Dal Bollettino Protezione Civile per "+current.name+": "+
+      cleanSpeech(lines.join(". "))+" Per il dettaglio apri Impostazioni, Bollettino.";
+    return "Per fase previsionale, criticità e vigilanza apri qui in Impostazioni il "+
+      "pulsante Bollettino Protezione Civile: mostra i dati ufficiali per "+current.name+
+      " e per qualunque regione. Se vuoi, chiedimi intanto che tempo fa domani.";
+  }
+  if(/consigli|settore|lavoro|aratura|erpicatura|fresatura|trattamento|concim/.test(q)){
+    if(!sector)return "Non hai ancora scelto la categoria di settore: in Impostazioni, "+
+      "nel profilo, scegli agricolo, pescatore, commerciante o muratore e troverai i "+
+      "consigli su misura nella scheda Oggi.";
+    if(samePlace(place,current)&&idx===0){
+      var head=speechLines($("sectorTitle")),why=speechLines($("sectorWhy"));
+      if(head&&!/Caricamento/.test(head))
+        return cleanSpeech("Consigli per il tuo settore a "+place.name+". "+head+". "+why);
+    }
+    return "I consigli per il tuo settore sono nella scheda Oggi, calcolati per "+
+      current.name+" di oggi. "+askDaySummary(data,idx,place.name,day.label).text;
+  }
+  if(/meglio oggi o domani|meglio domani o oggi|confront/.test(q)){
+    function score(i){return (daily.precipitation_probability_max[i]||0)+
+      (daily.precipitation_sum[i]||0)*8+(daily.wind_speed_10m_max[i]||0)/2;}
+    var better=score(0)<=score(1)?"oggi":"domani";
+    return "Tra oggi e domani a "+place.name+" sembra meglio "+better+". "+
+      askDaySummary(data,0,place.name,"oggi").text+" "+
+      askDaySummary(data,1,place.name,"domani").text;
+  }
+  if(day.weekend){
+    var sat=(6-new Date().getDay()+7)%7,sun=(0-new Date().getDay()+7)%7;
+    var parts=[];
+    if(sat<=6)parts.push(askDaySummary(data,sat,place.name,"sabato").text);
+    if(sun<=6&&sun!==sat)parts.push(askDaySummary(data,sun,place.name,"domenica").text);
+    if(/piov|pioggia|temporale|ombrello/.test(q)){
+      var wp=Math.max(daily.precipitation_probability_max[sat]||0,
+        daily.precipitation_probability_max[sun]||0);
+      parts.unshift(wp>=60?"Sì, nel fine settimana a "+place.name+
+        " la pioggia è probabile (fino al "+r0(wp)+"%).":
+        wp>=30?"Nel fine settimana a "+place.name+" la pioggia è possibile (fino al "+
+        r0(wp)+"%): porta un ombrello pieghevole.":
+        "Nel fine settimana a "+place.name+" la pioggia è poco probabile (massimo "+
+        r0(wp)+"%).");
+    }
+    return parts.join(" ");
+  }
+  if(/alba|tramonto|sorge|tramonta/.test(q)){
+    return "A "+place.name+" "+day.label+" il sole sorge alle "+
+      timeHM(daily.sunrise[idx])+" e tramonta alle "+timeHM(daily.sunset[idx])+".";
+  }
+  if(/vest|ombrello|giacca|giubbotto/.test(q)&&idx===0&&samePlace(place,current)){
+    var ct=speechLines($("clothTitle")),cw=speechLines($("clothWhy"));
+    var items=Array.prototype.map.call($("clothList").querySelectorAll("li"),
+      function(li){return speechLines(li);}).join(". ");
+    if(ct&&!/Caricamento/.test(ct))
+      return cleanSpeech("Come vestirsi oggi a "+place.name+": "+ct+". "+cw+" "+items);
+  }
+  if(day.part&&!(idx===0&&/adesso|ora\b/.test(q)))
+    return askPartSummary(data,idx,day.part,place.name,day.label);
+  if(idx===0&&/adesso|ora\b|quanti gradi ci sono|che tempo fa$|che tempo fa a/.test(q)&&
+     !/domani|dopodomani/.test(q)){
+    return "Ora a "+place.name+" ci sono "+r0(cur.temperature_2m)+"° (percepiti "+
+      r0(cur.apparent_temperature)+"°), "+cond(cur.weather_code,cur.is_day).label.toLowerCase()+
+      ", vento "+r0(cur.wind_speed_10m)+" km/h "+dirLabel(cur.wind_direction_10m)+
+      ", umidità "+r0(cur.relative_humidity_2m)+"%. Oggi minima "+
+      r0(daily.temperature_2m_min[0])+"° e massima "+r0(daily.temperature_2m_max[0])+
+      "°, pioggia al "+r0(daily.precipitation_probability_max[0])+"%.";
+  }
+  if(/piov|pioggia|temporale|ombrello/.test(q)){
+    var prob=daily.precipitation_probability_max[idx],mm=daily.precipitation_sum[idx];
+    var head2=prob>=60?"Sì, "+day.label+" a "+place.name+" la pioggia è probabile.":
+      prob>=30?"Possibile pioggia "+day.label+" a "+place.name+
+        ": porta un ombrello pieghevole.":
+      "No, "+day.label+" a "+place.name+" la pioggia è poco probabile.";
+    return head2+" Probabilità "+r0(prob)+"%, circa "+r1(mm)+" mm previsti, "+
+      cond(daily.weather_code[idx],1).label.toLowerCase()+", tra "+
+      r0(daily.temperature_2m_min[idx])+"° e "+r0(daily.temperature_2m_max[idx])+"°.";
+  }
+  if(/vento|raffiche/.test(q)){
+    return "A "+place.name+" "+day.label+" vento fino a "+
+      r0(daily.wind_speed_10m_max[idx])+" km/h "+dirLabel(daily.wind_direction_10m_dominant[idx])+
+      ", raffiche fino a "+r0(daily.wind_gusts_10m_max[idx])+" km/h. "+
+      askDaySummary(data,idx,place.name,day.label).text;
+  }
+  if(/umidita/.test(q)&&idx===0){
+    return "Ora a "+place.name+" l'umidità è "+r0(cur.relative_humidity_2m)+
+      "%, con "+r0(cur.temperature_2m)+"° (percepiti "+r0(cur.apparent_temperature)+"°).";
+  }
+  if(/gradi|temperatura|caldo|freddo|minima|massima/.test(q)){
+    return "A "+place.name+" "+day.label+" minima "+r0(daily.temperature_2m_min[idx])+
+      "° e massima "+r0(daily.temperature_2m_max[idx])+"°, "+
+      cond(daily.weather_code[idx],1).label.toLowerCase()+", pioggia al "+
+      r0(daily.precipitation_probability_max[idx])+"%."+
+      (idx===0?" Ora ci sono "+r0(cur.temperature_2m)+"° (percepiti "+
+        r0(cur.apparent_temperature)+"°).":"");
+  }
+  if(/vest|ombrello|giacca|giubbotto/.test(q)){
+    var tmax=daily.temperature_2m_max[idx],prob2=daily.precipitation_probability_max[idx];
+    var cloth=tmax<=8?"giubbotto pesante, maglione, sciarpa e scarpe chiuse":
+      tmax<=14?"giubbotto caldo e strati, scarpe chiuse":
+      tmax<=20?"giacca leggera e uno strato in più per la sera":
+      tmax<=26?"abiti leggeri e una felpa leggera per la sera":
+      "abiti molto leggeri, cappellino e acqua";
+    return "Per "+day.label+" a "+place.name+" (massima "+r0(tmax)+"°): "+cloth+
+      (prob2>=50?". Pioggia probabile al "+r0(prob2)+"%: porta l'ombrello.":
+       prob2>=30?". Possibile pioggia al "+r0(prob2)+"%: ombrello pieghevole in borsa.":".");
+  }
+  return askDaySummary(data,idx,place.name,day.label).text;
+}
+function askShow(question,answer){
+  $("askQa").hidden=false;
+  $("askQuestion").textContent="Hai chiesto: «"+question+"»";
+  $("askAnswer").textContent=answer;
+}
+function askQuestion(question){
+  question=String(question||"").trim();
+  if(!question)return;
+  if(!voiceAccountActive()){
+    askStatus("🔒 Funzione per utenti con account: registrati o accedi per chiedere "+
+      "le previsioni a Letizia e Potito.");return;
+  }
+  stopAskListening();stopSpeech(true);
+  var token=++askToken;askBusy=true;
+  askShow(question,"Preparo la risposta con i dati meteo aggiornati…");
+  askStatus("Preparo la risposta…");
+  var q=askNorm(question),place=askKnownPlace(q),cand=place?"":askPlaceCandidate(q);
+  var placeP=place?Promise.resolve(place):
+    cand?askFetchPlace(cand):Promise.resolve(current);
+  placeP.then(function(pl){
+    if(token!==askToken)return null;
+    if(!pl)throw new Error("citta-non-trovata:"+cand);
+    return fetch(forecastUrl(pl)).then(function(r){
+      if(!r.ok)throw new Error("HTTP "+r.status);return r.json();
+    }).then(function(data){return {place:pl,data:data};})
+    .catch(function(err){
+      if(samePlace(pl,current)&&lastData)return {place:pl,data:lastData,stale:true};
+      throw err;
+    });
+  }).then(function(out){
+    if(!out||token!==askToken)return;
+    askBusy=false;
+    var answer=askAnswer(question,out.place,out.data)+
+      (out.stale?" Dati dall'ultimo aggiornamento salvato: controlla la connessione.":"");
+    askShow(question,answer);
+    speakText("ask",cleanSpeech(answer));
+  }).catch(function(err){
+    if(token!==askToken)return;
+    askBusy=false;
+    var msg=String(err&&err.message||err);
+    var answer=msg.indexOf("citta-non-trovata:")===0?
+      "Non ho trovato la località «"+msg.slice(17)+"». Riprova dicendo il nome "+
+      "della città, per esempio: «Che tempo fa domani a Bari?».":
+      "Non riesco a scaricare i dati meteo in questo momento. Controlla la "+
+      "connessione e riprova tra poco.";
+    askShow(question,answer);
+    speakText("ask",cleanSpeech(answer));
+  });
+}
+function askRecognitionError(code,msg){
+  askSetListening(false);
+  var texts={
+    "permission":"Permesso microfono negato: per chiedere a voce consenti il microfono "+
+      "quando Android lo chiede (oppure in Impostazioni Android, App, Meteo GeGe, "+
+      "Autorizzazioni). Intanto puoi scrivere la domanda qui sotto.",
+    "no-speech":"Non ho sentito la domanda: riprova parlando vicino al telefono, "+
+      "oppure scrivila qui sotto.",
+    "not-allowed":"Microfono non consentito nel browser: consenti il microfono per "+
+      "questo sito, oppure scrivi la domanda qui sotto.",
+    "audio-capture":"Microfono non disponibile su questo dispositivo: scrivi la "+
+      "domanda qui sotto.",
+    "network":"Riconoscimento vocale non raggiungibile (serve internet): riprova "+
+      "oppure scrivi la domanda qui sotto.",
+    "unavailable":"Riconoscimento vocale non disponibile su questo telefono: scrivi "+
+      "la domanda qui sotto, Letizia e Potito rispondono lo stesso a voce.",
+    "timeout":"Tempo scaduto senza sentire la domanda: riprova oppure scrivila qui sotto.",
+    "aborted":"Ascolto interrotto."
+  };
+  askStatus(texts[code]||msg||"Riconoscimento vocale non riuscito: riprova oppure "+
+    "scrivi la domanda qui sotto.");
+}
+window.__gegeRecognitionResult=function(text){askSetListening(false);askQuestion(text);};
+window.__gegeRecognitionError=function(code,msg){askRecognitionError(code,msg);};
+window.__gegeRecognitionState=function(state,text){
+  if(state==="listening"){askSetListening(true);
+    askStatus("Ti ascolto… chiedi per esempio «Che tempo fa domani?»");}
+  else if(state==="partial"&&text)askStatus("Ti ascolto… «"+text+"»");
+};
+function startAskListening(){
+  if(!voiceAccountActive()){
+    askStatus("🔒 Funzione per utenti con account: registrati o accedi per chiedere "+
+      "le previsioni a Letizia e Potito.");return;
+  }
+  if(askListening){stopAskListening();askStatus("Ascolto fermato.");return;}
+  stopSpeech(false);
+  if(window.MeteoGeGeNative&&MeteoGeGeNative.startVoiceRecognition){
+    askSetListening(true);askStatus("Preparo il microfono…");
+    try{MeteoGeGeNative.startVoiceRecognition();return;}
+    catch(e){askSetListening(false);}
+  }
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){
+    askRecognitionError("unavailable");return;
+  }
+  try{
+    webRecognition=new SR();
+    webRecognition.lang="it-IT";webRecognition.interimResults=true;
+    webRecognition.maxAlternatives=1;
+    webRecognition.onstart=function(){askSetListening(true);
+      askStatus("Ti ascolto… chiedi per esempio «Che tempo fa domani?»");};
+    webRecognition.onresult=function(ev){
+      var last=ev.results[ev.results.length-1];
+      if(last.isFinal){var t=last[0].transcript;stopAskListening();askQuestion(t);}
+      else askStatus("Ti ascolto… «"+last[0].transcript+"»");
+    };
+    webRecognition.onerror=function(ev){webRecognition=null;
+      askRecognitionError(ev.error||"unavailable");};
+    webRecognition.onend=function(){webRecognition=null;askSetListening(false);};
+    webRecognition.start();
+  }catch(e){webRecognition=null;askRecognitionError("unavailable");}
+}
+$("btnAskVoice").addEventListener("click",startAskListening);
+$("btnAskStop").addEventListener("click",function(){
+  askToken++;askBusy=false;stopAskListening();stopSpeech(false);
+  askStatus("Fermato.");});
+$("askForm").addEventListener("submit",function(ev){
+  ev.preventDefault();var v=$("askInput").value.trim();
+  if(v){askQuestion(v);$("askInput").value="";}});
+Array.prototype.forEach.call(document.querySelectorAll("[data-ask-example]"),
+  function(b){b.addEventListener("click",function(){
+    askQuestion(b.getAttribute("data-ask-example"));});});
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden)stopAskListening();});
+
 renderVoiceChoice();
 updateAccountGate();
 

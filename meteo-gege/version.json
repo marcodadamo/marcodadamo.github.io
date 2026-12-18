@@ -1,8 +1,8 @@
 {
-  "versionCode": 23,
-  "versionName": "2.12",
-  "message": "Novità: Bollettino Protezione Civile e Consigli per il tuo settore sono visibili soltanto con l'accesso al tuo account Meteo GeGe. Da scollegato vedi il lucchetto con Registrati / Accedi; con l'account collegato trovi fase previsionale, vigilanza, consigli di settore e voci umane Letizia e Potito. Meteo, località e Come vestirsi oggi restano visibili senza account.",
+  "versionCode": 24,
+  "versionName": "2.13",
+  "message": "Novità: in Impostazioni, in alto, «Chiedi le previsioni meteorologiche vocali»: chiedi a voce (o scrivi) e Letizia o Potito ti risponde a voce, con presentazione. Funzione solo con account attivo; al primo uso l'app chiede il permesso microfono. Bollettino e Consigli settore restano visibili solo con l'accesso; meteo, località e Come vestirsi oggi restano visibili senza account.",
   "downloadUrl": "https://marcodadamo.github.io/meteo-gege/",
   "apkUrl": "https://marcodadamo.github.io/meteo-gege/MeteoGeGe.apk.b64",
-  "apkFileName": "MeteoGeGe-2.12.apk"
+  "apkFileName": "MeteoGeGe-2.13.apk"
 }
