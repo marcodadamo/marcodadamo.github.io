@@ -667,6 +667,12 @@
   .voice-btn{border:0;border-radius:14px;padding:14px 18px;min-height:54px;cursor:pointer;
     font-size:16px;font-weight:900;background:var(--blue);color:#fff;flex:1 1 200px}
   .voice-btn.stop{background:#b91c1c;flex:0 1 150px}
+  .voice-btn[disabled]{opacity:.45;cursor:not-allowed}
+  .voice-lock{border:2px solid #f59e0b;background:#fffbeb;border-radius:14px;
+    padding:14px;margin-top:12px}
+  .voice-lock[hidden]{display:none}
+  .voice-lock p{margin:0 0 10px;font-weight:900;line-height:1.45}
+  @media (prefers-color-scheme: dark){ .voice-lock{background:#3a2f10} }
   .voice-gender{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;
     font-weight:900}
   .voice-opt{border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;
@@ -878,8 +884,17 @@
         </div>
       </div>
       <p class="local-note" role="status">Sei collegato al tuo account Meteo GeGe.
-        Le località restano salvate solo su questo dispositivo.</p>
+        Le località restano salvate solo su questo dispositivo. La funzione parlante
+        con Letizia e Potito è attiva per il tuo account.</p>
+      <div class="field" style="margin:12px 0">
+        <label for="profileNameInput">Il tuo nome nel profilo (per il saluto di Letizia e Potito)</label>
+        <input id="profileNameInput" type="text" autocomplete="given-name" maxlength="60"
+          placeholder="Esempio: Marco" />
+        <span class="f-hint">Letizia e Potito ti saluteranno con questo nome prima di
+          leggere Bollettino e consigli di settore.</span>
+      </div>
       <div class="profile-actions">
+        <button class="btn blue" id="btnSaveProfileName" type="button">Salva nome nel profilo</button>
         <button class="btn soft" id="btnLogout" type="button">Esci</button>
       </div>
     </div>
@@ -965,6 +980,15 @@
           <button class="voice-btn" type="button" data-voice-listen="settore">🔊 Ascolta i consigli</button>
           <button class="voice-btn stop" type="button" data-voice-stop="settore">⏹ Ferma</button>
         </div>
+        <div class="voice-lock" data-voice-lock hidden>
+          <p>🔒 Funzione per utenti con account: registrati o accedi per ascoltare Letizia e Potito.</p>
+          <button class="voice-btn" type="button" data-voice-account>Registrati o accedi</button>
+        </div>
+        <div class="voice-lock" data-voice-noname hidden>
+          <p>Sei collegato, ma nel profilo manca il nome: Letizia e Potito ti saluteranno
+            senza nome. Completa il nome nel profilo in Impostazioni.</p>
+          <button class="voice-btn" type="button" data-voice-account>Completa il nome nel profilo</button>
+        </div>
         <div class="voice-gender" role="group" aria-label="Scelta voce">
           <span>Voce:</span>
           <button class="voice-opt" type="button" data-voice-gender="maschile" aria-pressed="false">♂ Maschile</button>
@@ -975,7 +999,10 @@
           richiede internet; se il servizio vocale non risponde, l'app ripiega sulla voce
           del telefono e te lo dice. Su PC usa la voce naturale del browser se disponibile.
           La scelta è la stessa per Bollettino e consigli di settore e resta salvata solo
-          su questo dispositivo.</p>
+          su questo dispositivo. Prima della lettura Letizia o Potito si presenta:
+          «Ciao, sono Letizia/Potito, la voce di Meteo GeGe, un progetto creato da
+          Marco D'Adamo», con il nome del tuo profilo. La funzione parlante è
+          riservata agli utenti con account collegato.</p>
         <p class="voice-status" data-voice-status="settore" role="status" aria-live="polite"></p>
       </div>
     </div>
@@ -1024,6 +1051,15 @@
           <button class="voice-btn" type="button" data-voice-listen="bollettino">🔊 Ascolta il bollettino</button>
           <button class="voice-btn stop" type="button" data-voice-stop="bollettino">⏹ Ferma</button>
         </div>
+        <div class="voice-lock" data-voice-lock hidden>
+          <p>🔒 Funzione per utenti con account: registrati o accedi per ascoltare Letizia e Potito.</p>
+          <button class="voice-btn" type="button" data-voice-account>Registrati o accedi</button>
+        </div>
+        <div class="voice-lock" data-voice-noname hidden>
+          <p>Sei collegato, ma nel profilo manca il nome: Letizia e Potito ti saluteranno
+            senza nome. Completa il nome nel profilo in Impostazioni.</p>
+          <button class="voice-btn" type="button" data-voice-account>Completa il nome nel profilo</button>
+        </div>
         <div class="voice-gender" role="group" aria-label="Scelta voce">
           <span>Voce:</span>
           <button class="voice-opt" type="button" data-voice-gender="maschile" aria-pressed="false">♂ Maschile</button>
@@ -1034,7 +1070,10 @@
           richiede internet; se il servizio vocale non risponde, l'app ripiega sulla voce
           del telefono e te lo dice. Su PC usa la voce naturale del browser se disponibile.
           La scelta è la stessa per Bollettino e consigli di settore e resta salvata solo
-          su questo dispositivo.</p>
+          su questo dispositivo. Prima della lettura Letizia o Potito si presenta:
+          «Ciao, sono Letizia/Potito, la voce di Meteo GeGe, un progetto creato da
+          Marco D'Adamo», con il nome del tuo profilo. La funzione parlante è
+          riservata agli utenti con account collegato.</p>
         <p class="voice-status" data-voice-status="bollettino" role="status" aria-live="polite"></p>
       </div>
       <div class="boll-links">
@@ -1094,7 +1133,7 @@
     </div>
     <div class="ways">
       <div class="way">
-        <h3>App Android nativa Meteo GeGe (widget vero, indipendente da Muse) <span class="version-pill">Versione 2.10</span></h3>
+        <h3>App Android nativa Meteo GeGe (widget vero, indipendente da Muse) <span class="version-pill">Versione 2.11</span></h3>
         <p>È l'app Android vera di Meteo GeGe: installandola hai il <b>widget responsive</b>
           piccolo, medio e grande sulla Home, con logo, località, temperatura, prossime ore e
           prossimi giorni, senza passare da Muse. Toccando il widget si apre Meteo GeGe.</p>
@@ -1104,8 +1143,8 @@
         </button>
         <p class="apk-msg" role="status" aria-live="polite"></p>
         <ol>
-          <li>Scarica il file <b>MeteoGeGe-2.10.apk</b> (versione 2.10, solo per telefoni Android).</li>
-          <li>Tocca proprio il file <b>MeteoGeGe-2.10.apk</b> appena scaricato (non vecchi file
+          <li>Scarica il file <b>MeteoGeGe-2.11.apk</b> (versione 2.11, solo per telefoni Android).</li>
+          <li>Tocca proprio il file <b>MeteoGeGe-2.11.apk</b> appena scaricato (non vecchi file
             MeteoGeGe.apk già presenti nei Download) e consenti l'installazione quando
             Android la chiede (è normale: l'app non viene dal Play Store).</li>
           <li>Vai nella Home, tieni premuto uno spazio vuoto, tocca <b>Widget</b>, cerca
@@ -1122,7 +1161,7 @@
     <p class="hint">Sul telefono Meteo GeGe si usa con l'app Android nativa: la scarichi da qui,
       la installi e aggiungi il suo widget responsive alla schermata Home.</p>
     <div class="native-app">
-      <h3>App Android nativa con widget <span class="version-pill">Versione 2.10</span></h3>
+      <h3>App Android nativa con widget <span class="version-pill">Versione 2.11</span></h3>
       <p>L'app Android vera di Meteo GeGe, con <b>widget responsive</b> piccolo, medio e grande
         sulla Home, indipendente da Muse: toccando il widget si apre Meteo GeGe.</p>
       <button class="apk-btn js-apk-download" type="button">
@@ -1132,8 +1171,8 @@
       <p class="apk-msg" role="status" aria-live="polite"></p>
     </div>
     <ol class="steps">
-      <li>Scarica il file <b>MeteoGeGe-2.10.apk</b> (versione 2.10, solo per telefoni Android).</li>
-      <li>Tocca proprio il file <b>MeteoGeGe-2.10.apk</b> appena scaricato (non vecchi file
+      <li>Scarica il file <b>MeteoGeGe-2.11.apk</b> (versione 2.11, solo per telefoni Android).</li>
+      <li>Tocca proprio il file <b>MeteoGeGe-2.11.apk</b> appena scaricato (non vecchi file
         MeteoGeGe.apk già presenti nei Download) e consenti l'installazione quando
         Android la chiede (è normale: l'app non viene dal Play Store).</li>
       <li>Vai in <b>Home &gt; Widget &gt; Meteo GeGe</b>, aggiungi il widget alla schermata Home
@@ -2052,11 +2091,11 @@ $("searchForm").addEventListener("submit",function(ev){
 /* download app Android nativa: il file MeteoGeGe.apk.b64 sta nella stessa
    cartella di questa pagina (su GitHub Pages: meteo-gege/MeteoGeGe.apk.b64);
    viene decodificato nel browser e scaricato con la versione nel nome
-   (MeteoGeGe-2.10.apk), cosi non si confonde con download vecchi.
+   (MeteoGeGe-2.11.apk), cosi non si confonde con download vecchi.
    La fetch e sempre anti-cache (cache:"no-store" + parametro ?v= con
    versione e timestamp): senza, il telefono puo riusare dalla cache
    l'APK della versione precedente e l'aggiornamento non avviene. */
-var APK_VERSION="2.10";
+var APK_VERSION="2.11";
 var APK_FILENAME="MeteoGeGe-"+APK_VERSION+".apk";
 var apkDownloading=false;
 function apkSetMsg(text){
@@ -2233,6 +2272,13 @@ function renderAuth(){
     $("profileAvatar").textContent=(name||authUser.email||"M").charAt(0).toUpperCase();
     updateProfilePlaces();
   }
+  if(logged){
+    var meta=authUser.user_metadata||{};
+    var inp=$("profileNameInput");
+    if(inp&&document.activeElement!==inp)
+      inp.value=meta.display_name||meta.full_name||meta.name||"";
+  }
+  if(window.__gegeVoiceGate)window.__gegeVoiceGate();
 }
 function showAuthTab(which){
   $("loginForm").hidden=which!=="login";
@@ -2386,6 +2432,32 @@ $("recoveryForm").addEventListener("submit",function(ev){
     }
   }).catch(function(){authMsg(NET_ERR,"err");})
   .finally(function(){setFormBusy(form,false);});
+});
+$("btnSaveProfileName").addEventListener("click",function(){
+  var btn=this,name=$("profileNameInput").value.trim().slice(0,60);
+  if(!authUser){authMsg("Accedi prima al tuo account.","err");return;}
+  if(!name){authMsg("Scrivi il tuo nome.","err");return;}
+  btn.disabled=true;
+  ensureFreshSession().then(function(){
+    return sbFetch("/auth/v1/user",{method:"PUT",auth:true,
+      body:{data:{display_name:name}}});
+  }).then(function(res){
+    if(res.ok){
+      if(res.data&&res.data.id)authUser=res.data;
+      else{
+        authUser.user_metadata=authUser.user_metadata||{};
+        authUser.user_metadata.display_name=name;
+      }
+      if(authSession){authSession.user=authUser;
+        store("gege_supabase_session",authSession);}
+      renderAuth();
+      authMsg("Nome salvato nel profilo: Letizia e Potito ti saluteranno come "+
+        name.split(" ")[0]+".","ok");
+    }else{
+      authMsg(authErrorText(res,"Salvataggio del nome non riuscito: riprova."),"err");
+    }
+  }).catch(function(){authMsg(NET_ERR,"err");})
+  .finally(function(){btn.disabled=false;});
 });
 $("btnLogout").addEventListener("click",function(){
   var btn=this;btn.disabled=true;
@@ -2789,7 +2861,7 @@ $("btnBollettinoRetry").addEventListener("click",function(){
   bollLoad(true);
 });
 
-/* ---- Funzione parlante (2.10): Bollettino + consigli di settore ----
+/* ---- Funzione parlante (2.11): Bollettino + consigli di settore ----
    Nell'app Android legge con voci umane neurali italiane distinte
    (Letizia femminile, Potito maschile) via ponte nativo, con fallback
    dichiarato alla voce del telefono; nel browser PC usa la voce
@@ -2798,6 +2870,50 @@ $("btnBollettinoRetry").addEventListener("click",function(){
    (gege_voice_gender, predefinita femminile). */
 var voiceGender=store("gege_voice_gender")==="maschile"?"maschile":"femminile";
 var speechKind=null,lastSpeech=null,browserUtterances=0;
+function firstNameOf(raw){
+  var first=String(raw||"").trim().split(/\s+/)[0]||"";
+  first=first.replace(/^[^A-Za-zÀ-ÖØ-öø-ÿ']+|[^A-Za-zÀ-ÖØ-öø-ÿ'-]+$/g,"");
+  if(!first||first.indexOf("@")>=0)return "";
+  return first.charAt(0).toUpperCase()+first.slice(1);
+}
+function profileVoiceName(){
+  if(!authUser)return "";
+  var m=authUser.user_metadata||{};
+  /* Mai l'email: solo il nome del profilo, se presente. */
+  return firstNameOf(m.display_name||m.full_name||m.name||"");
+}
+function greetingName(){
+  /* Solo nome del profilo account: niente campo locale, mai email. */
+  return profileVoiceName();
+}
+function voiceIntro(gender){
+  var n=greetingName();
+  return "Ciao"+(n?" "+n:"")+", sono "+(gender==="maschile"?"Potito":"Letizia")+
+    ", la voce di Meteo GeGe, un progetto creato da Marco D'Adamo.";
+}
+function voiceAccountActive(){return !!authUser;}
+function updateVoiceGate(){
+  var logged=voiceAccountActive();
+  Array.prototype.forEach.call(document.querySelectorAll("[data-voice-lock]"),
+    function(el){el.hidden=logged;});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-voice-noname]"),
+    function(el){el.hidden=!(logged&&!profileVoiceName());});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-voice-listen]"),
+    function(b){
+      b.disabled=!logged;
+      b.setAttribute("aria-disabled",logged?"false":"true");
+      b.title=logged?"":"Funzione per utenti con account: registrati o accedi";
+    });
+  if(!logged&&speechKind)stopSpeech(false);
+}
+window.__gegeVoiceGate=updateVoiceGate;
+Array.prototype.forEach.call(document.querySelectorAll("[data-voice-account]"),
+  function(b){b.addEventListener("click",function(){
+    if(window.MeteoGeGeNative&&MeteoGeGeNative.openAccountSettings){
+      try{MeteoGeGeNative.openAccountSettings();return;}catch(e){}
+    }
+    goToAccount();
+  });});
 function voiceStatus(kind,msg){
   Array.prototype.forEach.call(document.querySelectorAll("[data-voice-status]"),
     function(el){el.textContent=(el.getAttribute("data-voice-status")===kind)?msg:"";});
@@ -2911,8 +3027,18 @@ window.__gegeSpeechState=function(state,msg){
   else voiceStatus(lastSpeech?lastSpeech.kind:"",msg||"Sto leggendo…");
 };
 function speakText(kind,text){
+  if(!voiceAccountActive()){
+    updateVoiceGate();
+    voiceStatus(kind,"🔒 Funzione per utenti con account: registrati o accedi "+
+      "per ascoltare Letizia e Potito.");
+    return;
+  }
   stopSpeech(true);
   lastSpeech={kind:kind,text:text};speechKind=kind;
+  /* Presentazione esatta prima di ogni lettura (Bollettino e consigli),
+     con la voce scelta; vale anche per fallback e browser PC perche'
+     fa parte del testo inviato alla lettura. */
+  text=voiceIntro(voiceGender)+" "+text;
   voiceStatus(kind,"Preparo la voce umana "+voiceGender+" ("+(voiceGender==="maschile"?"Potito":"Letizia")+")… Tocca Ferma per interrompere.");
   if(window.MeteoGeGeNative&&MeteoGeGeNative.speak){
     try{MeteoGeGeNative.speak(text,voiceGender);return;}
@@ -2964,6 +3090,7 @@ document.addEventListener("visibilitychange",function(){
 if(window.speechSynthesis&&speechSynthesis.addEventListener)
   speechSynthesis.addEventListener("voiceschanged",renderVoiceChoice);
 renderVoiceChoice();
+updateVoiceGate();
 
 bollPlaceChanged();
 

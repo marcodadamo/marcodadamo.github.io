@@ -1,8 +1,8 @@
 {
-  "versionCode": 21,
-  "versionName": "2.10",
-  "message": "Novità: corretta la voce umana nell'app: Letizia (femminile) e Potito (maschile) leggono Bollettino Protezione Civile e Consigli per il tuo settore. Serve internet; se il servizio vocale non risponde dopo due tentativi, l'app usa la voce del telefono e mostra il motivo.",
+  "versionCode": 22,
+  "versionName": "2.11",
+  "message": "Novità: Letizia e Potito si presentano prima di leggere Bollettino Protezione Civile e Consigli per il tuo settore: «Ciao, sono Letizia/Potito, la voce di Meteo GeGe, un progetto creato da Marco D'Adamo», con il nome del tuo profilo. La funzione parlante è riservata agli utenti con account collegato: registrati o accedi per ascoltarla. Serve internet per la voce umana.",
   "downloadUrl": "https://marcodadamo.github.io/meteo-gege/",
   "apkUrl": "https://marcodadamo.github.io/meteo-gege/MeteoGeGe.apk.b64",
-  "apkFileName": "MeteoGeGe-2.10.apk"
+  "apkFileName": "MeteoGeGe-2.11.apk"
 }
