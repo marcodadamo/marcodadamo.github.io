@@ -13,6 +13,18 @@ Indirizzo previsto: https://marcodadamo.github.io/protezione-figli/
 
 Questo progetto è una visione di Marco D'Adamo.
 
+## Correzione grafica sezione Bovser in Home — 2026-12-19, webapp v54
+
+Su segnalazione di Marco con foto («il nome bovser risulta
+distribuito in modo disordinato», titolo spezzato «Bo / vs / er»):
+testate delle sezioni a comparsa riordinate. Icona a sinistra,
+colonna con titolo sempre su una sola riga (`white-space:nowrap`,
+mai spezzato per sillabe) e riassunto sotto il titolo allineato a
+sinistra, freccia ▸/▾ a destra centrata. Correzione applicata alla
+classe comune, quindi anche alle sezioni Oggi/Regole con lo stesso
+difetto potenziale; conteggi e riassunti invariati. Solo webapp,
+cache **v54**; app figlio 3.10 e app Bovser 1.0 invariate.
+
 ## Sezione a comparsa Bovser in Home — 2026-12-19, webapp v53
 
 Su richiesta di Marco («Nella webapp pf genitori, scheda home crea la

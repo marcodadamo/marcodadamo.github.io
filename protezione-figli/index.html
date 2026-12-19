@@ -254,8 +254,10 @@ input,select,textarea{font-size:16px}
 .pf-fold-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:linear-gradient(90deg,#eef6ff,#fff8e6);color:var(--navy);box-shadow:none;border-radius:0;padding:15px 16px;font-size:1.05rem}
 .pf-fold-btn:hover{background:linear-gradient(90deg,#e0eeff,#fff3cf);transform:none}
 .pf-fold-btn:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
-.pf-fold-title{font-weight:850;flex:0 1 auto;overflow-wrap:anywhere}
-.pf-fold-summary{flex:1 1 auto;text-align:right;font-size:.88rem;font-weight:700;color:var(--muted);overflow-wrap:anywhere}
+.pf-fold-text{display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-width:0;text-align:left}
+.pf-fold-title{font-weight:850;flex:none;white-space:nowrap;overflow-wrap:normal;line-height:1.2}
+.pf-fold-summary{flex:none;text-align:left;font-size:.88rem;font-weight:700;color:var(--muted);overflow-wrap:anywhere;line-height:1.35}
+.pf-fold-summary:empty{display:none}
 .pf-fold-summary.has-pending{color:#8a5a00}
 .pf-fold-arrow{flex:0 0 auto;font-size:1.05rem;color:var(--blue)}
 .pf-fold-body{padding:4px 16px 16px}
@@ -468,7 +470,7 @@ header .subtitle{margin-top:3px;font-size:.9rem}
   <h2 id="dashboard-title">🏠 Dashboard</h2>
   <p class="muted" id="dash-saluto">Riepilogo delle attività monitorate e delle azioni in atto.</p>
   <div class="pf-fold pf-fold-bovser" data-fold="home-bovser" data-fold-default="closed">
-    <h3 class="pf-fold-head"><button type="button" class="pf-fold-btn" id="fold-btn-home-bovser" aria-expanded="false" aria-controls="fold-body-home-bovser"><img class="bovser-fold-icon" data-bovser-icon alt="Bovser"><span class="pf-fold-title" id="fold-title-home-bovser">Bovser</span><span class="pf-fold-summary" id="fold-summary-home-bovser">Apri Bovser · scarica per telefono e PC</span><span class="pf-fold-arrow" aria-hidden="true">▸</span></button></h3>
+    <h3 class="pf-fold-head"><button type="button" class="pf-fold-btn" id="fold-btn-home-bovser" aria-expanded="false" aria-controls="fold-body-home-bovser"><img class="bovser-fold-icon" data-bovser-icon alt="Bovser"><span class="pf-fold-text"><span class="pf-fold-title" id="fold-title-home-bovser">Bovser</span><span class="pf-fold-summary" id="fold-summary-home-bovser">Apri Bovser · scarica per telefono e PC</span></span><span class="pf-fold-arrow" aria-hidden="true">▸</span></button></h3>
     <div class="pf-fold-body" id="fold-body-home-bovser" role="region" aria-labelledby="fold-btn-home-bovser" hidden>
       <button type="button" class="bovser-home-btn" id="btn-bovser-home" aria-label="Apri Bovser, il browser di Protezione Figli per il genitore">
         <img data-bovser-icon alt="Bovser">
@@ -523,7 +525,7 @@ header .subtitle{margin-top:3px;font-size:.9rem}
     <select id="oggi-child" aria-label="Seleziona profilo figlio"></select>
     <p class="muted hidden" id="oggi-no-children">Nessun profilo ancora: creane uno nella scheda Regole.</p>
 <div class="pf-fold" data-fold="oggi-stato" data-fold-default="open">
-  <h3 class="pf-fold-head"><button type="button" class="pf-fold-btn" id="fold-btn-oggi-stato" aria-expanded="true" aria-controls="fold-body-oggi-stato"><span class="pf-fold-title" id="fold-title-oggi-stato">📊 Stato di oggi</span><span class="pf-fold-summary" id="fold-summary-oggi-stato"></span><span class="pf-fold-arrow" aria-hidden="true">▾</span></button></h3>
+  <h3 class="pf-fold-head"><button type="button" class="pf-fold-btn" id="fold-btn-oggi-stato" aria-expanded="true" aria-controls="fold-body-oggi-stato"><span class="pf-fold-text"><span class="pf-fold-title" id="fold-title-oggi-stato">📊 Stato di oggi</span><span class="pf-fold-summary" id="fold-summary-oggi-stato"></span></span><span class="pf-fold-arrow" aria-hidden="true">▾</span></button></h3>
   <div class="pf-fold-body" id="fold-body-oggi-stato" role="region" aria-labelledby="fold-btn-oggi-stato">
     <div class="stat-grid" id="oggi-stats" aria-live="polite"></div>
     <p class="browser-status" id="browser-status-oggi" aria-live="polite"></p>
@@ -533,13 +535,13 @@ header .subtitle{margin-top:3px;font-size:.9rem}
 </div>
     <div id="browser-alert" class="browser-alert hidden" role="alert" aria-live="assertive"></div>
 <div class="pf-fold" data-fold="oggi-richieste" data-fold-default="requests">
-  <h3 class="pf-fold-head"><button type="button" class="pf-fold-btn" id="fold-btn-oggi-richieste" aria-expanded="false" aria-controls="fold-body-oggi-richieste"><span class="pf-fold-title" id="fold-title-oggi-richieste">🔔 Richieste in attesa</span><span class="pf-fold-summary" id="fold-summary-oggi-richieste">nessuna in attesa</span><span class="pf-fold-arrow" aria-hidden="true">▸</span></button></h3>
+  <h3 class="pf-fold-head"><button type="button" class="pf-fold-btn" id="fold-btn-oggi-richieste" aria-expanded="false" aria-controls="fold-body-oggi-richieste"><span class="pf-fold-text"><span class="pf-fold-title" id="fold-title-oggi-richieste">🔔 Richieste in attesa</span><span class="pf-fold-summary" id="fold-summary-oggi-richieste">nessuna in attesa</span></span><span class="pf-fold-arrow" aria-hidden="true">▸</span></button></h3>
   <div class="pf-fold-body" id="fold-body-oggi-richieste" role="region" aria-labelledby="fold-btn-oggi-richieste" hidden>
     <div id="oggi-browser-requests" aria-live="polite"></div>
   </div>
 </div>
 <div class="pf-fold" data-fold="oggi-azioni" data-fold-default="closed">
-  <h3 class="pf-fold-head"><button type="button" class="pf-fold-btn" id="fold-btn-oggi-azioni" aria-expanded="false" aria-controls="fold-body-oggi-azioni"><span class="pf-fold-title" id="fold-title-oggi-azioni">⚡ Azioni rapide</span><span class="pf-fold-summary" id="fold-summary-oggi-azioni">pausa · minuti extra · sincronizza</span><span class="pf-fold-arrow" aria-hidden="true">▸</span></button></h3>
+  <h3 class="pf-fold-head"><button type="button" class="pf-fold-btn" id="fold-btn-oggi-azioni" aria-expanded="false" aria-controls="fold-body-oggi-azioni"><span class="pf-fold-text"><span class="pf-fold-title" id="fold-title-oggi-azioni">⚡ Azioni rapide</span><span class="pf-fold-summary" id="fold-summary-oggi-azioni">pausa · minuti extra · sincronizza</span></span><span class="pf-fold-arrow" aria-hidden="true">▸</span></button></h3>
   <div class="pf-fold-body" id="fold-body-oggi-azioni" role="region" aria-labelledby="fold-btn-oggi-azioni" hidden>
     <p class="small muted">Un tocco: salva e sincronizza subito.</p>
     <div class="quick-grid">
@@ -558,7 +560,7 @@ header .subtitle{margin-top:3px;font-size:.9rem}
     <div id="oggi-feedback" class="feedback" role="status" aria-live="polite"></div>
     <p class="small muted">«Pausa totale adesso» è manuale e resta attiva finché tocchi «Riprendi»: non si spegne da sola. «Blocca per stasera» è una tantum, fino a domani alle 07:00, ed è diverso dalla fascia notte automatica di ogni giorno (scheda Regole). I minuti extra valgono solo per oggi.</p>
 <div class="pf-fold" data-fold="oggi-comunicazione" data-fold-default="closed">
-  <h3 class="pf-fold-head"><button type="button" class="pf-fold-btn" id="fold-btn-oggi-comunicazione" aria-expanded="false" aria-controls="fold-body-oggi-comunicazione"><span class="pf-fold-title" id="fold-title-oggi-comunicazione">📡 Comunicazione</span><span class="pf-fold-summary" id="fold-summary-oggi-comunicazione">batteria · ricezione · avvisi</span><span class="pf-fold-arrow" aria-hidden="true">▸</span></button></h3>
+  <h3 class="pf-fold-head"><button type="button" class="pf-fold-btn" id="fold-btn-oggi-comunicazione" aria-expanded="false" aria-controls="fold-body-oggi-comunicazione"><span class="pf-fold-text"><span class="pf-fold-title" id="fold-title-oggi-comunicazione">📡 Comunicazione</span><span class="pf-fold-summary" id="fold-summary-oggi-comunicazione">batteria · ricezione · avvisi</span></span><span class="pf-fold-arrow" aria-hidden="true">▸</span></button></h3>
   <div class="pf-fold-body" id="fold-body-oggi-comunicazione" role="region" aria-labelledby="fold-btn-oggi-comunicazione" hidden>
     <div class="note" id="notify-card">
       <strong>📡 Comunicazione con il telefono figlio</strong>
@@ -606,7 +608,7 @@ header .subtitle{margin-top:3px;font-size:.9rem}
   <form id="child-form" class="hidden" novalidate>
     <h3 id="child-form-title">Nuovo figlio</h3>
 <div class="pf-fold" data-fold="regole-profilo" data-fold-default="open">
-  <h3 class="pf-fold-head"><button type="button" class="pf-fold-btn" id="fold-btn-regole-profilo" aria-expanded="true" aria-controls="fold-body-regole-profilo"><span class="pf-fold-title" id="fold-title-regole-profilo">👤 Profilo figlio</span><span class="pf-fold-summary" id="fold-summary-regole-profilo"></span><span class="pf-fold-arrow" aria-hidden="true">▾</span></button></h3>
+  <h3 class="pf-fold-head"><button type="button" class="pf-fold-btn" id="fold-btn-regole-profilo" aria-expanded="true" aria-controls="fold-body-regole-profilo"><span class="pf-fold-text"><span class="pf-fold-title" id="fold-title-regole-profilo">👤 Profilo figlio</span><span class="pf-fold-summary" id="fold-summary-regole-profilo"></span></span><span class="pf-fold-arrow" aria-hidden="true">▾</span></button></h3>
   <div class="pf-fold-body" id="fold-body-regole-profilo" role="region" aria-labelledby="fold-btn-regole-profilo">
     <div class="grid">
       <div>
@@ -621,7 +623,7 @@ header .subtitle{margin-top:3px;font-size:.9rem}
   </div>
 </div>
 <div class="pf-fold" data-fold="regole-limite" data-fold-default="closed">
-  <h3 class="pf-fold-head"><button type="button" class="pf-fold-btn" id="fold-btn-regole-limite" aria-expanded="false" aria-controls="fold-body-regole-limite"><span class="pf-fold-title" id="fold-title-regole-limite">⏱️ Limite giornaliero</span><span class="pf-fold-summary" id="fold-summary-regole-limite"></span><span class="pf-fold-arrow" aria-hidden="true">▸</span></button></h3>
+  <h3 class="pf-fold-head"><button type="button" class="pf-fold-btn" id="fold-btn-regole-limite" aria-expanded="false" aria-controls="fold-body-regole-limite"><span class="pf-fold-text"><span class="pf-fold-title" id="fold-title-regole-limite">⏱️ Limite giornaliero</span><span class="pf-fold-summary" id="fold-summary-regole-limite"></span></span><span class="pf-fold-arrow" aria-hidden="true">▸</span></button></h3>
   <div class="pf-fold-body" id="fold-body-regole-limite" role="region" aria-labelledby="fold-btn-regole-limite" hidden>
     <div class="rule-block" aria-labelledby="fold-title-regole-limite">
       <p class="small muted">È il tempo totale di smartphone consentito in un giorno. Tocca il campo e scegli ore e minuti sull’orologio. Raggiunto il limite, le app si bloccano fino a domani. Non decide <em>quando</em> usare il telefono: per gli orari c’è la fascia notte qui sotto. Esempio per i giorni di scuola: <strong>2 h</strong> nei giorni di scuola/lavoro e <strong>3 h</strong> nel weekend.</p>
@@ -644,7 +646,7 @@ header .subtitle{margin-top:3px;font-size:.9rem}
   </div>
 </div>
 <div class="pf-fold" data-fold="regole-notte" data-fold-default="closed">
-  <h3 class="pf-fold-head"><button type="button" class="pf-fold-btn" id="fold-btn-regole-notte" aria-expanded="false" aria-controls="fold-body-regole-notte"><span class="pf-fold-title" id="fold-title-regole-notte">🌙 Fascia notte automatica</span><span class="pf-fold-summary" id="fold-summary-regole-notte"></span><span class="pf-fold-arrow" aria-hidden="true">▸</span></button></h3>
+  <h3 class="pf-fold-head"><button type="button" class="pf-fold-btn" id="fold-btn-regole-notte" aria-expanded="false" aria-controls="fold-body-regole-notte"><span class="pf-fold-text"><span class="pf-fold-title" id="fold-title-regole-notte">🌙 Fascia notte automatica</span><span class="pf-fold-summary" id="fold-summary-regole-notte"></span></span><span class="pf-fold-arrow" aria-hidden="true">▸</span></button></h3>
   <div class="pf-fold-body" id="fold-body-regole-notte" role="region" aria-labelledby="fold-btn-regole-notte" hidden>
     <div class="rule-block" id="night-block" aria-labelledby="night-title">
       <div class="switch">
@@ -668,7 +670,7 @@ header .subtitle{margin-top:3px;font-size:.9rem}
   </div>
 </div>
 <div class="pf-fold" data-fold="regole-pausa" data-fold-default="closed">
-  <h3 class="pf-fold-head"><button type="button" class="pf-fold-btn" id="fold-btn-regole-pausa" aria-expanded="false" aria-controls="fold-body-regole-pausa"><span class="pf-fold-title" id="fold-title-regole-pausa">⏸️ Pausa immediata manuale</span><span class="pf-fold-summary" id="fold-summary-regole-pausa"></span><span class="pf-fold-arrow" aria-hidden="true">▸</span></button></h3>
+  <h3 class="pf-fold-head"><button type="button" class="pf-fold-btn" id="fold-btn-regole-pausa" aria-expanded="false" aria-controls="fold-body-regole-pausa"><span class="pf-fold-text"><span class="pf-fold-title" id="fold-title-regole-pausa">⏸️ Pausa immediata manuale</span><span class="pf-fold-summary" id="fold-summary-regole-pausa"></span></span><span class="pf-fold-arrow" aria-hidden="true">▸</span></button></h3>
   <div class="pf-fold-body" id="fold-body-regole-pausa" role="region" aria-labelledby="fold-btn-regole-pausa" hidden>
     <div class="rule-block" aria-labelledby="fold-title-regole-pausa">
       <div class="switch">
@@ -684,7 +686,7 @@ header .subtitle{margin-top:3px;font-size:.9rem}
 
     
 <div class="pf-fold" data-fold="regole-browser" data-fold-default="closed">
-  <h3 class="pf-fold-head"><button type="button" class="pf-fold-btn" id="fold-btn-regole-browser" aria-expanded="false" aria-controls="fold-body-regole-browser"><span class="pf-fold-title" id="fold-title-regole-browser">🌐 Browser e internet</span><span class="pf-fold-summary" id="fold-summary-regole-browser"></span><span class="pf-fold-arrow" aria-hidden="true">▸</span></button></h3>
+  <h3 class="pf-fold-head"><button type="button" class="pf-fold-btn" id="fold-btn-regole-browser" aria-expanded="false" aria-controls="fold-body-regole-browser"><span class="pf-fold-text"><span class="pf-fold-title" id="fold-title-regole-browser">🌐 Browser e internet</span><span class="pf-fold-summary" id="fold-summary-regole-browser"></span></span><span class="pf-fold-arrow" aria-hidden="true">▸</span></button></h3>
   <div class="pf-fold-body" id="fold-body-regole-browser" role="region" aria-labelledby="fold-btn-regole-browser" hidden>
     <p class="small muted">Come tuo figlio usa i browser per cercare pagine su internet. In <strong>Libero</strong> naviga senza chiedere conferma (in Bovser, il browser di Protezione Figli, e negli altri browser, secondo i loro limiti app). In <strong>Sotto controllo</strong> Chrome, gli altri browser e anche la <strong>ricerca diretta nell’app Google</strong> (barra Google in Home e ricerca app Google) vengono <strong>coperti dallo scudo</strong> e tuo figlio cerca e naviga solo da Bovser, il browser di Protezione Figli, dove per ogni nuovo sito serve la tua autorizzazione: ricevi la richiesta qui nella webapp e puoi <strong>confermare</strong> (solo questa volta, per oggi o sempre) o <strong>rifiutare</strong>. Senza Accessibilità non si possono intercettare le pagine dentro Chrome: per questo in Sotto controllo Chrome viene bloccato. Ricerca con SafeSearch rigoroso; download e app esterne bloccati in Bovser.</p>
     <label class="radio-card"><input type="radio" name="c-browser-mode" value="free" checked><strong>Libero</strong> — navigazione libera, nessuna richiesta, nessuna cronologia inviata a te.</label>
@@ -697,7 +699,7 @@ header .subtitle{margin-top:3px;font-size:.9rem}
   </div>
 </div>
 <div class="pf-fold" data-fold="regole-installazioni" data-fold-default="closed">
-  <h3 class="pf-fold-head"><button type="button" class="pf-fold-btn" id="fold-btn-regole-installazioni" aria-expanded="false" aria-controls="fold-body-regole-installazioni"><span class="pf-fold-title" id="fold-title-regole-installazioni">📲 Installazioni app</span><span class="pf-fold-summary" id="fold-summary-regole-installazioni"></span><span class="pf-fold-arrow" aria-hidden="true">▸</span></button></h3>
+  <h3 class="pf-fold-head"><button type="button" class="pf-fold-btn" id="fold-btn-regole-installazioni" aria-expanded="false" aria-controls="fold-body-regole-installazioni"><span class="pf-fold-text"><span class="pf-fold-title" id="fold-title-regole-installazioni">📲 Installazioni app</span><span class="pf-fold-summary" id="fold-summary-regole-installazioni"></span></span><span class="pf-fold-arrow" aria-hidden="true">▸</span></button></h3>
   <div class="pf-fold-body" id="fold-body-regole-installazioni" role="region" aria-labelledby="fold-btn-regole-installazioni" hidden>
     <div class="rule-block" aria-labelledby="fold-title-regole-installazioni">
     <p class="small muted">Come tuo figlio può installare <strong>nuove app</strong> sul suo telefono. In <strong>Libere</strong> installa senza chiedere conferma (le nuove app compaiono comunque nella scheda App con badge 🆕 Nuova). In <strong>Sotto controllo</strong> gli store e gli installer vengono bloccati e tuo figlio deve scrivere il <strong>nome esatto dell’app</strong> che vuole installare (Play Store non lo comunica a Protezione Figli) e inviare la richiesta: ricevi notifica con il nome qui nella webapp (schede Oggi e Regole) e l’installazione non può partire finché non <strong>confermi</strong>; la conferma autorizza <strong>solo quell’app, da installare subito</strong> in quella sessione: per un’altra app serve un’altra richiesta. Per attivarlo scegli <strong>Sotto controllo</strong> qui sotto e tocca <strong>«Salva regole e sincronizza»</strong>: senza salvare non cambia nulla sul suo telefono.</p>
@@ -709,7 +711,7 @@ header .subtitle{margin-top:3px;font-size:.9rem}
   </div>
 </div>
 <div class="pf-fold" data-fold="regole-preset" data-fold-default="closed">
-  <h3 class="pf-fold-head"><button type="button" class="pf-fold-btn" id="fold-btn-regole-preset" aria-expanded="false" aria-controls="fold-body-regole-preset"><span class="pf-fold-title" id="fold-title-regole-preset">🎛️ Preset rapidi</span><span class="pf-fold-summary" id="fold-summary-regole-preset">scuola · weekend · vacanze</span><span class="pf-fold-arrow" aria-hidden="true">▸</span></button></h3>
+  <h3 class="pf-fold-head"><button type="button" class="pf-fold-btn" id="fold-btn-regole-preset" aria-expanded="false" aria-controls="fold-body-regole-preset"><span class="pf-fold-text"><span class="pf-fold-title" id="fold-title-regole-preset">🎛️ Preset rapidi</span><span class="pf-fold-summary" id="fold-summary-regole-preset">scuola · weekend · vacanze</span></span><span class="pf-fold-arrow" aria-hidden="true">▸</span></button></h3>
   <div class="pf-fold-body" id="fold-body-regole-preset" role="region" aria-labelledby="fold-btn-regole-preset" hidden>
     <p class="small muted">Un preset compila limite giornaliero, fascia notte e limiti app in <strong>anteprima</strong>, in base all’età del profilo: non salva nulla finché non tocchi «Applica, salva e sincronizza». <strong>Browser e Installazioni app non vengono cambiati dai preset</strong>: restano come li hai scelti tu.</p>
     <div class="preset-row" role="group" aria-label="Preset regole">
@@ -723,7 +725,7 @@ header .subtitle{margin-top:3px;font-size:.9rem}
   </div>
 </div>
 <div class="pf-fold" data-fold="regole-pin" data-fold-default="closed">
-  <h3 class="pf-fold-head"><button type="button" class="pf-fold-btn" id="fold-btn-regole-pin" aria-expanded="false" aria-controls="fold-body-regole-pin"><span class="pf-fold-title" id="fold-title-regole-pin">🔑 PIN genitore</span><span class="pf-fold-summary" id="fold-summary-regole-pin"></span><span class="pf-fold-arrow" aria-hidden="true">▸</span></button></h3>
+  <h3 class="pf-fold-head"><button type="button" class="pf-fold-btn" id="fold-btn-regole-pin" aria-expanded="false" aria-controls="fold-body-regole-pin"><span class="pf-fold-text"><span class="pf-fold-title" id="fold-title-regole-pin">🔑 PIN genitore</span><span class="pf-fold-summary" id="fold-summary-regole-pin"></span></span><span class="pf-fold-arrow" aria-hidden="true">▸</span></button></h3>
   <div class="pf-fold-body" id="fold-body-regole-pin" role="region" aria-labelledby="fold-btn-regole-pin" hidden>
     <label for="c-pin">PIN genitore (4–6 cifre)</label>
     <input id="c-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="Es. 1234">
@@ -740,7 +742,7 @@ header .subtitle{margin-top:3px;font-size:.9rem}
 
 
 <div class="pf-fold" data-fold="regole-richieste" data-fold-default="requests">
-  <h3 class="pf-fold-head"><button type="button" class="pf-fold-btn" id="fold-btn-regole-richieste" aria-expanded="false" aria-controls="fold-body-regole-richieste"><span class="pf-fold-title" id="fold-title-regole-richieste">🔔 Richieste in attesa</span><span class="pf-fold-summary" id="fold-summary-regole-richieste">nessuna in attesa</span><span class="pf-fold-arrow" aria-hidden="true">▸</span></button></h3>
+  <h3 class="pf-fold-head"><button type="button" class="pf-fold-btn" id="fold-btn-regole-richieste" aria-expanded="false" aria-controls="fold-body-regole-richieste"><span class="pf-fold-text"><span class="pf-fold-title" id="fold-title-regole-richieste">🔔 Richieste in attesa</span><span class="pf-fold-summary" id="fold-summary-regole-richieste">nessuna in attesa</span></span><span class="pf-fold-arrow" aria-hidden="true">▸</span></button></h3>
   <div class="pf-fold-body" id="fold-body-regole-richieste" role="region" aria-labelledby="fold-btn-regole-richieste" hidden>
   <p class="muted">Qui sotto trovi <strong>tre sezioni separate, ciascuna con il suo conteggio</strong>: ⏳ il tempo in più da approvare e revisionare, 🌐 i siti da approvare e revisionare, 📲 le app da approvare e revisionare. Quando tuo figlio tocca <strong>«Chiedi più tempo»</strong> sulla schermata di blocco (⏳, nessun codice da dire a voce: la richiesta ti arriva qui e, con gli avvisi ntfy attivi, come notifica anche a webapp chiusa), quando il browser è <strong>Sotto controllo</strong> e chiede di aprire un nuovo sito (🌐), oppure le installazioni sono <strong>Sotto controllo</strong> e scrive il nome esatto dell’app e invia la richiesta (📲), la richiesta compare qui e nella scheda Oggi. Per il tempo approva <strong>+15 o +30 minuti extra per oggi</strong> (scadono a mezzanotte); per un sito conferma con l’ambito che preferisci; per un’installazione la conferma autorizza <strong>solo quell’app, da installare subito</strong> in quella sessione (si chiude quando l’app viene installata, se viene installata un’app diversa, o se tuo figlio esce dall’installer senza installarla; per un’altra app serve un’altra richiesta). Puoi sempre rifiutare. Siti e installazioni scadono dopo 10 minuti senza risposta, il tempo in più dopo 60 minuti.</p>
   <div class="row">
@@ -1051,7 +1053,7 @@ notify pgrst, &#x27;reload schema&#x27;;</textarea>
   </div>
 </div>
 <div class="pf-fold" data-fold="regole-sincronizzazione" data-fold-default="closed">
-  <h3 class="pf-fold-head"><button type="button" class="pf-fold-btn" id="fold-btn-regole-sincronizzazione" aria-expanded="false" aria-controls="fold-body-regole-sincronizzazione"><span class="pf-fold-title" id="fold-title-regole-sincronizzazione">🔄 Sincronizzazione automatica</span><span class="pf-fold-summary" id="fold-summary-regole-sincronizzazione">invio regole al telefono figlio</span><span class="pf-fold-arrow" aria-hidden="true">▸</span></button></h3>
+  <h3 class="pf-fold-head"><button type="button" class="pf-fold-btn" id="fold-btn-regole-sincronizzazione" aria-expanded="false" aria-controls="fold-body-regole-sincronizzazione"><span class="pf-fold-text"><span class="pf-fold-title" id="fold-title-regole-sincronizzazione">🔄 Sincronizzazione automatica</span><span class="pf-fold-summary" id="fold-summary-regole-sincronizzazione">invio regole al telefono figlio</span></span><span class="pf-fold-arrow" aria-hidden="true">▸</span></button></h3>
   <div class="pf-fold-body" id="fold-body-regole-sincronizzazione" role="region" aria-labelledby="fold-btn-regole-sincronizzazione" hidden>
   <p class="muted">Quando salvi le regole, vengono inviate al server e il telefono del figlio le riceve da solo entro circa un minuto (a schermo acceso e con connessione). Il codice qui sotto serve una volta sola per il primo collegamento e come riserva offline.</p>
   <p id="sync-status" class="note small" aria-live="polite">Stato sincronizzazione: controllo in corso…</p>
