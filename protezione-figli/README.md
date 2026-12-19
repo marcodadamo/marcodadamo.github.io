@@ -13,6 +13,44 @@ Indirizzo previsto: https://marcodadamo.github.io/protezione-figli/
 
 Questo progetto è una visione di Marco D'Adamo.
 
+## 3.11 — 2026-12-19: YouTube in PiP fermato col blocco attivo (webapp v58)
+
+Foto Marco 19/12/2026 21:19: schermata di blocco attiva (limite
+280 minuti, usato 4 h 40, residuo 0) ma YouTube continuava a
+riprodurre in **finestra Picture-in-Picture sopra lo scudo**,
+coprendo anche «Chiedi più tempo». La PiP è una finestra di sistema
+sopra l'overlay: lo scudo non può coprirla. App figlio **3.11
+(versionCode 32)**, stessa firma, installabile sopra la 3.10;
+cache webapp **v58**; nessun SQL/reset/Accessibilità/permesso nuovo.
+
+- **Rilevamento PiP** dagli eventi di utilizzo: app RESUMED poi
+  PAUSED ma mai STOPPED, diversa dal primo piano (MediaGuardMath,
+  33 controlli JVM). Trattata come app bloccata attiva se il motivo
+  di blocco la riguarda (generale, app specifica, browser o
+  installazioni sotto controllo).
+- **Riproduzione fermata**: audio focus transiente esclusivo tenuto
+  finché il blocco è attivo (`willPauseWhenDucked`) + tasto media
+  **PAUSE** ripetuto ogni 2 s finché risulta attiva, **STOP** se
+  dopo 5 s continua; anche audio in background a schermo spento.
+- **Miniatura chiusa**: intent **Home** una volta per apparizione;
+  se la PiP persiste dopo ~1,2 s, l'app viene **riaperta a tutto
+  schermo sotto lo scudo** (la miniatura sparisce, pulsanti
+  tappabili), max 3 tentativi per apparizione, mai a raffica;
+  rimandata mentre il genitore digita il PIN.
+- **Mai** durante chiamate/emergenze/SystemUI o sblocco PIN; **mai**
+  su app consentite senza blocco (musica di un'altra app consentita
+  in background non viene fermata per un blocco specifico altrui).
+  Allo sblocco: PAUSE finale poi rilascio audio focus, la
+  riproduzione **non riparte da sola**.
+- **Diagnosi** «Guardia video/PiP» sul telefono figlio e nel report
+  al genitore (motivo blocco, PiP rilevata, pausa inviata, audio
+  focus), stesso JSON, nessun SQL.
+- Limite onesto: senza Device Owner/Accessibilità Android non
+  garantisce la chiusura forzata della PiP di ogni app; la
+  combinazione pausa+audio focus+Home/riapertura ferma YouTube e le
+  app media standard. Da provare sul telefono reale: video YouTube
+  aperto, pausa/limite attivo, video fermo e miniatura sparita.
+
 ## Schermata di avvio con logo grande — 2026-12-19, webapp v57
 
 Su richiesta di Marco («All'apertura della webapp genitori durante
