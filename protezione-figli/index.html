@@ -3908,6 +3908,31 @@ function pfBovserLooksBlocked(frame){
     return !href || href === "about:blank";
   } catch(e){ return false; }
 }
+/* Bovser genitore apre tutte le pagine, senza limiti nostri: dentro
+   Bovser quando il sito consente l'incorporamento, in una nuova scheda
+   del browser del telefono quando il sito lo vieta (protezione del sito,
+   X-Frame-Options/CSP, non rimovibile dalla webapp e non aggirata).
+   Lista sobria di domini noti che vietano l'incorporamento: per loro si
+   apre subito la nuova scheda, senza pagina bianca ne' attesa. */
+function pfBovserKnownBlocked(url){
+  var host = "";
+  try { host = new URL(url).hostname.toLowerCase(); } catch(e){ return false; }
+  if (/(^|\.)google\.[a-z]{2,}(\.[a-z]{2})?$/.test(host)) return true;
+  var known = ["youtube.com","youtu.be","facebook.com","instagram.com",
+    "x.com","twitter.com","tiktok.com","web.whatsapp.com","netflix.com",
+    "paypal.com","accounts.google.com","login.microsoftonline.com"];
+  return known.some(function(d){ return host === d || host.endsWith("." + d); });
+}
+function pfBovserHostLabel(url){
+  try { return new URL(url).hostname.replace(/^www\./, ""); }
+  catch(e){ return url; }
+}
+function pfBovserOpenExternal(url){
+  try {
+    var w = window.open(url, "_blank", "noopener,noreferrer");
+    return !!w;
+  } catch(e){ return false; }
+}
 var bovserHistory = [], bovserIndex = -1, bovserCurrent = null, bovserTimer = null;
 function pfBovserRecent(){
   try { return JSON.parse(localStorage.getItem("pf_bovser_recent") || "[]"); } catch(e){ return []; }
@@ -3955,8 +3980,14 @@ function pfBovserProgress(on){
 }
 function pfBovserFallback(url){
   pfBovserProgress(false);
-  var u = $("bovser-fallback-url"); if (u) u.textContent = url;
+  var host = pfBovserHostLabel(url);
+  var u = $("bovser-fallback-url");
+  if (u) u.textContent = host +
+    " non si lascia mostrare dentro Bovser: aprilo in una nuova scheda. " +
+    url;
   var a = $("bovser-open-tab"); if (a) a.href = url;
+  var b = $("bovser-open-tab-btn");
+  if (b) b.textContent = "↗ Apri " + host + " in una nuova scheda";
   pfBovserShow("bovser-fallback");
 }
 function pfBovserNavigate(raw, fromHistory){
@@ -3974,6 +4005,22 @@ function pfBovserNavigate(raw, fromHistory){
   }
   bovserCurrent = url;
   var inp2 = $("bovser-input"); if (inp2) inp2.value = url;
+  if (pfBovserKnownBlocked(url)) {
+    pfBovserSaveRecent(url);
+    pfBovserProgress(false);
+    if (pfBovserOpenExternal(url)) {
+      var note = $("bovser-embed-note");
+      if (note) note.textContent = "↗ " + pfBovserHostLabel(url) +
+        " non si lascia mostrare dentro Bovser: l'ho aperto in una " +
+        "nuova scheda. Bovser apre tutte le pagine: dentro Bovser " +
+        "quando il sito lo consente, in una nuova scheda quando il " +
+        "sito lo vieta.";
+      pfBovserShow("bovser-start");
+    } else {
+      pfBovserFallback(url);
+    }
+    return true;
+  }
   var ico = $("bovser-addr-ico"); if (ico) ico.textContent = norm.search ? "🔍" : "🔒";
   pfBovserSaveRecent(url);
   pfBovserProgress(true);
@@ -8340,7 +8387,7 @@ window.pfProvisioningPayload=function(ssid,pass){
       <h2>Bovser</h2>
       <p class="muted">Il browser di Protezione Figli per te, genitore: navigazione libera, nessuna autorizzazione da chiedere.</p>
       <div class="bovser-shortcuts" id="bovser-shortcuts"></div>
-      <div class="bovser-note" id="bovser-embed-note">ℹ️ Molti siti (banche, Google, social) vietano di essere mostrati dentro altre pagine: se un sito non si apre qui dentro, Bovser te lo dice e ti offre «Apri in una nuova scheda» con l’indirizzo già pronto. Nessuna pagina bianca senza spiegazione.</div>
+      <div class="bovser-note" id="bovser-embed-note">🌐 Bovser apre tutte le pagine, senza limiti: dentro Bovser quando il sito lo consente, in una nuova scheda quando il sito lo vieta (Google, YouTube, social, banche). Nessuna pagina bianca e nessun vicolo cieco.</div>
       <div class="bovser-note hidden" id="bovser-offline-note">📴 Sei offline: per navigare con Bovser serve internet. Il resto di PF Genitori continua a funzionare con gli ultimi dati salvati.</div>
     </div>
     <div class="bovser-start hidden" id="bovser-fallback">
@@ -8348,7 +8395,7 @@ window.pfProvisioningPayload=function(ssid,pass){
       <h2>Questo sito non si lascia mostrare dentro Bovser</h2>
       <p class="muted" id="bovser-fallback-url"></p>
       <p>È una protezione del sito stesso (come banche, Google e social): Bovser non la aggira. Aprilo in una nuova scheda del browser del tuo telefono.</p>
-      <p><a id="bovser-open-tab" href="#" target="_blank" rel="noopener noreferrer"><button type="button">↗ Apri in una nuova scheda</button></a></p>
+      <p><a id="bovser-open-tab" href="#" target="_blank" rel="noopener noreferrer"><button type="button" id="bovser-open-tab-btn" style="font-size:1.15rem;padding:16px 22px">↗ Apri in una nuova scheda</button></a></p>
       <p><button type="button" class="secondary" id="bovser-fallback-home">🏠 Torna alla pagina iniziale di Bovser</button></p>
     </div>
     <iframe id="bovser-frame" class="hidden" title="Pagina web in Bovser" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals" referrerpolicy="no-referrer"></iframe>

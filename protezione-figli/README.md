@@ -13,7 +13,7 @@ Indirizzo previsto: https://marcodadamo.github.io/protezione-figli/
 
 Questo progetto è una visione di Marco D'Adamo.
 
-## Correzione v50 — 2026-12-19: Bovser si apre in PF Genitori
+## Correzione v50/v51 — 2026-12-19: Bovser si apre in PF Genitori e apre tutte le pagine
 
 - Marco ha segnalato «Bovser non si apre nella webapp genitori»: la causa
   era che `pfBovserInit()` era definita ma mai chiamata, quindi il
@@ -22,9 +22,24 @@ Questo progetto è una visione di Marco D'Adamo.
   (`DOMContentLoaded`, guardia anti doppia inizializzazione) e riempie
   anche le icone Bovser dell'overlay: pulsante Home apre Bovser a tutto
   schermo, Vai/Invio naviga, Chiudi/Esc/Indietro/Avanti/Ricarica/Home
-  funzionano. Solo webapp cache **v50**, app figlio invariata **3.10**,
+  funzionano. Inoltre, su richiesta di Marco «Bovser deve aprire tutte
+  le pagine. Non deve avere limiti»: Bovser genitore non ha limiti
+  nostri e apre ogni pagina — dentro Bovser quando il sito consente
+  l'incorporamento, direttamente in una nuova scheda del browser del
+  telefono per i siti noti che lo vietano (Google/ricerca, YouTube,
+  Facebook/Instagram, X, TikTok, WhatsApp Web, Netflix, PayPal, login
+  Microsoft) o rilevati bloccati, con avviso chiaro e pulsante grande
+  «↗ Apri [sito] in una nuova scheda» se il popup viene bloccato.
+  L'incorporamento vietato è una protezione del sito
+  (X-Frame-Options/CSP): non è rimovibile dalla webapp e non viene
+  aggirata con proxy. Restano rifiutati solo `javascript:`/`data:` e
+  schemi tecnici simili dalla barra indirizzo, come protezione tecnica.
+  Le regole Bovser figlio (autorizzazione siti, Sotto controllo) sono
+  invariate. Solo webapp cache **v51** (v50 era già stata pubblicata
+  con la sola correzione init: il bump garantisce l'aggiornamento),
+  app figlio invariata **3.10**,
   nessun SQL. Prova: ricarica
-  https://marcodadamo.github.io/protezione-figli/?v=50, Home > pulsante
+  https://marcodadamo.github.io/protezione-figli/?v=51, Home > pulsante
   Bovser; se la webapp installata mostra ancora la vecchia versione,
   chiudila e riaprila.
 
