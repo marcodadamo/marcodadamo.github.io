@@ -370,6 +370,31 @@ header .subtitle{margin-top:3px;font-size:.9rem}
 .dash-label{display:block;font-size:.78rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .dash-value{display:block;font-size:1.16rem;font-weight:850;color:var(--navy);margin-top:3px;overflow-wrap:anywhere}
 .dash-sub{display:block;font-size:.86rem;font-weight:600;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
+.bovser-home-btn{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:linear-gradient(135deg,#fff,#eaf3ff);color:var(--navy);border:2px solid #bcd6f5;border-radius:20px;padding:12px 16px;margin:10px 0 4px;box-shadow:0 6px 18px rgba(10,40,80,.10)}
+.bovser-home-btn img{width:56px;height:56px;border-radius:14px;flex:0 0 auto}
+.bovser-home-btn .bh-t{font-size:1.25rem;font-weight:800;line-height:1.15}
+.bovser-home-btn .bh-s{font-size:.9rem;color:var(--muted);font-weight:500}
+.bovser-overlay{position:fixed;inset:0;z-index:120;background:#f4f8fd;display:flex;flex-direction:column}
+.bovser-overlay.hidden{display:none}
+.bovser-top{background:#fff;border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) 10px 8px;display:flex;align-items:center;gap:8px}
+.bovser-top img.bv-sym{width:38px;height:38px;border-radius:10px;flex:0 0 auto}
+.bovser-addr{flex:1;display:flex;align-items:center;gap:6px;background:#eef4fb;border:1.5px solid #c9dcf2;border-radius:999px;padding:3px 4px 3px 14px;min-width:0}
+.bovser-addr input{flex:1;border:0;background:transparent;outline:none;font-size:1rem;min-width:0;padding:8px 0}
+.bovser-addr button{border-radius:999px;padding:9px 18px;flex:0 0 auto}
+.bovser-progress{height:3px;background:#e3edf8}
+.bovser-progress i{display:block;height:100%;width:0;background:var(--gold);transition:width .25s}
+.bovser-body{flex:1;overflow:auto;position:relative}
+.bovser-body iframe{width:100%;height:100%;border:0;background:#fff}
+.bovser-start{max-width:640px;margin:0 auto;padding:28px 18px;text-align:center}
+.bovser-start img{width:128px;height:128px;border-radius:28px}
+.bovser-start h2{margin:8px 0 4px}
+.bovser-shortcuts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.bovser-shortcuts button{background:#fff;color:var(--navy);border:1.5px solid #c9dcf2;border-radius:999px;padding:9px 16px;box-shadow:none}
+.bovser-note{max-width:640px;margin:14px auto;padding:12px 16px;background:#fff8e6;border:1px solid #ecd9a0;border-radius:16px;text-align:left}
+.bovser-nav{background:#fff;border-top:1px solid var(--line);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.bovser-nav button{flex:1;background:none;box-shadow:none;color:var(--navy);border-radius:12px;padding:8px 2px;font-size:.82rem;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bovser-nav button:disabled{color:#b7c4d4}
+.bovser-chosen{font-size:.85rem;color:var(--muted);padding:4px 14px;background:#fff;border-bottom:1px solid var(--line)}
 .bovser-icon{width:30px;height:30px;vertical-align:middle;border-radius:9px;margin-right:8px}
 .bovser-icon-lg{width:64px;height:64px;border-radius:16px;float:left;margin:2px 14px 8px 0}
 .dash-bar{display:block;width:100%;height:10px;border-radius:99px;background:#e2ecf6;overflow:hidden;margin-top:9px}
@@ -434,6 +459,10 @@ header .subtitle{margin-top:3px;font-size:.9rem}
 <section class="card" id="dashboard-card" aria-labelledby="dashboard-title">
   <h2 id="dashboard-title">🏠 Dashboard</h2>
   <p class="muted" id="dash-saluto">Riepilogo delle attività monitorate e delle azioni in atto.</p>
+  <button type="button" class="bovser-home-btn" id="btn-bovser-home" aria-label="Apri Bovser, il browser di Protezione Figli per il genitore">
+    <img data-bovser-icon alt="Bovser">
+    <span><span class="bh-t">Bovser</span><br><span class="bh-s">Il browser di Protezione Figli · tocca per navigare</span></span>
+  </button>
   <div id="dash-guest">
     <p>Accedi con l’account genitore per vedere la Dashboard: stato adesso, tempo usato oggi, app più usate, richieste in attesa e comunicazione con il telefono del figlio.</p>
     <div class="row">
@@ -3860,6 +3889,154 @@ function pfStorageText(meta){
    Campi assenti = app precedente alla 3.10; nome vuoto = nessuna
    scelta ancora. La modalita' e' quella decisa dal genitore: la
    scelta non bypassa il Sotto controllo. */
+function pfBovserNormalize(raw){
+  var q = String(raw || "").trim();
+  if (!q) return null;
+  if (/^(javascript|data|blob|file|about|chrome|intent):/i.test(q)) return null;
+  if (/^https?:/i.test(q)) {
+    try { var u = new URL(q); if (u.protocol !== "http:" && u.protocol !== "https:") return null; return {url:u.href, search:false}; } catch(e){ return null; }
+  }
+  if (!/\s/.test(q) && /^[^\s.]+\.[a-z][a-z]+([/?#].*)?$/i.test(q)) {
+    try { return {url:new URL("https://" + q).href, search:false}; } catch(e){ return null; }
+  }
+  return {url:"https://www.google.com/search?q=" + encodeURIComponent(q), search:true};
+}
+function pfBovserLooksBlocked(frame){
+  try {
+    var href = frame.contentWindow.location.href;
+    return !href || href === "about:blank";
+  } catch(e){ return false; }
+}
+var bovserHistory = [], bovserIndex = -1, bovserCurrent = null, bovserTimer = null;
+function pfBovserRecent(){
+  try { return JSON.parse(localStorage.getItem("pf_bovser_recent") || "[]"); } catch(e){ return []; }
+}
+function pfBovserSaveRecent(url){
+  try {
+    var list = pfBovserRecent().filter(function(x){ return x !== url; });
+    list.unshift(url); localStorage.setItem("pf_bovser_recent", JSON.stringify(list.slice(0,8)));
+  } catch(e){}
+}
+function pfBovserShortcuts(){
+  var out = [], seen = {};
+  pfBovserRecent().forEach(function(u){ if(!seen[u]){seen[u]=1;out.push({label:u.replace(/^https?:\/\/(www\.)?/,"").split("/")[0], url:u});} });
+  var child = (typeof selectedChild === "function") ? selectedChild() : null;
+  var hosts = (child && Array.isArray(child.browserAllowedHosts)) ? child.browserAllowedHosts : [];
+  hosts.forEach(function(host){
+    var u = "https://" + host;
+    if (!seen[u]) { seen[u]=1; out.push({label:"✓ " + host, url:u}); }
+  });
+  return out.slice(0,10);
+}
+function pfBovserRenderShortcuts(){
+  var box = $("bovser-shortcuts"); if (!box) return;
+  var items = pfBovserShortcuts();
+  box.innerHTML = items.length ? items.map(function(it){
+    return '<button type="button" data-bovser-url="' + esc(it.url) + '">' + esc(it.label) + '</button>';
+  }).join("") : '<span class="muted small">I siti che visiti e quelli autorizzati al figlio compariranno qui come scorciatoie.</span>';
+  box.querySelectorAll("[data-bovser-url]").forEach(function(b){
+    b.addEventListener("click", function(){ pfBovserNavigate(b.getAttribute("data-bovser-url")); });
+  });
+}
+function pfBovserShow(which){
+  ["bovser-start","bovser-fallback","bovser-frame"].forEach(function(id){
+    var el = $(id); if (el) el.classList.toggle("hidden", id !== which);
+  });
+  var off = $("bovser-offline-note");
+  if (off) off.classList.toggle("hidden", navigator.onLine !== false);
+  var back = $("bovser-back"), fwd = $("bovser-fwd");
+  if (back) back.disabled = bovserIndex <= 0;
+  if (fwd) fwd.disabled = bovserIndex >= bovserHistory.length - 1;
+}
+function pfBovserProgress(on){
+  var bar = $("bovser-progress-bar"); if (!bar) return;
+  bar.style.width = on ? "70%" : "0";
+}
+function pfBovserFallback(url){
+  pfBovserProgress(false);
+  var u = $("bovser-fallback-url"); if (u) u.textContent = url;
+  var a = $("bovser-open-tab"); if (a) a.href = url;
+  pfBovserShow("bovser-fallback");
+}
+function pfBovserNavigate(raw, fromHistory){
+  var norm = pfBovserNormalize(raw);
+  if (!norm) { var inp=$("bovser-input"); if (inp) inp.focus(); return false; }
+  var url = norm.url;
+  if (navigator.onLine === false) {
+    pfBovserShow("bovser-start");
+    var off = $("bovser-offline-note"); if (off) off.classList.remove("hidden");
+    return false;
+  }
+  if (!fromHistory) {
+    bovserHistory = bovserHistory.slice(0, bovserIndex + 1);
+    bovserHistory.push(url); bovserIndex = bovserHistory.length - 1;
+  }
+  bovserCurrent = url;
+  var inp2 = $("bovser-input"); if (inp2) inp2.value = url;
+  var ico = $("bovser-addr-ico"); if (ico) ico.textContent = norm.search ? "🔍" : "🔒";
+  pfBovserSaveRecent(url);
+  pfBovserProgress(true);
+  pfBovserShow("bovser-frame");
+  var frame = $("bovser-frame");
+  if (bovserTimer) clearTimeout(bovserTimer);
+  frame.onload = function(){
+    pfBovserProgress(false);
+    if (pfBovserLooksBlocked(frame)) pfBovserFallback(url);
+  };
+  bovserTimer = setTimeout(function(){
+    if (bovserCurrent === url && pfBovserLooksBlocked(frame)) pfBovserFallback(url);
+  }, 6000);
+  frame.src = url;
+  return true;
+}
+function pfBovserOpen(){
+  var ov = $("bovser-overlay"); if (!ov) return;
+  ov.classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+  var child = (typeof selectedChild === "function") ? selectedChild() : null;
+  var meta = (child && typeof lastUsage !== "undefined" && lastUsage &&
+    lastUsage.childId === child.id)
+    ? (lastUsage.meta || pfChildMeta(lastUsage.apps)) : null;
+  var chosen = pfChosenBrowserText(meta, child ? pfBrowserMode(child) : "free");
+  var line = $("bovser-chosen-child");
+  if (line) line.textContent = chosen ? chosen.label
+    : "🌐 Browser scelto dal figlio: in attesa della 3.10 sul telefono figlio / nessuna scelta ancora.";
+  pfBovserRenderShortcuts();
+  if (!bovserCurrent) pfBovserShow("bovser-start");
+  var inp = $("bovser-input"); if (inp) setTimeout(function(){ inp.focus(); }, 50);
+}
+function pfBovserClose(){
+  var ov = $("bovser-overlay"); if (ov) ov.classList.add("hidden");
+  document.body.style.overflow = "";
+  var btn = $("btn-bovser-home"); if (btn) btn.focus();
+}
+function pfBovserInit(){
+  var home = $("btn-bovser-home"); if (home) home.addEventListener("click", pfBovserOpen);
+  var go = $("bovser-go"); if (go) go.addEventListener("click", function(){ pfBovserNavigate($("bovser-input").value); });
+  var inp = $("bovser-input");
+  if (inp) inp.addEventListener("keydown", function(e){ if (e.key === "Enter") pfBovserNavigate(inp.value); });
+  var close = $("bovser-close"); if (close) close.addEventListener("click", pfBovserClose);
+  var exit = $("bovser-exit"); if (exit) exit.addEventListener("click", pfBovserClose);
+  var back = $("bovser-back"); if (back) back.addEventListener("click", function(){
+    if (bovserIndex > 0) { bovserIndex--; pfBovserNavigate(bovserHistory[bovserIndex], true); }
+  });
+  var fwd = $("bovser-fwd"); if (fwd) fwd.addEventListener("click", function(){
+    if (bovserIndex < bovserHistory.length - 1) { bovserIndex++; pfBovserNavigate(bovserHistory[bovserIndex], true); }
+  });
+  var reload = $("bovser-reload"); if (reload) reload.addEventListener("click", function(){
+    if (bovserCurrent) pfBovserNavigate(bovserCurrent, true);
+  });
+  var homeBtn = $("bovser-home"); if (homeBtn) homeBtn.addEventListener("click", function(){
+    bovserCurrent = null; pfBovserRenderShortcuts(); pfBovserShow("bovser-start");
+  });
+  var fbHome = $("bovser-fallback-home"); if (fbHome) fbHome.addEventListener("click", function(){
+    bovserCurrent = null; pfBovserRenderShortcuts(); pfBovserShow("bovser-start");
+  });
+  document.addEventListener("keydown", function(e){
+    var ov = $("bovser-overlay");
+    if (e.key === "Escape" && ov && !ov.classList.contains("hidden")) pfBovserClose();
+  });
+}
 function pfChosenBrowserText(meta, mode){
   if (!meta || (meta.chosenBrowserName === undefined &&
       meta.chosenBrowserPkg === undefined &&
@@ -8135,5 +8312,41 @@ window.pfProvisioningPayload=function(ssid,pass){
   });
 })();
 </script>
+
+<div class="bovser-overlay hidden" id="bovser-overlay" role="dialog" aria-modal="true" aria-label="Bovser, browser del genitore">
+  <div class="bovser-top">
+    <img class="bv-sym" data-bovser-symbol alt="Bovser">
+    <div class="bovser-addr"><span aria-hidden="true" id="bovser-addr-ico">🔍</span><input id="bovser-input" type="text" inputmode="url" autocomplete="off" autocapitalize="off" placeholder="Cerca o scrivi un sito" aria-label="Cerca o scrivi un sito in Bovser"><button type="button" id="bovser-go">Vai</button></div>
+    <button type="button" id="bovser-close" aria-label="Chiudi Bovser e torna alla Home">✕</button>
+  </div>
+  <div class="bovser-progress"><i id="bovser-progress-bar"></i></div>
+  <div class="bovser-chosen" id="bovser-chosen-child">Browser scelto dal figlio: —</div>
+  <div class="bovser-body" id="bovser-body">
+    <div class="bovser-start" id="bovser-start">
+      <img data-bovser-icon alt="Bovser">
+      <h2>Bovser</h2>
+      <p class="muted">Il browser di Protezione Figli per te, genitore: navigazione libera, nessuna autorizzazione da chiedere.</p>
+      <div class="bovser-shortcuts" id="bovser-shortcuts"></div>
+      <div class="bovser-note" id="bovser-embed-note">ℹ️ Molti siti (banche, Google, social) vietano di essere mostrati dentro altre pagine: se un sito non si apre qui dentro, Bovser te lo dice e ti offre «Apri in una nuova scheda» con l’indirizzo già pronto. Nessuna pagina bianca senza spiegazione.</div>
+      <div class="bovser-note hidden" id="bovser-offline-note">📴 Sei offline: per navigare con Bovser serve internet. Il resto di PF Genitori continua a funzionare con gli ultimi dati salvati.</div>
+    </div>
+    <div class="bovser-start hidden" id="bovser-fallback">
+      <img data-bovser-symbol alt="Bovser" style="width:84px;height:84px">
+      <h2>Questo sito non si lascia mostrare dentro Bovser</h2>
+      <p class="muted" id="bovser-fallback-url"></p>
+      <p>È una protezione del sito stesso (come banche, Google e social): Bovser non la aggira. Aprilo in una nuova scheda del browser del tuo telefono.</p>
+      <p><a id="bovser-open-tab" href="#" target="_blank" rel="noopener noreferrer"><button type="button">↗ Apri in una nuova scheda</button></a></p>
+      <p><button type="button" class="secondary" id="bovser-fallback-home">🏠 Torna alla pagina iniziale di Bovser</button></p>
+    </div>
+    <iframe id="bovser-frame" class="hidden" title="Pagina web in Bovser" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals" referrerpolicy="no-referrer"></iframe>
+  </div>
+  <nav class="bovser-nav" aria-label="Navigazione Bovser">
+    <button type="button" id="bovser-back"><span aria-hidden="true">⬅️</span>Indietro</button>
+    <button type="button" id="bovser-fwd"><span aria-hidden="true">➡️</span>Avanti</button>
+    <button type="button" id="bovser-reload"><span aria-hidden="true">🔄</span>Ricarica</button>
+    <button type="button" id="bovser-home"><span aria-hidden="true">🏠</span>Home</button>
+    <button type="button" id="bovser-exit"><span aria-hidden="true">✕</span>Chiudi</button>
+  </nav>
+</div>
 </body>
 </html>
