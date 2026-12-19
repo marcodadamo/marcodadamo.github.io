@@ -13,7 +13,9 @@ var SHELL = [
   "./maskable-192.png.b64",
   "./maskable-512.png.b64",
   "./apple-touch-icon.png.b64",
-  "./logo.png.b64"
+  "./logo.png.b64",
+  "./bovser.png.b64",
+  "./bovser-symbol.png.b64"
 ];
 
 self.addEventListener("install", function (event) {

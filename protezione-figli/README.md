@@ -49,6 +49,18 @@ Questo progetto è una visione di Marco D'Adamo.
   autorizzazione sito per sito, browser esterni e ricerca Google
   restano coperti da scudo **anche se scelti** (detto chiaramente nelle
   interfacce; nessun controllo dei singoli siti dentro Chrome promesso).
+- **Icona ufficiale Bovser fornita da Marco** (lettera «b» blu con
+  globo, anello orbitale arancio/giallo, scritta «bovser»): intera
+  nella pagina iniziale di Bovser, nella card Bovser dell'app figlio
+  e nell'overlay richiesta; **ritaglio fedele del solo simbolo**
+  (b+globo+anello) in testata Bovser, pulsante Bovser nella barra
+  fissa, pulsante «Apri Bovser» su blocco/scudo ed elenco scelta
+  browser. In PF Genitori simbolo accanto a card browser scelto (se
+  scelto Bovser), riga Regole Browser e novità/download 3.10, alt
+  «Bovser». File `bovser.png`/`bovser-symbol.png` in `protezione-figli/`
+  pubblicati anche come `.b64` (snapshot UTF-8, service worker li
+  serve come PNG e li precarica offline). Il logo Protezione Figli
+  (scudo) resta l'icona dell'app: Bovser è solo il browser interno.
 - App figlio **3.10 (versionCode 31)**, webapp cache **v49**. Logica
   pura `BrowserChoiceMath` con test JVM dedicato (17 controlli:
   elenco/deduplica, nessuna scelta, fallback disinstallato,
