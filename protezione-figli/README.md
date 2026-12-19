@@ -13,6 +13,21 @@ Indirizzo previsto: https://marcodadamo.github.io/protezione-figli/
 
 Questo progetto è una visione di Marco D'Adamo.
 
+## Correzione v50 — 2026-12-19: Bovser si apre in PF Genitori
+
+- Marco ha segnalato «Bovser non si apre nella webapp genitori»: la causa
+  era che `pfBovserInit()` era definita ma mai chiamata, quindi il
+  pulsante Bovser in Home non aveva listener (overlay e controlli stanno
+  nel DOM dopo gli script). Ora l'init parte a DOM pronto
+  (`DOMContentLoaded`, guardia anti doppia inizializzazione) e riempie
+  anche le icone Bovser dell'overlay: pulsante Home apre Bovser a tutto
+  schermo, Vai/Invio naviga, Chiudi/Esc/Indietro/Avanti/Ricarica/Home
+  funzionano. Solo webapp cache **v50**, app figlio invariata **3.10**,
+  nessun SQL. Prova: ricarica
+  https://marcodadamo.github.io/protezione-figli/?v=50, Home > pulsante
+  Bovser; se la webapp installata mostra ancora la vecchia versione,
+  chiudila e riaprila.
+
 ## 3.10 — 2026-12-19: Bovser moderno e scelta browser del figlio (webapp v49)
 
 - **Bovser, il browser interno all'app Protezione Figli, ridisegnato moderno e
