@@ -370,7 +370,12 @@ header .subtitle{margin-top:3px;font-size:.9rem}
 .dash-label{display:block;font-size:.78rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .dash-value{display:block;font-size:1.16rem;font-weight:850;color:var(--navy);margin-top:3px;overflow-wrap:anywhere}
 .dash-sub{display:block;font-size:.86rem;font-weight:600;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
-.bovser-home-btn{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:linear-gradient(135deg,#fff,#eaf3ff);color:var(--navy);border:2px solid #bcd6f5;border-radius:20px;padding:12px 16px;margin:10px 0 4px;box-shadow:0 6px 18px rgba(10,40,80,.10)}
+.bovser-home-btn{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:linear-gradient(135deg,#fff,#eaf3ff);color:var(--navy);border:2px solid #bcd6f5;border-radius:20px;padding:12px 16px;margin:12px 0 4px;box-shadow:0 6px 18px rgba(10,40,80,.10)}
+.pf-fold-bovser{margin:10px 0 4px;border:2px solid #bcd6f5}
+.pf-fold-bovser .pf-fold-btn{padding:12px 16px}
+.bovser-fold-icon{width:48px;height:48px;border-radius:13px;flex:0 0 auto}
+.pf-fold-bovser .pf-fold-title{font-size:1.25rem}
+.bovser-chosen-home{margin:10px 0 0;font-weight:650;color:var(--navy);overflow-wrap:anywhere}
 .bovser-home-btn img{width:56px;height:56px;border-radius:14px;flex:0 0 auto}
 .bovser-home-btn .bh-t{font-size:1.25rem;font-weight:800;line-height:1.15}
 .bovser-home-btn .bh-s{font-size:.9rem;color:var(--muted);font-weight:500}
@@ -462,16 +467,22 @@ header .subtitle{margin-top:3px;font-size:.9rem}
 <section class="card" id="dashboard-card" aria-labelledby="dashboard-title">
   <h2 id="dashboard-title">🏠 Dashboard</h2>
   <p class="muted" id="dash-saluto">Riepilogo delle attività monitorate e delle azioni in atto.</p>
-  <button type="button" class="bovser-home-btn" id="btn-bovser-home" aria-label="Apri Bovser, il browser di Protezione Figli per il genitore">
-    <img data-bovser-icon alt="Bovser">
-    <span><span class="bh-t">Bovser</span><br><span class="bh-s">Il browser di Protezione Figli · tocca per navigare</span></span>
-  </button>
-  <div class="bovser-dl-row" aria-label="Scarica l'app Bovser">
-    <button type="button" class="btn-download-bovser" data-bovser-kind="android">⬇ Scarica Bovser per telefono (Android)</button>
-    <button type="button" class="btn-download-bovser secondary" data-bovser-kind="desktop">⬇ Scarica Bovser per PC (Windows)</button>
+  <div class="pf-fold pf-fold-bovser" data-fold="home-bovser" data-fold-default="closed">
+    <h3 class="pf-fold-head"><button type="button" class="pf-fold-btn" id="fold-btn-home-bovser" aria-expanded="false" aria-controls="fold-body-home-bovser"><img class="bovser-fold-icon" data-bovser-icon alt="Bovser"><span class="pf-fold-title" id="fold-title-home-bovser">Bovser</span><span class="pf-fold-summary" id="fold-summary-home-bovser">Apri Bovser · scarica per telefono e PC</span><span class="pf-fold-arrow" aria-hidden="true">▸</span></button></h3>
+    <div class="pf-fold-body" id="fold-body-home-bovser" role="region" aria-labelledby="fold-btn-home-bovser" hidden>
+      <button type="button" class="bovser-home-btn" id="btn-bovser-home" aria-label="Apri Bovser, il browser di Protezione Figli per il genitore">
+        <img data-bovser-icon alt="Bovser">
+        <span><span class="bh-t">Apri Bovser</span><br><span class="bh-s">Il browser di Protezione Figli · tocca per navigare</span></span>
+      </button>
+      <div class="bovser-dl-row" aria-label="Scarica l'app Bovser">
+        <button type="button" class="btn-download-bovser" data-bovser-kind="android">⬇ Scarica Bovser per telefono (Android)</button>
+        <button type="button" class="btn-download-bovser secondary" data-bovser-kind="desktop">⬇ Scarica Bovser per PC (Windows)</button>
+      </div>
+      <p class="small muted bovser-dl-note">Le app Bovser per <strong>telefono</strong> e <strong>PC</strong> aprono tutte le pagine al loro interno, senza appoggiarsi ad altri browser. Bovser dentro questa webapp resta invece con il limite dei siti che vietano di essere mostrati dentro altre pagine (Google, YouTube, banche): per quelli usa l'app Bovser.</p>
+      <p class="small muted" id="bovser-dl-status" aria-live="polite"></p>
+      <p class="bovser-chosen-home" id="chosen-browser-home" aria-live="polite">🌐 Browser scelto dal figlio: in attesa della 3.10 sul telefono figlio / nessuna scelta ancora.</p>
+    </div>
   </div>
-  <p class="small muted bovser-dl-note">Le app Bovser per <strong>telefono</strong> e <strong>PC</strong> aprono tutte le pagine al loro interno, senza appoggiarsi ad altri browser. Bovser dentro questa webapp resta invece con il limite dei siti che vietano di essere mostrati dentro altre pagine (Google, YouTube, banche): per quelli usa l'app Bovser.</p>
-  <p class="small muted" id="bovser-dl-status" aria-live="polite"></p>
   <div id="dash-guest">
     <p>Accedi con l’account genitore per vedere la Dashboard: stato adesso, tempo usato oggi, app più usate, richieste in attesa e comunicazione con il telefono del figlio.</p>
     <div class="row">
@@ -4149,6 +4160,24 @@ function pfRenderChosenBrowserRegole(){
     : "🌐 Browser scelto dal figlio: in attesa della 3.10 sul telefono figlio / nessuna scelta ancora.");
 }
 
+function pfBovserHomeSummary(chosen){
+  var base = "Apri Bovser · scarica per telefono e PC";
+  return chosen && chosen.chosen && chosen.name
+    ? base + " · browser scelto dal figlio: " + chosen.name
+    : base;
+}
+function pfRenderBovserHomeSection(meta, child){
+  var chosen = child ? pfChosenBrowserText(meta, pfBrowserMode(child)) : null;
+  pfFoldSummary("home-bovser", pfBovserHomeSummary(chosen));
+  var el = $("chosen-browser-home");
+  if (!el) return;
+  el.textContent = chosen ? chosen.label +
+    (typeof lastUsage !== "undefined" && lastUsage && lastUsage.updatedAt &&
+     pfUsageStale(lastUsage.updatedAt)
+      ? " · ⚠ dato vecchio delle " + fmtTime(lastUsage.updatedAt) : "")
+    : "🌐 Browser scelto dal figlio: in attesa della 3.10 sul telefono figlio / nessuna scelta ancora.";
+}
+
 /* Ultimi 7 giorni (3.8): aggregati dal meta, giorno mancante
    distinto da 0 minuti veri. */
 function pfWeekStats(meta){
@@ -4266,7 +4295,7 @@ function renderDashboard(){
   if (saluto) saluto.textContent = logged
     ? "Riepilogo delle attività monitorate e delle azioni in atto."
     : "Accedi per vedere il riepilogo delle attività monitorate e delle azioni in atto.";
-  if (!logged) return;
+  if (!logged) { pfRenderBovserHomeSection(null, null); return; }
   var sel = $("dash-child");
   if (sel) {
     var sig = children.map(function(c){ return c.id + ":" + c.name; }).join("|") + "#" + selectedId;
@@ -4287,6 +4316,7 @@ function renderDashboard(){
     if (summary) { summary.className = "dash-summary"; summary.textContent = "Nessun profilo figlio selezionato: creane uno nella scheda Regole per iniziare il monitoraggio."; }
     if (actions) actions.innerHTML = "";
     if (activity) activity.innerHTML = "";
+    pfRenderBovserHomeSection(null, null);
     return;
   }
   var now = Date.now();
@@ -4299,6 +4329,7 @@ function renderDashboard(){
   var limitReached = !!(lim.total > 0 && used !== null && used >= lim.total);
   var usageStale = !!(hasUsage && lastUsage.updatedAt && pfUsageStale(lastUsage.updatedAt));
   var meta = hasUsage ? (lastUsage.meta || pfChildMeta(lastUsage.apps)) : null;
+  pfRenderBovserHomeSection(meta, child);
   var ps = pfPauseState(child, now);
   var nightNow = !!(child.nightEnabled && pfIsNightNow(child, new Date()));
   var pinUntil = meta ? Number(meta.tempUnlockUntil) || 0 : 0;
@@ -4479,29 +4510,7 @@ function renderDashboard(){
             '<span class="dash-fill' + (stor.low ? " is-full" : "") +
             '" style="width:' +
             Math.max(2, Math.min(100, stor.pct)) + '%"></span></span>'
-            : "") +
-        (function(){
-          var chosen = pfChosenBrowserText(meta, pfBrowserMode(child));
-          return dashCard("regole", "🌐 Browser scelto dal figlio",
-            chosen ? chosen.value : "—",
-            chosen
-              ? (chosen.chosen
-                  ? (chosen.pkg ? chosen.pkg + " · " : "") +
-                    "aggiornato alle " + fmtTime(chosen.at) +
-                    (chosen.fallbackFrom ? " · ⚠ " +
-                      chosen.fallbackFrom +
-                      " disinstallato, ricaduto su Bovser" : "")
-                  : "Tuo figlio non ha ancora scelto il browser preferito") +
-                " · " + chosen.modeNote +
-                (usageStale ? " · ⚠ dato vecchio delle " +
-                  fmtTime(lastUsage.updatedAt) : "")
-              : "In attesa della 3.10 sul telefono figlio / nessuna scelta ancora",
-            "",
-            chosen && chosen.chosen && chosen.name === "Bovser"
-              ? '<img class="bovser-icon" alt="Bovser" width="30" height="30" src="' +
-                PF_BOVSER_ICON + '">'
-              : "");
-        })();
+            : "")
     })();
 
   document.querySelectorAll("[data-dash-goto]").forEach(function(b){

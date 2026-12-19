@@ -13,6 +13,24 @@ Indirizzo previsto: https://marcodadamo.github.io/protezione-figli/
 
 Questo progetto è una visione di Marco D'Adamo.
 
+## Sezione a comparsa Bovser in Home — 2026-12-19, webapp v53
+
+Su richiesta di Marco («Nella webapp pf genitori, scheda home crea la
+sezione a comparsa per bovser»): in scheda **Home** tutto ciò che
+riguarda Bovser sta in un'unica **sezione comprimibile** in alto,
+coerente con le sezioni Oggi/Regole. Testata con icona ufficiale,
+titolo «Bovser», riassunto visibile da chiusa («Apri Bovser · scarica
+per telefono e PC», più il browser scelto dal figlio quando noto) e
+freccia ▸/▾. Dentro la sezione aperta: pulsante «Apri Bovser»
+(Bovser web a tutto schermo), download «⬇ Scarica Bovser per
+telefono (Android)» e «⬇ Scarica Bovser per PC (Windows)» anche senza
+login, nota sul limite di incorporamento di Bovser web e riga
+«Browser scelto dal figlio» (spostata qui dalla card Dashboard, senza
+doppioni in Home). Prima visita sezione **chiusa** per mantenere la
+Home ordinata; stato aperto/chiuso conservato ai re-render e sul
+dispositivo (`pf_fold_state_v1`). Solo webapp, cache **v53**; app
+figlio 3.10 e app Bovser 1.0 invariate.
+
 ## Bovser 1.0 app a sé (telefono e PC) — 2026-12-19, webapp v52
 
 Su richiesta di Marco («Crea soltanto l'app bovser scaricabile dalla
