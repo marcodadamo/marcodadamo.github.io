@@ -13,6 +13,55 @@ Indirizzo previsto: https://marcodadamo.github.io/protezione-figli/
 
 Questo progetto è una visione di Marco D'Adamo.
 
+## 3.10 — 2026-12-19: Bovser moderno e scelta browser del figlio (webapp v49)
+
+- **Bovser, il browser interno all'app Protezione Figli, ridisegnato moderno e
+  leggero** (richiesta Marco 19/12/2026, perimetro confermato: solo il
+  Bovser dentro l'app figlio, nessun browser esterno ridisegnato,
+  nessuna impostazione browser di sistema Android modificata): barra
+  superiore compatta con logo piccolo e **barra indirizzo a pillola**
+  con icona 🔍/🔒 e pulsante **Vai** integrato, **barra di caricamento
+  sottile oro**, **pagina iniziale nativa pulita** con ricerca grande,
+  scorciatoie ai siti già autorizzati (oggi/sempre/sessione) e scelta
+  browser, **navigazione fissa in fondo** affiancata
+  (Indietro/Avanti/Ricarica/Home/Chiudi) coerente con la barra 3.9,
+  overlay richiesta/blocco a **card chiara blu/oro**. Niente librerie
+  nuove, stessa WebView e stesse autorizzazioni: richiesta automatica
+  al Vai, attesa/rifiuto/scadenza/annulla/offline in coda invariati.
+- **Il figlio sceglie il suo browser preferito dentro l'app**
+  (pagina iniziale di Bovser e card Bovser): elenco browser
+  installati con icona e segno ✓, incluso **Bovser**; rilevamento con query `MAIN/APP_BROWSER` + `VIEW https`
+  dichiarate in `<queries>` e browser noti, **nessun permesso
+  sensibile nuovo, niente `QUERY_ALL_PACKAGES`**; app Google/Google Go
+  escluse (superfici di ricerca, non browser scelti). Se il browser
+  scelto viene disinstallato, la scelta ricade onestamente su Bovser con nota. Scelta salvata sul telefono e inviata subito al
+  genitore nel meta del report esistente (offline: parte col report
+  successivo); diagnosi figlio con browser scelto e modalità.
+- **Il genitore vede la scelta in PF Genitori**: card Home
+  «🌐 Browser scelto dal figlio» e riga in Regole → Browser e internet,
+  con nome, pacchetto, «aggiornato alle HH:MM», dato vecchio marcato;
+  stati onesti «In attesa della 3.10 / nessuna scelta ancora» e
+  «Nessuna scelta ancora». Privacy: al solo account genitore nome,
+  pacchetto e ora della scelta, nessuna cronologia. Nessun SQL nuovo.
+- **Le regole restano quelle del genitore**: Browser **Libero** =
+  pulsante «Apri [browser scelto]» apre davvero quel browser; Browser
+  **Sotto controllo** = navigazione solo da Bovser con
+  autorizzazione sito per sito, browser esterni e ricerca Google
+  restano coperti da scudo **anche se scelti** (detto chiaramente nelle
+  interfacce; nessun controllo dei singoli siti dentro Chrome promesso).
+- App figlio **3.10 (versionCode 31)**, webapp cache **v49**. Logica
+  pura `BrowserChoiceMath` con test JVM dedicato (17 controlli:
+  elenco/deduplica, nessuna scelta, fallback disinstallato,
+  Libero/Sotto controllo, note) + regressioni Java e Node PF Genitori
+  verdi.
+- **Prova per Marco (non ancora provato sul telefono reale):** installa
+  la **3.10** sopra la 3.9 sul telefono figlio, apri il Browser
+  (design nuovo), scegli un browser (es. Chrome) nella pagina iniziale
+  o nella card Browser: in PF Genitori Home/Regole deve comparire
+  «Browser scelto dal figlio: Chrome»; con **Sotto controllo** Chrome
+  resta bloccato e Bovser chiede l'autorizzazione per un sito
+  nuovo; con **Libero** «Apri Chrome» lo apre davvero.
+
 ## 3.9 — 2026-12-18: barra fissa in fondo all'app figlio (webapp v48)
 
 - **Barra orizzontale fissa in fondo allo schermo** nella schermata
