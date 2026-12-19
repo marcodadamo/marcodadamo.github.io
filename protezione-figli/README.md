@@ -13,6 +13,25 @@ Indirizzo previsto: https://marcodadamo.github.io/protezione-figli/
 
 Questo progetto è una visione di Marco D'Adamo.
 
+## Schermata di avvio con logo grande — 2026-12-19, webapp v57
+
+Su richiesta di Marco («All'apertura della webapp genitori durante
+l'avvio imposta questa immagine nitida con la grandezza attuale»): a
+ogni apertura o ricarica della webapp PF Genitori compare subito una
+**schermata di avvio** con il logo ufficiale intero — scudo blu/oro,
+famiglia, lucchetto e scritta «Protezione Figli» — grande al centro
+(94% della larghezza telefono, senza ritagli né deformazioni) e
+nitido: è incorporata l'immagine originale fornita da Marco
+(1254×1254, JPEG 199.613 byte, identica alla copia ufficiale già in
+archivio), quindi compare subito anche offline dalla cache. Nessun
+testo aggiunto. Resta il tempo di caricamento con un minimo di circa
+1 secondo, poi scompare con dissolvenza rivelando la webapp sulla
+scheda corretta (Home di default, link e notifiche rispettati); un
+tocco la fa sparire subito e in ogni caso sparisce entro 2,5 secondi,
+senza mai bloccare l'uso. Solo all'avvio, non al cambio scheda;
+icona installata, manifest e logo in testata invariati. Solo webapp,
+cache **v57**; app figlio 3.10 e app Bovser invariate.
+
 ## Bovser Android 1.1: icone barra in fondo più grandi — 2026-12-19, webapp v56
 
 Su richiesta di Marco («Nell'app bovser android rendi più grandi le
