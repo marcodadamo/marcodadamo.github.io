@@ -13,6 +13,21 @@ Indirizzo previsto: https://marcodadamo.github.io/protezione-figli/
 
 Questo progetto è una visione di Marco D'Adamo.
 
+## Sezione Bovser in Home: solo download — 2026-12-19, webapp v55
+
+Su richiesta di Marco («Nella webapp genitori nella sezione bovser
+lascia soltanto i 2 pulsanti che permettono di scaricare bovser per
+telefono e bovser per pc»): dentro la sezione a comparsa Bovser in
+Home restano soltanto «⬇ Scarica Bovser per telefono (Android)» e
+«⬇ Scarica Bovser per PC (Windows)», funzionanti anche senza login.
+Rimossi pulsante «Apri Bovser» web, nota sul limite di
+incorporamento, riga browser scelto (resta in Regole → Browser e
+internet) e l'overlay Bovser web con il suo codice, non più
+raggiungibile dalla webapp. Testata con icona, titolo «Bovser» su
+una riga e riassunto «Scarica Bovser per telefono e PC»; stato
+aperto/chiuso conservato come prima. Solo webapp, cache **v55**;
+app figlio 3.10 e app Bovser 1.0 invariate.
+
 ## Correzione grafica sezione Bovser in Home — 2026-12-19, webapp v54
 
 Su segnalazione di Marco con foto («il nome bovser risulta

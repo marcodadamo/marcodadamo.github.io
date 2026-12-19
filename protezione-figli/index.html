@@ -372,39 +372,12 @@ header .subtitle{margin-top:3px;font-size:.9rem}
 .dash-label{display:block;font-size:.78rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .dash-value{display:block;font-size:1.16rem;font-weight:850;color:var(--navy);margin-top:3px;overflow-wrap:anywhere}
 .dash-sub{display:block;font-size:.86rem;font-weight:600;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
-.bovser-home-btn{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:linear-gradient(135deg,#fff,#eaf3ff);color:var(--navy);border:2px solid #bcd6f5;border-radius:20px;padding:12px 16px;margin:12px 0 4px;box-shadow:0 6px 18px rgba(10,40,80,.10)}
 .pf-fold-bovser{margin:10px 0 4px;border:2px solid #bcd6f5}
 .pf-fold-bovser .pf-fold-btn{padding:12px 16px}
 .bovser-fold-icon{width:48px;height:48px;border-radius:13px;flex:0 0 auto}
 .pf-fold-bovser .pf-fold-title{font-size:1.25rem}
-.bovser-chosen-home{margin:10px 0 0;font-weight:650;color:var(--navy);overflow-wrap:anywhere}
-.bovser-home-btn img{width:56px;height:56px;border-radius:14px;flex:0 0 auto}
-.bovser-home-btn .bh-t{font-size:1.25rem;font-weight:800;line-height:1.15}
-.bovser-home-btn .bh-s{font-size:.9rem;color:var(--muted);font-weight:500}
 .bovser-dl-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 2px}
 .bovser-dl-row button{flex:1 1 220px;border-radius:14px;padding:13px 14px;font-size:1rem}
-.bovser-dl-note{margin:6px 0 0}
-.bovser-overlay{position:fixed;inset:0;z-index:120;background:#f4f8fd;display:flex;flex-direction:column}
-.bovser-overlay.hidden{display:none}
-.bovser-top{background:#fff;border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) 10px 8px;display:flex;align-items:center;gap:8px}
-.bovser-top img.bv-sym{width:38px;height:38px;border-radius:10px;flex:0 0 auto}
-.bovser-addr{flex:1;display:flex;align-items:center;gap:6px;background:#eef4fb;border:1.5px solid #c9dcf2;border-radius:999px;padding:3px 4px 3px 14px;min-width:0}
-.bovser-addr input{flex:1;border:0;background:transparent;outline:none;font-size:1rem;min-width:0;padding:8px 0}
-.bovser-addr button{border-radius:999px;padding:9px 18px;flex:0 0 auto}
-.bovser-progress{height:3px;background:#e3edf8}
-.bovser-progress i{display:block;height:100%;width:0;background:var(--gold);transition:width .25s}
-.bovser-body{flex:1;overflow:auto;position:relative}
-.bovser-body iframe{width:100%;height:100%;border:0;background:#fff}
-.bovser-start{max-width:640px;margin:0 auto;padding:28px 18px;text-align:center}
-.bovser-start img{width:128px;height:128px;border-radius:28px}
-.bovser-start h2{margin:8px 0 4px}
-.bovser-shortcuts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
-.bovser-shortcuts button{background:#fff;color:var(--navy);border:1.5px solid #c9dcf2;border-radius:999px;padding:9px 16px;box-shadow:none}
-.bovser-note{max-width:640px;margin:14px auto;padding:12px 16px;background:#fff8e6;border:1px solid #ecd9a0;border-radius:16px;text-align:left}
-.bovser-nav{background:#fff;border-top:1px solid var(--line);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
-.bovser-nav button{flex:1;background:none;box-shadow:none;color:var(--navy);border-radius:12px;padding:8px 2px;font-size:.82rem;display:flex;flex-direction:column;align-items:center;gap:2px}
-.bovser-nav button:disabled{color:#b7c4d4}
-.bovser-chosen{font-size:.85rem;color:var(--muted);padding:4px 14px;background:#fff;border-bottom:1px solid var(--line)}
 .bovser-icon{width:30px;height:30px;vertical-align:middle;border-radius:9px;margin-right:8px}
 .bovser-icon-lg{width:64px;height:64px;border-radius:16px;float:left;margin:2px 14px 8px 0}
 .dash-bar{display:block;width:100%;height:10px;border-radius:99px;background:#e2ecf6;overflow:hidden;margin-top:9px}
@@ -470,19 +443,12 @@ header .subtitle{margin-top:3px;font-size:.9rem}
   <h2 id="dashboard-title">🏠 Dashboard</h2>
   <p class="muted" id="dash-saluto">Riepilogo delle attività monitorate e delle azioni in atto.</p>
   <div class="pf-fold pf-fold-bovser" data-fold="home-bovser" data-fold-default="closed">
-    <h3 class="pf-fold-head"><button type="button" class="pf-fold-btn" id="fold-btn-home-bovser" aria-expanded="false" aria-controls="fold-body-home-bovser"><img class="bovser-fold-icon" data-bovser-icon alt="Bovser"><span class="pf-fold-text"><span class="pf-fold-title" id="fold-title-home-bovser">Bovser</span><span class="pf-fold-summary" id="fold-summary-home-bovser">Apri Bovser · scarica per telefono e PC</span></span><span class="pf-fold-arrow" aria-hidden="true">▸</span></button></h3>
+    <h3 class="pf-fold-head"><button type="button" class="pf-fold-btn" id="fold-btn-home-bovser" aria-expanded="false" aria-controls="fold-body-home-bovser"><img class="bovser-fold-icon" data-bovser-icon alt="Bovser"><span class="pf-fold-text"><span class="pf-fold-title" id="fold-title-home-bovser">Bovser</span><span class="pf-fold-summary" id="fold-summary-home-bovser">Scarica Bovser per telefono e PC</span></span><span class="pf-fold-arrow" aria-hidden="true">▸</span></button></h3>
     <div class="pf-fold-body" id="fold-body-home-bovser" role="region" aria-labelledby="fold-btn-home-bovser" hidden>
-      <button type="button" class="bovser-home-btn" id="btn-bovser-home" aria-label="Apri Bovser, il browser di Protezione Figli per il genitore">
-        <img data-bovser-icon alt="Bovser">
-        <span><span class="bh-t">Apri Bovser</span><br><span class="bh-s">Il browser di Protezione Figli · tocca per navigare</span></span>
-      </button>
       <div class="bovser-dl-row" aria-label="Scarica l'app Bovser">
         <button type="button" class="btn-download-bovser" data-bovser-kind="android">⬇ Scarica Bovser per telefono (Android)</button>
         <button type="button" class="btn-download-bovser secondary" data-bovser-kind="desktop">⬇ Scarica Bovser per PC (Windows)</button>
       </div>
-      <p class="small muted bovser-dl-note">Le app Bovser per <strong>telefono</strong> e <strong>PC</strong> aprono tutte le pagine al loro interno, senza appoggiarsi ad altri browser. Bovser dentro questa webapp resta invece con il limite dei siti che vietano di essere mostrati dentro altre pagine (Google, YouTube, banche): per quelli usa l'app Bovser.</p>
-      <p class="small muted" id="bovser-dl-status" aria-live="polite"></p>
-      <p class="bovser-chosen-home" id="chosen-browser-home" aria-live="polite">🌐 Browser scelto dal figlio: in attesa della 3.10 sul telefono figlio / nessuna scelta ancora.</p>
     </div>
   </div>
   <div id="dash-guest">
@@ -1395,7 +1361,7 @@ grant execute on function public.pf_report_usage(text, text, date, integer, json
 <!-- DOWNLOAD APK PUBBLICO (senza login) -->
 <section class="card download-card" id="download-apk-card" aria-labelledby="download-apk-title">
   <h2 id="download-apk-title">App Android per il telefono del figlio</h2>
-  <p class="muted"><img class="bovser-icon-lg" data-bovser-icon alt="Bovser" width="64" height="64">Scarica qui l’app <strong>Protezione Figli</strong> da installare sullo smartphone di tuo figlio. <strong>Versione 3.10</strong> — Novità: <strong>Bovser, il browser interno all’app Protezione Figli, con design moderno e leggero</strong> (barra indirizzo a pillola con lucchetto/ricerca e Vai integrato, pagina iniziale pulita con ricerca grande e scorciatoie ai siti già autorizzati, navigazione fissa in fondo, richiesta autorizzazione a card chiara) e <strong>scelta del browser preferito del figlio dentro l’app</strong>: tuo figlio sceglie tra i browser installati (incluso Bovser) e tu vedi la scelta in Home e in Regole → Browser, con nome, pacchetto e ora. Le regole non cambiano: in <strong>Sotto controllo</strong> naviga da Bovser con autorizzazione per i siti nuovi e gli altri browser restano bloccati anche se scelti; in <strong>Libero</strong> può aprire il browser scelto. Nessuna impostazione browser di sistema Android viene modificata. Dalla 3.9: <strong>barra orizzontale fissa in fondo all’app figlio</strong> con i pulsanti principali uno a fianco all’altro (🔄 Aggiorna, 🌐 Browser, 📲 Installa, 🔑 Genitore), sempre visibili mentre scorri; stesse azioni, niente doppioni nelle card. Dalla 3.8: <strong>ricezione telefono figlio rilevata in modo robusto</strong> (tutte le reti presenti, fallback RSSI Wi-Fi senza leggere SSID/BSSID, niente permessi posizione/telefono; se il telefono è connesso ma non fornisce il livello, la Home lo dice chiaramente) <strong>statistica ultimi 7 giorni nel Calcolatore</strong> (grafico giornaliero, media, giorno massimo e principali app per giorno, stesso metodo credibile) e <strong>memoria del telefono figlio in Home</strong> (utilizzata, disponibile e totale in GB con barra; solo totali aggregati, nessun nome file). Dalla 3.7: <strong>app utilizzata adesso in cima al Calcolatore</strong> (nome app, pacchetto e ora di aggiornamento, solo al tuo account genitore), <strong>apertura sempre dalla scheda Home</strong> anche dalla vecchia icona installata e <strong>funzionamento offline</strong>: sul telefono del figlio tutti i blocchi restano attivi con le ultime regole ricevute anche in modalità aereo e dopo riavvio senza internet, le richieste create offline partono da sole al ritorno della connessione; nella webapp Genitori offline vedi gli ultimi dati con avviso e le modifiche restano in coda fino al ritorno online. Dalla 3.6: <strong>«Chiedi più tempo» vera</strong> (dalla schermata di blocco tuo figlio invia la richiesta al genitore: niente codice da dire a voce, ti arriva la notifica e approvi <strong>+15 o +30 minuti extra per oggi</strong> oppure rifiuti; serve eseguire una volta il <strong>SQL aggiornato 3.6</strong> dal pannello in scheda Regole, non cancella dati) e <strong>schermata di blocco fissa senza scorrimento</strong> (trascinando su/giù non si muove, contenuto dimensionato per stare tutto nello schermo); dalla 3.5: <strong>autorizzazione installazione immediata per una sola app</strong> (confermi e tuo figlio installa subito quell’app: niente finestra a minuti, per un’altra app serve un’altra richiesta; puoi annullare l’autorizzazione in corso da Oggi/Regole) e <strong>elenco app sincronizzato</strong> (un’app disinstallata sparisce dalla scheda App del genitore; minuti di oggi nel Calcolatore come «disinstallata», limite salvato si riapplica alla reinstallazione); dalla 3.4: <strong>tastiere in elenco genitore</strong> (anche senza icona in Home, badge ⌨️ Tastiera, minuti non conteggiati) <strong>batteria e ricezione del telefono figlio</strong> in Dashboard e Oggi, <strong>ricerca diretta app Google coperta da scudo</strong> in Browser Sotto controllo e <strong>scheda Play traslucida coperta da scudo</strong> (la scheda di installazione suggerita dal cassetto app non salta più Protezione Figli; diagnosi guardia con pacchetto/classe e motivo); restano test comunicazione bidirezionale figlio ↔ PF Genitori, campi richiesta leggibili, notifica richiesta corretta e diagnosi canale avvisi; restano <strong>avvisi anche a webapp chiusa via ntfy</strong> (attivali in scheda Oggi) e richiesta in attesa evidente con nome app. Prima: <strong>tap veloce su Installa non basta più</strong>: con Installazioni Sotto controllo il controllo gira ogni <strong>250 ms</strong> e lo scudo compare subito appena Play Store o un installatore viene in primo piano (prima il controllo da Home era ogni 1,5 secondi). Se attivi la <strong>protezione forte Device Owner</strong> (guida con avvisi in Area genitore del telefono figlio: può richiedere reset di fabbrica o rimozione account/ADB, backup prima, non farlo alla cieca), è Android stesso a vietare le installazioni senza un’autorizzazione attiva per una specifica app. Senza Device Owner resta la protezione standard: scudo rapido + quarantena, ma un download già partito in background non è fermabile in assoluto. Restano: l’autorizzazione vale solo per l’app richiesta e per installarla subito (si chiude a installazione avvenuta, se viene installata un’app diversa o se tuo figlio esce dall’installer senza installarla), un’app diversa o senza autorizzazione va in <strong>quarantena bloccata</strong> finché non la riconosci/limiti/blocchi in scheda App, watchdog che riavvia il servizio e diagnosi con ultimo segnale. Resta il <strong>blocco permanente</strong>: la schermata di blocco è uno scudo fisso sopra l’app bloccata e la Home (permesso «Mostra sopra altre app»): swipe, Home, Recents e Indietro non la tolgono e l’app sotto non è visibile né toccabile finché il blocco è attivo. Senza quel permesso si usa la schermata classica: concedilo sul telefono del figlio in Area genitore → Guida permessi. Restano <strong>📲 Installazioni app Libere o Sotto controllo</strong> (scheda Regole): in Sotto controllo tuo figlio scrive il nome esatto dell’app da installare e invia la richiesta: la notifica ti mostra quel nome e l’installazione non può partire finché non confermi; la tua conferma autorizza solo quell’app, da installare subito in quella sessione; per un’altra app serve un’altra richiesta. Diagnosi visibile su telefono figlio e webapp (versione app, modalità installazioni, sblocco PIN). Se non lo hai ancora fatto, esegui una volta il SQL aggiornato 3.6 dal pannello in scheda Regole (non cancella dati): senza, «Chiedi più tempo» non è attivo sul server. Browser libero o sotto controllo con autorizzazione per ogni nuovo sito; vedi tutte le app installate nella scheda App con badge 🆕 Nuova — non serve accedere per scaricarla: puoi farlo da questo telefono e passargliela, oppure aprire questa pagina direttamente sul suo telefono.</p>
+  <p class="muted"><img class="bovser-icon-lg" data-bovser-icon alt="Bovser" width="64" height="64">Scarica qui l’app <strong>Protezione Figli</strong> da installare sullo smartphone di tuo figlio. <strong>Versione 3.10</strong> — Novità: <strong>Bovser, il browser interno all’app Protezione Figli, con design moderno e leggero</strong> (barra indirizzo a pillola con lucchetto/ricerca e Vai integrato, pagina iniziale pulita con ricerca grande e scorciatoie ai siti già autorizzati, navigazione fissa in fondo, richiesta autorizzazione a card chiara) e <strong>scelta del browser preferito del figlio dentro l’app</strong>: tuo figlio sceglie tra i browser installati (incluso Bovser) e tu vedi la scelta in Regole → Browser, con nome, pacchetto e ora. Le regole non cambiano: in <strong>Sotto controllo</strong> naviga da Bovser con autorizzazione per i siti nuovi e gli altri browser restano bloccati anche se scelti; in <strong>Libero</strong> può aprire il browser scelto. Nessuna impostazione browser di sistema Android viene modificata. Dalla 3.9: <strong>barra orizzontale fissa in fondo all’app figlio</strong> con i pulsanti principali uno a fianco all’altro (🔄 Aggiorna, 🌐 Browser, 📲 Installa, 🔑 Genitore), sempre visibili mentre scorri; stesse azioni, niente doppioni nelle card. Dalla 3.8: <strong>ricezione telefono figlio rilevata in modo robusto</strong> (tutte le reti presenti, fallback RSSI Wi-Fi senza leggere SSID/BSSID, niente permessi posizione/telefono; se il telefono è connesso ma non fornisce il livello, la Home lo dice chiaramente) <strong>statistica ultimi 7 giorni nel Calcolatore</strong> (grafico giornaliero, media, giorno massimo e principali app per giorno, stesso metodo credibile) e <strong>memoria del telefono figlio in Home</strong> (utilizzata, disponibile e totale in GB con barra; solo totali aggregati, nessun nome file). Dalla 3.7: <strong>app utilizzata adesso in cima al Calcolatore</strong> (nome app, pacchetto e ora di aggiornamento, solo al tuo account genitore), <strong>apertura sempre dalla scheda Home</strong> anche dalla vecchia icona installata e <strong>funzionamento offline</strong>: sul telefono del figlio tutti i blocchi restano attivi con le ultime regole ricevute anche in modalità aereo e dopo riavvio senza internet, le richieste create offline partono da sole al ritorno della connessione; nella webapp Genitori offline vedi gli ultimi dati con avviso e le modifiche restano in coda fino al ritorno online. Dalla 3.6: <strong>«Chiedi più tempo» vera</strong> (dalla schermata di blocco tuo figlio invia la richiesta al genitore: niente codice da dire a voce, ti arriva la notifica e approvi <strong>+15 o +30 minuti extra per oggi</strong> oppure rifiuti; serve eseguire una volta il <strong>SQL aggiornato 3.6</strong> dal pannello in scheda Regole, non cancella dati) e <strong>schermata di blocco fissa senza scorrimento</strong> (trascinando su/giù non si muove, contenuto dimensionato per stare tutto nello schermo); dalla 3.5: <strong>autorizzazione installazione immediata per una sola app</strong> (confermi e tuo figlio installa subito quell’app: niente finestra a minuti, per un’altra app serve un’altra richiesta; puoi annullare l’autorizzazione in corso da Oggi/Regole) e <strong>elenco app sincronizzato</strong> (un’app disinstallata sparisce dalla scheda App del genitore; minuti di oggi nel Calcolatore come «disinstallata», limite salvato si riapplica alla reinstallazione); dalla 3.4: <strong>tastiere in elenco genitore</strong> (anche senza icona in Home, badge ⌨️ Tastiera, minuti non conteggiati) <strong>batteria e ricezione del telefono figlio</strong> in Dashboard e Oggi, <strong>ricerca diretta app Google coperta da scudo</strong> in Browser Sotto controllo e <strong>scheda Play traslucida coperta da scudo</strong> (la scheda di installazione suggerita dal cassetto app non salta più Protezione Figli; diagnosi guardia con pacchetto/classe e motivo); restano test comunicazione bidirezionale figlio ↔ PF Genitori, campi richiesta leggibili, notifica richiesta corretta e diagnosi canale avvisi; restano <strong>avvisi anche a webapp chiusa via ntfy</strong> (attivali in scheda Oggi) e richiesta in attesa evidente con nome app. Prima: <strong>tap veloce su Installa non basta più</strong>: con Installazioni Sotto controllo il controllo gira ogni <strong>250 ms</strong> e lo scudo compare subito appena Play Store o un installatore viene in primo piano (prima il controllo da Home era ogni 1,5 secondi). Se attivi la <strong>protezione forte Device Owner</strong> (guida con avvisi in Area genitore del telefono figlio: può richiedere reset di fabbrica o rimozione account/ADB, backup prima, non farlo alla cieca), è Android stesso a vietare le installazioni senza un’autorizzazione attiva per una specifica app. Senza Device Owner resta la protezione standard: scudo rapido + quarantena, ma un download già partito in background non è fermabile in assoluto. Restano: l’autorizzazione vale solo per l’app richiesta e per installarla subito (si chiude a installazione avvenuta, se viene installata un’app diversa o se tuo figlio esce dall’installer senza installarla), un’app diversa o senza autorizzazione va in <strong>quarantena bloccata</strong> finché non la riconosci/limiti/blocchi in scheda App, watchdog che riavvia il servizio e diagnosi con ultimo segnale. Resta il <strong>blocco permanente</strong>: la schermata di blocco è uno scudo fisso sopra l’app bloccata e la Home (permesso «Mostra sopra altre app»): swipe, Home, Recents e Indietro non la tolgono e l’app sotto non è visibile né toccabile finché il blocco è attivo. Senza quel permesso si usa la schermata classica: concedilo sul telefono del figlio in Area genitore → Guida permessi. Restano <strong>📲 Installazioni app Libere o Sotto controllo</strong> (scheda Regole): in Sotto controllo tuo figlio scrive il nome esatto dell’app da installare e invia la richiesta: la notifica ti mostra quel nome e l’installazione non può partire finché non confermi; la tua conferma autorizza solo quell’app, da installare subito in quella sessione; per un’altra app serve un’altra richiesta. Diagnosi visibile su telefono figlio e webapp (versione app, modalità installazioni, sblocco PIN). Se non lo hai ancora fatto, esegui una volta il SQL aggiornato 3.6 dal pannello in scheda Regole (non cancella dati): senza, «Chiedi più tempo» non è attivo sul server. Browser libero o sotto controllo con autorizzazione per ogni nuovo sito; vedi tutte le app installate nella scheda App con badge 🆕 Nuova — non serve accedere per scaricarla: puoi farlo da questo telefono e passargliela, oppure aprire questa pagina direttamente sul suo telefono.</p>
   <div class="row">
     <button type="button" class="btn-download-apk" data-status="apk-status-public">⬇ Scarica l’app Android figlio (APK)</button>
   </div>
@@ -1547,7 +1513,7 @@ document.addEventListener("wheel",function(e){
 var PF_BOVSER_ICON = "data:image/png;base64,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";
 function pfFillBovserIcons(){
   document.querySelectorAll(
-    "img[data-bovser-icon], img[data-bovser-symbol]").forEach(function(img){
+    "img[data-bovser-icon]").forEach(function(img){
     img.src = PF_BOVSER_ICON;
   });
 }
@@ -3908,217 +3874,10 @@ function pfStorageText(meta){
       (low ? " · ⚠ memoria quasi piena" : "") + ext };
 }
 
-/* Browser scelto dal figlio (3.10): nome/pacchetto/ora dal meta.
-   Campi assenti = app precedente alla 3.10; nome vuoto = nessuna
-   scelta ancora. La modalita' e' quella decisa dal genitore: la
-   scelta non bypassa il Sotto controllo. */
-function pfBovserNormalize(raw){
-  var q = String(raw || "").trim();
-  if (!q) return null;
-  if (/^(javascript|data|blob|file|about|chrome|intent):/i.test(q)) return null;
-  if (/^https?:/i.test(q)) {
-    try { var u = new URL(q); if (u.protocol !== "http:" && u.protocol !== "https:") return null; return {url:u.href, search:false}; } catch(e){ return null; }
-  }
-  if (!/\s/.test(q) && /^[^\s.]+\.[a-z][a-z]+([/?#].*)?$/i.test(q)) {
-    try { return {url:new URL("https://" + q).href, search:false}; } catch(e){ return null; }
-  }
-  return {url:"https://www.google.com/search?q=" + encodeURIComponent(q), search:true};
-}
-function pfBovserLooksBlocked(frame){
-  try {
-    var href = frame.contentWindow.location.href;
-    return !href || href === "about:blank";
-  } catch(e){ return false; }
-}
-/* Bovser genitore apre tutte le pagine, senza limiti nostri: dentro
-   Bovser quando il sito consente l'incorporamento, in una nuova scheda
-   del browser del telefono quando il sito lo vieta (protezione del sito,
-   X-Frame-Options/CSP, non rimovibile dalla webapp e non aggirata).
-   Lista sobria di domini noti che vietano l'incorporamento: per loro si
-   apre subito la nuova scheda, senza pagina bianca ne' attesa. */
-function pfBovserKnownBlocked(url){
-  var host = "";
-  try { host = new URL(url).hostname.toLowerCase(); } catch(e){ return false; }
-  if (/(^|\.)google\.[a-z]{2,}(\.[a-z]{2})?$/.test(host)) return true;
-  var known = ["youtube.com","youtu.be","facebook.com","instagram.com",
-    "x.com","twitter.com","tiktok.com","web.whatsapp.com","netflix.com",
-    "paypal.com","accounts.google.com","login.microsoftonline.com"];
-  return known.some(function(d){ return host === d || host.endsWith("." + d); });
-}
-function pfBovserHostLabel(url){
-  try { return new URL(url).hostname.replace(/^www\./, ""); }
-  catch(e){ return url; }
-}
-function pfBovserOpenExternal(url){
-  try {
-    var w = window.open(url, "_blank", "noopener,noreferrer");
-    return !!w;
-  } catch(e){ return false; }
-}
-var bovserHistory = [], bovserIndex = -1, bovserCurrent = null, bovserTimer = null;
-function pfBovserRecent(){
-  try { return JSON.parse(localStorage.getItem("pf_bovser_recent") || "[]"); } catch(e){ return []; }
-}
-function pfBovserSaveRecent(url){
-  try {
-    var list = pfBovserRecent().filter(function(x){ return x !== url; });
-    list.unshift(url); localStorage.setItem("pf_bovser_recent", JSON.stringify(list.slice(0,8)));
-  } catch(e){}
-}
-function pfBovserShortcuts(){
-  var out = [], seen = {};
-  pfBovserRecent().forEach(function(u){ if(!seen[u]){seen[u]=1;out.push({label:u.replace(/^https?:\/\/(www\.)?/,"").split("/")[0], url:u});} });
-  var child = (typeof selectedChild === "function") ? selectedChild() : null;
-  var hosts = (child && Array.isArray(child.browserAllowedHosts)) ? child.browserAllowedHosts : [];
-  hosts.forEach(function(host){
-    var u = "https://" + host;
-    if (!seen[u]) { seen[u]=1; out.push({label:"✓ " + host, url:u}); }
-  });
-  return out.slice(0,10);
-}
-function pfBovserRenderShortcuts(){
-  var box = $("bovser-shortcuts"); if (!box) return;
-  var items = pfBovserShortcuts();
-  box.innerHTML = items.length ? items.map(function(it){
-    return '<button type="button" data-bovser-url="' + esc(it.url) + '">' + esc(it.label) + '</button>';
-  }).join("") : '<span class="muted small">I siti che visiti e quelli autorizzati al figlio compariranno qui come scorciatoie.</span>';
-  box.querySelectorAll("[data-bovser-url]").forEach(function(b){
-    b.addEventListener("click", function(){ pfBovserNavigate(b.getAttribute("data-bovser-url")); });
-  });
-}
-function pfBovserShow(which){
-  ["bovser-start","bovser-fallback","bovser-frame"].forEach(function(id){
-    var el = $(id); if (el) el.classList.toggle("hidden", id !== which);
-  });
-  var off = $("bovser-offline-note");
-  if (off) off.classList.toggle("hidden", navigator.onLine !== false);
-  var back = $("bovser-back"), fwd = $("bovser-fwd");
-  if (back) back.disabled = bovserIndex <= 0;
-  if (fwd) fwd.disabled = bovserIndex >= bovserHistory.length - 1;
-}
-function pfBovserProgress(on){
-  var bar = $("bovser-progress-bar"); if (!bar) return;
-  bar.style.width = on ? "70%" : "0";
-}
-function pfBovserFallback(url){
-  pfBovserProgress(false);
-  var host = pfBovserHostLabel(url);
-  var u = $("bovser-fallback-url");
-  if (u) u.textContent = host +
-    " non si lascia mostrare dentro Bovser: aprilo in una nuova scheda. " +
-    url;
-  var a = $("bovser-open-tab"); if (a) a.href = url;
-  var b = $("bovser-open-tab-btn");
-  if (b) b.textContent = "↗ Apri " + host + " in una nuova scheda";
-  pfBovserShow("bovser-fallback");
-}
-function pfBovserNavigate(raw, fromHistory){
-  var norm = pfBovserNormalize(raw);
-  if (!norm) { var inp=$("bovser-input"); if (inp) inp.focus(); return false; }
-  var url = norm.url;
-  if (navigator.onLine === false) {
-    pfBovserShow("bovser-start");
-    var off = $("bovser-offline-note"); if (off) off.classList.remove("hidden");
-    return false;
-  }
-  if (!fromHistory) {
-    bovserHistory = bovserHistory.slice(0, bovserIndex + 1);
-    bovserHistory.push(url); bovserIndex = bovserHistory.length - 1;
-  }
-  bovserCurrent = url;
-  var inp2 = $("bovser-input"); if (inp2) inp2.value = url;
-  if (pfBovserKnownBlocked(url)) {
-    pfBovserSaveRecent(url);
-    pfBovserProgress(false);
-    if (pfBovserOpenExternal(url)) {
-      var note = $("bovser-embed-note");
-      if (note) note.textContent = "↗ " + pfBovserHostLabel(url) +
-        " non si lascia mostrare dentro Bovser: l'ho aperto in una " +
-        "nuova scheda. Bovser apre tutte le pagine: dentro Bovser " +
-        "quando il sito lo consente, in una nuova scheda quando il " +
-        "sito lo vieta.";
-      pfBovserShow("bovser-start");
-    } else {
-      pfBovserFallback(url);
-    }
-    return true;
-  }
-  var ico = $("bovser-addr-ico"); if (ico) ico.textContent = norm.search ? "🔍" : "🔒";
-  pfBovserSaveRecent(url);
-  pfBovserProgress(true);
-  pfBovserShow("bovser-frame");
-  var frame = $("bovser-frame");
-  if (bovserTimer) clearTimeout(bovserTimer);
-  frame.onload = function(){
-    pfBovserProgress(false);
-    if (pfBovserLooksBlocked(frame)) pfBovserFallback(url);
-  };
-  bovserTimer = setTimeout(function(){
-    if (bovserCurrent === url && pfBovserLooksBlocked(frame)) pfBovserFallback(url);
-  }, 6000);
-  frame.src = url;
-  return true;
-}
-function pfBovserOpen(){
-  var ov = $("bovser-overlay"); if (!ov) return;
-  ov.classList.remove("hidden");
-  document.body.style.overflow = "hidden";
-  var child = (typeof selectedChild === "function") ? selectedChild() : null;
-  var meta = (child && typeof lastUsage !== "undefined" && lastUsage &&
-    lastUsage.childId === child.id)
-    ? (lastUsage.meta || pfChildMeta(lastUsage.apps)) : null;
-  var chosen = pfChosenBrowserText(meta, child ? pfBrowserMode(child) : "free");
-  var line = $("bovser-chosen-child");
-  if (line) line.textContent = chosen ? chosen.label
-    : "🌐 Browser scelto dal figlio: in attesa della 3.10 sul telefono figlio / nessuna scelta ancora.";
-  pfBovserRenderShortcuts();
-  if (!bovserCurrent) pfBovserShow("bovser-start");
-  var inp = $("bovser-input"); if (inp) setTimeout(function(){ inp.focus(); }, 50);
-}
-function pfBovserClose(){
-  var ov = $("bovser-overlay"); if (ov) ov.classList.add("hidden");
-  document.body.style.overflow = "";
-  var btn = $("btn-bovser-home"); if (btn) btn.focus();
-}
-var pfBovserInited = false;
-function pfBovserInit(){
-  if (pfBovserInited) return;
-  pfBovserInited = true;
-  pfFillBovserIcons();
-  var home = $("btn-bovser-home"); if (home) home.addEventListener("click", pfBovserOpen);
-  var go = $("bovser-go"); if (go) go.addEventListener("click", function(){ pfBovserNavigate($("bovser-input").value); });
-  var inp = $("bovser-input");
-  if (inp) inp.addEventListener("keydown", function(e){ if (e.key === "Enter") pfBovserNavigate(inp.value); });
-  var close = $("bovser-close"); if (close) close.addEventListener("click", pfBovserClose);
-  var exit = $("bovser-exit"); if (exit) exit.addEventListener("click", pfBovserClose);
-  var back = $("bovser-back"); if (back) back.addEventListener("click", function(){
-    if (bovserIndex > 0) { bovserIndex--; pfBovserNavigate(bovserHistory[bovserIndex], true); }
-  });
-  var fwd = $("bovser-fwd"); if (fwd) fwd.addEventListener("click", function(){
-    if (bovserIndex < bovserHistory.length - 1) { bovserIndex++; pfBovserNavigate(bovserHistory[bovserIndex], true); }
-  });
-  var reload = $("bovser-reload"); if (reload) reload.addEventListener("click", function(){
-    if (bovserCurrent) pfBovserNavigate(bovserCurrent, true);
-  });
-  var homeBtn = $("bovser-home"); if (homeBtn) homeBtn.addEventListener("click", function(){
-    bovserCurrent = null; pfBovserRenderShortcuts(); pfBovserShow("bovser-start");
-  });
-  var fbHome = $("bovser-fallback-home"); if (fbHome) fbHome.addEventListener("click", function(){
-    bovserCurrent = null; pfBovserRenderShortcuts(); pfBovserShow("bovser-start");
-  });
-  document.addEventListener("keydown", function(e){
-    var ov = $("bovser-overlay");
-    if (e.key === "Escape" && ov && !ov.classList.contains("hidden")) pfBovserClose();
-  });
-}
-/* Bovser genitore: overlay e controlli stanno nel DOM dopo gli script,
-   quindi l'init va eseguita a DOM pronto (v50: prima pfBovserInit non
-   veniva mai chiamata e il pulsante Home non apriva Bovser). */
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", pfBovserInit);
-} else {
-  pfBovserInit();
-}
+/* Browser scelto dal figlio (3.10), visibile in Regole: nome/
+   pacchetto/ora dal meta. Campi assenti = app precedente alla
+   3.10; nome vuoto = nessuna scelta ancora. La scelta non
+   bypassa il Sotto controllo deciso dal genitore. */
 function pfChosenBrowserText(meta, mode){
   if (!meta || (meta.chosenBrowserName === undefined &&
       meta.chosenBrowserPkg === undefined &&
@@ -4162,22 +3921,11 @@ function pfRenderChosenBrowserRegole(){
     : "🌐 Browser scelto dal figlio: in attesa della 3.10 sul telefono figlio / nessuna scelta ancora.");
 }
 
-function pfBovserHomeSummary(chosen){
-  var base = "Apri Bovser · scarica per telefono e PC";
-  return chosen && chosen.chosen && chosen.name
-    ? base + " · browser scelto dal figlio: " + chosen.name
-    : base;
+function pfBovserHomeSummary(){
+  return "Scarica Bovser per telefono e PC";
 }
-function pfRenderBovserHomeSection(meta, child){
-  var chosen = child ? pfChosenBrowserText(meta, pfBrowserMode(child)) : null;
-  pfFoldSummary("home-bovser", pfBovserHomeSummary(chosen));
-  var el = $("chosen-browser-home");
-  if (!el) return;
-  el.textContent = chosen ? chosen.label +
-    (typeof lastUsage !== "undefined" && lastUsage && lastUsage.updatedAt &&
-     pfUsageStale(lastUsage.updatedAt)
-      ? " · ⚠ dato vecchio delle " + fmtTime(lastUsage.updatedAt) : "")
-    : "🌐 Browser scelto dal figlio: in attesa della 3.10 sul telefono figlio / nessuna scelta ancora.";
+function pfRenderBovserHomeSection(){
+  pfFoldSummary("home-bovser", pfBovserHomeSummary());
 }
 
 /* Ultimi 7 giorni (3.8): aggregati dal meta, giorno mancante
@@ -5972,9 +5720,10 @@ btn.addEventListener("click", function(){
    parti, dimensione e SHA-256): qui vengono scaricati e ricomposti
    nel browser, cosi' il download parte dalla Home anche senza login. */
 function pfBovserDownload(kind, btn){
-  var status = $("bovser-dl-status");
+  var originalText = btn.textContent;
+  function setStatus(text){ btn.textContent = text; }
   btn.disabled = true;
-  status.textContent = "Preparazione del download Bovser in corso…";
+  setStatus("⏳ Preparazione download Bovser…");
   fetch("bovser-download.json?t=" + Date.now(), {cache: "no-store"})
     .then(function(res){
       if (!res.ok) throw new Error("elenco download non disponibile (errore " + res.status + ")");
@@ -6001,7 +5750,7 @@ function pfBovserDownload(kind, btn){
               chunks.push(bytes);
             }
             done++;
-            status.textContent = "Download Bovser: parte " + done + " di " + total + "…";
+            setStatus("⏳ Download Bovser: parte " + done + " di " + total + "…");
             return next(i + 1);
           });
       }
@@ -6013,15 +5762,13 @@ function pfBovserDownload(kind, btn){
         a.href = url; a.download = it.file;
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(function(){ URL.revokeObjectURL(url); }, 120000);
-        status.textContent = kind === "android"
-          ? "Download avviato: " + it.file + ". Tocca il file scaricato e installa Bovser; se Android chiede conferma per installare da questa fonte, consenti l’installazione."
-          : "Download avviato: " + it.file + ". Sul PC estrai lo ZIP e apri Bovser.exe; se Windows SmartScreen avvisa, tocca «Ulteriori informazioni» → «Esegui comunque».";
+        setStatus("✅ Download avviato: " + it.file);
       });
     })
     .catch(function(e){
-      status.textContent = "Download Bovser non riuscito: " + e.message + ". Riprova più tardi.";
+      setStatus("⚠ Download non riuscito: " + e.message);
     })
-    .then(function(){ btn.disabled = false; });
+    .then(function(){ btn.disabled = false; setTimeout(function(){ btn.textContent = originalText; }, 6000); });
 }
 document.querySelectorAll(".btn-download-bovser").forEach(function(btn){
   btn.addEventListener("click", function(){
@@ -8456,40 +8203,5 @@ window.pfProvisioningPayload=function(ssid,pass){
 })();
 </script>
 
-<div class="bovser-overlay hidden" id="bovser-overlay" role="dialog" aria-modal="true" aria-label="Bovser, browser del genitore">
-  <div class="bovser-top">
-    <img class="bv-sym" data-bovser-symbol alt="Bovser">
-    <div class="bovser-addr"><span aria-hidden="true" id="bovser-addr-ico">🔍</span><input id="bovser-input" type="text" inputmode="url" autocomplete="off" autocapitalize="off" placeholder="Cerca o scrivi un sito" aria-label="Cerca o scrivi un sito in Bovser"><button type="button" id="bovser-go">Vai</button></div>
-    <button type="button" id="bovser-close" aria-label="Chiudi Bovser e torna alla Home">✕</button>
-  </div>
-  <div class="bovser-progress"><i id="bovser-progress-bar"></i></div>
-  <div class="bovser-chosen" id="bovser-chosen-child">Browser scelto dal figlio: —</div>
-  <div class="bovser-body" id="bovser-body">
-    <div class="bovser-start" id="bovser-start">
-      <img data-bovser-icon alt="Bovser">
-      <h2>Bovser</h2>
-      <p class="muted">Il browser di Protezione Figli per te, genitore: navigazione libera, nessuna autorizzazione da chiedere.</p>
-      <div class="bovser-shortcuts" id="bovser-shortcuts"></div>
-      <div class="bovser-note" id="bovser-embed-note">🌐 Bovser apre tutte le pagine, senza limiti: dentro Bovser quando il sito lo consente, in una nuova scheda quando il sito lo vieta (Google, YouTube, social, banche). Nessuna pagina bianca e nessun vicolo cieco.</div>
-      <div class="bovser-note hidden" id="bovser-offline-note">📴 Sei offline: per navigare con Bovser serve internet. Il resto di PF Genitori continua a funzionare con gli ultimi dati salvati.</div>
-    </div>
-    <div class="bovser-start hidden" id="bovser-fallback">
-      <img data-bovser-symbol alt="Bovser" style="width:84px;height:84px">
-      <h2>Questo sito non si lascia mostrare dentro Bovser</h2>
-      <p class="muted" id="bovser-fallback-url"></p>
-      <p>È una protezione del sito stesso (come banche, Google e social): Bovser non la aggira. Aprilo in una nuova scheda del browser del tuo telefono.</p>
-      <p><a id="bovser-open-tab" href="#" target="_blank" rel="noopener noreferrer"><button type="button" id="bovser-open-tab-btn" style="font-size:1.15rem;padding:16px 22px">↗ Apri in una nuova scheda</button></a></p>
-      <p><button type="button" class="secondary" id="bovser-fallback-home">🏠 Torna alla pagina iniziale di Bovser</button></p>
-    </div>
-    <iframe id="bovser-frame" class="hidden" title="Pagina web in Bovser" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals" referrerpolicy="no-referrer"></iframe>
-  </div>
-  <nav class="bovser-nav" aria-label="Navigazione Bovser">
-    <button type="button" id="bovser-back"><span aria-hidden="true">⬅️</span>Indietro</button>
-    <button type="button" id="bovser-fwd"><span aria-hidden="true">➡️</span>Avanti</button>
-    <button type="button" id="bovser-reload"><span aria-hidden="true">🔄</span>Ricarica</button>
-    <button type="button" id="bovser-home"><span aria-hidden="true">🏠</span>Home</button>
-    <button type="button" id="bovser-exit"><span aria-hidden="true">✕</span>Chiudi</button>
-  </nav>
-</div>
 </body>
 </html>
