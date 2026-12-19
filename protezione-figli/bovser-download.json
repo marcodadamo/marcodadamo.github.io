@@ -1,11 +1,11 @@
 {
- "version": "1.0",
+ "version": "1.1",
  "android": {
-  "file": "Bovser-1.0.apk",
+  "file": "Bovser-1.1.apk",
   "size": 201700,
-  "sha256": "440c060a299074bba13e54bfea57651eb99382d41b734b2f2e8a863c38a7bc69",
+  "sha256": "db095ba2369af54e2e26b5df734316feafe20b915d34da8d5d386d92c757d4f5",
   "parts": [
-   "Bovser-1.0.apk.b64.part01"
+   "Bovser-1.1.apk.b64.part01"
   ],
   "mime": "application/vnd.android.package-archive"
  },

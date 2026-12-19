@@ -13,6 +13,24 @@ Indirizzo previsto: https://marcodadamo.github.io/protezione-figli/
 
 Questo progetto è una visione di Marco D'Adamo.
 
+## Bovser Android 1.1: icone barra in fondo più grandi — 2026-12-19, webapp v56
+
+Su richiesta di Marco («Nell'app bovser android rendi più grandi le
+icone presenti nella barra orizzontale»): nell'app **Bovser Android
+1.1** (versionCode 2) le icone della barra orizzontale fissa in fondo
+(Indietro/Avanti/Ricarica/Home/Schede/Menu) sono visibilmente più
+grandi e comode da toccare: icona circa 27sp sopra, etichetta
+leggibile 13sp sotto, barra alta 78dp. Nessun cambiamento funzionale
+al browser (schede, cronologia, download, modalità desktop invariati).
+Il pulsante «⬇ Scarica Bovser per telefono (Android)» nella sezione
+Bovser in Home scarica ora **Bovser-1.1.apk** (201.700 byte, SHA-256
+`db095ba2369af54e2e26b5df734316feafe20b915d34da8d5d386d92c757d4f5`,
+parte base64 `Bovser-1.1.apk.b64.part01`, manifesto
+`bovser-download.json` aggiornato); la sezione resta con i soli 2
+pulsanti download telefono/PC. Cache webapp **v56**; app figlio 3.10
+e Bovser Desktop 1.0 invariati. Installabile sopra Bovser 1.0.
+Non ancora provata su telefono reale.
+
 ## Sezione Bovser in Home: solo download — 2026-12-19, webapp v55
 
 Su richiesta di Marco («Nella webapp genitori nella sezione bovser
