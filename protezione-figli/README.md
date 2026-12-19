@@ -13,6 +13,53 @@ Indirizzo previsto: https://marcodadamo.github.io/protezione-figli/
 
 Questo progetto è una visione di Marco D'Adamo.
 
+## Bovser 1.0 app a sé (telefono e PC) — 2026-12-19, webapp v52
+
+Su richiesta di Marco («Crea soltanto l'app bovser scaricabile dalla
+webapp genitori, scheda home. Crea bovser anche desktop per pc»):
+**Bovser** esiste ora anche come app autonoma, senza creare l'app
+PF Genitori completa.
+
+- **Bovser per telefono (Android) 1.0**: app nativa autonoma
+  `it.marcodadamo.bovser`, icona ufficiale di Marco, browser vero senza
+  limiti nostri che apre tutte le pagine al suo interno (WebView
+  top-level: Google, YouTube, social, banche), schede, cronologia
+  locale con cancellazione, download, upload, video a schermo intero,
+  modalità desktop/telefono. Nessuna autorizzazione genitore, nessun
+  SafeSearch forzato. APK 201.700 byte, SHA-256
+  `440c060a299074bba13e54bfea57651eb99382d41b734b2f2e8a863c38a7bc69`.
+- **Bovser Desktop per PC (Windows 64 bit) 1.0**: app Windows portatile
+  leggera (.NET 8 + WebView2, motore Edge integrato in Windows; ZIP con
+  `Bovser.exe`, niente installazione obbligatoria), pagine top-level
+  dentro Bovser, niente iframe e niente browser esterni, schede,
+  cronologia locale, download gestiti. ZIP 853.466 byte, SHA-256
+  `9d9adaf701efe84dae902af0691e640ade147153eb654981d6eeb73ac6ad2df0`.
+  Requisiti: Windows 10/11 64 bit con WebView2 Runtime (già presente su
+  Windows 11 e quasi tutti i Windows 10) e .NET 8 Desktop Runtime
+  (link ufficiale Microsoft nel `LEGGIMI.txt` dentro lo ZIP se manca).
+  App non firmata con certificato commerciale: al primo avvio Windows
+  SmartScreen può avvisare («Ulteriori informazioni» → «Esegui
+  comunque»). Nota tecnica: una prima versione Electron (146,8 MB) è
+  stata scartata per il download perché la pubblicazione su GitHub
+  Pages rifiuta parti oltre ~4 MB (HTTP 413): la versione WebView2
+  apre le stesse pagine dentro Bovser pesando 853 KB.
+- **Download dalla scheda Home di PF Genitori** (anche senza login,
+  come l'APK figlio): pulsanti «⬇ Scarica Bovser per telefono
+  (Android)» e «⬇ Scarica Bovser per PC (Windows)» sotto il pulsante
+  Bovser. I file sono pubblicati in questa cartella in parti base64
+  (`Bovser-1.0.apk.b64.part01`,
+  `Bovser-Desktop-1.0-Windows.zip.b64.part01`, manifesto
+  `bovser-download.json` con dimensioni e SHA-256) perché la
+  pubblicazione accetta solo file di testo con limite di dimensione;
+  la webapp scarica le parti e ricompone il file nel browser.
+  Bovser dentro la webapp resta con il limite dei siti che vietano
+  l'incorporamento: per aprire tutte le pagine senza browser esterni
+  servono le app Bovser telefono/PC.
+- Cache webapp **v52**. Non ancora provato su telefono reale né su PC
+  Windows reale (Marco ha detto di non avere un computer: la prova PC
+  resta da fare da chi userà il pacchetto).
+
+
 ## Correzione v50/v51 — 2026-12-19: Bovser si apre in PF Genitori e apre tutte le pagine
 
 - Marco ha segnalato «Bovser non si apre nella webapp genitori»: la causa

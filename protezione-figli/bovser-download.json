@@ -1,0 +1,21 @@
+{
+ "version": "1.0",
+ "android": {
+  "file": "Bovser-1.0.apk",
+  "size": 201700,
+  "sha256": "440c060a299074bba13e54bfea57651eb99382d41b734b2f2e8a863c38a7bc69",
+  "parts": [
+   "Bovser-1.0.apk.b64.part01"
+  ],
+  "mime": "application/vnd.android.package-archive"
+ },
+ "desktop": {
+  "file": "Bovser-Desktop-1.0-Windows.zip",
+  "size": 853466,
+  "sha256": "9d9adaf701efe84dae902af0691e640ade147153eb654981d6eeb73ac6ad2df0",
+  "parts": [
+   "Bovser-Desktop-1.0-Windows.zip.b64.part01"
+  ],
+  "mime": "application/zip"
+ }
+}

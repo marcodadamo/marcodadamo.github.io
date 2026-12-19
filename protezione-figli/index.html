@@ -374,6 +374,9 @@ header .subtitle{margin-top:3px;font-size:.9rem}
 .bovser-home-btn img{width:56px;height:56px;border-radius:14px;flex:0 0 auto}
 .bovser-home-btn .bh-t{font-size:1.25rem;font-weight:800;line-height:1.15}
 .bovser-home-btn .bh-s{font-size:.9rem;color:var(--muted);font-weight:500}
+.bovser-dl-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 2px}
+.bovser-dl-row button{flex:1 1 220px;border-radius:14px;padding:13px 14px;font-size:1rem}
+.bovser-dl-note{margin:6px 0 0}
 .bovser-overlay{position:fixed;inset:0;z-index:120;background:#f4f8fd;display:flex;flex-direction:column}
 .bovser-overlay.hidden{display:none}
 .bovser-top{background:#fff;border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) 10px 8px;display:flex;align-items:center;gap:8px}
@@ -463,6 +466,12 @@ header .subtitle{margin-top:3px;font-size:.9rem}
     <img data-bovser-icon alt="Bovser">
     <span><span class="bh-t">Bovser</span><br><span class="bh-s">Il browser di Protezione Figli · tocca per navigare</span></span>
   </button>
+  <div class="bovser-dl-row" aria-label="Scarica l'app Bovser">
+    <button type="button" class="btn-download-bovser" data-bovser-kind="android">⬇ Scarica Bovser per telefono (Android)</button>
+    <button type="button" class="btn-download-bovser secondary" data-bovser-kind="desktop">⬇ Scarica Bovser per PC (Windows)</button>
+  </div>
+  <p class="small muted bovser-dl-note">Le app Bovser per <strong>telefono</strong> e <strong>PC</strong> aprono tutte le pagine al loro interno, senza appoggiarsi ad altri browser. Bovser dentro questa webapp resta invece con il limite dei siti che vietano di essere mostrati dentro altre pagine (Google, YouTube, banche): per quelli usa l'app Bovser.</p>
+  <p class="small muted" id="bovser-dl-status" aria-live="polite"></p>
   <div id="dash-guest">
     <p>Accedi con l’account genitore per vedere la Dashboard: stato adesso, tempo usato oggi, app più usate, richieste in attesa e comunicazione con il telefono del figlio.</p>
     <div class="row">
@@ -5944,6 +5953,69 @@ btn.addEventListener("click", function(){
     })
     .then(function(){ btn.disabled = false; });
 });
+});
+
+
+/* ---------- Download app Bovser (telefono Android / PC Windows) ----------
+   I file sono pubblicati in parti base64 (bovser-download.json elenca
+   parti, dimensione e SHA-256): qui vengono scaricati e ricomposti
+   nel browser, cosi' il download parte dalla Home anche senza login. */
+function pfBovserDownload(kind, btn){
+  var status = $("bovser-dl-status");
+  btn.disabled = true;
+  status.textContent = "Preparazione del download Bovser in corso…";
+  fetch("bovser-download.json?t=" + Date.now(), {cache: "no-store"})
+    .then(function(res){
+      if (!res.ok) throw new Error("elenco download non disponibile (errore " + res.status + ")");
+      return res.json();
+    })
+    .then(function(manifest){
+      var item = manifest && manifest[kind];
+      if (!item || !item.parts || !item.parts.length) throw new Error("file Bovser non ancora pubblicato");
+      var chunks = [], total = item.parts.length, done = 0;
+      function next(i){
+        if (i >= total) return Promise.resolve();
+        return fetch(item.parts[i] + "?t=" + Date.now(), {cache: "no-store"})
+          .then(function(res){
+            if (!res.ok) throw new Error("parte " + (i + 1) + " non disponibile (errore " + res.status + ")");
+            return res.text();
+          })
+          .then(function(b64){
+            var clean = b64.replace(/\s+/g, "");
+            var bin = atob(clean);
+            for (var j = 0; j < bin.length; j += 65536) {
+              var slice = bin.slice(j, j + 65536);
+              var bytes = new Uint8Array(slice.length);
+              for (var k = 0; k < slice.length; k++) bytes[k] = slice.charCodeAt(k);
+              chunks.push(bytes);
+            }
+            done++;
+            status.textContent = "Download Bovser: parte " + done + " di " + total + "…";
+            return next(i + 1);
+          });
+      }
+      return next(0).then(function(){ return item; }).then(function(it){
+        var blob = new Blob(chunks, {type: it.mime || "application/octet-stream"});
+        if (it.size && blob.size !== it.size) throw new Error("dimensione file non corretta, riprova");
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url; a.download = it.file;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 120000);
+        status.textContent = kind === "android"
+          ? "Download avviato: " + it.file + ". Tocca il file scaricato e installa Bovser; se Android chiede conferma per installare da questa fonte, consenti l’installazione."
+          : "Download avviato: " + it.file + ". Sul PC estrai lo ZIP e apri Bovser.exe; se Windows SmartScreen avvisa, tocca «Ulteriori informazioni» → «Esegui comunque».";
+      });
+    })
+    .catch(function(e){
+      status.textContent = "Download Bovser non riuscito: " + e.message + ". Riprova più tardi.";
+    })
+    .then(function(){ btn.disabled = false; });
+}
+document.querySelectorAll(".btn-download-bovser").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    pfBovserDownload(btn.getAttribute("data-bovser-kind"), btn);
+  });
 });
 
 /* ---------- Installazione PWA + service worker ---------- */
