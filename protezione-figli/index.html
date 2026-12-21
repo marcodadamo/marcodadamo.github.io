@@ -1996,6 +1996,10 @@ function pfChildDiagText(child){
   } else if (ageMs > 5 * 60 * 1000) {
     txt += " 🟠 Ultimo segnale " + when + " (oltre 5 minuti): potrebbe essere spento/inattivo; se lo sta usando adesso, apri Protezione Figli sul suo telefono.";
   }
+  var dndTxt = pfDndText(meta, lastUsage.updatedAt);
+  if (dndTxt) txt += " " + dndTxt;
+  var commStale = pfCommStaleText(lastUsage.updatedAt);
+  if (commStale) txt += " " + commStale;
   return txt;
 }
 function pfRequestKind(req){
@@ -3089,6 +3093,34 @@ function pfStaleText(updatedAtMs){
     " — il telefono del figlio non comunica: usato e residuo qui sotto " +
     "sono quelli di allora, non di adesso. Controlla che il suo telefono " +
     "sia acceso, sbloccato e con connessione, poi apri l’app Protezione Figli.";
+}
+/* --- Non disturbare telefono figlio (3.12) + comunicazione ferma ---
+   Lo stato arriva nel meta del report: con zen attivo sync, tempo e
+   blocchi continuano; le notifiche sul telefono figlio restano
+   silenziose (corretto). Dati vecchi mai spacciati per reali. */
+function pfDndText(meta, updatedAtMs, nowMs){
+  nowMs = nowMs || Date.now();
+  if (!meta || meta.dndKnown === undefined) return null;
+  var at = updatedAtMs ? fmtTime(updatedAtMs) : "—";
+  if (meta.dndActive) {
+    var since = Number(meta.dndSinceAt) > 0
+      ? " dal " + fmtTime(Number(meta.dndSinceAt)) : "";
+    return "🔕 Non disturbare attivo sul telefono del figlio" + since +
+      " · ultimo contatto " + at +
+      ": tempo, blocchi e richieste continuano a funzionare, " +
+      "le notifiche sul suo telefono restano silenziose.";
+  }
+  return "🔔 Non disturbare spento sul telefono del figlio · " +
+    "ultimo contatto " + at + ".";
+}
+function pfCommStaleText(updatedAtMs, nowMs){
+  nowMs = nowMs || Date.now();
+  if (!updatedAtMs || nowMs - updatedAtMs <= 10 * 60 * 1000) return "";
+  return "🔴 Comunicazione ferma: ultimo contatto con il telefono " +
+    "del figlio alle " + fmtTime(updatedAtMs) +
+    ". I dati qui sotto sono di allora, non di adesso: controlla " +
+    "che il telefono sia acceso e con connessione, poi apri " +
+    "Protezione Figli sul suo telefono.";
 }
 function setCalcStatus(text, activation){
   var el = $("calc-status");
@@ -4259,8 +4291,13 @@ function renderDashboard(){
       appCount ? "is-alert" : "") +
     dashCard("oggi", "📡 Comunicazione",
       hasUsage && lastUsage.updatedAt ? fmtTime(lastUsage.updatedAt) : "—",
-      signalTxt + " · " + versionTxt,
-      usageStale ? "is-alert" : "") +
+      signalTxt + " · " + versionTxt +
+        (pfDndText(meta, hasUsage ? lastUsage.updatedAt : 0)
+          ? " · " + pfDndText(meta, lastUsage.updatedAt) : "") +
+        (pfCommStaleText(hasUsage ? lastUsage.updatedAt : 0)
+          ? " · " + pfCommStaleText(lastUsage.updatedAt) : ""),
+      (usageStale || pfCommStaleText(hasUsage ? lastUsage.updatedAt : 0)
+        || (meta && meta.dndActive)) ? "is-alert" : "") +
     (function(){
       var batt = pfBatteryText(meta), sig = pfSignalText(meta),
           stor = pfStorageText(meta);
@@ -5660,6 +5697,17 @@ function renderNotifyCard(){
   var devEl=$("device-status-oggi");
   if(devEl) devEl.textContent=pfDeviceStatusLine(meta,
     (lastUsage && child && lastUsage.childId===child.id) ? lastUsage.updatedAt : 0);
+  if (typeof pfFoldSummary === "function") {
+    var commUpd = (lastUsage && child && lastUsage.childId===child.id)
+      ? lastUsage.updatedAt : 0;
+    var dndShort = meta && meta.dndActive
+      ? "🔕 Non disturbare attivo" : "batteria · ricezione · avvisi";
+    pfFoldSummary("oggi-comunicazione",
+      pfCommStaleText(commUpd) ? "🔴 comunicazione ferma dalle " +
+        fmtTime(commUpd) : dndShort +
+        (commUpd ? " · ultimo contatto " + fmtTime(commUpd) : ""),
+      !!(pfCommStaleText(commUpd) || (meta && meta.dndActive)));
+  }
   renderDashboard();
 }
 function setNotifyTopic(topic){

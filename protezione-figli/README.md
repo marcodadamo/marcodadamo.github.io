@@ -1234,3 +1234,25 @@ Segnalazioni di Marco con foto: (1) app «Tastiera Em…» installata sul telefo
 - Limite onesto: senza Device Owner/reset (esclusi da Marco) un tap velocissimo o un download già partito in background può non essere fermabile in assoluto; la sheet ferma in foto deve però essere coperta dallo scudo. Da confermare sui telefoni reali.
 - Aggiunta stessa sera su foto di Marco (ricerca diretta app Google aperta senza scudo): in Browser Sotto controllo anche `com.google.android.googlequicksearchbox` (barra Google in Home, Discover, ricerca diretta; superficie Assistente ospitata dallo stesso pacchetto non distinguibile per solo pacchetto, telefono/emergenze mai coperti) e Google Go `com.google.android.apps.searchlite` sono coperti dallo scudo permanente con «🌐 Apri il Browser Protezione Figli» come primo pulsante e uscite Home/PIN come per Chrome; in Browser Libero nessuna copertura aggiuntiva. Controllo rapido anche da Home in Browser Sotto controllo, diagnosi «ricerca Google sotto controllo», testo Regole/Browser aggiornato in webapp.
 - Aggiunta stessa sera su richiesta di Marco: **batteria e ricezione del telefono figlio** in Dashboard Home (card «🔋 Batteria telefono figlio» e «📶 Ricezione telefono figlio» nelle attività monitorate) e nella card Comunicazione in Oggi, con orario di aggiornamento e avviso se dati vecchi oltre 30 minuti; batteria bassa (≤20% non in carica) in evidenza, ⚡ se in carica. L'app figlio rileva percentuale/stato carica/carica completa/risparmio energetico (intent batteria sticky) e tipo connessione (Wi-Fi/rete mobile/ethernet/nessuna) con dBm da `NetworkCapabilities.getSignalStrength()` (permesso normale `ACCESS_NETWORK_STATE`), inviati nel meta `pf_usage` esistente: nessun SQL nuovo, nessuna posizione, nessun `READ_PHONE_STATE`. Livello qualitativo (ottima/buona/discreta/debole/assente) e tacche sono **derivati dai dBm** con soglie diverse Wi-Fi/mobile: non sono le tacche esatte dell'operatore e il tipo rete mobile 4G/5G non è rilevato senza permessi sensibili. Aggiornamento con report/sincronizzazione esistenti a schermo acceso, nessun polling aggiuntivo a schermo spento. Dato assente (app figlio precedente) = «in attesa della 3.4», mai valori inventati. Privacy aggiornata in webapp. Service worker cache v38 (la v37 era stata pubblicata minuti prima nella stessa versione 3.4).
+
+## 3.12 (versionCode 33) — Non disturbare non ferma comunicazione e tempo, webapp v59
+
+Segnalazione Marco 21/12/2026: con Non disturbare attivo sul telefono
+figlio la comunicazione con PF Genitori si disattivava e il tempo
+restava bloccato. Cause nel codice: sync/report solo a schermo acceso
+ogni 60 s, report rapido con minuti in cache fino a 10 minuti, tick
+MonitorService a singolo volo senza timeout, nessuno stato zen nel
+meta. Correzione: cadenza sync/report 30 s schermo acceso / 5 min
+schermo spento anche con zen attivo (ZenMath), backoff errori
+15/30/60/120 s, wake lock breve 30 s solo durante invii, totale
+usato sempre ricalcolato dagli eventi locali, report immediato al
+cambio minuto usato e al cambio Non disturbare (receiver
+ACTION_INTERRUPTION_FILTER_CHANGED), tick incastrato rubato dopo
+30 s, residuo figlio aggiornato ogni 15 s a schermo aperto.
+Stato zen nel meta esistente (dndActive/dndKnown/dndFilter/dndLabel/
+dndSinceAt, lettura getCurrentInterruptionFilter, nessun permesso
+sensibile): PF Genitori Home/Oggi mostra «🔕 Non disturbare attivo
+sul telefono del figlio» con ultimo contatto e «🔴 Comunicazione
+ferma» oltre 10 minuti con ultima ora. Avviso ntfy una tantum per
+attivazione (cooldown 6 h). Silenzio del figlio rispettato: nessun
+suono/vibrazione imposto. Nessuna Accessibilità/SQL/reset.
