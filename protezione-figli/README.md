@@ -1256,3 +1256,47 @@ sul telefono del figlio» con ultimo contatto e «🔴 Comunicazione
 ferma» oltre 10 minuti con ultima ora. Avviso ntfy una tantum per
 attivazione (cooldown 6 h). Silenzio del figlio rispettato: nessun
 suono/vibrazione imposto. Nessuna Accessibilità/SQL/reset.
+
+## 3.13 (versionCode 34) — comunicazione continua, tempo mai congelato, webapp v60
+
+Segnalazione Marco 22/12/2026 con foto (Home PF Genitori 21:50:
+limite 5 h 30, usato 45 min, residuo 4 h 45, «dato vecchio delle
+11:38»): il figlio usa il telefono ma il tempo non si aggiorna.
+Requisito Marco: «Deve evitare di fermare il tempo. La web app deve
+sempre comunicare con l'app protezione figli».
+
+Cause trovate nel codice 3.12: (1) reportUsageMode e
+reportCurrentApp uscivano subito senza permesso «Accesso ai dati
+di utilizzo» — silenzio totale, genitore senza motivo; (2)
+queryEvents senza try/catch nel tick MonitorService: un'eccezione
+saltava sync/report a ogni tick; (3) lucchetti sync/report senza
+timeout: un thread incastrato bloccava ogni invio successivo;
+(4) watchdog solo riavvio servizio, nessun heartbeat separato dal
+calcolo utilizzo; (5) calcoli Usage concorrenti su campi statici.
+
+Correzione 3.13: heartbeat separato sempre (anche senza permesso
+o con calcolo in errore) con versione/versionCode, permessi
+(uso/overlay/notifiche/batteria), servizio vivo, ultimo calcolo,
+sorgente tempo (eventi/aggregati), errore — ultimo totale/elenco
+noti di oggi conservati, mai azzerati da un heartbeat. Auto-
+riparazione senza intervento manuale: watchdog 10 min con
+sync+heartbeat, sblocco/schermo acceso, apertura app, ritorno
+rete, boot/aggiornamento; retry invio con backoff persistente
+15/30/60/120/300 s; thread incastrato rubato dopo 90 s; tick in
+errore registrato + heartbeat. Tempo mai congelato: calcolo
+sincronizzato con try/catch, fallback aggregati queryUsageStats
+dichiarato se eventi assenti/implausibili, rilevamento minuti
+congelati (app conteggiata davanti 3+ min e totale fermo ->
+ricalcolo forzato + segnalazione). Recupero retroattivo: al
+ritorno della comunicazione il report completo ricalcola i minuti
+di oggi dagli eventi di utilizzo, il tempo usato mentre era fermo
+non si perde. Schermata figlio: card rossa «Serve un permesso:
+chiama un genitore» con pulsante dietro PIN che apre
+l'impostazione giusta. PF Genitori v60: «dato vecchio» con causa
+nota (permesso mancante con istruzioni esatte / servizio fermo /
+nessun contatto / errore calcolo), ultima ora, versione app
+figlio in Home/Oggi e avviso se vecchia rispetto alla 3.13.
+Limite onesto: telefono spento, senza rete o servizio ucciso dal
+produttore = comunicazione istantanea impossibile; blocchi locali
+attivi con ultime regole, avviso genitore con motivo/ultima ora,
+dati recuperati al ritorno. Nessuna Accessibilità/SQL/reset.

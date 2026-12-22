@@ -1930,7 +1930,7 @@ function pfVersionLessThan(version, major, minor){
 }
 function pfChildDiagText(child){
   if (!child || !lastUsage || lastUsage.childId !== child.id) {
-    return "Telefono figlio: diagnosi non ancora ricevuta. Apri Protezione Figli 3.5 sul suo telefono e tocca «Aggiorna regole ora» e «Aggiorna calcolatore».";
+    return "Telefono figlio: diagnosi non ancora ricevuta. Apri Protezione Figli 3.13 sul suo telefono e tocca «Aggiorna regole ora» e «Aggiorna calcolatore».";
   }
   var meta = lastUsage.meta || pfChildMeta(lastUsage.apps);
   var when = lastUsage.updatedAt ? fmtTime(lastUsage.updatedAt) : "—";
@@ -1938,7 +1938,7 @@ function pfChildDiagText(child){
   var stale = lastUsage.updatedAt && pfUsageStale(lastUsage.updatedAt);
   if (!meta) {
     return "⚠ Telefono figlio: versione app non comunicata (app precedente alla 2.5 o dati vecchi) · ultimo segnale " + when +
-      ". Aggiorna l’app figlio alla 3.5, poi apri Protezione Figli sul suo telefono." +
+      ". Aggiorna l’app figlio alla 3.13, poi apri Protezione Figli sul suo telefono." +
       (stale ? " 🔴 Ultimo segnale oltre 30 minuti fa: telefono spento, senza connessione o servizio fermo." : "");
   }
   var mode = pfInstallModeLabel(meta.installMode === "controlled" ? "controlled" : "free");
@@ -1988,9 +1988,11 @@ function pfChildDiagText(child){
       (chosenBrowser.pkg ? " (" + chosenBrowser.pkg + ")" : "") +
       " · " + chosenBrowser.modeNote + ".";
   }
-  if (pfVersionLessThan(meta.pfVersion, 3, 10)) {
-    txt += " ⚠ Aggiorna l’app figlio alla 3.11 (con il blocco attivo YouTube in finestra piccola sopra lo scudo viene fermato e la miniatura sparisce, Bovser moderno, barra fissa in fondo, blocchi attivi anche offline).";
+  if (pfVersionLessThan(meta.pfVersion, 3, 13)) {
+    txt += " ⚠ Aggiorna l’app figlio alla 3.13 (comunicazione continua con heartbeat, tempo mai congelato, recupero minuti di oggi dagli eventi, permessi mancanti segnalati con istruzioni).";
   }
+  var healthTxt = pfHealthText(meta, lastUsage.updatedAt);
+  if (healthTxt) txt += " " + healthTxt;
   if (stale) {
     txt += " 🔴 Ultimo segnale oltre 30 minuti fa (" + when + "): telefono spento, senza connessione o servizio fermo — diagnosi non attuale.";
   } else if (ageMs > 5 * 60 * 1000) {
@@ -3122,6 +3124,78 @@ function pfCommStaleText(updatedAtMs, nowMs){
     "che il telefono sia acceso e con connessione, poi apri " +
     "Protezione Figli sul suo telefono.";
 }
+/* --- Salute/heartbeat telefono figlio (3.13) ---
+   Requisito Marco: la webapp deve sempre comunicare con l'app e
+   il tempo non deve fermarsi. Se il contatto si interrompe, qui
+   compare subito motivo noto + ultima ora + cosa fare; al ritorno
+   della comunicazione l'app ricalcola i minuti di oggi dagli
+   eventi di utilizzo (recupero retroattivo, niente minuti persi).
+   Limite onesto: telefono spento/senza rete/servizio ucciso dal
+   produttore = comunicazione istantanea impossibile; blocchi
+   locali attivi e avviso genitore restano. */
+function pfPermissionInstructions(codes){
+  var list = String(codes || "").split(",").map(function(c){
+    return c.trim(); }).filter(Boolean);
+  var out = [];
+  list.forEach(function(c){
+    if (c === "usage") out.push("«Accesso ai dati di utilizzo»: sul telefono figlio Impostazioni → App → Accesso speciale → Accesso ai dati di utilizzo → Protezione Figli → Consenti (oppure apri Protezione Figli: card rossa «Serve un permesso» → pulsante genitore con PIN).");
+    else if (c === "overlay") out.push("«Mostra sopra altre app»: Impostazioni → App → Accesso speciale → Mostra sopra altre app → Protezione Figli → Consenti.");
+    else if (c === "battery") out.push("«Batteria senza restrizioni»: Impostazioni → App → Protezione Figli → Batteria → Senza restrizioni (su alcuni telefoni: Batteria → Risparmio batteria → app senza restrizioni).");
+    else if (c === "notifications") out.push("«Notifiche»: Impostazioni → App → Protezione Figli → Notifiche → Consenti.");
+  });
+  return out;
+}
+function pfHealthInfo(meta, updatedAtMs, nowMs){
+  nowMs = nowMs || Date.now();
+  var at = updatedAtMs ? fmtTime(updatedAtMs) : "—";
+  var stale = !updatedAtMs || nowMs - updatedAtMs > 10 * 60 * 1000;
+  var codes = meta ? String(meta.permissionsMissing || "") : "";
+  if (!codes && meta) {
+    var derived = [];
+    if (meta.usagePermitted === false) derived.push("usage");
+    if (meta.overlayPermitted === false) derived.push("overlay");
+    if (meta.notificationsPermitted === false) derived.push("notifications");
+    if (meta.batteryUnrestricted === false) derived.push("battery");
+    codes = derived.join(",");
+  }
+  var versionOld = !!(meta && meta.pfVersion &&
+    pfVersionLessThan(meta.pfVersion, 3, 13));
+  var cause = "fresh", alert = "";
+  if (codes) {
+    cause = "permission";
+    alert = "🔴 Permesso mancante sul telefono figlio (" + codes +
+      ") · ultimo contatto " + at +
+      ": il tempo non si aggiorna finché non lo riattivi. " +
+      pfPermissionInstructions(codes).join(" ");
+  } else if (meta && meta.usageComputeError) {
+    cause = "compute_error";
+    alert = "🟠 Calcolo tempo in errore sul telefono figlio (" +
+      meta.usageComputeError + ") · ultimo contatto " + at +
+      ": l'app riprova da sola e al ritorno ricalcola i minuti di oggi dagli eventi, niente minuti persi.";
+  } else if (stale && meta && Number(meta.monitorLastCheckAt) > 0 &&
+      updatedAtMs - Number(meta.monitorLastCheckAt) > 2 * 60 * 1000) {
+    cause = "service";
+    alert = "🔴 Servizio fermo sul telefono figlio · ultimo contatto " +
+      at + ": si auto-ripara al primo sblocco, apertura app, ritorno rete o riavvio, senza intervento manuale; i minuti di oggi vengono recuperati dagli eventi.";
+  } else if (stale) {
+    cause = updatedAtMs ? "no_contact" : "unknown";
+    alert = "🔴 Comunicazione ferma · ultimo contatto " + at +
+      ": telefono spento, senza rete o servizio ucciso dal produttore. Appena torna raggiungibile si auto-ripara e recupera i minuti di oggi dagli eventi di utilizzo; intanto i blocchi locali restano attivi.";
+  }
+  if (versionOld) {
+    alert += (alert ? " " : "") + "⚠ App figlio " + meta.pfVersion +
+      " vecchia: aggiorna alla 3.13 (download qui in PF Genitori) per heartbeat e auto-riparazione.";
+  }
+  return { cause: cause, stale: stale, codes: codes,
+    versionOld: versionOld, alert: alert,
+    version: meta && meta.pfVersion ? String(meta.pfVersion) : "" };
+}
+function pfHealthText(meta, updatedAtMs, nowMs){
+  var h = pfHealthInfo(meta, updatedAtMs, nowMs);
+  return h.alert || ("🟢 Comunicazione attiva · ultimo contatto " +
+    (updatedAtMs ? fmtTime(updatedAtMs) : "—") +
+    (h.version ? " · app figlio " + h.version : "") + ".");
+}
 function setCalcStatus(text, activation){
   var el = $("calc-status");
   if (el) el.textContent = text;
@@ -4201,7 +4275,8 @@ function renderDashboard(){
       lim.total === 0 ? "Limite giornaliero disattivato" + (used !== null ? " · usato " + fmtMinutes(used) : "")
         : "Limite " + fmtMinutes(lim.base) + (extra ? " + " + extra + " min extra" : "") +
           (used === null ? " · usato non ancora ricevuto" : " · usato " + fmtMinutes(used)) +
-          (usageStale ? " · ⚠ dato vecchio delle " + fmtTime(lastUsage.updatedAt) : ""),
+          (usageStale ? " · ⚠ dato vecchio delle " + fmtTime(lastUsage.updatedAt) +
+            " · " + pfHealthInfo(meta, lastUsage.updatedAt).alert : ""),
       limitReached ? "is-blocked"
         : (residuo !== null && lim.total > 0 && residuo <= 30) ? "is-alert" : "",
       pfHourglassHtml(lim.total, used),
@@ -4291,12 +4366,13 @@ function renderDashboard(){
       appCount ? "is-alert" : "") +
     dashCard("oggi", "📡 Comunicazione",
       hasUsage && lastUsage.updatedAt ? fmtTime(lastUsage.updatedAt) : "—",
-      signalTxt + " · " + versionTxt +
+      signalTxt + " · " + versionTxt + " · " +
+        pfHealthText(meta, hasUsage ? lastUsage.updatedAt : 0) +
         (pfDndText(meta, hasUsage ? lastUsage.updatedAt : 0)
-          ? " · " + pfDndText(meta, lastUsage.updatedAt) : "") +
-        (pfCommStaleText(hasUsage ? lastUsage.updatedAt : 0)
-          ? " · " + pfCommStaleText(lastUsage.updatedAt) : ""),
+          ? " · " + pfDndText(meta, lastUsage.updatedAt) : ""),
       (usageStale || pfCommStaleText(hasUsage ? lastUsage.updatedAt : 0)
+        || pfHealthInfo(meta, hasUsage ? lastUsage.updatedAt : 0).codes
+        || pfHealthInfo(meta, hasUsage ? lastUsage.updatedAt : 0).versionOld
         || (meta && meta.dndActive)) ? "is-alert" : "") +
     (function(){
       var batt = pfBatteryText(meta), sig = pfSignalText(meta),
@@ -5702,11 +5778,16 @@ function renderNotifyCard(){
       ? lastUsage.updatedAt : 0;
     var dndShort = meta && meta.dndActive
       ? "🔕 Non disturbare attivo" : "batteria · ricezione · avvisi";
+    var health = pfHealthInfo(meta, commUpd);
     pfFoldSummary("oggi-comunicazione",
-      pfCommStaleText(commUpd) ? "🔴 comunicazione ferma dalle " +
+      health.codes ? "🔴 permesso mancante: " + health.codes +
+        " · ultimo contatto " + fmtTime(commUpd)
+      : pfCommStaleText(commUpd) ? "🔴 comunicazione ferma dalle " +
         fmtTime(commUpd) : dndShort +
-        (commUpd ? " · ultimo contatto " + fmtTime(commUpd) : ""),
-      !!(pfCommStaleText(commUpd) || (meta && meta.dndActive)));
+        (commUpd ? " · ultimo contatto " + fmtTime(commUpd) : "") +
+        (meta && meta.pfVersion ? " · app " + meta.pfVersion : ""),
+      !!(pfCommStaleText(commUpd) || health.codes ||
+        health.versionOld || (meta && meta.dndActive)));
   }
   renderDashboard();
 }
