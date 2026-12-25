@@ -160,6 +160,17 @@ footer{font-weight:650}
 .calc-now-fresh{margin-top:8px;font-weight:700}
 .offline-banner{position:sticky;top:64px;z-index:40;margin:10px 14px 0;padding:10px 14px;border-radius:14px;background:#fff3cd;border:1px solid #e6c65c;color:#5c4a00;font-weight:600;font-size:.95rem}
 .week-box{border:1.5px solid var(--line);background:#fff;border-radius:18px;padding:14px;margin:12px 0}
+.yt-box{border:1.5px solid #e5b4ae;background:linear-gradient(180deg,#fff5f3,#fff);border-radius:18px;padding:14px;margin:12px 0}
+.yt-title{font-size:1rem;font-weight:900;color:var(--navy);margin:0 0 4px}
+.yt-day{font-weight:850;color:var(--navy);margin:12px 0 4px;text-transform:capitalize}
+.yt-row{padding:8px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.yt-row:first-of-type{border-top:0}
+.yt-video{font-weight:750;color:var(--ink)}
+.yt-meta{font-size:.86rem;color:var(--muted);font-weight:600}
+.loc-box{border:1.5px solid var(--gold);background:linear-gradient(180deg,#fff8e1,#fff);border-radius:18px;padding:14px;margin:12px 0}
+.loc-title{font-size:1rem;font-weight:900;color:var(--navy);margin:0 0 4px}
+.loc-place{font-size:1.15rem;font-weight:850;color:var(--navy);overflow-wrap:anywhere}
+.loc-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .week-title{font-size:1rem;font-weight:900;color:var(--navy);margin:0 0 4px}
 .week-chart{display:flex;align-items:flex-end;gap:6px;margin:14px 0 6px}
 .week-day{flex:1;min-width:0;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit}
@@ -485,7 +496,7 @@ header .subtitle{margin-top:3px;font-size:.9rem}
     <p>Accedi con l’account genitore per vedere la Dashboard: stato adesso, tempo usato oggi, app più usate, richieste in attesa e comunicazione con il telefono del figlio.</p>
     <div class="row">
       <button type="button" data-goto="impostazioni">Accedi / Registrati</button>
-      <button type="button" class="btn-download-apk" data-status="apk-status-dash">⬇ Scarica l’app Android figlio 3.11 (APK)</button>
+      <button type="button" class="btn-download-apk" data-status="apk-status-dash">⬇ Scarica l’app Android figlio 3.14 (APK)</button>
       <button type="button" class="green btn-install-pwa hidden">Installa webapp Genitori</button>
     </div>
     <p class="small muted" id="apk-status-dash" aria-live="polite"></p>
@@ -495,6 +506,10 @@ header .subtitle{margin-top:3px;font-size:.9rem}
     <select id="dash-child" aria-label="Seleziona profilo figlio per la Dashboard"></select>
     <p class="muted hidden" id="dash-no-children">Nessun profilo ancora: creane uno nella scheda Regole.</p>
     <div class="dash-summary" id="dash-summary" aria-live="polite">In attesa dei dati…</div>
+    <div class="loc-box" id="dash-location" aria-live="polite">
+      <p class="loc-title">📍 Posizione del figlio</p>
+      <div id="dash-location-body"><p class="muted small">In attesa della 3.14 sul telefono figlio.</p></div>
+    </div>
     <h3>⚡ Azioni in atto</h3>
     <div class="dash-grid" id="dash-actions" aria-live="polite"></div>
     <h3>📊 Attività monitorate</h3>
@@ -511,7 +526,7 @@ header .subtitle{margin-top:3px;font-size:.9rem}
     <p>Accedi con l’account genitore per vedere lo stato di oggi e usare le azioni rapide (pausa, minuti extra, blocco per stasera).</p>
     <div class="row">
       <button type="button" data-goto="impostazioni">Accedi / Registrati</button>
-      <button type="button" class="btn-download-apk" data-status="apk-status-oggi">⬇ Scarica l’app Android figlio 3.11 (APK)</button>
+      <button type="button" class="btn-download-apk" data-status="apk-status-oggi">⬇ Scarica l’app Android figlio 3.14 (APK)</button>
       <button type="button" class="green btn-install-pwa hidden">Installa webapp Genitori</button>
     </div>
     <p class="small muted" id="apk-status-oggi" aria-live="polite"></p>
@@ -1196,6 +1211,11 @@ grant execute on function public.pf_get_rules(text, text) to anon, authenticated
     <div class="calc-now-pkg" id="calc-now-pkg"></div>
     <div class="calc-now-fresh small" id="calc-now-fresh">Con l’app figlio 3.8 qui compare in tempo reale l’applicazione utilizzata adesso.</div>
   </div>
+  <div class="yt-box" id="calc-youtube" aria-live="polite">
+    <p class="yt-title">▶️ Cronologia YouTube</p>
+    <div id="calc-youtube-body"><p class="muted small">In attesa della 3.14 sul telefono figlio.</p></div>
+    <div class="row"><button type="button" id="btn-yt-refresh" class="secondary">Aggiorna cronologia</button></div>
+  </div>
   <div class="week-box" id="calc-week" aria-live="polite">
     <p class="week-title">📊 Ultimi 7 giorni</p>
     <div id="calc-week-body"><p class="muted small">In attesa della 3.8 sul telefono figlio.</p></div>
@@ -1205,7 +1225,7 @@ grant execute on function public.pf_get_rules(text, text) to anon, authenticated
     <button type="button" class="secondary" id="calc-day-yesterday" aria-pressed="false">Ieri</button>
   </div>
 <h3>🧮 Minuti per app</h3>
-  <p class="muted">Quanto tempo tuo figlio ha usato oggi su ogni singola app, dalla più usata alla meno usata. Dalla 1.8 conta solo il tempo reale a schermo acceso e telefono sbloccato, senza doppi conteggi e senza Home/sistema/tastiera. Il suo telefono invia <strong>solo i minuti giornalieri per app, l’elenco delle app installate</strong> (nome, pacchetto e data di installazione, per vederle nella scheda App) <strong>e il nome dell’app in uso adesso</strong> (nome, pacchetto e ora, aggiornato al cambio di app e circa ogni minuto a schermo acceso, solo al tuo account genitore): nessun contenuto, posizione o cronologia. Qui sotto compaiono solo le app usate oggi. La statistica «Ultimi 7 giorni» contiene solo totali giornalieri e principali app per giorno, calcolati sul telefono del figlio con lo stesso metodo; sul server restano le righe di oggi e ieri, poi vengono cancellate.</p>
+  <p class="muted">Quanto tempo tuo figlio ha usato oggi su ogni singola app, dalla più usata alla meno usata. Dalla 1.8 conta solo il tempo reale a schermo acceso e telefono sbloccato, senza doppi conteggi e senza Home/sistema/tastiera. Il suo telefono invia <strong>solo i minuti giornalieri per app, l’elenco delle app installate</strong> (nome, pacchetto e data di installazione, per vederle nella scheda App) <strong>il nome dell’app in uso adesso</strong> (nome, pacchetto e ora), <strong>la cronologia YouTube</strong> (titolo e canale dei video guardati, ora e durata, ultimi 7 giorni) <strong>e la posizione</strong> (ultima + storico 24 ore): solo al tuo account genitore, nessun altro contenuto. Qui sotto compaiono solo le app usate oggi. La statistica «Ultimi 7 giorni» contiene solo totali giornalieri e principali app per giorno, calcolati sul telefono del figlio con lo stesso metodo; sul server restano le righe di oggi e ieri, poi vengono cancellate.</p>
   <p id="calc-status" class="note small" aria-live="polite">Calcolatore: seleziona un figlio per vedere i dati di oggi.</p>
   <div id="calc-box"></div>
   <div class="row">
@@ -1930,7 +1950,7 @@ function pfVersionLessThan(version, major, minor){
 }
 function pfChildDiagText(child){
   if (!child || !lastUsage || lastUsage.childId !== child.id) {
-    return "Telefono figlio: diagnosi non ancora ricevuta. Apri Protezione Figli 3.13 sul suo telefono e tocca «Aggiorna regole ora» e «Aggiorna calcolatore».";
+    return "Telefono figlio: diagnosi non ancora ricevuta. Apri Protezione Figli 3.14 sul suo telefono e tocca «Aggiorna regole ora» e «Aggiorna calcolatore».";
   }
   var meta = lastUsage.meta || pfChildMeta(lastUsage.apps);
   var when = lastUsage.updatedAt ? fmtTime(lastUsage.updatedAt) : "—";
@@ -1938,7 +1958,7 @@ function pfChildDiagText(child){
   var stale = lastUsage.updatedAt && pfUsageStale(lastUsage.updatedAt);
   if (!meta) {
     return "⚠ Telefono figlio: versione app non comunicata (app precedente alla 2.5 o dati vecchi) · ultimo segnale " + when +
-      ". Aggiorna l’app figlio alla 3.13, poi apri Protezione Figli sul suo telefono." +
+      ". Aggiorna l’app figlio alla 3.14, poi apri Protezione Figli sul suo telefono." +
       (stale ? " 🔴 Ultimo segnale oltre 30 minuti fa: telefono spento, senza connessione o servizio fermo." : "");
   }
   var mode = pfInstallModeLabel(meta.installMode === "controlled" ? "controlled" : "free");
@@ -1988,8 +2008,8 @@ function pfChildDiagText(child){
       (chosenBrowser.pkg ? " (" + chosenBrowser.pkg + ")" : "") +
       " · " + chosenBrowser.modeNote + ".";
   }
-  if (pfVersionLessThan(meta.pfVersion, 3, 13)) {
-    txt += " ⚠ Aggiorna l’app figlio alla 3.13 (comunicazione continua con heartbeat, tempo mai congelato, recupero minuti di oggi dagli eventi, permessi mancanti segnalati con istruzioni).";
+  if (pfVersionLessThan(meta.pfVersion, 3, 14)) {
+    txt += " ⚠ Aggiorna l’app figlio alla 3.14 (comunicazione continua con heartbeat, tempo mai congelato, recupero minuti di oggi dagli eventi, permessi mancanti segnalati con istruzioni).";
   }
   var healthTxt = pfHealthText(meta, lastUsage.updatedAt);
   if (healthTxt) txt += " " + healthTxt;
@@ -3133,6 +3153,224 @@ function pfCommStaleText(updatedAtMs, nowMs){
    Limite onesto: telefono spento/senza rete/servizio ucciso dal
    produttore = comunicazione istantanea impossibile; blocchi
    locali attivi e avviso genitore restano. */
+/* --- Cronologia YouTube (3.14), Calcolatore sotto «Adesso sta usando» ---
+   Titoli solo da sessione media con Accesso alle notifiche; senza
+   permesso sessioni app senza titolo, mai titoli inventati.
+   Conservazione 7 giorni sul telefono figlio. */
+function pfYoutubeHistory(meta){
+  if (!meta || !Array.isArray(meta.youtubeHistory)) return null;
+  var now = Date.now();
+  var entries = meta.youtubeHistory.map(function(e){
+    return {
+      pkg: String(e.pkg || ""), title: String(e.title || ""),
+      channel: String(e.channel || ""),
+      source: String(e.source || "usage"),
+      startMs: Number(e.startMs) || 0, endMs: Number(e.endMs) || 0,
+      durationMs: Number(e.durationMs) || Number(e.watchedMs) || 0
+    };
+  }).filter(function(e){ return e.startMs > 0; })
+    .sort(function(a,b){ return b.startMs - a.startMs; });
+  var todayStr = pfLocalDateStr(new Date());
+  var todayMs = 0;
+  entries.forEach(function(e){
+    if (pfLocalDateStr(new Date(e.startMs)) === todayStr) {
+      todayMs += e.durationMs;
+    }
+  });
+  return { entries: entries,
+    notifPermitted: meta.youtubeNotifPermitted === true,
+    updatedAt: Number(meta.youtubeHistoryAt) || 0,
+    todayMinutes: Math.round(todayMs / 60000) };
+}
+function pfYoutubeTitle(e, notifPermitted){
+  if (e && e.title) return e.title;
+  return notifPermitted
+    ? "Video YouTube (titolo non fornito da YouTube)"
+    : "Video YouTube (titolo non disponibile: attiva Accesso alle notifiche)";
+}
+function renderYoutubeHistory(){
+  var body = $("calc-youtube-body");
+  if (!body) return;
+  var child = (typeof selectedChild === "function") ? selectedChild() : null;
+  var meta = (child && typeof lastUsage !== "undefined" && lastUsage &&
+    lastUsage.childId === child.id)
+    ? (lastUsage.meta || pfChildMeta(lastUsage.apps)) : null;
+  var hist = pfYoutubeHistory(meta);
+  if (!hist) {
+    body.innerHTML = '<p class="muted small">Installa Protezione Figli ' +
+      '3.14 sul telefono figlio: qui compaiono i video YouTube ' +
+      'guardati (titolo, canale, ora e durata, ultimi 7 giorni).</p>';
+    return;
+  }
+  var upd = (lastUsage && lastUsage.updatedAt)
+    ? " · aggiornato alle " + fmtTime(lastUsage.updatedAt) : "";
+  var offlineNote = !navigator.onLine
+    ? " · 📴 offline: ultimi dati ricevuti" : "";
+  var html = "";
+  if (!hist.notifPermitted) {
+    html += '<p class="small"><strong>⚠ Titoli non attivi:</strong> ' +
+      'sul telefono figlio attiva «Accesso alle notifiche» per ' +
+      'Protezione Figli (apri Protezione Figli → card «▶️ Cronologia ' +
+      'YouTube» → pulsante genitore con PIN → attiva Protezione ' +
+      'Figli). Intanto vedi le sessioni YouTube senza titolo. ' +
+      'Vengono letti solo titolo e canale della sessione YouTube, ' +
+      'nessun altro contenuto delle notifiche.</p>';
+  }
+  html += '<p class="small muted">Oggi su YouTube: <strong>' +
+    fmtMinutes(hist.todayMinutes) + '</strong> · ultimi 7 giorni' +
+    upd + offlineNote + '.</p>';
+  if (!hist.entries.length) {
+    html += '<p class="muted small">Nessun video registrato ancora: ' +
+      'la cronologia parte da ora, i video guardati prima della 3.14 ' +
+      'non compaiono. La cronologia interna dell’account YouTube/' +
+      'Google non è leggibile da Protezione Figli.</p>';
+    body.innerHTML = html;
+    return;
+  }
+  var todayStr = pfLocalDateStr(new Date());
+  var lastDay = "";
+  hist.entries.slice(0, 60).forEach(function(e){
+    var dayStr = pfLocalDateStr(new Date(e.startMs));
+    if (dayStr !== lastDay) {
+      lastDay = dayStr;
+      html += '<p class="yt-day">' +
+        esc(pfWeekDayLabel(dayStr, todayStr)) + '</p>';
+    }
+    var mins = Math.max(1, Math.round(e.durationMs / 60000));
+    html += '<div class="yt-row"><div class="yt-video">▶️ ' +
+      esc(pfYoutubeTitle(e, hist.notifPermitted)) + '</div>' +
+      '<div class="yt-meta">' +
+      (e.channel ? esc(e.channel) + ' · ' : '') +
+      'inizio ' + fmtTime(e.startMs) + ' · guardato ' +
+      fmtMinutes(mins) +
+      (e.endMs ? '' : ' · in corso') + '</div></div>';
+  });
+  body.innerHTML = html;
+}
+/* --- Posizione figlio (3.14), card in Home ---
+   Ultima posizione + storico 24 ore dal meta; indirizzo da
+   OpenStreetMap Nominatim (servizio pubblico, dichiarato) solo
+   per mostrare la località; coordinate sempre visibili. */
+function pfLocationInfo(meta, nowMs){
+  nowMs = nowMs || Date.now();
+  if (!meta || meta.locPermLevel === undefined) return null;
+  var last = meta.locLast && Number(meta.locLast.at) > 0
+    ? { lat: Number(meta.locLast.lat), lon: Number(meta.locLast.lon),
+        acc: Number(meta.locLast.acc) || 0,
+        at: Number(meta.locLast.at),
+        speed: Number(meta.locLast.speed),
+        bearing: Number(meta.locLast.bearing) }
+    : null;
+  return {
+    permLevel: String(meta.locPermLevel || "none"),
+    enabled: meta.locEnabled !== false,
+    last: last,
+    stale: !last || nowMs - last.at > 30 * 60000,
+    historyCount: Array.isArray(meta.locHistory)
+      ? meta.locHistory.length : 0
+  };
+}
+var pfLocPlaceCache = {};
+function pfLocationPlace(lat, lon, el){
+  var key = lat.toFixed(4) + "," + lon.toFixed(4);
+  if (pfLocPlaceCache[key]) {
+    if (el) el.textContent = pfLocPlaceCache[key];
+    return;
+  }
+  if (!navigator.onLine) return;
+  fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2" +
+      "&lat=" + encodeURIComponent(lat) +
+      "&lon=" + encodeURIComponent(lon) + "&zoom=16",
+      {headers: {"Accept": "application/json"}})
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(j){
+      var name = j && j.display_name ? String(j.display_name) : "";
+      if (name) {
+        pfLocPlaceCache[key] = name;
+        if (el && document.body.contains(el)) el.textContent = name;
+      }
+    }).catch(function(){});
+}
+function renderLocationCard(meta, child){
+  var body = $("dash-location-body");
+  if (!body) return;
+  var info = pfLocationInfo(meta);
+  if (!info) {
+    body.innerHTML = '<p class="muted small">Installa Protezione ' +
+      'Figli 3.14 sul telefono figlio e attiva la posizione ' +
+      '«Consenti sempre» (card «📍 Posizione per il genitore» → ' +
+      'pulsante genitore con PIN).</p>';
+    return;
+  }
+  var html = "";
+  if (info.permLevel === "none") {
+    html += '<p class="small"><strong>⚠ Posizione non attiva:</strong> ' +
+      'sul telefono figlio apri Protezione Figli → card «📍 Posizione ' +
+      'per il genitore» → «Sono un genitore: attiva la posizione» → ' +
+      'PIN → consenti la posizione precisa, poi Impostazioni → App ' +
+      '→ Protezione Figli → Autorizzazioni → Posizione → ' +
+      '«Consenti sempre».</p>';
+  } else if (info.permLevel === "while_in_use") {
+    html += '<p class="small"><strong>⚠ Solo «durante l’uso»:</strong> ' +
+      'la posizione si aggiorna solo con Protezione Figli aperta. ' +
+      'Per l’aggiornamento continuo: Impostazioni → App → ' +
+      'Protezione Figli → Autorizzazioni → Posizione → ' +
+      '«Consenti sempre».</p>';
+  }
+  if (!info.enabled && info.permLevel !== "none") {
+    html += '<p class="small"><strong>⚠ Posizione del telefono ' +
+      'spenta:</strong> riattivala dalle impostazioni rapide del ' +
+      'telefono figlio.</p>';
+  }
+  if (info.last) {
+    var l = info.last;
+    var maps = "https://www.google.com/maps?q=" +
+      encodeURIComponent(l.lat + "," + l.lon);
+    html += '<div class="loc-place" id="dash-location-place">' +
+      esc(l.lat.toFixed(5) + ", " + l.lon.toFixed(5)) + '</div>' +
+      '<p class="small muted">' +
+      (info.stale
+        ? '⚠ Ultima posizione nota delle ' + fmtTime(l.at) +
+          ' (dato vecchio, non attuale)'
+        : '🟢 Aggiornata alle ' + fmtTime(l.at)) +
+      ' · precisione circa ' + Math.max(1, Math.round(l.acc)) + ' m' +
+      (l.speed >= 0 && l.speed > 0.5
+        ? ' · velocità ' + Math.round(l.speed * 3.6) + ' km/h' : '') +
+      ' · storico 24 ore: ' + info.historyCount + ' punti' +
+      (!navigator.onLine ? ' · 📴 offline: ultimi dati ricevuti' : '') +
+      '.</p>' +
+      '<p class="small muted">Indirizzo ricavato da OpenStreetMap ' +
+      'Nominatim; coordinate sempre mostrate.</p>' +
+      '<div class="loc-actions">' +
+      '<a class="button secondary" target="_blank" rel="noopener" ' +
+      'href="' + esc(maps) + '">🗺️ Apri nella mappa</a>' +
+      '<button type="button" class="secondary" ' +
+      'id="btn-loc-refresh">📍 Aggiorna posizione</button></div>';
+  } else {
+    html += '<p class="muted small">Nessuna posizione ricevuta ' +
+      'ancora.</p><div class="loc-actions">' +
+      '<button type="button" class="secondary" ' +
+      'id="btn-loc-refresh">📍 Aggiorna posizione</button></div>';
+  }
+  body.innerHTML = html;
+  if (info.last) {
+    pfLocationPlace(info.last.lat, info.last.lon,
+      $("dash-location-place"));
+  }
+  var btn = $("btn-loc-refresh");
+  if (btn && child) {
+    btn.addEventListener("click", function(){
+      child.locRequestAt = Date.now();
+      persistChildren();
+      btn.disabled = true;
+      btn.textContent = "📍 Richiesta inviata…";
+      syncChild(child);
+      showMsg("Richiesta posizione inviata: il telefono figlio " +
+        "risponde appena riceve le regole (circa un minuto se " +
+        "online). Poi ricarica la Home.", "ok");
+    });
+  }
+}
 function pfPermissionInstructions(codes){
   var list = String(codes || "").split(",").map(function(c){
     return c.trim(); }).filter(Boolean);
@@ -3159,7 +3397,7 @@ function pfHealthInfo(meta, updatedAtMs, nowMs){
     codes = derived.join(",");
   }
   var versionOld = !!(meta && meta.pfVersion &&
-    pfVersionLessThan(meta.pfVersion, 3, 13));
+    pfVersionLessThan(meta.pfVersion, 3, 14));
   var cause = "fresh", alert = "";
   if (codes) {
     cause = "permission";
@@ -3184,7 +3422,7 @@ function pfHealthInfo(meta, updatedAtMs, nowMs){
   }
   if (versionOld) {
     alert += (alert ? " " : "") + "⚠ App figlio " + meta.pfVersion +
-      " vecchia: aggiorna alla 3.13 (download qui in PF Genitori) per heartbeat e auto-riparazione.";
+      " vecchia: aggiorna alla 3.14 (download qui in PF Genitori) per cronologia YouTube, posizione, heartbeat e auto-riparazione.";
   }
   return { cause: cause, stale: stale, codes: codes,
     versionOld: versionOld, alert: alert,
@@ -3397,6 +3635,7 @@ function renderCurrentApp(){
   $("calc-now-pkg").textContent = state.pkg || "";
   $("calc-now-fresh").textContent = pfCurrentAppFreshText(state);
   card.classList.toggle("is-stale", !state.fresh);
+  renderYoutubeHistory();
   renderWeekStats();
 }
 
@@ -3602,6 +3841,8 @@ function loadUsage(quiet){
   });
 }
 $("btn-calc-refresh").addEventListener("click", function(){ loadUsage(); });
+var btnYtRefresh = $("btn-yt-refresh");
+if (btnYtRefresh) btnYtRefresh.addEventListener("click", function(){ loadUsage(); });
 /* 3.7: con la scheda Calcolatore aperta e pagina visibile, aggiorna
    «Adesso sta usando» ogni 12 secondi in modo sobrio (quiet: niente
    messaggi di caricamento, pagina ferma, sezioni intatte). */
@@ -3691,6 +3932,7 @@ function buildPayload(child){
     installAuthRevokeName: child.installAuthRevokeName || "",
     installAuthRevokeAt: Number(child.installAuthRevokeAt) || 0,
     notifyTopic: /^pf-[0-9a-f]{32,64}$/.test(child.notifyTopic||"") ? child.notifyTopic : "",
+    locRequestAt: Number(child.locRequestAt) || 0,
     recognizedInstalls: (child.recognizedInstalls && typeof child.recognizedInstalls === "object") ? child.recognizedInstalls : {},
     browserApproved: pfPruneApprovals(child.browserApproved, pfLocalDateStr(new Date())),
     pin: child.pin,
@@ -4216,6 +4458,7 @@ function renderDashboard(){
   var usageStale = !!(hasUsage && lastUsage.updatedAt && pfUsageStale(lastUsage.updatedAt));
   var meta = hasUsage ? (lastUsage.meta || pfChildMeta(lastUsage.apps)) : null;
   pfRenderBovserHomeSection(meta, child);
+  renderLocationCard(meta, child);
   var ps = pfPauseState(child, now);
   var nightNow = !!(child.nightEnabled && pfIsNightNow(child, new Date()));
   var pinUntil = meta ? Number(meta.tempUnlockUntil) || 0 : 0;

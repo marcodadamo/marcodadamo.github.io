@@ -1300,3 +1300,14 @@ Limite onesto: telefono spento, senza rete o servizio ucciso dal
 produttore = comunicazione istantanea impossibile; blocchi locali
 attivi con ultime regole, avviso genitore con motivo/ultima ora,
 dati recuperati al ritorno. Nessuna Accessibilità/SQL/reset.
+
+
+## 3.14 (versionCode 35) — cronologia YouTube + posizione, webapp v61
+
+Richieste Marco 25/12/2026: «Attiva nella web app genitori la cronologia di YouTube» e «Attiva anche nella webapp genitori la posizione del figlio». Un'unica installazione.
+
+Cronologia YouTube: sezione «▶️ Cronologia YouTube» in PF Genitori Calcolatore sotto «Adesso sta usando», raggruppata per giorno, titolo/canale/ora inizio/durata, totale minuti YouTube oggi, pulsante Aggiorna. App figlio: NotificationListenerService SOLO per sessione media YouTube/Kids (metadata titolo/artista, stato riproduzione), contenuti altre notifiche mai letti/salvati; permesso Accesso alle notifiche guidato da card figlio dietro PIN, stato e istruzioni in PF Genitori. Fallback senza permesso: sessioni app YouTube in primo piano senza titolo etichettate, mai titoli inventati. Locale figlio 7 giorni/max 200, deduplica/ripresa, pausa/PiP, blocco chiude sessione, coda offline nel meta report esistente, nessun SQL nuovo.
+
+Posizione: card «📍 Posizione del figlio» in Home PF Genitori con indirizzo OpenStreetMap Nominatim dichiarato + coordinate, precisione, ora, dato vecchio marcato, «Apri nella mappa» Google Maps, «Aggiorna posizione» (locRequestAt nelle regole sincronizzate, risposta appena il telefono riceve le regole). App figlio LocationManager GPS/rete senza servizi Google obbligatori, permesso precisa + background «Consenti sempre» guidato dietro PIN (solo «durante l'uso» dichiarato), cadenza 5 min movimento/15 fermo, ultima posizione + storico 24 ore/max 96 punti nel meta esistente, coda offline ultima nota.
+
+Limiti onesti: cronologia interna account YouTube/Google non leggibile, registrazione da ora in avanti, Shorts/navigazione senza riproduzione possono risultare solo sessione app; posizione spenta/permesso negato/telefono spento/offline = ultima nota con ora, precisione GPS variabile, consumo batteria cadenza dichiarata. Nessuna Accessibilità/reset/SQL.
