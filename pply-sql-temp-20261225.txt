@@ -1,0 +1,1426 @@
+-- ============================================================================
+-- PPLY — Attivazione e allineamento database Supabase (file unico correttivo)
+-- Progetto PPLY di Marco D'Adamo: registro elettronico dei trattamenti
+-- fitosanitari per l'impresa agricola.
+-- Unico amministratore della piattaforma: piattaforma.pply@gmail.com.
+--
+-- VERIFICA REALE 25/12/2026 (dashboard Supabase, progetto Piattaforma PPLY):
+--   - public.profili vuota e Authentication -> Users vuoto:
+--     l'accesso alla dashboard Supabase NON crea l'utente app:
+--     piattaforma.pply@gmail.com non era ancora un utente dell'app PPLY.
+--   - Confirm email era ancora ATTIVO.
+--   - Esistevano gia' 7 tabelle public vuote con RLS, ma diverse colonne di
+--     aziende/appezzamenti/prodotti_aziendali/trattamenti/storico_trattamenti/
+--     log_export non coincidevano con le query di PPLY (per esempio
+--     log_export accettava pdf/csv/json ma non xml; appezzamenti aveva id
+--     uuid e denominazione/coltura invece di codice/nome/coltura_abituale;
+--     trattamenti aveva data/prodotto/numero_registrazione invece dei campi
+--     UE usati da PPLY). Codice PPLY e precedente SQL incorporato coincidevano
+--     tra loro, ma non con quel database: questo file li riconcilia.
+--
+-- COME USARLO (solo amministratore, PRIMA della prima registrazione admin):
+--   1. Apri Supabase, progetto Piattaforma PPLY.
+--   2. SQL Editor -> New query: incolla TUTTO questo file e premi Run.
+--      Deve uscire "Success. No rows returned".
+--   3. Authentication -> Providers/Sign In -> Email: disattiva
+--      "Confirm email" e premi Save. (L'accesso resta protetto
+--      dall'approvazione dell'amministratore; senza questa disattivazione la
+--      registrazione resta bloccata dal link email finche' PPLY non ha un
+--      indirizzo web pubblico per il redirect.)
+--   4. Apri PPLY e registrati come piattaforma.pply@gmail.com: solo allora
+--      nasce l'utente app amministratore approvato. L'account dashboard
+--      Supabase e l'utente app PPLY sono due cose diverse.
+--
+-- Il file e' idempotente e NON cancella tabelle ne' righe: funziona su
+-- installazione pulita e sullo schema reale trovato. Aggiunge le colonne
+-- PPLY mancanti, copia nei campi canonici i valori legacy riconoscibili,
+-- conserva le colonne legacy (rendendole facoltative), converte gli id uuid
+-- delle tabelle operative in id numerici identity conservando l'uuid in
+-- id_legacy_uuid (e i riferimenti legacy in *_legacy_uuid) con backfill dei
+-- nuovi riferimenti, corregge default/check/policy/trigger/funzioni e
+-- ricrea RLS rigorosa. log_export accetta csv/xml/json (un eventuale pdf
+-- legacy resta conservato). Nessuna chiave service_role/secret e nessuna
+-- password database servono a PPLY.
+-- ============================================================================
+
+begin;
+
+-- ----------------------------------------------------------------------------
+-- 1. Tabelle canoniche (solo se mancano: installazione pulita)
+-- ----------------------------------------------------------------------------
+
+create table if not exists public.profili (
+  id uuid primary key references auth.users (id) on delete cascade,
+  nome text not null default '',
+  email text not null,
+  ruolo text not null default 'utente' check (ruolo in ('admin', 'utente')),
+  stato text not null default 'in_attesa'
+    check (stato in ('in_attesa', 'approvato', 'rifiutato', 'revocato')),
+  richiesto_il timestamptz not null default now(),
+  deciso_il timestamptz,
+  deciso_da text not null default '',
+  aggiornato_il timestamptz not null default now()
+);
+
+create table if not exists public.aziende (
+  utente_id uuid primary key references auth.users (id) on delete cascade,
+  denominazione text not null default '',
+  partita_iva_cf text not null default '',
+  sede text not null default '',
+  cuaa text not null default '',
+  titolare text not null default '',
+  operatore_nome text not null default '',
+  operatore_patentino text not null default '',
+  operatori_elenco text not null default '',
+  verifica_piva_stato text not null default '',
+  verifica_piva_numero text not null default '',
+  verifica_piva_il timestamptz,
+  verifica_piva_fonte text not null default '',
+  verifica_piva_denominazione text not null default '',
+  verifica_piva_sede text not null default '',
+  verifica_piva_stato_impresa text not null default '',
+  verifica_piva_forma_giuridica text not null default '',
+  verifica_piva_rea text not null default '',
+  verifica_piva_pec text not null default '',
+  aggiornato_il timestamptz not null default now()
+);
+
+create table if not exists public.appezzamenti (
+  id bigint generated always as identity primary key,
+  utente_id uuid not null references auth.users (id) on delete cascade,
+  codice text not null,
+  nome text not null,
+  comune text not null default '',
+  riferimento_catastale text not null default '',
+  superficie_ha numeric not null check (superficie_ha > 0),
+  coltura_abituale text not null default '',
+  codice_unita_fondiaria text not null default '',
+  id_unita_fondiaria text not null default '',
+  campagna integer check (campagna is null or (campagna >= 2000 and campagna <= 2100)),
+  coltura_dichiarata text not null default '',
+  superficie_grafica_ha numeric check (superficie_grafica_ha is null or superficie_grafica_ha > 0),
+  creato_il timestamptz not null default now(),
+  aggiornato_il timestamptz not null default now()
+);
+
+create table if not exists public.prodotti_aziendali (
+  id bigint generated always as identity primary key,
+  utente_id uuid not null references auth.users (id) on delete cascade,
+  nome_commerciale text not null,
+  numero_autorizzazione text not null,
+  sostanza_attiva text not null default '',
+  unita_predefinita text not null default 'L/ha'
+    check (unita_predefinita in ('kg/ha', 'L/ha')),
+  creato_il timestamptz not null default now(),
+  aggiornato_il timestamptz not null default now()
+);
+
+create table if not exists public.trattamenti (
+  id bigint generated always as identity primary key,
+  utente_id uuid not null references auth.users (id) on delete cascade,
+  data_trattamento date not null,
+  ora_inizio text check (ora_inizio is null or ora_inizio ~ '^([01][0-9]|2[0-3]):[0-5][0-9]$'),
+  ora_inizio_pertinente boolean not null default false,
+  tipo_utilizzo text not null default 'superfici'
+    check (tipo_utilizzo in ('superfici', 'ambienti_chiusi', 'sementi')),
+  dettaglio_utilizzo text not null default '',
+  appezzamento_id bigint references public.appezzamenti (id) on delete set null,
+  appezzamento_etichetta text not null default '',
+  ubicazione text not null default '',
+  metodo_identificazione text not null default '',
+  posizione_geospaziale text not null default '',
+  frazione_area text not null default '',
+  riferimento_struttura text not null default '',
+  coltura text not null,
+  codice_eppo text not null default '',
+  eppo_pertinente boolean not null default false,
+  stadio_bbch text not null default '',
+  bbch_pertinente boolean not null default false,
+  lotto_sementi text not null default '',
+  lotto_pertinente boolean not null default false,
+  avversita text not null,
+  prodotto_id bigint references public.prodotti_aziendali (id) on delete set null,
+  prodotto_nome text not null,
+  numero_autorizzazione text not null,
+  dose numeric not null check (dose > 0),
+  unita_dose text not null,
+  quantita_trattata numeric not null check (quantita_trattata > 0),
+  unita_trattata text not null,
+  quantita_totale numeric not null check (quantita_totale > 0),
+  unita_totale text not null check (unita_totale in ('kg', 'L')),
+  operatore text not null,
+  committente text not null default '',
+  giorni_carenza integer check (giorni_carenza is null or (giorni_carenza >= 0 and giorni_carenza <= 3650)),
+  raccolta_dal date,
+  prima_su_carta boolean not null default false,
+  registrato_il timestamptz not null default now(),
+  scadenza_conversione date not null,
+  note text not null default '',
+  stato_record text not null default 'bozza'
+    check (stato_record in ('bozza', 'completo', 'rettificato')),
+  creato_il timestamptz not null default now(),
+  aggiornato_il timestamptz not null default now()
+);
+
+create table if not exists public.storico_trattamenti (
+  id bigint generated always as identity primary key,
+  utente_id uuid not null references auth.users (id) on delete cascade,
+  trattamento_id bigint references public.trattamenti (id) on delete set null,
+  trattamento_riferimento text not null default '',
+  azione text not null,
+  riepilogo text not null,
+  creato_il timestamptz not null default now(),
+  aggiornato_il timestamptz not null default now()
+);
+
+create table if not exists public.log_export (
+  id bigint generated always as identity primary key,
+  utente_id uuid not null references auth.users (id) on delete cascade,
+  creato_il timestamptz not null default now(),
+  formato text not null check (formato in ('csv', 'xml', 'json', 'pdf')),
+  scopo text not null default '',
+  destinatario text not null default '',
+  anno integer,
+  numero_record integer not null default 0,
+  numero_esclusi integer not null default 0,
+  nome_file text not null,
+  sha256 text not null,
+  aggiornato_il timestamptz not null default now()
+);
+
+-- ----------------------------------------------------------------------------
+-- 2. Allineamento dello schema reale gia' presente (senza perdere righe)
+--    Policy e trigger preesistenti sulle 7 tabelle vengono rimossi e poi
+--    ricreati canonici nelle sezioni 4-6: una policy permissiva legacy
+--    resterebbe altrimenti valida in OR con quelle nuove.
+-- ----------------------------------------------------------------------------
+
+do $align$
+declare
+  r record;
+  v_tables text[] := array['profili','aziende','appezzamenti','prodotti_aziendali',
+    'trattamenti','storico_trattamenti','log_export'];
+  v_expr text;
+begin
+  -- 2a. Rimuovi policy/trigger legacy sulle tabelle PPLY e trigger custom
+  --     (funzione in public) su auth.users: ricreati canonici sotto.
+  for r in
+    select schemaname, tablename, policyname from pg_policies
+    where schemaname = 'public' and tablename = any (v_tables)
+  loop
+    execute format('drop policy if exists %I on public.%I', r.policyname, r.tablename);
+  end loop;
+
+  -- Check legacy (es. log_export pdf/csv/json senza xml, storico
+  -- operazione creato/aggiornato/eliminato) rimossi: ricreati canonici in 2e.
+  for r in
+    select c.relname as tablename, con.conname
+    from pg_constraint con
+    join pg_class c on c.oid = con.conrelid
+    join pg_namespace n on n.oid = c.relnamespace
+    where n.nspname = 'public' and c.relname = any (v_tables) and con.contype = 'c'
+  loop
+    execute format('alter table public.%I drop constraint if exists %I',
+      r.tablename, r.conname);
+  end loop;
+
+  for r in
+    select c.relname as tablename, t.tgname
+    from pg_trigger t
+    join pg_class c on c.oid = t.tgrelid
+    join pg_namespace n on n.oid = c.relnamespace
+    where n.nspname = 'public' and c.relname = any (v_tables) and not t.tgisinternal
+  loop
+    execute format('drop trigger if exists %I on public.%I', r.tgname, r.tablename);
+  end loop;
+
+  for r in
+    select t.tgname
+    from pg_trigger t
+    join pg_proc p on p.oid = t.tgfoid
+    join pg_namespace pn on pn.oid = p.pronamespace
+    where t.tgrelid = 'auth.users'::regclass and pn.nspname = 'public'
+      and not t.tgisinternal
+  loop
+    execute format('drop trigger if exists %I on auth.users', r.tgname);
+  end loop;
+
+  -- 2b. Aggiungi ogni colonna canonica mancante (id e riferimenti FK sono
+  --     gestiti in 2d per la conversione uuid -> bigint).
+  for r in
+    select * from (values
+      ('profili','nome','text not null default '''''),
+      ('profili','email','text'),
+      ('profili','ruolo','text not null default ''utente'''),
+      ('profili','stato','text not null default ''in_attesa'''),
+      ('profili','richiesto_il','timestamptz not null default now()'),
+      ('profili','deciso_il','timestamptz'),
+      ('profili','deciso_da','text not null default '''''),
+      ('profili','aggiornato_il','timestamptz not null default now()'),
+      ('aziende','utente_id','uuid'),
+      ('aziende','denominazione','text not null default '''''),
+      ('aziende','partita_iva_cf','text not null default '''''),
+      ('aziende','sede','text not null default '''''),
+      ('aziende','cuaa','text not null default '''''),
+      ('aziende','titolare','text not null default '''''),
+      ('aziende','operatore_nome','text not null default '''''),
+      ('aziende','operatore_patentino','text not null default '''''),
+      ('aziende','operatori_elenco','text not null default '''''),
+      ('aziende','verifica_piva_stato','text not null default '''''),
+      ('aziende','verifica_piva_numero','text not null default '''''),
+      ('aziende','verifica_piva_il','timestamptz'),
+      ('aziende','verifica_piva_fonte','text not null default '''''),
+      ('aziende','verifica_piva_denominazione','text not null default '''''),
+      ('aziende','verifica_piva_sede','text not null default '''''),
+      ('aziende','verifica_piva_stato_impresa','text not null default '''''),
+      ('aziende','verifica_piva_forma_giuridica','text not null default '''''),
+      ('aziende','verifica_piva_rea','text not null default '''''),
+      ('aziende','verifica_piva_pec','text not null default '''''),
+      ('aziende','aggiornato_il','timestamptz not null default now()'),
+      ('appezzamenti','utente_id','uuid'),
+      ('appezzamenti','codice','text not null default '''''),
+      ('appezzamenti','nome','text not null default '''''),
+      ('appezzamenti','comune','text not null default '''''),
+      ('appezzamenti','riferimento_catastale','text not null default '''''),
+      ('appezzamenti','superficie_ha','numeric'),
+      ('appezzamenti','coltura_abituale','text not null default '''''),
+      ('appezzamenti','codice_unita_fondiaria','text not null default '''''),
+      ('appezzamenti','id_unita_fondiaria','text not null default '''''),
+      ('appezzamenti','campagna','integer'),
+      ('appezzamenti','coltura_dichiarata','text not null default '''''),
+      ('appezzamenti','superficie_grafica_ha','numeric'),
+      ('appezzamenti','creato_il','timestamptz not null default now()'),
+      ('appezzamenti','aggiornato_il','timestamptz not null default now()'),
+      ('prodotti_aziendali','utente_id','uuid'),
+      ('prodotti_aziendali','nome_commerciale','text not null default '''''),
+      ('prodotti_aziendali','numero_autorizzazione','text not null default '''''),
+      ('prodotti_aziendali','sostanza_attiva','text not null default '''''),
+      ('prodotti_aziendali','unita_predefinita','text not null default ''L/ha'''),
+      ('prodotti_aziendali','creato_il','timestamptz not null default now()'),
+      ('prodotti_aziendali','aggiornato_il','timestamptz not null default now()'),
+      ('trattamenti','utente_id','uuid'),
+      ('trattamenti','data_trattamento','date'),
+      ('trattamenti','ora_inizio_pertinente','boolean not null default false'),
+      ('trattamenti','tipo_utilizzo','text not null default ''superfici'''),
+      ('trattamenti','dettaglio_utilizzo','text not null default '''''),
+      ('trattamenti','appezzamento_etichetta','text not null default '''''),
+      ('trattamenti','ubicazione','text not null default '''''),
+      ('trattamenti','metodo_identificazione','text not null default '''''),
+      ('trattamenti','posizione_geospaziale','text not null default '''''),
+      ('trattamenti','frazione_area','text not null default '''''),
+      ('trattamenti','riferimento_struttura','text not null default '''''),
+      ('trattamenti','coltura','text not null default '''''),
+      ('trattamenti','codice_eppo','text not null default '''''),
+      ('trattamenti','eppo_pertinente','boolean not null default false'),
+      ('trattamenti','stadio_bbch','text not null default '''''),
+      ('trattamenti','bbch_pertinente','boolean not null default false'),
+      ('trattamenti','lotto_sementi','text not null default '''''),
+      ('trattamenti','lotto_pertinente','boolean not null default false'),
+      ('trattamenti','avversita','text not null default '''''),
+      ('trattamenti','prodotto_nome','text not null default '''''),
+      ('trattamenti','numero_autorizzazione','text not null default '''''),
+      ('trattamenti','dose','numeric not null default 0'),
+      ('trattamenti','unita_dose','text not null default '''''),
+      ('trattamenti','quantita_trattata','numeric not null default 0'),
+      ('trattamenti','unita_trattata','text not null default '''''),
+      ('trattamenti','quantita_totale','numeric not null default 0'),
+      ('trattamenti','unita_totale','text not null default ''L'''),
+      ('trattamenti','operatore','text not null default '''''),
+      ('trattamenti','committente','text not null default '''''),
+      ('trattamenti','giorni_carenza','integer'),
+      ('trattamenti','raccolta_dal','date'),
+      ('trattamenti','prima_su_carta','boolean not null default false'),
+      ('trattamenti','registrato_il','timestamptz not null default now()'),
+      ('trattamenti','scadenza_conversione','date'),
+      ('trattamenti','note','text not null default '''''),
+      ('trattamenti','stato_record','text not null default ''bozza'''),
+      ('trattamenti','creato_il','timestamptz not null default now()'),
+      ('trattamenti','aggiornato_il','timestamptz not null default now()'),
+      ('storico_trattamenti','utente_id','uuid'),
+      ('storico_trattamenti','trattamento_riferimento','text not null default '''''),
+      ('storico_trattamenti','azione','text not null default '''''),
+      ('storico_trattamenti','riepilogo','text not null default '''''),
+      ('storico_trattamenti','creato_il','timestamptz not null default now()'),
+      ('storico_trattamenti','aggiornato_il','timestamptz not null default now()'),
+      ('log_export','utente_id','uuid'),
+      ('log_export','creato_il','timestamptz not null default now()'),
+      ('log_export','formato','text not null default ''json'''),
+      ('log_export','scopo','text not null default '''''),
+      ('log_export','destinatario','text not null default '''''),
+      ('log_export','anno','integer'),
+      ('log_export','numero_record','integer not null default 0'),
+      ('log_export','numero_esclusi','integer not null default 0'),
+      ('log_export','nome_file','text not null default '''''),
+      ('log_export','sha256','text not null default '''''),
+      ('log_export','aggiornato_il','timestamptz not null default now()')
+    ) as c(tablename, columnname, definition)
+  loop
+    execute format('alter table public.%I add column if not exists %I %s',
+      r.tablename, r.columnname, r.definition);
+  end loop;
+
+  -- ora_inizio: nello schema reale era time; PPLY usa testo HH:MM.
+  if not exists (select 1 from information_schema.columns
+      where table_schema='public' and table_name='trattamenti' and column_name='ora_inizio') then
+    execute 'alter table public.trattamenti add column ora_inizio text';
+  elsif exists (select 1 from information_schema.columns
+      where table_schema='public' and table_name='trattamenti' and column_name='ora_inizio'
+        and data_type in ('time without time zone','time with time zone',
+          'timestamp without time zone','timestamp with time zone')) then
+    execute 'alter table public.trattamenti alter column ora_inizio type text '
+      || 'using (case when ora_inizio is null then null else to_char(ora_inizio, ''HH24:MI'') end)';
+  end if;
+
+  -- id mancante su una tabella operativa: identity numerica immediata.
+  for r in select * from (values ('appezzamenti'),('prodotti_aziendali'),
+      ('trattamenti'),('storico_trattamenti'),('log_export')) as c(tablename)
+  loop
+    if not exists (select 1 from information_schema.columns
+        where table_schema='public' and table_name=r.tablename and column_name='id') then
+      execute format('alter table public.%I add column id bigint generated always as identity',
+        r.tablename);
+    end if;
+  end loop;
+
+  -- Tipi canonici se una colonna esistente era testo.
+  for r in select * from (values
+      ('appezzamenti','superficie_ha','numeric'),
+      ('appezzamenti','superficie_grafica_ha','numeric'),
+      ('appezzamenti','campagna','integer'),
+      ('trattamenti','dose','numeric'),
+      ('trattamenti','quantita_trattata','numeric'),
+      ('trattamenti','quantita_totale','numeric'),
+      ('trattamenti','giorni_carenza','integer'),
+      ('trattamenti','ora_inizio_pertinente','boolean'),
+      ('trattamenti','eppo_pertinente','boolean'),
+      ('trattamenti','bbch_pertinente','boolean'),
+      ('trattamenti','lotto_pertinente','boolean'),
+      ('trattamenti','prima_su_carta','boolean'),
+      ('log_export','anno','integer'),
+      ('log_export','numero_record','integer'),
+      ('log_export','numero_esclusi','integer')
+    ) as c(tablename, columnname, target)
+  loop
+    if exists (select 1 from information_schema.columns
+        where table_schema='public' and table_name=r.tablename
+          and column_name=r.columnname
+          and data_type in ('text','character varying','character')) then
+      if r.target = 'boolean' then
+        execute format('alter table public.%I alter column %I type boolean using '
+          || '(case when lower(btrim(coalesce(%I::text,''''))) in (''true'',''t'',''1'',''si'',''sì'') '
+          || 'then true else false end)', r.tablename, r.columnname, r.columnname);
+      else
+        execute format('alter table public.%I alter column %I type %s using '
+          || '(nullif(btrim(%I::text),'''')::%s)',
+          r.tablename, r.columnname, r.target, r.columnname, r.target);
+      end if;
+    end if;
+  end loop;
+
+  -- data_trattamento / raccolta_dal / scadenza_conversione come date.
+  for r in select * from (values ('data_trattamento'),('raccolta_dal'),('scadenza_conversione'))
+      as c(columnname)
+  loop
+    if exists (select 1 from information_schema.columns
+        where table_schema='public' and table_name='trattamenti' and column_name=r.columnname
+          and data_type like 'timestamp%') then
+      execute format('alter table public.trattamenti alter column %I type date using (%I::date)',
+        r.columnname, r.columnname);
+    end if;
+  end loop;
+end
+$align$;
+
+-- 2c. Backfill dei campi canonici dalle colonne legacy riconoscibili.
+--     Le colonne legacy restano in tabella: nulla viene cancellato.
+do $backfill$
+declare
+  v_parts text[];
+begin
+  -- Appezzamenti: denominazione/coltura/foglio/particelle -> campi PPLY.
+  if exists (select 1 from information_schema.columns where table_schema='public'
+      and table_name='appezzamenti' and column_name='denominazione') then
+    update public.appezzamenti set nome = denominazione
+      where btrim(coalesce(nome,'')) = '' and btrim(coalesce(denominazione,'')) <> '';
+  end if;
+  if exists (select 1 from information_schema.columns where table_schema='public'
+      and table_name='appezzamenti' and column_name='coltura') then
+    update public.appezzamenti set
+      coltura_abituale = case when btrim(coalesce(coltura_abituale,''))='' then coalesce(coltura,'') else coltura_abituale end,
+      coltura_dichiarata = case when btrim(coalesce(coltura_dichiarata,''))='' then coalesce(coltura,'') else coltura_dichiarata end;
+  end if;
+  v_parts := array[]::text[];
+  if exists (select 1 from information_schema.columns where table_schema='public'
+      and table_name='appezzamenti' and column_name='foglio') then
+    v_parts := v_parts || 'case when btrim(coalesce(foglio::text,''''))<>'''' then ''Foglio ''||foglio::text end';
+  end if;
+  if exists (select 1 from information_schema.columns where table_schema='public'
+      and table_name='appezzamenti' and column_name='particelle') then
+    v_parts := v_parts || 'case when btrim(coalesce(particelle::text,''''))<>'''' then ''Particelle ''||particelle::text end';
+  end if;
+  if array_length(v_parts,1) is not null then
+    execute 'update public.appezzamenti set riferimento_catastale = concat_ws('' · '', '
+      || array_to_string(v_parts, ', ') || ') where btrim(coalesce(riferimento_catastale,'''')) = ''''';
+  end if;
+  update public.appezzamenti
+    set codice = 'AP-' || substr(id::text, 1, 8)
+    where btrim(coalesce(codice,'')) = '';
+  update public.appezzamenti set nome = codice where btrim(coalesce(nome,'')) = '';
+
+  -- Prodotti: nome/numero_registrazione/unita_misura -> campi PPLY.
+  if exists (select 1 from information_schema.columns where table_schema='public'
+      and table_name='prodotti_aziendali' and column_name='nome') then
+    update public.prodotti_aziendali set nome_commerciale = nome
+      where btrim(coalesce(nome_commerciale,'')) = '' and btrim(coalesce(nome,'')) <> '';
+  end if;
+  if exists (select 1 from information_schema.columns where table_schema='public'
+      and table_name='prodotti_aziendali' and column_name='numero_registrazione') then
+    update public.prodotti_aziendali set numero_autorizzazione = numero_registrazione::text
+      where btrim(coalesce(numero_autorizzazione,'')) = ''
+        and btrim(coalesce(numero_registrazione::text,'')) <> '';
+  end if;
+  if exists (select 1 from information_schema.columns where table_schema='public'
+      and table_name='prodotti_aziendali' and column_name='principio_attivo') then
+    update public.prodotti_aziendali set sostanza_attiva = principio_attivo::text
+      where btrim(coalesce(sostanza_attiva,'')) = ''
+        and btrim(coalesce(principio_attivo::text,'')) <> '';
+  end if;
+  if exists (select 1 from information_schema.columns where table_schema='public'
+      and table_name='prodotti_aziendali' and column_name='unita_misura') then
+    update public.prodotti_aziendali set unita_predefinita = unita_misura::text
+      where unita_misura::text in ('kg/ha','L/ha');
+  end if;
+  update public.prodotti_aziendali set unita_predefinita = 'L/ha'
+    where coalesce(unita_predefinita,'') not in ('kg/ha','L/ha');
+
+  -- Trattamenti: data/prodotto/numero_registrazione/superficie/intervallo.
+  if exists (select 1 from information_schema.columns where table_schema='public'
+      and table_name='trattamenti' and column_name='data') then
+    execute 'update public.trattamenti set data_trattamento = data::date '
+      || 'where data_trattamento is null and data is not null';
+  end if;
+  if exists (select 1 from information_schema.columns where table_schema='public'
+      and table_name='trattamenti' and column_name='prodotto') then
+    update public.trattamenti set prodotto_nome = prodotto::text
+      where btrim(coalesce(prodotto_nome,'')) = '' and btrim(coalesce(prodotto::text,'')) <> '';
+  end if;
+  if exists (select 1 from information_schema.columns where table_schema='public'
+      and table_name='trattamenti' and column_name='numero_registrazione') then
+    update public.trattamenti set numero_autorizzazione = numero_registrazione::text
+      where btrim(coalesce(numero_autorizzazione,'')) = ''
+        and btrim(coalesce(numero_registrazione::text,'')) <> '';
+  end if;
+  if exists (select 1 from information_schema.columns where table_schema='public'
+      and table_name='trattamenti' and column_name='superficie_trattata_ha') then
+    update public.trattamenti set
+      quantita_trattata = superficie_trattata_ha,
+      unita_trattata = case when btrim(coalesce(unita_trattata,''))='' then 'ha' else unita_trattata end,
+      tipo_utilizzo = case when coalesce(tipo_utilizzo,'')='' then 'superfici' else tipo_utilizzo end
+      where coalesce(quantita_trattata,0) = 0 and coalesce(superficie_trattata_ha,0) > 0;
+  end if;
+  if exists (select 1 from information_schema.columns where table_schema='public'
+      and table_name='trattamenti' and column_name='intervallo_sicurezza_giorni') then
+    update public.trattamenti set giorni_carenza = intervallo_sicurezza_giorni
+      where giorni_carenza is null and intervallo_sicurezza_giorni is not null;
+  end if;
+  if exists (select 1 from information_schema.columns where table_schema='public'
+      and table_name='trattamenti' and column_name='data_raccolta_minima') then
+    execute 'update public.trattamenti set raccolta_dal = data_raccolta_minima::date '
+      || 'where raccolta_dal is null and data_raccolta_minima is not null';
+  end if;
+  -- Attrezzatura/meteo/volume legacy restano nelle loro colonne e vengono
+  -- anche riassunti nelle note se le note canoniche sono vuote.
+  v_parts := array[]::text[];
+  if exists (select 1 from information_schema.columns where table_schema='public'
+      and table_name='trattamenti' and column_name='attrezzatura') then
+    v_parts := v_parts || 'case when btrim(coalesce(attrezzatura::text,''''))<>'''' then ''Attrezzatura: ''||attrezzatura::text end';
+  end if;
+  if exists (select 1 from information_schema.columns where table_schema='public'
+      and table_name='trattamenti' and column_name='condizioni_meteo') then
+    v_parts := v_parts || 'case when btrim(coalesce(condizioni_meteo::text,''''))<>'''' then ''Condizioni meteo: ''||condizioni_meteo::text end';
+  end if;
+  if exists (select 1 from information_schema.columns where table_schema='public'
+      and table_name='trattamenti' and column_name='volume_acqua_l_ha') then
+    v_parts := v_parts || 'case when volume_acqua_l_ha is not null then ''Volume acqua: ''||volume_acqua_l_ha::text||'' L/ha'' end';
+  end if;
+  if array_length(v_parts,1) is not null then
+    execute 'update public.trattamenti set note = concat_ws('' · '', '
+      || array_to_string(v_parts, ', ') || ') where btrim(coalesce(note,'''')) = ''''';
+  end if;
+  update public.trattamenti set
+    data_trattamento = coalesce(data_trattamento, current_date),
+    scadenza_conversione = coalesce(scadenza_conversione, coalesce(data_trattamento, current_date) + 30),
+    raccolta_dal = case when raccolta_dal is null and giorni_carenza is not null
+      then coalesce(data_trattamento, current_date) + giorni_carenza else raccolta_dal end,
+    quantita_totale = case when coalesce(quantita_totale,0) = 0
+        and coalesce(dose,0) > 0 and coalesce(quantita_trattata,0) > 0
+      then dose * quantita_trattata else quantita_totale end,
+    unita_totale = case when coalesce(unita_totale,'') in ('kg','L') then unita_totale
+      when unita_dose like 'kg/%' then 'kg' else 'L' end,
+    tipo_utilizzo = case when coalesce(tipo_utilizzo,'') in ('superfici','ambienti_chiusi','sementi')
+      then tipo_utilizzo else 'superfici' end,
+    stato_record = case when coalesce(stato_record,'') in ('bozza','completo','rettificato')
+      then stato_record else 'bozza' end;
+
+  -- Storico: operazione/dati -> azione/riepilogo.
+  if exists (select 1 from information_schema.columns where table_schema='public'
+      and table_name='storico_trattamenti' and column_name='operazione') then
+    update public.storico_trattamenti set azione = operazione::text
+      where btrim(coalesce(azione,'')) = '' and btrim(coalesce(operazione::text,'')) <> '';
+  end if;
+  if exists (select 1 from information_schema.columns where table_schema='public'
+      and table_name='storico_trattamenti' and column_name='dati') then
+    update public.storico_trattamenti set riepilogo = dati::text
+      where btrim(coalesce(riepilogo,'')) = '' and dati is not null;
+  end if;
+  update public.storico_trattamenti set
+    azione = case when btrim(coalesce(azione,''))='' then 'registrazione' else azione end,
+    riepilogo = case when btrim(coalesce(riepilogo,''))='' then azione else riepilogo end,
+    trattamento_riferimento = case when btrim(coalesce(trattamento_riferimento,''))=''
+      then azione else trattamento_riferimento end;
+
+  -- Log export: formato normalizzato; csv/xml/json accettati (pdf legacy ok).
+  update public.log_export set formato = lower(btrim(coalesce(formato,'json')));
+  update public.log_export set formato = 'json'
+    where formato not in ('csv','xml','json','pdf');
+  if exists (select 1 from information_schema.columns where table_schema='public'
+      and table_name='log_export' and column_name='file_name') then
+    update public.log_export set nome_file = file_name::text
+      where btrim(coalesce(nome_file,'')) = '' and btrim(coalesce(file_name::text,'')) <> '';
+  end if;
+
+  -- Profili: valori fuori elenco tornano utente/in_attesa (l'amministratore
+  -- viene promosso in sezione 4; nessun altro puo' restare admin).
+  update public.profili set ruolo = 'utente' where coalesce(ruolo,'') not in ('admin','utente');
+  update public.profili set stato = 'in_attesa'
+    where coalesce(stato,'') not in ('in_attesa','approvato','rifiutato','revocato');
+  update public.profili set email = lower(btrim(coalesce(email,'')));
+end
+$backfill$;
+
+-- 2d. Conversione id uuid -> bigint identity (tabelle operative).
+--     PPLY usa id numerici. L'uuid originale resta in id_legacy_uuid e i
+--     riferimenti legacy in *_legacy_uuid; i nuovi riferimenti numerici
+--     sono riempiti per join sugli uuid prima della rinomina.
+do $ids$
+declare
+  r record;
+  v_tables text[] := array['profili','aziende','appezzamenti','prodotti_aziendali',
+    'trattamenti','storico_trattamenti','log_export'];
+  v_op text[] := array['appezzamenti','prodotti_aziendali','trattamenti',
+    'storico_trattamenti','log_export'];
+  v_type text;
+  v_ref_type text;
+begin
+  -- Foreign key esistenti rimosse e ricreate canoniche in 2e.
+  for r in
+    select c.relname as tablename, con.conname
+    from pg_constraint con
+    join pg_class c on c.oid = con.conrelid
+    join pg_namespace n on n.oid = c.relnamespace
+    where con.contype = 'f'
+      and ((n.nspname = 'public' and c.relname = any (v_tables))
+        or con.confrelid in (select oid from pg_class
+             where relname = any (v_tables)
+               and relnamespace = 'public'::regnamespace))
+  loop
+    execute format('alter table public.%I drop constraint if exists %I',
+      r.tablename, r.conname);
+  end loop;
+
+  -- Nuova colonna identity dove id non e' bigint.
+  foreach v_type in array v_op loop
+    select data_type into v_ref_type from information_schema.columns
+      where table_schema='public' and table_name=v_type and column_name='id';
+    if v_ref_type is null then
+      execute format('alter table public.%I add column id bigint generated always as identity', v_type);
+    elsif v_ref_type <> 'bigint' then
+      execute format('alter table public.%I add column if not exists pply_id bigint generated always as identity', v_type);
+    end if;
+  end loop;
+
+  -- Riferimenti: nuova colonna numerica + backfill dagli uuid legacy.
+  for r in select * from (values
+      ('trattamenti','appezzamento_id','appezzamenti'),
+      ('trattamenti','prodotto_id','prodotti_aziendali'),
+      ('storico_trattamenti','trattamento_id','trattamenti')
+    ) as c(tablename, columnname, reftable)
+  loop
+    select data_type into v_type from information_schema.columns
+      where table_schema='public' and table_name=r.tablename and column_name=r.columnname;
+    if v_type is null then
+      execute format('alter table public.%I add column %I bigint', r.tablename, r.columnname);
+    elsif v_type <> 'bigint' then
+      execute format('alter table public.%I add column if not exists %I bigint',
+        r.tablename, 'pply_' || r.columnname);
+      select data_type into v_ref_type from information_schema.columns
+        where table_schema='public' and table_name=r.reftable and column_name='id';
+      if v_type = 'uuid' and v_ref_type = 'uuid' then
+        execute format(
+          'update public.%I t set %I = ref.pply_id from public.%I ref '
+          || 'where t.%I = ref.id and t.%I is null',
+          r.tablename, 'pply_' || r.columnname, r.reftable, r.columnname,
+          'pply_' || r.columnname);
+      end if;
+    end if;
+  end loop;
+
+  -- Rinomina riferimenti legacy e attiva quelli numerici.
+  for r in select * from (values
+      ('trattamenti','appezzamento_id'),
+      ('trattamenti','prodotto_id'),
+      ('storico_trattamenti','trattamento_id')
+    ) as c(tablename, columnname)
+  loop
+    if exists (select 1 from information_schema.columns where table_schema='public'
+        and table_name=r.tablename and column_name='pply_' || r.columnname) then
+      if exists (select 1 from information_schema.columns where table_schema='public'
+          and table_name=r.tablename and column_name=r.columnname) then
+        execute format('alter table public.%I rename column %I to %I',
+          r.tablename, r.columnname, r.columnname || '_legacy_uuid');
+      end if;
+      execute format('alter table public.%I rename column %I to %I',
+        r.tablename, 'pply_' || r.columnname, r.columnname);
+    end if;
+  end loop;
+
+  -- Rinomina id legacy e attiva id numerico come chiave primaria.
+  foreach v_type in array v_op loop
+    if exists (select 1 from information_schema.columns where table_schema='public'
+        and table_name=v_type and column_name='pply_id') then
+      for r in
+        select con.conname from pg_constraint con
+        where con.conrelid = ('public.' || quote_ident(v_type))::regclass
+          and con.contype = 'p'
+      loop
+        execute format('alter table public.%I drop constraint %I', v_type, r.conname);
+      end loop;
+      execute format('alter table public.%I rename column id to id_legacy_uuid', v_type);
+      execute format('alter table public.%I rename column pply_id to id', v_type);
+    end if;
+    if not exists (select 1 from pg_constraint
+        where conrelid = ('public.' || quote_ident(v_type))::regclass and contype='p') then
+      execute format('alter table public.%I add primary key (id)', v_type);
+    end if;
+  end loop;
+
+  -- Codici appezzamento duplicati (stesso utente): suffisso con id, righe
+  -- conservate, cosi' l'indice univoco canonico puo' essere creato.
+  update public.appezzamenti a set codice = a.codice || '-' || a.id::text
+  where a.id in (
+    select id from (
+      select id, row_number() over (
+        partition by utente_id, lower(codice) order by id) as rn
+      from public.appezzamenti
+    ) d where d.rn > 1
+  );
+end
+$ids$;
+
+-- 2e. Default, NOT NULL, check, foreign key e indici canonici.
+--     Le colonne legacy diventano facoltative (PPLY non le scrive); i
+--     NOT NULL canonici si applicano solo se nessuna riga esistente li
+--     violerebbe, per non perdere o bloccare dati preesistenti incompleti.
+do $constraints$
+declare
+  r record;
+  v_canonical jsonb := '{
+    "profili": ["id","nome","email","ruolo","stato","richiesto_il","deciso_il","deciso_da","aggiornato_il"],
+    "aziende": ["utente_id","denominazione","partita_iva_cf","sede","cuaa","titolare","operatore_nome","operatore_patentino","operatori_elenco","verifica_piva_stato","verifica_piva_numero","verifica_piva_il","verifica_piva_fonte","verifica_piva_denominazione","verifica_piva_sede","verifica_piva_stato_impresa","verifica_piva_forma_giuridica","verifica_piva_rea","verifica_piva_pec","aggiornato_il"],
+    "appezzamenti": ["id","utente_id","codice","nome","comune","riferimento_catastale","superficie_ha","coltura_abituale","codice_unita_fondiaria","id_unita_fondiaria","campagna","coltura_dichiarata","superficie_grafica_ha","creato_il","aggiornato_il"],
+    "prodotti_aziendali": ["id","utente_id","nome_commerciale","numero_autorizzazione","sostanza_attiva","unita_predefinita","creato_il","aggiornato_il"],
+    "trattamenti": ["id","utente_id","data_trattamento","ora_inizio","ora_inizio_pertinente","tipo_utilizzo","dettaglio_utilizzo","appezzamento_id","appezzamento_etichetta","ubicazione","metodo_identificazione","posizione_geospaziale","frazione_area","riferimento_struttura","coltura","codice_eppo","eppo_pertinente","stadio_bbch","bbch_pertinente","lotto_sementi","lotto_pertinente","avversita","prodotto_id","prodotto_nome","numero_autorizzazione","dose","unita_dose","quantita_trattata","unita_trattata","quantita_totale","unita_totale","operatore","committente","giorni_carenza","raccolta_dal","prima_su_carta","registrato_il","scadenza_conversione","note","stato_record","creato_il","aggiornato_il"],
+    "storico_trattamenti": ["id","utente_id","trattamento_id","trattamento_riferimento","azione","riepilogo","creato_il","aggiornato_il"],
+    "log_export": ["id","utente_id","creato_il","formato","scopo","destinatario","anno","numero_record","numero_esclusi","nome_file","sha256","aggiornato_il"]
+  }'::jsonb;
+  v_has_null boolean;
+  v_orphans boolean;
+begin
+  -- Colonne legacy e canoniche facoltative: niente NOT NULL che blocchi PPLY.
+  for r in
+    select table_name, column_name from information_schema.columns
+    where table_schema='public'
+      and table_name in ('profili','aziende','appezzamenti','prodotti_aziendali',
+        'trattamenti','storico_trattamenti','log_export')
+      and is_nullable='NO'
+      and not (v_canonical -> table_name ? column_name)
+  loop
+    execute format('alter table public.%I alter column %I drop not null',
+      r.table_name, r.column_name);
+  end loop;
+  for r in select * from (values
+      ('appezzamenti','campagna'),('appezzamenti','superficie_grafica_ha'),
+      ('trattamenti','ora_inizio'),('trattamenti','appezzamento_id'),
+      ('trattamenti','prodotto_id'),('trattamenti','giorni_carenza'),
+      ('trattamenti','raccolta_dal'),('storico_trattamenti','trattamento_id'),
+      ('log_export','anno'),('profili','deciso_il'),('aziende','verifica_piva_il')
+    ) as c(tablename, columnname)
+  loop
+    execute format('alter table public.%I alter column %I drop not null',
+      r.tablename, r.columnname);
+  end loop;
+
+  -- Default canonici.
+  for r in select * from (values
+      ('profili','nome',''''''),('profili','ruolo','''utente'''),
+      ('profili','stato','''in_attesa'''),('profili','richiesto_il','now()'),
+      ('profili','deciso_da',''''''),('profili','aggiornato_il','now()'),
+      ('aziende','denominazione',''''''),('aziende','partita_iva_cf',''''''),
+      ('aziende','sede',''''''),('aziende','cuaa',''''''),
+      ('aziende','titolare',''''''),('aziende','operatore_nome',''''''),
+      ('aziende','operatore_patentino',''''''),('aziende','operatori_elenco',''''''),
+      ('aziende','verifica_piva_stato',''''''),('aziende','verifica_piva_numero',''''''),
+      ('aziende','verifica_piva_fonte',''''''),('aziende','verifica_piva_denominazione',''''''),
+      ('aziende','verifica_piva_sede',''''''),('aziende','verifica_piva_stato_impresa',''''''),
+      ('aziende','verifica_piva_forma_giuridica',''''''),('aziende','verifica_piva_rea',''''''),
+      ('aziende','verifica_piva_pec',''''''),('aziende','aggiornato_il','now()'),
+      ('appezzamenti','codice',''''''),('appezzamenti','nome',''''''),
+      ('appezzamenti','comune',''''''),('appezzamenti','riferimento_catastale',''''''),
+      ('appezzamenti','coltura_abituale',''''''),('appezzamenti','codice_unita_fondiaria',''''''),
+      ('appezzamenti','id_unita_fondiaria',''''''),('appezzamenti','coltura_dichiarata',''''''),
+      ('appezzamenti','creato_il','now()'),('appezzamenti','aggiornato_il','now()'),
+      ('prodotti_aziendali','nome_commerciale',''''''),
+      ('prodotti_aziendali','numero_autorizzazione',''''''),
+      ('prodotti_aziendali','sostanza_attiva',''''''),
+      ('prodotti_aziendali','unita_predefinita','''L/ha'''),
+      ('prodotti_aziendali','creato_il','now()'),('prodotti_aziendali','aggiornato_il','now()'),
+      ('trattamenti','data_trattamento','current_date'),
+      ('trattamenti','ora_inizio_pertinente','false'),
+      ('trattamenti','tipo_utilizzo','''superfici'''),('trattamenti','dettaglio_utilizzo',''''''),
+      ('trattamenti','appezzamento_etichetta',''''''),('trattamenti','ubicazione',''''''),
+      ('trattamenti','metodo_identificazione',''''''),('trattamenti','posizione_geospaziale',''''''),
+      ('trattamenti','frazione_area',''''''),('trattamenti','riferimento_struttura',''''''),
+      ('trattamenti','coltura',''''''),('trattamenti','codice_eppo',''''''),
+      ('trattamenti','eppo_pertinente','false'),('trattamenti','stadio_bbch',''''''),
+      ('trattamenti','bbch_pertinente','false'),('trattamenti','lotto_sementi',''''''),
+      ('trattamenti','lotto_pertinente','false'),('trattamenti','avversita',''''''),
+      ('trattamenti','prodotto_nome',''''''),('trattamenti','numero_autorizzazione',''''''),
+      ('trattamenti','dose','0'),('trattamenti','unita_dose',''''''),
+      ('trattamenti','quantita_trattata','0'),('trattamenti','unita_trattata',''''''),
+      ('trattamenti','quantita_totale','0'),('trattamenti','unita_totale','''L'''),
+      ('trattamenti','operatore',''''''),('trattamenti','committente',''''''),
+      ('trattamenti','prima_su_carta','false'),('trattamenti','registrato_il','now()'),
+      ('trattamenti','scadenza_conversione','current_date + 30'),
+      ('trattamenti','note',''''''),('trattamenti','stato_record','''bozza'''),
+      ('trattamenti','creato_il','now()'),('trattamenti','aggiornato_il','now()'),
+      ('storico_trattamenti','trattamento_riferimento',''''''),
+      ('storico_trattamenti','azione',''''''),('storico_trattamenti','riepilogo',''''''),
+      ('storico_trattamenti','creato_il','now()'),('storico_trattamenti','aggiornato_il','now()'),
+      ('log_export','creato_il','now()'),('log_export','formato','''json'''),
+      ('log_export','scopo',''''''),('log_export','destinatario',''''''),
+      ('log_export','numero_record','0'),('log_export','numero_esclusi','0'),
+      ('log_export','nome_file',''''''),('log_export','sha256',''''''),
+      ('log_export','aggiornato_il','now()')
+    ) as c(tablename, columnname, def)
+  loop
+    execute format('alter table public.%I alter column %I set default %s',
+      r.tablename, r.columnname, r.def);
+  end loop;
+
+  -- NOT NULL canonici solo se compatibili con le righe esistenti.
+  for r in
+    select key as tablename, value as cols from jsonb_each(v_canonical)
+  loop
+    declare
+      col text;
+    begin
+      for col in select jsonb_array_elements_text(r.cols)
+      loop
+        if col in ('deciso_il','verifica_piva_il','campagna','superficie_grafica_ha',
+            'ora_inizio','appezzamento_id','prodotto_id','giorni_carenza',
+            'raccolta_dal','trattamento_id','anno') then
+          continue;
+        end if;
+        execute format('select exists (select 1 from public.%I where %I is null)',
+          r.tablename, col) into v_has_null;
+        if not v_has_null then
+          execute format('alter table public.%I alter column %I set not null',
+            r.tablename, col);
+        end if;
+      end loop;
+    end;
+  end loop;
+
+  -- Check canonici (aggiunti solo se le righe esistenti li rispettano;
+  -- dose/quantita' ammettono 0 per righe legacy incomplete, PPLY richiede
+  -- comunque valori > 0 in validazione).
+  for r in select * from (values
+      ('profili','pply_profili_ruolo_check','ruolo in (''admin'',''utente'')'),
+      ('profili','pply_profili_stato_check','stato in (''in_attesa'',''approvato'',''rifiutato'',''revocato'')'),
+      ('appezzamenti','pply_appezzamenti_superficie_check','superficie_ha is null or superficie_ha > 0'),
+      ('appezzamenti','pply_appezzamenti_campagna_check','campagna is null or (campagna >= 2000 and campagna <= 2100)'),
+      ('appezzamenti','pply_appezzamenti_grafica_check','superficie_grafica_ha is null or superficie_grafica_ha > 0'),
+      ('prodotti_aziendali','pply_prodotti_unita_check','unita_predefinita in (''kg/ha'',''L/ha'')'),
+      ('trattamenti','pply_trattamenti_ora_check','ora_inizio is null or ora_inizio ~ ''^([01][0-9]|2[0-3]):[0-5][0-9]$'''),
+      ('trattamenti','pply_trattamenti_tipo_check','tipo_utilizzo in (''superfici'',''ambienti_chiusi'',''sementi'')'),
+      ('trattamenti','pply_trattamenti_dose_check','dose >= 0 and quantita_trattata >= 0 and quantita_totale >= 0'),
+      ('trattamenti','pply_trattamenti_unita_totale_check','unita_totale in (''kg'',''L'')'),
+      ('trattamenti','pply_trattamenti_carenza_check','giorni_carenza is null or (giorni_carenza >= 0 and giorni_carenza <= 3650)'),
+      ('trattamenti','pply_trattamenti_stato_check','stato_record in (''bozza'',''completo'',''rettificato'')'),
+      ('log_export','pply_log_export_formato_check','formato in (''csv'',''xml'',''json'',''pdf'')')
+    ) as c(tablename, conname, expr)
+  loop
+    execute format('alter table public.%I drop constraint if exists %I', r.tablename, r.conname);
+    begin
+      execute format('alter table public.%I add constraint %I check (%s)',
+        r.tablename, r.conname, r.expr);
+    exception when check_violation then
+      raise notice 'Check % non aggiunto: righe esistenti non conformi (dati conservati).', r.conname;
+    end;
+  end loop;
+
+  -- Riferimenti opzionali orfani: azzerati (etichette/storico conservati).
+  update public.trattamenti t set appezzamento_id = null
+    where t.appezzamento_id is not null
+      and not exists (select 1 from public.appezzamenti a where a.id = t.appezzamento_id);
+  update public.trattamenti t set prodotto_id = null
+    where t.prodotto_id is not null
+      and not exists (select 1 from public.prodotti_aziendali p where p.id = t.prodotto_id);
+  update public.storico_trattamenti s set trattamento_id = null
+    where s.trattamento_id is not null
+      and not exists (select 1 from public.trattamenti t where t.id = s.trattamento_id);
+
+  -- Foreign key canoniche (saltate con avviso se righe orfane utente).
+  for r in select * from (values
+      ('profili','pply_profili_id_fk','foreign key (id) references auth.users (id) on delete cascade',
+       'select exists (select 1 from public.profili p where not exists (select 1 from auth.users u where u.id = p.id))'),
+      ('aziende','pply_aziende_utente_fk','foreign key (utente_id) references auth.users (id) on delete cascade',
+       'select exists (select 1 from public.aziende a where a.utente_id is not null and not exists (select 1 from auth.users u where u.id = a.utente_id))'),
+      ('appezzamenti','pply_appezzamenti_utente_fk','foreign key (utente_id) references auth.users (id) on delete cascade',
+       'select exists (select 1 from public.appezzamenti a where a.utente_id is not null and not exists (select 1 from auth.users u where u.id = a.utente_id))'),
+      ('prodotti_aziendali','pply_prodotti_utente_fk','foreign key (utente_id) references auth.users (id) on delete cascade',
+       'select exists (select 1 from public.prodotti_aziendali a where a.utente_id is not null and not exists (select 1 from auth.users u where u.id = a.utente_id))'),
+      ('trattamenti','pply_trattamenti_utente_fk','foreign key (utente_id) references auth.users (id) on delete cascade',
+       'select exists (select 1 from public.trattamenti a where a.utente_id is not null and not exists (select 1 from auth.users u where u.id = a.utente_id))'),
+      ('trattamenti','pply_trattamenti_appezzamento_fk','foreign key (appezzamento_id) references public.appezzamenti (id) on delete set null',
+       'select false'),
+      ('trattamenti','pply_trattamenti_prodotto_fk','foreign key (prodotto_id) references public.prodotti_aziendali (id) on delete set null',
+       'select false'),
+      ('storico_trattamenti','pply_storico_utente_fk','foreign key (utente_id) references auth.users (id) on delete cascade',
+       'select exists (select 1 from public.storico_trattamenti a where a.utente_id is not null and not exists (select 1 from auth.users u where u.id = a.utente_id))'),
+      ('storico_trattamenti','pply_storico_trattamento_fk','foreign key (trattamento_id) references public.trattamenti (id) on delete set null',
+       'select false'),
+      ('log_export','pply_log_export_utente_fk','foreign key (utente_id) references auth.users (id) on delete cascade',
+       'select exists (select 1 from public.log_export a where a.utente_id is not null and not exists (select 1 from auth.users u where u.id = a.utente_id))')
+    ) as c(tablename, conname, definition, orphan_query)
+  loop
+    if not exists (select 1 from pg_constraint where conname = r.conname
+        and conrelid = ('public.' || quote_ident(r.tablename))::regclass) then
+      execute r.orphan_query into v_orphans;
+      if v_orphans then
+        raise notice 'FK % non aggiunta: righe con utente non presente in auth.users (dati conservati, RLS attiva).', r.conname;
+      else
+        execute format('alter table public.%I add constraint %I %s',
+          r.tablename, r.conname, r.definition);
+      end if;
+    end if;
+  end loop;
+
+  -- Unicita' necessarie alle query PPLY (upsert azienda, codice appezzamento).
+  begin
+    execute 'create unique index if not exists aziende_utente_id_uidx on public.aziende (utente_id)';
+  exception when unique_violation then
+    raise notice 'Indice univoco aziende.utente_id non creato: duplicati esistenti da risolvere.';
+  end;
+  begin
+    execute 'create unique index if not exists appezzamenti_utente_codice_uidx '
+      || 'on public.appezzamenti (utente_id, lower(codice))';
+  exception when unique_violation then
+    raise notice 'Indice univoco appezzamenti codice non creato: duplicati esistenti da risolvere.';
+  end;
+end
+$constraints$;
+
+create index if not exists profili_stato_idx on public.profili (stato);
+create index if not exists appezzamenti_utente_idx on public.appezzamenti (utente_id);
+create index if not exists prodotti_utente_idx on public.prodotti_aziendali (utente_id);
+create index if not exists trattamenti_utente_data_idx
+  on public.trattamenti (utente_id, data_trattamento desc, id desc);
+create index if not exists storico_utente_idx
+  on public.storico_trattamenti (utente_id, id desc);
+create index if not exists log_export_utente_idx
+  on public.log_export (utente_id, id desc);
+
+-- ----------------------------------------------------------------------------
+-- 3. Funzioni di controllo (usate da policy e trigger)
+--    SECURITY DEFINER: leggono profili/aziende senza ricorsione RLS, ma
+--    restituiscono solo esiti booleani sullo stato dell'utente corrente.
+-- ----------------------------------------------------------------------------
+
+create or replace function public.pply_is_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (
+    select 1 from public.profili
+    where id = auth.uid()
+      and ruolo = 'admin'
+      and stato = 'approvato'
+      and lower(email) = 'piattaforma.pply@gmail.com'
+  );
+$$;
+
+create or replace function public.pply_is_approved()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (
+    select 1 from public.profili
+    where id = auth.uid() and stato = 'approvato'
+  );
+$$;
+
+create or replace function public.pply_user_approved(p_utente_id uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select case
+    when p_utente_id is distinct from auth.uid() and not public.pply_is_admin()
+      then false
+    else exists (
+      select 1 from public.profili
+      where id = p_utente_id and stato = 'approvato'
+    )
+  end;
+$$;
+
+create or replace function public.pply_company_complete(p_utente_id uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select case
+    when p_utente_id is distinct from auth.uid() and not public.pply_is_admin()
+      then false
+    else exists (
+      select 1 from public.aziende
+      where utente_id = p_utente_id
+        and btrim(denominazione) <> ''
+        and (btrim(cuaa) <> '' or btrim(partita_iva_cf) <> '')
+        and btrim(sede) <> ''
+        and btrim(titolare) <> ''
+        and verifica_piva_stato not in
+          ('manual_not_found', 'manual_suspended', 'manual_ceased')
+    )
+  end;
+$$;
+
+revoke all on function public.pply_is_admin() from public;
+revoke all on function public.pply_is_approved() from public;
+revoke all on function public.pply_user_approved(uuid) from public;
+revoke all on function public.pply_company_complete(uuid) from public;
+grant execute on function public.pply_is_admin() to authenticated;
+grant execute on function public.pply_is_approved() to authenticated;
+grant execute on function public.pply_user_approved(uuid) to authenticated;
+grant execute on function public.pply_company_complete(uuid) to authenticated;
+
+-- ----------------------------------------------------------------------------
+-- 4. Trigger: profilo automatico alla registrazione
+--    piattaforma.pply@gmail.com (unico amministratore) nasce admin
+--    approvato; ogni altro utente nasce utente in attesa.
+-- ----------------------------------------------------------------------------
+
+create or replace function public.pply_handle_new_user()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  insert into public.profili (id, nome, email, ruolo, stato, deciso_il, deciso_da)
+  values (
+    new.id,
+    coalesce(new.raw_user_meta_data ->> 'full_name', ''),
+    lower(coalesce(new.email, '')),
+    case when lower(coalesce(new.email, '')) = 'piattaforma.pply@gmail.com'
+      then 'admin' else 'utente' end,
+    case when lower(coalesce(new.email, '')) = 'piattaforma.pply@gmail.com'
+      then 'approvato' else 'in_attesa' end,
+    case when lower(coalesce(new.email, '')) = 'piattaforma.pply@gmail.com'
+      then now() else null end,
+    case when lower(coalesce(new.email, '')) = 'piattaforma.pply@gmail.com'
+      then 'sistema: amministratore PPLY' else '' end
+  )
+  on conflict (id) do nothing;
+  return new;
+end;
+$$;
+
+drop trigger if exists pply_on_auth_user_created on auth.users;
+create trigger pply_on_auth_user_created
+  after insert on auth.users
+  for each row execute function public.pply_handle_new_user();
+
+-- Utenti gia' registrati prima di questo file: crea il profilo mancante
+-- (amministratore approvato solo per piattaforma.pply@gmail.com).
+insert into public.profili (id, nome, email, ruolo, stato, deciso_il, deciso_da)
+select
+  u.id,
+  coalesce(u.raw_user_meta_data ->> 'full_name', ''),
+  lower(coalesce(u.email, '')),
+  case when lower(coalesce(u.email, '')) = 'piattaforma.pply@gmail.com'
+    then 'admin' else 'utente' end,
+  case when lower(coalesce(u.email, '')) = 'piattaforma.pply@gmail.com'
+    then 'approvato' else 'in_attesa' end,
+  case when lower(coalesce(u.email, '')) = 'piattaforma.pply@gmail.com'
+    then now() else null end,
+  case when lower(coalesce(u.email, '')) = 'piattaforma.pply@gmail.com'
+    then 'sistema: amministratore PPLY' else '' end
+from auth.users u
+on conflict (id) do nothing;
+
+-- Protezione profilo (sostituita PRIMA della promozione/demozione qui
+-- sotto, cosi' un trigger di una versione precedente non puo' ripristinare
+-- il vecchio amministratore): id/email non cambiano; l'unico
+-- amministratore resta sempre admin approvato e nessun altro profilo puo'
+-- diventare admin.
+create or replace function public.pply_protect_profile()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  new.id := old.id;
+  new.email := old.email;
+  new.richiesto_il := old.richiesto_il;
+  if lower(old.email) = 'piattaforma.pply@gmail.com' then
+    new.ruolo := 'admin';
+    new.stato := 'approvato';
+  else
+    new.ruolo := 'utente';
+  end if;
+  new.aggiornato_il := now();
+  return new;
+end;
+$$;
+
+drop trigger if exists pply_protect_profile_trigger on public.profili;
+create trigger pply_protect_profile_trigger
+  before update on public.profili
+  for each row execute function public.pply_protect_profile();
+
+-- Promozione idempotente: se piattaforma.pply@gmail.com esiste gia' in
+-- profili (registrata prima di questo file o con una versione precedente),
+-- diventa amministratore approvato.
+update public.profili
+set ruolo = 'admin',
+    stato = 'approvato',
+    deciso_il = coalesce(deciso_il, now()),
+    deciso_da = case when deciso_da = '' then 'sistema: amministratore PPLY' else deciso_da end
+where lower(email) = 'piattaforma.pply@gmail.com'
+  and (ruolo <> 'admin' or stato <> 'approvato');
+
+-- Demozione idempotente: ogni altro profilo con ruolo admin (per esempio
+-- l'amministratore precedente) torna utente. Se la sua approvazione veniva
+-- solo dall'essere amministratore (deciso_da di sistema), torna in attesa
+-- e dovra' essere approvato dal nuovo amministratore come ogni altro
+-- utente; un'approvazione gia' decisa dall'amministratore resta valida.
+update public.profili
+set ruolo = 'utente',
+    stato = case
+      when stato = 'approvato' and deciso_da = 'sistema: amministratore PPLY'
+        then 'in_attesa'
+      else stato
+    end,
+    deciso_il = case
+      when stato = 'approvato' and deciso_da = 'sistema: amministratore PPLY'
+        then null
+      else deciso_il
+    end,
+    deciso_da = case
+      when stato = 'approvato' and deciso_da = 'sistema: amministratore PPLY'
+        then ''
+      else deciso_da
+    end
+where lower(email) <> 'piattaforma.pply@gmail.com'
+  and ruolo = 'admin';
+
+-- ----------------------------------------------------------------------------
+-- 5. Trigger: aggiornato_il automatico + guardia trattamenti
+-- ----------------------------------------------------------------------------
+
+create or replace function public.pply_touch_updated_at()
+returns trigger
+language plpgsql
+as $$
+begin
+  new.aggiornato_il := now();
+  return new;
+end;
+$$;
+
+drop trigger if exists pply_touch_aziende on public.aziende;
+create trigger pply_touch_aziende
+  before update on public.aziende
+  for each row execute function public.pply_touch_updated_at();
+
+drop trigger if exists pply_touch_appezzamenti on public.appezzamenti;
+create trigger pply_touch_appezzamenti
+  before update on public.appezzamenti
+  for each row execute function public.pply_touch_updated_at();
+
+drop trigger if exists pply_touch_prodotti on public.prodotti_aziendali;
+create trigger pply_touch_prodotti
+  before update on public.prodotti_aziendali
+  for each row execute function public.pply_touch_updated_at();
+
+drop trigger if exists pply_touch_trattamenti on public.trattamenti;
+create trigger pply_touch_trattamenti
+  before update on public.trattamenti
+  for each row execute function public.pply_touch_updated_at();
+
+drop trigger if exists pply_touch_profili on public.profili;
+create trigger pply_touch_profili
+  before update on public.profili
+  for each row execute function public.pply_touch_updated_at();
+
+drop trigger if exists pply_touch_storico on public.storico_trattamenti;
+create trigger pply_touch_storico
+  before update on public.storico_trattamenti
+  for each row execute function public.pply_touch_updated_at();
+
+drop trigger if exists pply_touch_log_export on public.log_export;
+create trigger pply_touch_log_export
+  before update on public.log_export
+  for each row execute function public.pply_touch_updated_at();
+
+-- Guardia trattamenti: utente approvato + azienda completa + riferimenti
+-- (appezzamento/prodotto) di proprieta' dello stesso utente. La data di
+-- registrazione elettronica non cambia in rettifica.
+create or replace function public.pply_guard_treatment()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if tg_op = 'UPDATE' then
+    new.utente_id := old.utente_id;
+    new.registrato_il := old.registrato_il;
+    new.creato_il := old.creato_il;
+  end if;
+  if not public.pply_user_approved(new.utente_id) then
+    raise exception 'Accesso riservato agli utenti approvati dall''amministratore: in attesa, rifiutato o revocato non puo'' registrare trattamenti.'
+      using errcode = 'P0001';
+  end if;
+  if not public.pply_company_complete(new.utente_id) then
+    raise exception 'Prima registra l''azienda agricola: completa i dati impresa obbligatori (denominazione, CUAA oppure P.IVA/codice fiscale, sede, titolare) in Dati impresa, poi potrai registrare il trattamento.'
+      using errcode = 'P0001';
+  end if;
+  if new.appezzamento_id is not null and not exists (
+    select 1 from public.appezzamenti
+    where id = new.appezzamento_id and utente_id = new.utente_id
+  ) then
+    raise exception 'L''appezzamento scelto non appartiene alla tua azienda: scegline un altro.'
+      using errcode = 'P0001';
+  end if;
+  if new.prodotto_id is not null and not exists (
+    select 1 from public.prodotti_aziendali
+    where id = new.prodotto_id and utente_id = new.utente_id
+  ) then
+    raise exception 'Il prodotto scelto non appartiene al tuo catalogo: reinserisci nome e numero di autorizzazione.'
+      using errcode = 'P0001';
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists pply_guard_treatment_trigger on public.trattamenti;
+create trigger pply_guard_treatment_trigger
+  before insert or update on public.trattamenti
+  for each row execute function public.pply_guard_treatment();
+
+-- ----------------------------------------------------------------------------
+-- 6. Row Level Security e policy
+--    Anonimo: nessun accesso. In attesa/rifiutato/revocato: solo il proprio
+--    profilo in lettura. Approvato: solo i propri dati. Admin: elenco
+--    profili e decisioni, senza leggere i dati operativi degli altri.
+-- ----------------------------------------------------------------------------
+
+alter table public.profili enable row level security;
+alter table public.aziende enable row level security;
+alter table public.appezzamenti enable row level security;
+alter table public.prodotti_aziendali enable row level security;
+alter table public.trattamenti enable row level security;
+alter table public.storico_trattamenti enable row level security;
+alter table public.log_export enable row level security;
+
+revoke all on public.profili from anon;
+revoke all on public.aziende from anon;
+revoke all on public.appezzamenti from anon;
+revoke all on public.prodotti_aziendali from anon;
+revoke all on public.trattamenti from anon;
+revoke all on public.storico_trattamenti from anon;
+revoke all on public.log_export from anon;
+
+grant select, insert, update on public.profili to authenticated;
+grant select, insert, update, delete on public.aziende to authenticated;
+grant select, insert, update, delete on public.appezzamenti to authenticated;
+grant select, insert, update, delete on public.prodotti_aziendali to authenticated;
+grant select, insert, update, delete on public.trattamenti to authenticated;
+grant select, insert, delete on public.storico_trattamenti to authenticated;
+grant select, insert, delete on public.log_export to authenticated;
+
+-- Profili: leggo il mio; l'admin legge tutti e decide. Nessuno si auto-approva:
+-- l'unico insert consentito dal client e' il proprio profilo in attesa
+-- (riparazione se il trigger non lo ha creato), mai admin, mai approvato.
+drop policy if exists profili_select on public.profili;
+create policy profili_select on public.profili
+  for select to authenticated
+  using (id = auth.uid() or public.pply_is_admin());
+
+drop policy if exists profili_insert_self_pending on public.profili;
+create policy profili_insert_self_pending on public.profili
+  for insert to authenticated
+  with check (
+    id = auth.uid()
+    and ruolo = 'utente'
+    and stato = 'in_attesa'
+    and lower(email) = lower(coalesce(auth.jwt() ->> 'email', ''))
+    and lower(email) <> 'piattaforma.pply@gmail.com'
+  );
+
+drop policy if exists profili_update_admin on public.profili;
+create policy profili_update_admin on public.profili
+  for update to authenticated
+  using (public.pply_is_admin())
+  with check (public.pply_is_admin());
+
+-- Aziende: solo la propria, solo da approvato (l'admin non legge le altrui).
+drop policy if exists aziende_select on public.aziende;
+create policy aziende_select on public.aziende
+  for select to authenticated
+  using (utente_id = auth.uid() and public.pply_is_approved());
+
+drop policy if exists aziende_insert on public.aziende;
+create policy aziende_insert on public.aziende
+  for insert to authenticated
+  with check (utente_id = auth.uid() and public.pply_is_approved());
+
+drop policy if exists aziende_update on public.aziende;
+create policy aziende_update on public.aziende
+  for update to authenticated
+  using (utente_id = auth.uid() and public.pply_is_approved())
+  with check (utente_id = auth.uid() and public.pply_is_approved());
+
+drop policy if exists aziende_delete on public.aziende;
+create policy aziende_delete on public.aziende
+  for delete to authenticated
+  using (utente_id = auth.uid() and public.pply_is_approved());
+
+-- Appezzamenti: solo i propri, solo da approvato.
+drop policy if exists appezzamenti_select on public.appezzamenti;
+create policy appezzamenti_select on public.appezzamenti
+  for select to authenticated
+  using (utente_id = auth.uid() and public.pply_is_approved());
+
+drop policy if exists appezzamenti_insert on public.appezzamenti;
+create policy appezzamenti_insert on public.appezzamenti
+  for insert to authenticated
+  with check (utente_id = auth.uid() and public.pply_is_approved());
+
+drop policy if exists appezzamenti_update on public.appezzamenti;
+create policy appezzamenti_update on public.appezzamenti
+  for update to authenticated
+  using (utente_id = auth.uid() and public.pply_is_approved())
+  with check (utente_id = auth.uid() and public.pply_is_approved());
+
+drop policy if exists appezzamenti_delete on public.appezzamenti;
+create policy appezzamenti_delete on public.appezzamenti
+  for delete to authenticated
+  using (utente_id = auth.uid() and public.pply_is_approved());
+
+-- Prodotti aziendali: solo i propri, solo da approvato.
+drop policy if exists prodotti_select on public.prodotti_aziendali;
+create policy prodotti_select on public.prodotti_aziendali
+  for select to authenticated
+  using (utente_id = auth.uid() and public.pply_is_approved());
+
+drop policy if exists prodotti_insert on public.prodotti_aziendali;
+create policy prodotti_insert on public.prodotti_aziendali
+  for insert to authenticated
+  with check (utente_id = auth.uid() and public.pply_is_approved());
+
+drop policy if exists prodotti_update on public.prodotti_aziendali;
+create policy prodotti_update on public.prodotti_aziendali
+  for update to authenticated
+  using (utente_id = auth.uid() and public.pply_is_approved())
+  with check (utente_id = auth.uid() and public.pply_is_approved());
+
+drop policy if exists prodotti_delete on public.prodotti_aziendali;
+create policy prodotti_delete on public.prodotti_aziendali
+  for delete to authenticated
+  using (utente_id = auth.uid() and public.pply_is_approved());
+
+-- Trattamenti: solo i propri, solo da approvato (in piu' il trigger guardia
+-- richiede azienda completa a ogni salvataggio).
+drop policy if exists trattamenti_select on public.trattamenti;
+create policy trattamenti_select on public.trattamenti
+  for select to authenticated
+  using (utente_id = auth.uid() and public.pply_is_approved());
+
+drop policy if exists trattamenti_insert on public.trattamenti;
+create policy trattamenti_insert on public.trattamenti
+  for insert to authenticated
+  with check (utente_id = auth.uid() and public.pply_is_approved());
+
+drop policy if exists trattamenti_update on public.trattamenti;
+create policy trattamenti_update on public.trattamenti
+  for update to authenticated
+  using (utente_id = auth.uid() and public.pply_is_approved())
+  with check (utente_id = auth.uid() and public.pply_is_approved());
+
+drop policy if exists trattamenti_delete on public.trattamenti;
+create policy trattamenti_delete on public.trattamenti
+  for delete to authenticated
+  using (utente_id = auth.uid() and public.pply_is_approved());
+
+-- Storico: lettura e inserimento propri da approvato; nessuna modifica
+-- (cancellazione consentita solo per sostituire i propri dati da backup).
+drop policy if exists storico_select on public.storico_trattamenti;
+create policy storico_select on public.storico_trattamenti
+  for select to authenticated
+  using (utente_id = auth.uid() and public.pply_is_approved());
+
+drop policy if exists storico_insert on public.storico_trattamenti;
+create policy storico_insert on public.storico_trattamenti
+  for insert to authenticated
+  with check (utente_id = auth.uid() and public.pply_is_approved());
+
+drop policy if exists storico_delete on public.storico_trattamenti;
+create policy storico_delete on public.storico_trattamenti
+  for delete to authenticated
+  using (utente_id = auth.uid() and public.pply_is_approved());
+
+-- Log export: lettura e inserimento propri da approvato; nessuna modifica.
+drop policy if exists log_export_select on public.log_export;
+create policy log_export_select on public.log_export
+  for select to authenticated
+  using (utente_id = auth.uid() and public.pply_is_approved());
+
+drop policy if exists log_export_insert on public.log_export;
+create policy log_export_insert on public.log_export
+  for insert to authenticated
+  with check (utente_id = auth.uid() and public.pply_is_approved());
+
+drop policy if exists log_export_delete on public.log_export;
+create policy log_export_delete on public.log_export
+  for delete to authenticated
+  using (utente_id = auth.uid() and public.pply_is_approved());
+
+-- Ricarica la cache dello schema API: le tabelle diventano subito visibili.
+notify pgrst, 'reload schema';
+
+commit;
