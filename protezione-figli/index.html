@@ -1220,6 +1220,10 @@ grant execute on function public.pf_get_rules(text, text) to anon, authenticated
     <p class="yt-title">💬 WhatsApp — ultimi contatti</p>
     <div id="calc-whatsapp-body"><p class="muted small">In attesa della 3.15 sul telefono figlio.</p></div>
   </div>
+  <div class="yt-box" id="calc-calls" aria-live="polite">
+    <p class="yt-title">📞 Ultime chiamate</p>
+    <div id="calc-calls-body"><p class="muted small">In attesa della 3.15 sul telefono figlio.</p></div>
+  </div>
   <div class="week-box" id="calc-week" aria-live="polite">
     <p class="week-title">📊 Ultimi 7 giorni</p>
     <div id="calc-week-body"><p class="muted small">In attesa della 3.8 sul telefono figlio.</p></div>
@@ -1229,7 +1233,7 @@ grant execute on function public.pf_get_rules(text, text) to anon, authenticated
     <button type="button" class="secondary" id="calc-day-yesterday" aria-pressed="false">Ieri</button>
   </div>
 <h3>🧮 Minuti per app</h3>
-  <p class="muted">Quanto tempo tuo figlio ha usato oggi su ogni singola app, dalla più usata alla meno usata. Dalla 1.8 conta solo il tempo reale a schermo acceso e telefono sbloccato, senza doppi conteggi e senza Home/sistema/tastiera. Il suo telefono invia <strong>solo i minuti giornalieri per app, l’elenco delle app installate</strong> (nome, pacchetto e data di installazione, per vederle nella scheda App) <strong>il nome dell’app in uso adesso</strong> (nome, pacchetto e ora), <strong>la cronologia YouTube</strong> (titolo e canale dei video guardati, ora e durata, ultimi 7 giorni) <strong>gli ultimi 5 contatti WhatsApp</strong> (solo nome contatto/gruppo, ora e numero messaggi rilevati dalle notifiche in arrivo, mai il testo) <strong>e la posizione</strong> (ultima + storico 24 ore): solo al tuo account genitore, nessun altro contenuto. Qui sotto compaiono solo le app usate oggi. La statistica «Ultimi 7 giorni» contiene solo totali giornalieri e principali app per giorno, calcolati sul telefono del figlio con lo stesso metodo; sul server restano le righe di oggi e ieri, poi vengono cancellate.</p>
+  <p class="muted">Quanto tempo tuo figlio ha usato oggi su ogni singola app, dalla più usata alla meno usata. Dalla 1.8 conta solo il tempo reale a schermo acceso e telefono sbloccato, senza doppi conteggi e senza Home/sistema/tastiera. Il suo telefono invia <strong>solo i minuti giornalieri per app, l’elenco delle app installate</strong> (nome, pacchetto e data di installazione, per vederle nella scheda App) <strong>il nome dell’app in uso adesso</strong> (nome, pacchetto e ora), <strong>la cronologia YouTube</strong> (titolo e canale dei video guardati, ora e durata, ultimi 7 giorni) <strong>gli ultimi 5 contatti WhatsApp</strong> (solo nome contatto/gruppo, ora e numero messaggi rilevati dalle notifiche in arrivo, mai il testo) <strong>le ultime 10 chiamate telefoniche</strong> (nome o numero, tipo, ora e durata) <strong>e la posizione</strong> (ultima + storico 24 ore): solo al tuo account genitore, nessun altro contenuto. Qui sotto compaiono solo le app usate oggi. La statistica «Ultimi 7 giorni» contiene solo totali giornalieri e principali app per giorno, calcolati sul telefono del figlio con lo stesso metodo; sul server restano le righe di oggi e ieri, poi vengono cancellate.</p>
   <p id="calc-status" class="note small" aria-live="polite">Calcolatore: seleziona un figlio per vedere i dati di oggi.</p>
   <div id="calc-box"></div>
   <div class="row">
@@ -3314,6 +3318,111 @@ function renderWhatsappContacts(){
   }
   body.innerHTML = html;
 }
+/* --- Ultime chiamate (3.15), Calcolatore vicino a WhatsApp/
+   YouTube. Telefoniche da registro Android + WhatsApp da
+   notifiche chiamata, ultime 10 complessive con badge. --- */
+function pfCallLog(meta){
+  if (!meta || !Array.isArray(meta.callLog)) return null;
+  var calls = meta.callLog.map(function(c){
+    return { name: String(c.name || "Numero nascosto"),
+      number: String(c.number || ""), type: Number(c.type) || 0,
+      typeLabel: String(c.typeLabel || "chiamata"),
+      source: "Telefono",
+      at: Number(c.at) || 0,
+      durationSec: Number(c.durationSec) || 0 };
+  });
+  var waCalls = Array.isArray(meta.whatsappCalls)
+    ? meta.whatsappCalls.map(function(c){
+        return { name: String(c.name || "Contatto WhatsApp"),
+          number: "", type: 0,
+          typeLabel: (c.video ? "videochiamata " : "chiamata ") +
+            String(c.kind || "in corso"),
+          source: "WhatsApp", ongoing: c.ongoing === true,
+          at: Number(c.at) || 0,
+          durationSec: Number(c.durationSec) || 0 };
+      }) : [];
+  calls = calls.concat(waCalls)
+    .filter(function(c){ return c.at > 0; })
+    .sort(function(a,b){ return b.at - a.at; }).slice(0, 10);
+  return { calls: calls,
+    permitted: meta.callLogPermitted === true,
+    notifPermitted: meta.youtubeNotifPermitted === true,
+    updatedAt: Math.max(Number(meta.callLogAt) || 0,
+      Number(meta.whatsappCallsAt) || 0) };
+}
+function pfCallIcon(type){
+  if (type === 1) return "📲";
+  if (type === 2) return "📞";
+  if (type === 3) return "❌";
+  if (type === 5) return "🚫";
+  return "📞";
+}
+function pfCallDuration(sec){
+  sec = Math.max(0, Math.round(sec || 0));
+  if (sec < 60) return sec + " s";
+  var m = Math.floor(sec / 60), r = sec % 60;
+  return r ? m + " min " + r + " s" : m + " min";
+}
+function renderCallLog(){
+  var body = $("calc-calls-body");
+  if (!body) return;
+  var child = (typeof selectedChild === "function") ? selectedChild() : null;
+  var meta = (child && typeof lastUsage !== "undefined" && lastUsage &&
+    lastUsage.childId === child.id)
+    ? (lastUsage.meta || pfChildMeta(lastUsage.apps)) : null;
+  var info = pfCallLog(meta);
+  if (!info) {
+    body.innerHTML = '<p class="muted small">Installa Protezione ' +
+      'Figli 3.15 sul telefono figlio: qui compaiono le ultime 10 ' +
+      'chiamate telefoniche ricevute, avviate e perse.</p>';
+    return;
+  }
+  var html = "";
+  if (!info.permitted) {
+    html += '<p class="small"><strong>⚠ Registro chiamate non ' +
+      'attivo:</strong> sul telefono figlio apri Protezione Figli ' +
+      '→ card «📞 Ultime chiamate» → «Sono un genitore: attiva ' +
+      'Registro chiamate» → PIN → Consenti. Oppure Impostazioni ' +
+      '→ App → Protezione Figli → Autorizzazioni → Registro ' +
+      'chiamate → Consenti.</p>';
+  }
+  html += '<p class="small muted">Ultime 10 chiamate complessive ' +
+    '(Telefono + WhatsApp)' +
+    (info.updatedAt ? " · aggiornato alle " + fmtTime(info.updatedAt) : "") +
+    (!navigator.onLine ? " · 📴 offline: ultimi dati ricevuti" : "") +
+    '. Le chiamate WhatsApp sono rilevate dalle notifiche da ora ' +
+    'in avanti, con durata approssimata: senza notifica (app ' +
+    'aperta o notifiche WhatsApp disattivate) possono non ' +
+    'comparire.</p>';
+  if (!info.notifPermitted) {
+    html += '<p class="small"><strong>⚠ Chiamate WhatsApp non ' +
+      'attive:</strong> serve «Accesso alle notifiche» per ' +
+      'Protezione Figli sul telefono figlio (card Cronologia ' +
+      'YouTube → pulsante genitore con PIN).</p>';
+  }
+  if (!info.calls.length) {
+    html += '<p class="muted small">Nessuna chiamata registrata ' +
+      'ancora nel registro del telefono figlio.</p>';
+  } else {
+    var todayStr = pfLocalDateStr(new Date());
+    info.calls.forEach(function(c){
+      var day = pfWeekDayLabel(pfLocalDateStr(new Date(c.at)), todayStr);
+      html += '<div class="yt-row"><div class="yt-video">' +
+        (c.source === "WhatsApp" ? "💬" : pfCallIcon(c.type)) +
+        " " + esc(c.name) +
+        ' <span class="muted small">[' + esc(c.source) + "]</span>" +
+        (c.number && c.name !== c.number
+          ? ' <span class="muted small">' + esc(c.number) + "</span>"
+          : "") + '</div>' +
+        '<div class="yt-meta">' + esc(c.typeLabel) + " · " +
+        esc(day) + " " + fmtTime(c.at) + " · durata " +
+        (c.source === "WhatsApp" ? "circa " : "") +
+        pfCallDuration(c.durationSec) +
+        (c.ongoing ? " · in corso" : "") + '</div></div>';
+    });
+  }
+  body.innerHTML = html;
+}
 /* --- Posizione figlio (3.14), card in Home ---
    Ultima posizione + storico 24 ore dal meta; indirizzo da
    OpenStreetMap Nominatim (servizio pubblico, dichiarato) solo
@@ -3756,6 +3865,7 @@ function renderCurrentApp(){
   card.classList.toggle("is-stale", !state.fresh);
   renderYoutubeHistory();
   renderWhatsappContacts();
+  renderCallLog();
   renderWeekStats();
 }
 

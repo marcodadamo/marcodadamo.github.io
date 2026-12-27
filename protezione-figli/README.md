@@ -38,6 +38,15 @@ firma; cache webapp **v62**; nessun SQL/reset/Accessibilità.
   messaggi rilevati) dalle sole notifiche in arrivo; testo mai
   letto/salvato, da ora in avanti, inviati senza risposta possono
   non comparire. Locale 50 contatti/30 giorni, meta esistente.
+- **Ultime chiamate**: sezione in Calcolatore vicino a
+  WhatsApp/YouTube, ultime 10 telefoniche ricevute/avviate/perse
+  (nome/numero, tipo, data/ora, durata) da CallLog con permesso
+  Registro chiamate dietro PIN; numero nascosto etichettato;
+  chiamate WhatsApp incluse da notifiche chiamata (contatto,
+  audio/video, in arrivo/in corso/persa, durata approssimata),
+  ultime 10 complessive Telefono+WhatsApp con badge, da ora in
+  avanti, senza notifica possono non comparire;
+  cache locale per offline con ora ultima lettura.
 - Installazione come 3.14: Play Protect temporaneamente off,
   Installazioni Libere temporanee, poi ripristinare entrambi.
 
