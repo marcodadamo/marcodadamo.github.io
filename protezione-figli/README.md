@@ -13,6 +13,29 @@ Indirizzo previsto: https://marcodadamo.github.io/protezione-figli/
 
 Questo progetto è una visione di Marco D'Adamo.
 
+## 3.15 — 2026-12-27: posizione figlio GPS precisa (webapp v62)
+
+Foto Marco 27/12/2026 22:07: card posizione «Via Sassi, Candela»
+precisione 400 m, ma il figlio era ad Ascoli Satriano. Causa 3.14:
+il primo fix (rete, istantaneo) chiudeva la ricerca prima del GPS
+e la cache lastKnown fino a 10 minuti veniva salvata come attuale;
+provider non registrato, indirizzo Nominatim mostrato anche con
+precisione scarsa. App figlio **3.15 (versionCode 36)**, stessa
+firma; cache webapp **v62**; nessun SQL/reset/Accessibilità.
+
+- Ricerca a finestra 25 s periodica / 60 s su «Aggiorna posizione»:
+  raccoglie GPS+rete (+getCurrentLocation API 30+), sceglie il fix
+  migliore per età+accuratezza+provider; fine anticipata solo GPS
+  fresco ≤75 m (≤150 m dopo 15 s); cache solo candidata.
+- Fix rete/coarse/vecchio non sovrascrive GPS recente preciso.
+- PF Genitori: attuale solo ≤2 min, oltre ultima nota con ora;
+  >200 m o fonte rete = approssimativa gialla, niente indirizzo;
+  coordinate/fonte/diagnosi/ricerca in corso visibili; avvisi
+  permesso solo approssimativa e GPS spento con istruzioni.
+- Storico deduplicato (niente punti cache ripetuti).
+- Installazione come 3.14: Play Protect temporaneamente off,
+  Installazioni Libere temporanee, poi ripristinare entrambi.
+
 ## 3.11 — 2026-12-19: YouTube in PiP fermato col blocco attivo (webapp v58)
 
 Foto Marco 19/12/2026 21:19: schermata di blocco attiva (limite

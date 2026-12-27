@@ -3258,17 +3258,37 @@ function pfLocationInfo(meta, nowMs){
     ? { lat: Number(meta.locLast.lat), lon: Number(meta.locLast.lon),
         acc: Number(meta.locLast.acc) || 0,
         at: Number(meta.locLast.at),
+        provider: String(meta.locLast.provider || ""),
         speed: Number(meta.locLast.speed),
         bearing: Number(meta.locLast.bearing) }
     : null;
+  // 3.15: attuale solo fix entro 2 minuti; approssimativa se
+  // precisione >200 m o provider rete/passivo (mai verde).
+  var approx = !!last && (last.acc <= 0 || last.acc > 200 ||
+    last.provider === "network" || last.provider === "passive");
   return {
     permLevel: String(meta.locPermLevel || "none"),
     enabled: meta.locEnabled !== false,
+    fine: meta.locFine === true,
+    coarseOnly: meta.locCoarseOnly === true,
+    gpsEnabled: meta.locGpsEnabled !== false,
+    searching: meta.locSearching === true &&
+      nowMs - (Number(meta.locSearchAt) || 0) < 90000,
+    diag: String(meta.locDiag || ""),
     last: last,
-    stale: !last || nowMs - last.at > 30 * 60000,
+    approx: approx,
+    current: !!last && nowMs - last.at <= 2 * 60000,
+    stale: !last || nowMs - last.at > 2 * 60000,
     historyCount: Array.isArray(meta.locHistory)
       ? meta.locHistory.length : 0
   };
+}
+function pfLocationProviderLabel(provider){
+  if (provider === "gps") return "GPS";
+  if (provider === "network") return "rete mobile/Wi-Fi";
+  if (provider === "passive") return "cache di sistema";
+  if (provider === "fused") return "combinata";
+  return provider || "provider non noto";
 }
 var pfLocPlaceCache = {};
 function pfLocationPlace(lat, lon, el){
@@ -3297,7 +3317,7 @@ function renderLocationCard(meta, child){
   var info = pfLocationInfo(meta);
   if (!info) {
     body.innerHTML = '<p class="muted small">Installa Protezione ' +
-      'Figli 3.14 sul telefono figlio e attiva la posizione ' +
+      'Figli 3.15 sul telefono figlio e attiva la posizione ' +
       '«Consenti sempre» (card «📍 Posizione per il genitore» → ' +
       'pulsante genitore con PIN).</p>';
     return;
@@ -3322,25 +3342,57 @@ function renderLocationCard(meta, child){
       'spenta:</strong> riattivala dalle impostazioni rapide del ' +
       'telefono figlio.</p>';
   }
+  if (info.coarseOnly) {
+    html += '<p class="small"><strong>⚠ Posizione solo ' +
+      '«approssimativa»:</strong> il telefono figlio non concede ' +
+      'la posizione precisa, quindi la zona mostrata puo essere ' +
+      'sbagliata di chilometri. Sul telefono figlio: Impostazioni ' +
+      '→ App → Protezione Figli → Autorizzazioni → Posizione → ' +
+      '«Precisa» e «Consenti sempre».</p>';
+  }
+  if (!info.gpsEnabled && info.permLevel !== "none") {
+    html += '<p class="small"><strong>⚠ GPS spento</strong> sul ' +
+      'telefono figlio: resta solo la posizione di rete, ' +
+      'approssimativa.</p>';
+  }
+  if (info.searching) {
+    html += '<p class="small"><strong>⏳ Ricerca posizione ' +
+      'precisa in corso…</strong> attendi circa un minuto e ' +
+      'ricarica la Home.</p>';
+  }
   if (info.last) {
     var l = info.last;
     var maps = "https://www.google.com/maps?q=" +
       encodeURIComponent(l.lat + "," + l.lon);
+    var ageMin = Math.max(0, Math.round((Date.now() - l.at) / 60000));
+    var status = info.current && !info.approx
+      ? '🟢 Posizione attuale delle ' + fmtTime(l.at)
+      : info.current && info.approx
+      ? '🟡 Posizione approssimativa delle ' + fmtTime(l.at) +
+        ' (zona larga, puo non essere il paese giusto)'
+      : '⚠ Ultima posizione nota delle ' + fmtTime(l.at) +
+        ' (' + ageMin + ' min fa, non attuale)' +
+        (info.approx ? ' · approssimativa' : '');
     html += '<div class="loc-place" id="dash-location-place">' +
-      esc(l.lat.toFixed(5) + ", " + l.lon.toFixed(5)) + '</div>' +
-      '<p class="small muted">' +
-      (info.stale
-        ? '⚠ Ultima posizione nota delle ' + fmtTime(l.at) +
-          ' (dato vecchio, non attuale)'
-        : '🟢 Aggiornata alle ' + fmtTime(l.at)) +
+      esc(info.approx ? "Zona approssimativa" :
+        l.lat.toFixed(5) + ", " + l.lon.toFixed(5)) + '</div>' +
+      '<p class="small muted">' + status +
       ' · precisione circa ' + Math.max(1, Math.round(l.acc)) + ' m' +
+      ' · fonte: ' + esc(pfLocationProviderLabel(l.provider)) +
       (l.speed >= 0 && l.speed > 0.5
         ? ' · velocità ' + Math.round(l.speed * 3.6) + ' km/h' : '') +
       ' · storico 24 ore: ' + info.historyCount + ' punti' +
       (!navigator.onLine ? ' · 📴 offline: ultimi dati ricevuti' : '') +
       '.</p>' +
-      '<p class="small muted">Indirizzo ricavato da OpenStreetMap ' +
-      'Nominatim; coordinate sempre mostrate.</p>' +
+      '<p class="small muted">Coordinate: ' +
+      esc(l.lat.toFixed(5) + ", " + l.lon.toFixed(5)) +
+      (info.diag ? ' · diagnosi: ' + esc(info.diag) : '') + '</p>' +
+      (info.approx
+        ? '<p class="small muted">Indirizzo non mostrato: con ' +
+          'precisione scarsa sarebbe fuorviante. Tocca «Aggiorna ' +
+          'posizione» per una ricerca GPS precisa.</p>'
+        : '<p class="small muted">Indirizzo ricavato da ' +
+          'OpenStreetMap Nominatim dalle coordinate.</p>') +
       '<div class="loc-actions">' +
       '<a class="button secondary" target="_blank" rel="noopener" ' +
       'href="' + esc(maps) + '">🗺️ Apri nella mappa</a>' +
@@ -3353,7 +3405,7 @@ function renderLocationCard(meta, child){
       'id="btn-loc-refresh">📍 Aggiorna posizione</button></div>';
   }
   body.innerHTML = html;
-  if (info.last) {
+  if (info.last && !info.approx) {
     pfLocationPlace(info.last.lat, info.last.lon,
       $("dash-location-place"));
   }
@@ -3363,11 +3415,11 @@ function renderLocationCard(meta, child){
       child.locRequestAt = Date.now();
       persistChildren();
       btn.disabled = true;
-      btn.textContent = "📍 Richiesta inviata…";
+      btn.textContent = "⏳ Ricerca posizione precisa…";
       syncChild(child);
-      showMsg("Richiesta posizione inviata: il telefono figlio " +
-        "risponde appena riceve le regole (circa un minuto se " +
-        "online). Poi ricarica la Home.", "ok");
+      showMsg("Ricerca posizione precisa avviata: il telefono " +
+        "figlio cerca il GPS per circa un minuto. Poi ricarica " +
+        "la Home: deve risultare il paese giusto con fonte GPS.", "ok");
     });
   }
 }
