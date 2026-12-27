@@ -496,7 +496,7 @@ header .subtitle{margin-top:3px;font-size:.9rem}
     <p>Accedi con l’account genitore per vedere la Dashboard: stato adesso, tempo usato oggi, app più usate, richieste in attesa e comunicazione con il telefono del figlio.</p>
     <div class="row">
       <button type="button" data-goto="impostazioni">Accedi / Registrati</button>
-      <button type="button" class="btn-download-apk" data-status="apk-status-dash">⬇ Scarica l’app Android figlio 3.14 (APK)</button>
+      <button type="button" class="btn-download-apk" data-status="apk-status-dash">⬇ Scarica l’app Android figlio 3.15 (APK)</button>
       <button type="button" class="green btn-install-pwa hidden">Installa webapp Genitori</button>
     </div>
     <p class="small muted" id="apk-status-dash" aria-live="polite"></p>
@@ -508,7 +508,7 @@ header .subtitle{margin-top:3px;font-size:.9rem}
     <div class="dash-summary" id="dash-summary" aria-live="polite">In attesa dei dati…</div>
     <div class="loc-box" id="dash-location" aria-live="polite">
       <p class="loc-title">📍 Posizione del figlio</p>
-      <div id="dash-location-body"><p class="muted small">In attesa della 3.14 sul telefono figlio.</p></div>
+      <div id="dash-location-body"><p class="muted small">In attesa della 3.15 sul telefono figlio.</p></div>
     </div>
     <h3>⚡ Azioni in atto</h3>
     <div class="dash-grid" id="dash-actions" aria-live="polite"></div>
@@ -526,7 +526,7 @@ header .subtitle{margin-top:3px;font-size:.9rem}
     <p>Accedi con l’account genitore per vedere lo stato di oggi e usare le azioni rapide (pausa, minuti extra, blocco per stasera).</p>
     <div class="row">
       <button type="button" data-goto="impostazioni">Accedi / Registrati</button>
-      <button type="button" class="btn-download-apk" data-status="apk-status-oggi">⬇ Scarica l’app Android figlio 3.14 (APK)</button>
+      <button type="button" class="btn-download-apk" data-status="apk-status-oggi">⬇ Scarica l’app Android figlio 3.15 (APK)</button>
       <button type="button" class="green btn-install-pwa hidden">Installa webapp Genitori</button>
     </div>
     <p class="small muted" id="apk-status-oggi" aria-live="polite"></p>
@@ -1213,8 +1213,12 @@ grant execute on function public.pf_get_rules(text, text) to anon, authenticated
   </div>
   <div class="yt-box" id="calc-youtube" aria-live="polite">
     <p class="yt-title">▶️ Cronologia YouTube</p>
-    <div id="calc-youtube-body"><p class="muted small">In attesa della 3.14 sul telefono figlio.</p></div>
+    <div id="calc-youtube-body"><p class="muted small">In attesa della 3.15 sul telefono figlio.</p></div>
     <div class="row"><button type="button" id="btn-yt-refresh" class="secondary">Aggiorna cronologia</button></div>
+  </div>
+  <div class="yt-box" id="calc-whatsapp" aria-live="polite">
+    <p class="yt-title">💬 WhatsApp — ultimi contatti</p>
+    <div id="calc-whatsapp-body"><p class="muted small">In attesa della 3.15 sul telefono figlio.</p></div>
   </div>
   <div class="week-box" id="calc-week" aria-live="polite">
     <p class="week-title">📊 Ultimi 7 giorni</p>
@@ -1225,7 +1229,7 @@ grant execute on function public.pf_get_rules(text, text) to anon, authenticated
     <button type="button" class="secondary" id="calc-day-yesterday" aria-pressed="false">Ieri</button>
   </div>
 <h3>🧮 Minuti per app</h3>
-  <p class="muted">Quanto tempo tuo figlio ha usato oggi su ogni singola app, dalla più usata alla meno usata. Dalla 1.8 conta solo il tempo reale a schermo acceso e telefono sbloccato, senza doppi conteggi e senza Home/sistema/tastiera. Il suo telefono invia <strong>solo i minuti giornalieri per app, l’elenco delle app installate</strong> (nome, pacchetto e data di installazione, per vederle nella scheda App) <strong>il nome dell’app in uso adesso</strong> (nome, pacchetto e ora), <strong>la cronologia YouTube</strong> (titolo e canale dei video guardati, ora e durata, ultimi 7 giorni) <strong>e la posizione</strong> (ultima + storico 24 ore): solo al tuo account genitore, nessun altro contenuto. Qui sotto compaiono solo le app usate oggi. La statistica «Ultimi 7 giorni» contiene solo totali giornalieri e principali app per giorno, calcolati sul telefono del figlio con lo stesso metodo; sul server restano le righe di oggi e ieri, poi vengono cancellate.</p>
+  <p class="muted">Quanto tempo tuo figlio ha usato oggi su ogni singola app, dalla più usata alla meno usata. Dalla 1.8 conta solo il tempo reale a schermo acceso e telefono sbloccato, senza doppi conteggi e senza Home/sistema/tastiera. Il suo telefono invia <strong>solo i minuti giornalieri per app, l’elenco delle app installate</strong> (nome, pacchetto e data di installazione, per vederle nella scheda App) <strong>il nome dell’app in uso adesso</strong> (nome, pacchetto e ora), <strong>la cronologia YouTube</strong> (titolo e canale dei video guardati, ora e durata, ultimi 7 giorni) <strong>gli ultimi 5 contatti WhatsApp</strong> (solo nome contatto/gruppo, ora e numero messaggi rilevati dalle notifiche in arrivo, mai il testo) <strong>e la posizione</strong> (ultima + storico 24 ore): solo al tuo account genitore, nessun altro contenuto. Qui sotto compaiono solo le app usate oggi. La statistica «Ultimi 7 giorni» contiene solo totali giornalieri e principali app per giorno, calcolati sul telefono del figlio con lo stesso metodo; sul server restano le righe di oggi e ieri, poi vengono cancellate.</p>
   <p id="calc-status" class="note small" aria-live="polite">Calcolatore: seleziona un figlio per vedere i dati di oggi.</p>
   <div id="calc-box"></div>
   <div class="row">
@@ -3198,7 +3202,7 @@ function renderYoutubeHistory(){
   var hist = pfYoutubeHistory(meta);
   if (!hist) {
     body.innerHTML = '<p class="muted small">Installa Protezione Figli ' +
-      '3.14 sul telefono figlio: qui compaiono i video YouTube ' +
+      '3.15 sul telefono figlio: qui compaiono i video YouTube ' +
       'guardati (titolo, canale, ora e durata, ultimi 7 giorni).</p>';
     return;
   }
@@ -3221,7 +3225,7 @@ function renderYoutubeHistory(){
     upd + offlineNote + '.</p>';
   if (!hist.entries.length) {
     html += '<p class="muted small">Nessun video registrato ancora: ' +
-      'la cronologia parte da ora, i video guardati prima della 3.14 ' +
+      'la cronologia parte da ora, i video guardati prima della 3.15 ' +
       'non compaiono. La cronologia interna dell’account YouTube/' +
       'Google non è leggibile da Protezione Figli.</p>';
     body.innerHTML = html;
@@ -3245,6 +3249,69 @@ function renderYoutubeHistory(){
       fmtMinutes(mins) +
       (e.endMs ? '' : ' · in corso') + '</div></div>';
   });
+  body.innerHTML = html;
+}
+/* --- WhatsApp ultimi contatti (3.15), Calcolatore vicino a
+   Cronologia YouTube. Solo nome/ora/conteggio da notifiche
+   messaggi in arrivo; testo mai letto ne' salvato. --- */
+function pfWhatsappContacts(meta){
+  if (!meta || !Array.isArray(meta.whatsappContacts)) return null;
+  var contacts = meta.whatsappContacts.map(function(c){
+    return { name: String(c.name || ""), group: c.group === true,
+      lastAt: Number(c.lastAt) || 0, count: Number(c.count) || 0 };
+  }).filter(function(c){ return c.name && c.lastAt > 0; })
+    .sort(function(a,b){ return b.lastAt - a.lastAt; })
+    .slice(0, 5);
+  return { contacts: contacts,
+    notifPermitted: meta.youtubeNotifPermitted === true,
+    updatedAt: Number(meta.whatsappContactsAt) || 0 };
+}
+function renderWhatsappContacts(){
+  var body = $("calc-whatsapp-body");
+  if (!body) return;
+  var child = (typeof selectedChild === "function") ? selectedChild() : null;
+  var meta = (child && typeof lastUsage !== "undefined" && lastUsage &&
+    lastUsage.childId === child.id)
+    ? (lastUsage.meta || pfChildMeta(lastUsage.apps)) : null;
+  var info = pfWhatsappContacts(meta);
+  if (!info) {
+    body.innerHTML = '<p class="muted small">Installa Protezione ' +
+      'Figli 3.15 sul telefono figlio: qui compaiono gli ultimi 5 ' +
+      'contatti WhatsApp con cui ha chattato.</p>';
+    return;
+  }
+  var html = "";
+  if (!info.notifPermitted) {
+    html += '<p class="small"><strong>⚠ Accesso alle notifiche ' +
+      'non attivo:</strong> sul telefono figlio apri Protezione ' +
+      'Figli → card «▶️ Cronologia YouTube» → pulsante genitore ' +
+      'con PIN → attiva «Accesso alle notifiche» per Protezione ' +
+      'Figli. Serve anche per i contatti WhatsApp.</p>';
+  }
+  var upd = (lastUsage && lastUsage.updatedAt)
+    ? " · aggiornato alle " + fmtTime(lastUsage.updatedAt) : "";
+  html += '<p class="small muted">Ultimi 5 contatti dai messaggi ' +
+    'WhatsApp ricevuti da ora in avanti' + upd +
+    (!navigator.onLine ? " · 📴 offline: ultimi dati ricevuti" : "") +
+    '. Vengono salvati solo nome, ora e numero messaggi rilevati: ' +
+    'mai il testo. I messaggi inviati senza risposta possono non ' +
+    'comparire finché non arriva una notifica.</p>';
+  if (!info.contacts.length) {
+    html += '<p class="muted small">Nessun contatto registrato ' +
+      'ancora: compariranno i contatti dei prossimi messaggi ' +
+      'WhatsApp in arrivo. La cronologia interna di WhatsApp non ' +
+      'è leggibile da Protezione Figli.</p>';
+  } else {
+    info.contacts.forEach(function(c){
+      html += '<div class="yt-row"><div class="yt-video">' +
+        (c.group ? "👥 " : "💬 ") + esc(c.name) +
+        (c.group ? " (gruppo)" : "") + '</div>' +
+        '<div class="yt-meta">ultimo messaggio ' +
+        fmtTime(c.lastAt) + ' · ' + c.count +
+        (c.count === 1 ? " messaggio rilevato" :
+          " messaggi rilevati") + '</div></div>';
+    });
+  }
   body.innerHTML = html;
 }
 /* --- Posizione figlio (3.14), card in Home ---
@@ -3688,6 +3755,7 @@ function renderCurrentApp(){
   $("calc-now-fresh").textContent = pfCurrentAppFreshText(state);
   card.classList.toggle("is-stale", !state.fresh);
   renderYoutubeHistory();
+  renderWhatsappContacts();
   renderWeekStats();
 }
 

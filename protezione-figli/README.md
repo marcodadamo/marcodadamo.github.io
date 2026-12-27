@@ -33,6 +33,11 @@ firma; cache webapp **v62**; nessun SQL/reset/Accessibilità.
   coordinate/fonte/diagnosi/ricerca in corso visibili; avvisi
   permesso solo approssimativa e GPS spento con istruzioni.
 - Storico deduplicato (niente punti cache ripetuti).
+- **WhatsApp ultimi contatti**: sezione in Calcolatore vicino a
+  Cronologia YouTube, ultimi 5 contatti/gruppi (nome, ora, numero
+  messaggi rilevati) dalle sole notifiche in arrivo; testo mai
+  letto/salvato, da ora in avanti, inviati senza risposta possono
+  non comparire. Locale 50 contatti/30 giorni, meta esistente.
 - Installazione come 3.14: Play Protect temporaneamente off,
   Installazioni Libere temporanee, poi ripristinare entrambi.
 
