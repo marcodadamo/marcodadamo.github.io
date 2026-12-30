@@ -1,3 +1,21 @@
+## Webapp v65 — 2026-12-30: fedeltà desktop foto Marco, Home ≠ Dashboard
+
+Solo webapp, cache **v65**, app figlio invariata **3.16**, nessun APK/SQL.
+Desktop come foto modello: sidebar circa 16,5% con logo incorporato
+affidabile, icone bianche grandi, badge Notifiche reale, onda con
+scudo/slogan; header con onde, campanella/ingranaggio oro separati;
+barra schede pill con icone grandi colorate; Browser azzurro a onde
+chiuso con chevron e soli 2 download; Profilo figlio, banner giallo,
+Posizione con pin grande anche da sloggato senza dati inventati;
+onda blu in fondo, niente pulsante Linee guida duplicato desktop.
+**Home e Dashboard distinte**: Home sintesi con Browser, profilo,
+posizione, stato essenziale e accessi rapidi; Dashboard monitoraggio
+dettagliato con azioni in atto, attività, limite/clessidra, batteria,
+ricezione, memoria, comunicazione e richieste. `?scheda=home` e
+`?scheda=dashboard` aprono viste diverse; mobile usa la stessa Home
+con accesso alla Dashboard dettagliata. Database/monitoraggio/Linee
+guida v64 invariati. Verifica: ?v=65, Ctrl+F5 se cache vecchia.
+
 ## Webapp v64 — 2026-12-30: grafica desktop foto Marco + Linee guida
 
 Solo webapp, cache **v64**, app figlio invariata **3.16**, nessun APK/SQL.
