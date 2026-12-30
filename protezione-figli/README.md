@@ -1,3 +1,27 @@
+## Webapp v64 — 2026-12-30: grafica desktop foto Marco + Linee guida
+
+Solo webapp, cache **v64**, app figlio invariata **3.16**, nessun APK/SQL.
+Desktop computer (>=1024px) come foto Marco 30/12/2026: sidebar sinistra
+blu scuro con logo ufficiale, Home/Dashboard/Impostazioni/Notifiche
+(badge rosso richieste reali)/Linee guida, scudo e «Insieme per un mondo
+più sicuro»; header blu con onda, «Protezione Figli — Genitori» con
+Genitori giallo, sottotitolo foto, campanella e ingranaggio funzionanti;
+barra schede pill bianca Oggi/Regole/App/Calcolatore/Home; card bianche
+arrotondate, titoli blu con sottolineatura oro, card interne azzurre,
+banner giallo, pulsanti blu pill in tutte le schede desktop e login.
+Card Browser con icona Bovser e soli 2 pulsanti download telefono/PC;
+dati reali (profilo, posizione 3.16), niente stati copiati dalla foto.
+Mobile/tablet stretto invariato.
+Nuova sezione **Linee guida** (sidebar desktop, da mobile via
+Impostazioni e footer): tutte le spiegazioni della piattaforma per
+argomenti, indice, sezioni a comparsa e ricerca testo.
+Parità desktop completa: stesso account genitore e stessi dati/comandi
+del telefono (Dashboard/posizione, Oggi richieste e azioni, Regole con
+salvataggio/sincronizzazione, App, Calcolatore/YouTube/WhatsApp/chiamate,
+notifiche, Impostazioni, Linee guida), polling attivo; app figlio resta
+necessaria sul dispositivo del figlio.
+Verifica: link ?v=64, Ctrl+F5 se cache vecchia.
+
 ## 3.16 — 2026-12-30: posizione figlio precisa (webapp v63)
 
 Segnalazione Marco 30/12: «Vico Ticino, Ascoli Satriano» con

@@ -409,6 +409,144 @@ header .subtitle{margin-top:3px;font-size:.9rem}
 #pf-splash.is-hiding{opacity:0;pointer-events:none}
 #pf-splash img{display:block;width:min(94vw,calc(100dvh - 32px),680px);height:auto;aspect-ratio:1/1;object-fit:contain;border-radius:14%;box-shadow:0 18px 48px rgba(5,42,92,.22)}
 @media(prefers-reduced-motion:reduce){#pf-splash{transition:none}}
+
+/* ===== v64: grafica desktop computer come foto Marco 30/12/2026 =====
+   Solo >=1024px: sidebar blu scuro, header con onda, barra schede pill,
+   card bianche con titoli blu sottolineati oro. Mobile/tablet invariati. */
+.pf-sidebar{display:none}
+@media(min-width:1024px){
+  body{padding-left:272px;background:
+    radial-gradient(900px 340px at 85% -80px,rgba(56,150,255,.35),transparent 60%),
+    radial-gradient(700px 300px at 10% 110%,rgba(56,150,255,.22),transparent 60%),
+    linear-gradient(180deg,#e8f3fe 0,#f4f9ff 320px,#eaf4fe 100%)}
+  .wrap{max-width:1280px;margin:0 auto;padding:18px 28px 52px}
+  .pf-sidebar{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;width:272px;z-index:70;
+    padding:26px 18px 22px;color:#fff;overflow-y:auto;
+    background:
+      radial-gradient(420px 260px at -60px 108%,rgba(0,140,255,.55),transparent 65%),
+      radial-gradient(360px 220px at 115% 62%,rgba(0,110,230,.35),transparent 65%),
+      linear-gradient(180deg,#063a8f 0,#042f73 45%,#03245c 100%);
+    box-shadow:8px 0 28px rgba(3,36,92,.28)}
+  .pf-side-logo{width:124px;height:124px;object-fit:cover;border-radius:26px;margin:2px 0 30px 6px;
+    border:3px solid rgba(255,255,255,.85);box-shadow:0 12px 28px rgba(0,0,0,.35)}
+  .pf-side-nav{display:flex;flex-direction:column;gap:8px}
+  .pf-side-btn{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:transparent;
+    color:#eaf3ff;box-shadow:none;border-radius:16px;padding:14px 16px;font-size:1.08rem;font-weight:650}
+  .pf-side-btn:hover{background:rgba(255,255,255,.14);transform:none}
+  .pf-side-btn.is-active{background:linear-gradient(90deg,#0a86ff,#0563d8);color:#fff;
+    box-shadow:0 10px 22px rgba(0,90,220,.45)}
+  .pf-side-ico{font-size:1.35rem;line-height:1;flex:0 0 30px;text-align:center}
+  .pf-side-badge{margin-left:auto;background:#e53935;color:#fff;border-radius:999px;min-width:26px;
+    padding:1px 7px;font-size:.85rem;font-weight:850;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+  .pf-side-foot{margin-top:auto;padding-top:34px;text-align:center}
+  .pf-side-shield{width:58px;height:58px;margin:0 auto 10px;display:block}
+  .pf-side-motto{font-style:italic;font-size:1.12rem;line-height:1.35;color:#fff;margin:0}
+  header{position:sticky;top:14px;z-index:60;border:0;border-radius:28px;padding:26px 32px;gap:20px;
+    background:
+      radial-gradient(560px 220px at 88% -40px,rgba(80,180,255,.55),transparent 62%),
+      radial-gradient(420px 180px at 55% 130%,rgba(0,140,255,.4),transparent 65%),
+      linear-gradient(100deg,#052f73 0,#064a9f 55%,#0870d8 100%);
+    box-shadow:0 16px 36px rgba(5,47,115,.32)}
+  header .logo{display:none}
+  header h1{font-size:2.55rem;line-height:1.08;color:#fff}
+  header h1 .h1-line{display:inline;color:#ffd400}
+  header h1 .h1-line::before{content:" — ";color:#fff}
+  header .subtitle{color:#eaf3ff;font-size:1.06rem;margin-top:8px}
+  .header-actions{gap:0}
+  .header-btn{width:56px;height:56px;font-size:1.5rem;background:rgba(4,40,96,.55);
+    border:2px solid rgba(160,205,255,.65);border-radius:50%}
+  .header-btn + .header-btn{margin-left:14px;padding-left:0;box-shadow:-14px 0 0 -13px rgba(255,255,255,.45)}
+  .header-btn:hover{background:rgba(10,90,200,.75)}
+  .header-btn.is-on{background:#ffd400;color:#3a2a00}
+  .pf-nav{position:sticky;top:calc(var(--pf-header-h) + 34px);z-index:55;background:#fff;border:1px solid #d7e6f7;
+    border-radius:24px;margin:20px 0 6px;padding:8px;gap:6px;box-shadow:0 12px 30px rgba(10,50,110,.14)}
+  .pf-nav button{flex:1;flex-direction:row;justify-content:center;gap:10px;border-radius:18px;
+    padding:14px 10px;font-size:1.12rem;font-weight:750;color:#0a2c5c;background:transparent}
+  .pf-nav button:hover{background:#e8f2fe}
+  .pf-nav button[aria-current="page"]{background:linear-gradient(90deg,#0a86ff,#0563d8);color:#fff;
+    box-shadow:0 10px 22px rgba(0,90,220,.4)}
+  .pf-nav .pf-nav-ico{font-size:1.45rem}
+  .card{background:#fff;border:1px solid #d3e5f8;border-radius:28px;padding:30px 34px;margin:20px 0;
+    box-shadow:0 14px 36px rgba(10,50,110,.10);color:#0a2c5c}
+  .card h2{color:#07295e;font-size:1.95rem;line-height:1.15;margin:0 0 12px;padding-bottom:12px;
+    background:linear-gradient(90deg,#f2b705,#f2b705) left bottom/58px 4px no-repeat}
+  .card h3{color:#07295e;font-size:1.28rem;margin:24px 0 10px;padding-bottom:8px;
+    background:linear-gradient(90deg,#f2b705,#f2b705) left bottom/44px 3px no-repeat}
+  .card .pf-fold-head{padding-bottom:0;background:none;margin:0}
+  .muted{color:#33526e}
+  button,.btn{border-radius:999px;background:linear-gradient(90deg,#0a86ff,#0563d8);padding:13px 24px;
+    box-shadow:0 8px 18px rgba(0,90,220,.28)}
+  button:hover,.btn:hover{background:linear-gradient(90deg,#0563d8,#044fae)}
+  button.secondary{background:#e3f0fe;color:#064a9f;box-shadow:none}
+  button.secondary:hover{background:#cfe6fd}
+  button.green{background:linear-gradient(90deg,#00a878,#007c5b)}
+  button.danger{background:#fff;color:var(--danger);box-shadow:none}
+  input,select,textarea{border:1.5px solid #b9d2ee;border-radius:14px;padding:13px 15px;color:#0a2c5c;background:#fff}
+  label{color:#07295e;font-weight:750}
+  .note,.loc-box,.yt-box,.week-box,.calc-box,.browser-status,.install-status{
+    background:radial-gradient(520px 170px at 92% 0,rgba(120,190,255,.35),transparent 62%),
+      linear-gradient(100deg,#eef6ff,#dcefff);border:1.5px solid #bcd8f7;border-radius:22px}
+  .loc-box{padding:20px 24px}
+  .loc-title,.yt-title,.week-title{color:#07295e;font-size:1.3rem;padding-bottom:8px;
+    background:linear-gradient(90deg,#f2b705,#f2b705) left bottom/44px 3px no-repeat}
+  .dash-summary{background:linear-gradient(90deg,#ffe082,#ffd54f);border:2px solid #f2b705;
+    border-radius:20px;padding:17px 22px;color:#07295e;font-size:1.05rem}
+  .dash-card{background:radial-gradient(420px 150px at 95% 0,rgba(120,190,255,.32),transparent 62%),
+      linear-gradient(120deg,#fff,#eaf4ff);border:1.5px solid #c4dcf7;border-radius:22px;padding:18px}
+  .dash-card:hover{background:linear-gradient(120deg,#f2f8ff,#dcefff)}
+  .dash-value{color:#07295e}
+  .stat-card,.quick-btn,.app-row,.calc-row,.child,.approved-row{
+    background:linear-gradient(120deg,#fff,#eef6ff);border:1.5px solid #c9dff6;border-radius:20px}
+  .quick-btn{color:#064a9f}
+  .pf-fold{border:1.5px solid #c4dcf7;border-radius:22px;background:linear-gradient(120deg,#fff,#eef6ff)}
+  .pf-fold-btn{color:#07295e;background:transparent;box-shadow:none;border-radius:22px}
+  .pf-fold-btn:hover{background:rgba(220,239,255,.7)}
+  .pf-fold-title{color:#07295e}
+  .pf-fold-bovser{border:2px solid #a9cdf3;border-radius:24px;
+    background:radial-gradient(640px 200px at 92% 0,rgba(110,185,255,.45),transparent 62%),
+      linear-gradient(100deg,#eef6ff,#d6ebff)}
+  .pf-fold-bovser .pf-fold-btn{padding:20px 24px}
+  .bovser-fold-icon{width:76px;height:76px;border-radius:20px}
+  .pf-fold-bovser .pf-fold-title{font-size:1.65rem}
+  #fold-title-home-bovser{font-size:0}
+  #fold-title-home-bovser::after{content:"Browser";font-size:1.65rem}
+  .pf-fold-bovser .pf-fold-summary{font-size:1.08rem;color:#33526e}
+  .pf-fold-bovser .pf-fold-arrow{width:48px;height:48px;border-radius:50%;background:#fff;color:#0563d8;
+    display:grid;place-items:center;font-size:1.4rem;box-shadow:0 8px 18px rgba(10,50,110,.18);flex:0 0 auto}
+  .bovser-dl-row button{border-radius:999px}
+  label[for="dash-child"]{font-size:1.35rem;color:#07295e;margin-top:22px;padding-bottom:8px;
+    background:linear-gradient(90deg,#f2b705,#f2b705) left bottom/44px 3px no-repeat;display:inline-block}
+  label[for="dash-child"]::before{content:"👤 "}
+  .badge{background:#e3f0fe;color:#064a9f;border-radius:999px}
+  .warnbox{background:linear-gradient(90deg,#fff3c4,#ffe082);border:2px solid #f2b705;border-radius:20px;color:#07295e}
+  .msg{border-radius:18px}
+  .save-bar{border-radius:22px;box-shadow:0 14px 32px rgba(10,50,110,.2)}
+  .tabs button{border-radius:999px}
+  footer{color:#33526e;text-align:center;padding:10px 0 4px}
+  .offline-banner{border-radius:18px}
+}
+
+/* ===== v64 Linee guida: raccolta completa delle spiegazioni ===== */
+.guide-search{margin:14px 0}
+.guide-index{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.guide-index button{background:#e3f0fe;color:#064a9f;box-shadow:none;border-radius:999px;padding:9px 15px;font-size:.95rem}
+.guide-index button:hover{background:#cfe6fd}
+details.guide-item{border:1.5px solid #c9dff6;border-radius:20px;margin:12px 0;padding:4px 20px;
+  background:linear-gradient(120deg,#fff,#eef6ff)}
+details.guide-item summary{cursor:pointer;font-weight:850;color:#07295e;font-size:1.12rem;padding:14px 0;list-style-position:outside}
+details.guide-item summary:focus-visible{outline:3px solid #f2b705;outline-offset:2px;border-radius:8px}
+details.guide-item .guide-body{padding:0 0 16px;color:#16324f}
+details.guide-item ul,details.guide-item ol{padding-left:1.3em}
+.guide-empty{font-weight:700;color:#8a5a00}
+@media(min-width:1024px){
+  details.guide-item{border-radius:24px;padding:6px 26px;
+    background:radial-gradient(560px 170px at 95% 0,rgba(120,190,255,.28),transparent 62%),
+      linear-gradient(110deg,#fff,#eaf4ff)}
+  details.guide-item summary{font-size:1.28rem}
+}
+
+@media(min-width:1024px) and (max-width:1250px){header h1{font-size:2.05rem}}
+@media(max-width:1023px){footer{padding-bottom:96px}}
 </style>
 </head>
 <body>
@@ -453,6 +591,20 @@ header .subtitle{margin-top:3px;font-size:.9rem}
 <symbol id="pf-facebook" viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="11" fill="#1877f2"/><path d="M31.5 44V27.5h5l.9-6h-5.9v-3.7c0-2.1.8-3.2 3.1-3.2h2.6V9.2h-4.4c-5.2 0-7.6 3-7.6 8v4.3h-4.7v6h4.7V44z" fill="#fff"/></symbol>
 <symbol id="pf-netflix" viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="11" fill="#0a0a0c"/><path d="M15 8h6.5v32H15zM26.5 8H33v32h-6.5z" fill="#b20710"/><path d="M15 8h6.5L33 40h-6.5z" fill="#e50914"/></symbol>
 </defs></svg>
+<aside class="pf-sidebar" aria-label="Menu Protezione Figli Genitori">
+  <img class="pf-side-logo" src="logo.png" width="124" height="124" alt="Logo Protezione Figli: scudo blu e oro con famiglia e lucchetto">
+  <nav class="pf-side-nav" aria-label="Sezioni principali">
+    <button type="button" class="pf-side-btn is-active" data-side="home" aria-current="page"><span class="pf-side-ico" aria-hidden="true">🏠</span>Home</button>
+    <button type="button" class="pf-side-btn" data-side="dashboard"><span class="pf-side-ico" aria-hidden="true">📊</span>Dashboard</button>
+    <button type="button" class="pf-side-btn" data-side="impostazioni"><span class="pf-side-ico" aria-hidden="true">⚙️</span>Impostazioni</button>
+    <button type="button" class="pf-side-btn" data-side="notifiche"><span class="pf-side-ico" aria-hidden="true">🔔</span>Notifiche<span class="pf-side-badge hidden" id="side-notif-badge" aria-label="Richieste in attesa">0</span></button>
+    <button type="button" class="pf-side-btn" data-side="linee-guida"><span class="pf-side-ico" aria-hidden="true">📖</span>Linee guida</button>
+  </nav>
+  <div class="pf-side-foot">
+    <svg class="pf-side-shield" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 4 54 12v18c0 15-9.5 25-22 30C19.5 55 10 45 10 30V12Z" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/><path d="M21 32.5 28.5 40 44 23" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <p class="pf-side-motto">Insieme<br>per un mondo<br>più sicuro</p>
+  </div>
+</aside>
 <div class="wrap">
 <header>
   <!-- Logo ufficiale Protezione Figli fornito da Marco -->
@@ -496,7 +648,7 @@ header .subtitle{margin-top:3px;font-size:.9rem}
     <p>Accedi con l’account genitore per vedere la Dashboard: stato adesso, tempo usato oggi, app più usate, richieste in attesa e comunicazione con il telefono del figlio.</p>
     <div class="row">
       <button type="button" data-goto="impostazioni">Accedi / Registrati</button>
-      <button type="button" class="btn-download-apk" data-status="apk-status-dash">⬇ Scarica l’app Android figlio 3.15 (APK)</button>
+      <button type="button" class="btn-download-apk" data-status="apk-status-dash">⬇ Scarica l’app Android figlio 3.16 (APK)</button>
       <button type="button" class="green btn-install-pwa hidden">Installa webapp Genitori</button>
     </div>
     <p class="small muted" id="apk-status-dash" aria-live="polite"></p>
@@ -508,7 +660,7 @@ header .subtitle{margin-top:3px;font-size:.9rem}
     <div class="dash-summary" id="dash-summary" aria-live="polite">In attesa dei dati…</div>
     <div class="loc-box" id="dash-location" aria-live="polite">
       <p class="loc-title">📍 Posizione del figlio</p>
-      <div id="dash-location-body"><p class="muted small">In attesa della 3.15 sul telefono figlio.</p></div>
+      <div id="dash-location-body"><p class="muted small">In attesa della 3.16 sul telefono figlio.</p></div>
     </div>
     <h3>⚡ Azioni in atto</h3>
     <div class="dash-grid" id="dash-actions" aria-live="polite"></div>
@@ -526,7 +678,7 @@ header .subtitle{margin-top:3px;font-size:.9rem}
     <p>Accedi con l’account genitore per vedere lo stato di oggi e usare le azioni rapide (pausa, minuti extra, blocco per stasera).</p>
     <div class="row">
       <button type="button" data-goto="impostazioni">Accedi / Registrati</button>
-      <button type="button" class="btn-download-apk" data-status="apk-status-oggi">⬇ Scarica l’app Android figlio 3.15 (APK)</button>
+      <button type="button" class="btn-download-apk" data-status="apk-status-oggi">⬇ Scarica l’app Android figlio 3.16 (APK)</button>
       <button type="button" class="green btn-install-pwa hidden">Installa webapp Genitori</button>
     </div>
     <p class="small muted" id="apk-status-oggi" aria-live="polite"></p>
@@ -1213,16 +1365,16 @@ grant execute on function public.pf_get_rules(text, text) to anon, authenticated
   </div>
   <div class="yt-box" id="calc-youtube" aria-live="polite">
     <p class="yt-title">▶️ Cronologia YouTube</p>
-    <div id="calc-youtube-body"><p class="muted small">In attesa della 3.15 sul telefono figlio.</p></div>
+    <div id="calc-youtube-body"><p class="muted small">In attesa della 3.16 sul telefono figlio.</p></div>
     <div class="row"><button type="button" id="btn-yt-refresh" class="secondary">Aggiorna cronologia</button></div>
   </div>
   <div class="yt-box" id="calc-whatsapp" aria-live="polite">
     <p class="yt-title">💬 WhatsApp — ultimi contatti</p>
-    <div id="calc-whatsapp-body"><p class="muted small">In attesa della 3.15 sul telefono figlio.</p></div>
+    <div id="calc-whatsapp-body"><p class="muted small">In attesa della 3.16 sul telefono figlio.</p></div>
   </div>
   <div class="yt-box" id="calc-calls" aria-live="polite">
     <p class="yt-title">📞 Ultime chiamate</p>
-    <div id="calc-calls-body"><p class="muted small">In attesa della 3.15 sul telefono figlio.</p></div>
+    <div id="calc-calls-body"><p class="muted small">In attesa della 3.16 sul telefono figlio.</p></div>
   </div>
   <div class="week-box" id="calc-week" aria-live="polite">
     <p class="week-title">📊 Ultimi 7 giorni</p>
@@ -1494,6 +1646,7 @@ grant execute on function public.pf_report_usage(text, text, date, integer, json
 <section class="card" id="locked-note" aria-labelledby="locked-title">
   <h2 id="locked-title">Come funziona, in breve</h2>
   <p class="muted">Le schede Regole, App e Calcolatore si aprono dopo l’accesso con l’account genitore (pulsante ⚙️ Impostazioni in alto a destra). Se il servizio account non è raggiungibile, questa pagina te lo dice chiaramente e non mostra dati inventati: riprova quando la connessione torna.</p>
+  <div class="row"><button type="button" data-goto="linee-guida">📖 Apri le Linee guida</button></div>
 </section>
 
 <section class="card" aria-labelledby="steps-title">
@@ -1521,7 +1674,219 @@ grant execute on function public.pf_report_usage(text, text, date, integer, json
 </section>
 
 </section>
-<footer>
+<section class="pf-panel hidden" id="panel-linee-guida" data-panel="linee-guida" aria-label="Linee guida">
+<section class="card" aria-labelledby="linee-guida-title">
+  <h2 id="linee-guida-title">📖 Linee guida</h2>
+  <p class="muted">Tutte le spiegazioni della piattaforma raccolte in un unico posto: installazione, permessi, regole, browser e installazioni sotto controllo, posizione, cronologie, comunicazione, privacy e limiti onesti. Le spiegazioni brevi restano anche nelle schede dove servono.</p>
+  <div class="guide-search">
+    <label for="guide-search">Cerca nelle linee guida</label>
+    <input id="guide-search" type="search" placeholder="Es. posizione, Play Protect, PIN, WhatsApp…" autocomplete="off">
+    <p class="small muted" id="guide-search-status" aria-live="polite"></p>
+  </div>
+  <nav class="guide-index" aria-label="Indice linee guida">
+    <button type="button" data-guide-target="guida-primi-passi">Primi passi</button>
+    <button type="button" data-guide-target="guida-installazione">Installazione app figlio</button>
+    <button type="button" data-guide-target="guida-collegamento">Collegamento e sincronizzazione</button>
+    <button type="button" data-guide-target="guida-permessi">Permessi</button>
+    <button type="button" data-guide-target="guida-regole">Regole e limiti</button>
+    <button type="button" data-guide-target="guida-tempo">Chiedi più tempo</button>
+    <button type="button" data-guide-target="guida-app">App</button>
+    <button type="button" data-guide-target="guida-browser">Browser e Bovser</button>
+    <button type="button" data-guide-target="guida-installazioni">Installazioni sotto controllo</button>
+    <button type="button" data-guide-target="guida-richieste">Richieste e notifiche</button>
+    <button type="button" data-guide-target="guida-calcolatore">Calcolatore e telefono</button>
+    <button type="button" data-guide-target="guida-cronologie">YouTube, WhatsApp e chiamate</button>
+    <button type="button" data-guide-target="guida-posizione">Posizione</button>
+    <button type="button" data-guide-target="guida-comunicazione">Comunicazione e offline</button>
+    <button type="button" data-guide-target="guida-pin">PIN genitore</button>
+    <button type="button" data-guide-target="guida-privacy">Privacy</button>
+    <button type="button" data-guide-target="guida-limiti">Limiti onesti</button>
+    <button type="button" data-guide-target="guida-problemi">Problemi frequenti</button>
+  </nav>
+
+  <details class="guide-item" id="guida-primi-passi" open><summary>Primi passi: account genitore e profilo figlio</summary><div class="guide-body">
+    <ol>
+      <li><strong>Registrati</strong> in Impostazioni con nome, email e password, poi apri l’email di conferma e tocca il link per attivare l’account.</li>
+      <li><strong>Accedi</strong> con email e password. Se dimentichi la password usa «Recupera password»: ti arriva un link via email per impostarne una nuova.</li>
+      <li><strong>Crea il profilo del figlio</strong> nella scheda Regole: nome, età, limite giornaliero, fascia notte, PIN genitore ed eventuali limiti per singola app.</li>
+      <li>La webapp si apre dalla scheda <strong>Home</strong> (Dashboard). Le notifiche di richiesta aprono la scheda Oggi sulle richieste da approvare.</li>
+      <li>Puoi installare la webapp «PF Genitori» sul tuo telefono dal pulsante in Impostazioni, quando il browser lo propone.</li>
+      <li><strong>Anche da computer (desktop) monitori il dispositivo del figlio come dal telefono</strong>: accedi con lo stesso account genitore e trovi gli stessi dati e comandi — Dashboard con stato, residuo e posizione, richieste e azioni in Oggi, Regole complete con salvataggio e sincronizzazione, App, Calcolatore con app adesso, ultimi 7 giorni, YouTube, WhatsApp e chiamate, Impostazioni e Linee guida. Nessuna funzione è nascosta o in sola lettura sul desktop. L’app Protezione Figli resta necessaria sul dispositivo del figlio: è lei che applica blocchi e invia i dati.</li>
+    </ol>
+  </div></details>
+
+  <details class="guide-item" id="guida-installazione"><summary>Installazione dell’app sul telefono del figlio (3.16)</summary><div class="guide-body">
+    <ol>
+      <li>Scarica l’app Android figlio <strong>3.16</strong> dai pulsanti in Home o in Impostazioni, anche senza login, e installala sul telefono del figlio <strong>sopra la versione attuale, senza disinstallare</strong>: impostazioni e collegamento restano.</li>
+      <li>Se il file arriva da un’app di messaggistica e risulta rinominato o generico, scaricalo di nuovo dal sito sul telefono del figlio: il nome deve restare quello dell’app installabile.</li>
+      <li><strong>Play Protect</strong> può bloccare l’installazione perché l’app usa permessi sensibili (accesso alle notifiche, posizione sempre, registro chiamate) fuori dal Play Store. In quel caso: metti temporaneamente <strong>Installazioni Libere</strong> in PF Genitori, sul telefono del figlio disattiva temporaneamente <strong>«Analizza le app con Play Protect»</strong> (Play Store → profilo → Play Protect → ingranaggio), installa la 3.16, poi <strong>riattiva Play Protect e rimetti Installazioni Sotto controllo</strong>.</li>
+      <li>Android può chiedere di consentire l’installazione da questa fonte: è normale per un’app scaricata fuori dal Play Store.</li>
+      <li>Dopo l’installazione concedi i permessi con il PIN genitore (vedi «Permessi»).</li>
+    </ol>
+  </div></details>
+
+  <details class="guide-item" id="guida-collegamento"><summary>Collegamento e sincronizzazione automatica</summary><div class="guide-body">
+    <ul>
+      <li>Il <strong>codice di collegamento</strong> generato in Impostazioni serve una volta sola per collegare il telefono del figlio al profilo, e resta come riserva offline.</li>
+      <li>Con la sincronizzazione attiva, le regole salvate in PF Genitori arrivano da sole al telefono del figlio entro circa un minuto a schermo acceso e con connessione; a schermo spento il controllo è meno frequente.</li>
+      <li>Salva sempre con <strong>«Salva regole e sincronizza»</strong>: se vedi «Hai modifiche non salvate», le modifiche non sono ancora arrivate al telefono del figlio.</li>
+      <li>Senza connessione restano attive sul telefono del figlio le ultime regole ricevute; le modifiche fatte offline in PF Genitori partono da sole al ritorno di internet, mai come falso «salvato».</li>
+      <li>Se sul telefono del figlio vedi ancora le vecchie regole, tocca lì «Aggiorna» o «Aggiorna regole ora» e controlla la diagnosi (versione app, ultimo sync).</li>
+    </ul>
+  </div></details>
+
+  <details class="guide-item" id="guida-permessi"><summary>Permessi sul telefono del figlio (dietro PIN genitore)</summary><div class="guide-body">
+    <p>Nell’app del figlio le regole non si modificano: la schermata è in sola lettura e l’Area genitore è protetta da PIN. I permessi si concedono insieme al figlio, con il PIN:</p>
+    <ul>
+      <li><strong>Accesso ai dati di utilizzo</strong>: rileva app in uso, minuti e blocchi. Senza, limiti e calcolatore non funzionano.</li>
+      <li><strong>Mostra sopra altre app</strong>: lo scudo di blocco fisso sopra l’app bloccata e la Home.</li>
+      <li><strong>Batteria senza restrizioni</strong>: comunicazione e tempo non si fermano in background.</li>
+      <li><strong>Notifiche</strong>: avvisi sul telefono del figlio (le notifiche restano silenziose con Non disturbare, correttamente).</li>
+      <li><strong>Accesso alle notifiche</strong>: cronologia YouTube (titolo/canale), ultimi contatti WhatsApp e chiamate WhatsApp (solo nome e ora, mai testo o audio).</li>
+      <li><strong>Posizione precisa + «Consenti sempre»</strong>: posizione del figlio in Home. «Solo approssimativa» o «solo durante l’uso» vengono segnalati in PF Genitori con le istruzioni per correggerli.</li>
+      <li><strong>Registro chiamate</strong>: ultime chiamate telefoniche in Calcolatore.</li>
+      <li>L’app <strong>non usa l’Accessibilità</strong>. Se un permesso manca, sul telefono del figlio compare la card «Serve un permesso: chiama un genitore» con il pulsante dietro PIN che apre l’impostazione giusta.</li>
+    </ul>
+  </div></details>
+
+  <details class="guide-item" id="guida-regole"><summary>Regole: limite giornaliero, fascia notte, pausa, preset</summary><div class="guide-body">
+    <ul>
+      <li><strong>Limite giornaliero</strong>: minuti al giorno per lun–ven e weekend, impostati con l’orologio ore/minuti. <strong>0 minuti = nessun limite</strong>. «Come lun–ven» riusa lo stesso limite nel weekend.</li>
+      <li><strong>Fascia notte automatica</strong>: blocco automatico tra l’ora di inizio e quella di fine (es. 22:55–06:00).</li>
+      <li><strong>Pausa immediata manuale</strong>: «Pausa totale adesso» blocca subito; resta attiva finché tocchi <strong>Riprendi</strong> o approvi Tempo in più. «Blocca per stasera» blocca fino a domani mattina.</li>
+      <li><strong>Minuti extra oggi</strong> (+15/+30): si aggiungono solo per oggi e scadono a mezzanotte.</li>
+      <li><strong>Precedenza</strong>: sblocco PIN genitore &gt; pausa totale/blocco per stasera &gt; fascia notte &gt; limite giornaliero. La clessidra in Home mostra il tempo rimanente sul limite di oggi (base + extra).</li>
+      <li><strong>Preset rapidi</strong> (Scuola, Weekend, Vacanze, Serata tranquilla): applicano valori già pronti, da salvare e sincronizzare.</li>
+      <li>La schermata di blocco sul telefono del figlio è fissa, non scorre, e lo scudo non si toglie con swipe, Home, app recenti o Indietro: va via a fine blocco, con PIN o con autorizzazione. Telefono ed emergenze non vengono mai coperti. Con il blocco attivo anche la finestra piccola di YouTube (Picture-in-Picture) viene fermata.</li>
+    </ul>
+  </div></details>
+
+  <details class="guide-item" id="guida-tempo"><summary>«Chiedi più tempo»</summary><div class="guide-body">
+    <ul>
+      <li>Quando il limite è raggiunto, sul telefono del figlio compare <strong>«⏳ Chiedi più tempo»</strong>: la richiesta arriva vera in PF Genitori, <strong>senza nessun codice</strong> da dettare. «Richiesta inviata» compare solo dopo la risposta del server.</li>
+      <li>Tu approvi <strong>+15 o +30 minuti oggi</strong> oppure rifiuti, dalla sezione «Tempo in più da approvare e revisionare» in Oggi/Regole. L’esito compare sul telefono del figlio.</li>
+      <li>Se sono attivi pausa totale o blocco per stasera, approvando togli anche la pausa e il telefono si sblocca con i minuti extra (pulsanti «+15/+30 minuti e sblocca»). La fascia notte non viene mai bypassata in silenzio: gli extra si aggiungono ma la pausa notturna resta fino a fine fascia.</li>
+      <li>Una richiesta alla volta, valida 60 minuti; offline resta in coda sul telefono del figlio e parte al ritorno della rete.</li>
+    </ul>
+  </div></details>
+
+  <details class="guide-item" id="guida-app"><summary>Scheda App: elenco sincronizzato e limiti per app</summary><div class="guide-body">
+    <ul>
+      <li>La scheda App mostra <strong>solo le app attualmente installate</strong> sul telefono del figlio secondo l’ultimo inventario: un’app disinstallata sparisce dall’elenco (i suoi minuti di oggi restano nel Calcolatore come «disinstallata» e la regola si riapplica se viene reinstallata).</li>
+      <li>«Elenco aggiornato alle HH:MM» dice quanto è fresco l’inventario; «🔄 Aggiorna elenco» chiede un nuovo inventario. Le app installate da meno di 7 giorni hanno il badge «Nuova»; anche le tastiere compaiono, con i minuti tastiera esclusi dal conteggio.</li>
+      <li>Per ogni app: <strong>Libera</strong>, limite 15/30/60 minuti al giorno o <strong>Bloccata</strong>. Per bloccare i giochi limita i singoli giochi/app: una categoria generica non blocca davvero i giochi.</li>
+      <li>Profili: puoi copiare/duplicare le regole tra profili ed esportare/importare un backup JSON.</li>
+    </ul>
+  </div></details>
+
+  <details class="guide-item" id="guida-browser"><summary>Browser e Bovser: Libero o Sotto controllo</summary><div class="guide-body">
+    <ul>
+      <li><strong>Browser Libero</strong>: il figlio naviga con il browser che ha scelto tra quelli installati; in Regole vedi «Browser scelto dal figlio».</li>
+      <li><strong>Browser Sotto controllo</strong>: navigazione solo dal browser interno <strong>Bovser</strong>, con autorizzazione sito per sito (una volta / oggi / sempre, o rifiuto). Gli altri browser e la ricerca diretta nell’app Google sono coperti dallo scudo, anche se scelti come preferiti: la scelta non bypassa il controllo. Il sito non si apre finché non confermi; la richiesta parte da sola quando il figlio tocca «Vai» e scade dopo 10 minuti.</li>
+      <li>Non è possibile controllare i singoli siti dentro Chrome o altri browser esterni: per questo, sotto controllo, si naviga solo da Bovser.</li>
+      <li><strong>App Bovser a sé</strong>: dalla sezione Browser in Home scarichi soltanto i due pulsanti <strong>Bovser per telefono (Android)</strong> e <strong>Bovser per PC (Windows)</strong>, anche senza login. Le app Bovser aprono tutte le pagine al loro interno senza appoggiarsi a browser esterni. Sul PC possono servire WebView2 Runtime e .NET Desktop Runtime gratuiti di Microsoft; Windows può mostrare un avviso SmartScreen al primo avvio perché l’app non è firmata con certificato commerciale.</li>
+    </ul>
+  </div></details>
+
+  <details class="guide-item" id="guida-installazioni"><summary>Installazioni app: Libere o Sotto controllo</summary><div class="guide-body">
+    <ul>
+      <li><strong>Installazioni Libere</strong>: il figlio installa nuove app senza chiedere conferma.</li>
+      <li><strong>Installazioni Sotto controllo</strong>: Play Store e installatori sono bloccati dallo scudo; il figlio scrive il <strong>nome esatto dell’app</strong> e la richiesta ti arriva con quel nome. L’installazione non parte finché non confermi.</li>
+      <li>Modello di autorizzazione: <strong>autorizzi ora solo quell’app richiesta, da installare immediatamente</strong>. Niente tempo, niente conto alla rovescia: per un’altra app serve un’altra richiesta. Sul telefono del figlio compare «✅ Autorizzato ora: installa [app]».</li>
+      <li>L’autorizzazione si chiude a installazione riuscita, se viene installata un’app diversa (quarantena bloccata e avviso), all’uscita dall’installer senza installare, o se annulli tu da PF Genitori. Le app nuove non autorizzate vanno in quarantena.</li>
+      <li>Limiti onesti: un download già in corso in background non è fermabile senza controllo totale del dispositivo (va fermato con la X) e non ogni via tecnica di installazione è impedibile in assoluto; gli aggiornamenti di app già installate non sono nuove installazioni.</li>
+    </ul>
+  </div></details>
+
+  <details class="guide-item" id="guida-richieste"><summary>Richieste in attesa, campanella e notifiche</summary><div class="guide-body">
+    <ul>
+      <li>Le richieste sono divise in tre sezioni con conteggi, in Oggi e in Regole: <strong>🌐 Siti</strong>, <strong>📲 App</strong>, <strong>⏳ Tempo in più</strong>. La campanella in alto e la voce Notifiche nella barra laterale desktop mostrano il totale reale e aprono Oggi sulle richieste.</li>
+      <li>Con gli <strong>avvisi a webapp chiusa</strong> attivi ricevi la notifica anche con PF Genitori chiusa; la richiesta compare comunque in Oggi anche se l’avviso fallisce. Senza avvisi attivi, la notifica a webapp completamente chiusa non è garantita.</li>
+      <li>Offline, le decisioni prese in PF Genitori restano in coda visibile e partono una sola volta al ritorno di internet.</li>
+    </ul>
+  </div></details>
+
+  <details class="guide-item" id="guida-calcolatore"><summary>Calcolatore, app adesso, batteria, ricezione e memoria</summary><div class="guide-body">
+    <ul>
+      <li>Il <strong>Calcolatore</strong> conta solo il tempo reale a schermo acceso e telefono sbloccato, senza doppi conteggi ed escludendo Home, tastiera, servizi di sistema e Protezione Figli stessa: il totale non supera mai il tempo reale. Minuti per app di oggi e ieri, più la statistica degli <strong>ultimi 7 giorni</strong> (un giorno senza dati è «non disponibile», distinto da zero minuti veri).</li>
+      <li><strong>«📱 Adesso sta usando»</strong> in cima al Calcolatore mostra l’app in primo piano con la freschezza del dato dichiarata: se è vecchio lo dice, mai «in tempo reale» a vuoto.</li>
+      <li>In Home vedi <strong>batteria</strong> (percentuale, carica, risparmio energetico), <strong>ricezione</strong> (Wi-Fi o rete mobile e livello dai dBm; alcuni telefoni non forniscono il livello e la card lo dichiara, senza indicare 4G/5G) e <strong>memoria</strong> del telefono del figlio (utilizzata, disponibile, totale, avviso se quasi piena).</li>
+      <li>Se i dati sono vecchi oltre 30 minuti compare l’avviso «dati non aggiornati» con l’ora dell’ultimo contatto.</li>
+    </ul>
+  </div></details>
+
+  <details class="guide-item" id="guida-cronologie"><summary>Cronologia YouTube, contatti WhatsApp e ultime chiamate</summary><div class="guide-body">
+    <ul>
+      <li><strong>▶️ Cronologia YouTube</strong> (Calcolatore): video guardati sul telefono del figlio da ora in avanti, con titolo, canale, ora e durata, dal permesso Accesso alle notifiche. La cronologia interna dell’account YouTube/Google non è leggibile da fuori; senza permesso compaiono le sessioni YouTube senza titolo, mai titoli inventati. Shorts e navigazione senza riproduzione possono risultare solo come sessione app.</li>
+      <li><strong>💬 WhatsApp — ultimi contatti</strong>: ultimi 5 contatti/gruppi con nome, ora dell’ultimo messaggio e numero di messaggi rilevati, dalle notifiche in arrivo da ora in avanti. <strong>Il testo dei messaggi non viene mai letto né salvato</strong> e la cronologia interna di WhatsApp non è accessibile: i messaggi inviati senza risposta possono non comparire finché non arriva una notifica.</li>
+      <li><strong>📞 Ultime chiamate</strong>: ultime 10 chiamate complessive, telefoniche e WhatsApp insieme con badge, ricevute, avviate e perse, con contatto o numero, data/ora e durata. Le telefoniche vengono dal registro chiamate (permesso dedicato, numero nascosto etichettato); le WhatsApp dalle notifiche di chiamata da ora in avanti, con durata circa dichiarata: senza notifica (app aperta, notifiche disattivate) possono non comparire. Nessun audio viene ascoltato o salvato.</li>
+    </ul>
+  </div></details>
+
+  <details class="guide-item" id="guida-posizione"><summary>Posizione del figlio: precisione e aggiornamento</summary><div class="guide-body">
+    <ul>
+      <li>La card <strong>«📍 Posizione del figlio»</strong> in Home mostra luogo, coordinate, precisione in metri, fonte (GPS o rete), ora e storico 24 ore, con «Apri nella mappa» e «Aggiorna posizione». I dati vanno solo al tuo account genitore.</li>
+      <li>«Aggiorna posizione» cerca il GPS preciso fino a 2 minuti: all’aperto o vicino a una finestra ci si aspetta una precisione di circa 20–30 metri; in interni il GPS può restare largo e la card lo dichiara.</li>
+      <li>La <strong>via è mostrata come certa solo con precisione entro 50 metri</strong>; oltre compare «Zona approssimativa» con il paese e l’avviso che la via può non essere quella esatta. Una posizione da rete o vecchia non sovrascrive un GPS recente preciso.</li>
+      <li>«Attuale» solo entro 2 minuti; oltre è <strong>«ultima posizione nota»</strong> con ora, età e causa (permesso solo approssimativa o solo durante l’uso, posizione spenta, GPS che non aggancia in interni, telefono offline o spento) e ora dell’ultimo tentativo.</li>
+      <li>Servono permesso <strong>posizione precisa + «Consenti sempre»</strong> e posizione del telefono attiva, concessi con il PIN nell’app del figlio.</li>
+    </ul>
+  </div></details>
+
+  <details class="guide-item" id="guida-comunicazione"><summary>Comunicazione sempre attiva, Non disturbare e offline</summary><div class="guide-body">
+    <ul>
+      <li>Regola della piattaforma: <strong>il tempo non si deve mai fermare e PF Genitori deve sempre comunicare con l’app del figlio</strong>. Un segnale di vita separato parte anche senza un permesso o con un calcolo in errore, con versione app figlio, permessi e causa di eventuali dati vecchi visibili in Home/Oggi; al ritorno della comunicazione i minuti di oggi vengono recuperati dagli eventi locali.</li>
+      <li><strong>Non disturbare</strong> sul telefono del figlio non disattiva comunicazione, tempo o blocchi e non impone suoni: PF Genitori mostra «🔕 Non disturbare attivo» con l’ora dell’ultimo contatto e «🔴 Comunicazione ferma» se il contatto manca da oltre 10 minuti, con i dati dichiarati vecchi.</li>
+      <li><strong>Offline</strong>: sul telefono del figlio i blocchi restano attivi con le ultime regole ricevute, anche in modalità aereo e dopo riavvio senza internet; richieste di tempo, sito e installazione restano in coda con scadenza dichiarata e partono al ritorno della rete. PF Genitori si apre da cache con gli ultimi dati e l’ora, e le modifiche in coda partono al ritorno online. Offline i due telefoni non si parlano in tempo reale: niente notifiche istantanee o regole nuove finché entrambi non tornano online.</li>
+      <li>Telefono spento, senza rete o servizio ucciso dal produttore rendono impossibile la comunicazione istantanea: blocchi locali, avviso con causa e recupero restano comunque attivi.</li>
+    </ul>
+  </div></details>
+
+  <details class="guide-item" id="guida-pin"><summary>PIN genitore e Area genitore</summary><div class="guide-body">
+    <ul>
+      <li>Il <strong>PIN genitore</strong> (4–6 cifre, impostato in Regole) sblocca temporaneamente il telefono del figlio (15 minuti) e apre l’Area genitore nell’app del figlio per permessi e impostazioni. Non dirlo a tuo figlio.</li>
+      <li>Lo sblocco PIN prevale su pausa totale e fascia notte fino alla scadenza; poi il blocco riprende da solo.</li>
+      <li>Nell’app del figlio le regole non si modificano: schermata in sola lettura, modifiche solo da PF Genitori. Il PIN sul server sta solo come codice hash, mai in chiaro, e non viene mostrato in PF Genitori: lasciando il campo vuoto mantieni quello già impostato.</li>
+    </ul>
+  </div></details>
+
+  <details class="guide-item" id="guida-privacy"><summary>Privacy: quali dati vengono registrati</summary><div class="guide-body">
+    <ul>
+      <li>Solo al tuo account genitore arrivano: minuti per app aggregati (oggi, ieri, ultimi 7 giorni), elenco app installate (nome, pacchetto, data installazione), app in uso adesso (nome e ora), batteria, ricezione, memoria, posizione con storico 24 ore, titoli video YouTube, nomi/ore dei contatti e delle chiamate WhatsApp, ultime chiamate telefoniche.</li>
+      <li><strong>Mai</strong> registrati: testo dei messaggi, audio delle chiamate, contenuti delle notifiche di altre app, cronologia interna di WhatsApp o dell’account Google/YouTube, contenuti di siti o app.</li>
+      <li>Le località e le regole viaggiano solo tra i tuoi dispositivi e il tuo account; PIN e chiave di sincronizzazione stanno sul server solo come hash.</li>
+      <li>Gli avvisi a webapp chiusa contengono solo nome del profilo e app/sito/tempo richiesto.</li>
+    </ul>
+  </div></details>
+
+  <details class="guide-item" id="guida-limiti"><summary>Limiti onesti della piattaforma</summary><div class="guide-body">
+    <ul>
+      <li>Questa non è Google Family Link e non la sostituisce in tutto: è uno strumento semplice, pensato per accordi chiari in famiglia. Senza i permessi indicati il blocco non è attivo; se i permessi vengono revocati o l’app disinstallata, tuo figlio può aggirare i limiti: controlla ogni tanto che l’app sia ancora attiva e aggiornata.</li>
+      <li>Senza controllo totale del dispositivo (Device Owner) le superfici di sistema Android (app recenti, tendina, spegnimento) restano sopra a qualsiasi app: lo scudo resta però fisso sotto e l’app bloccata non si usa. La chiusura forzata della finestra piccola di ogni app e il fermo di ogni download in background non sono garantiti in assoluto.</li>
+      <li>La <strong>protezione forte</strong> guidata senza reset si fa dai due telefoni, un passaggio alla volta: nessuna rimozione di account finché non è il momento guidato.</li>
+      <li>Posizione, cronologie e chiamate dipendono da permessi e notifiche: i limiti di ciascuna sono dichiarati nelle sezioni qui sopra e nelle card.</li>
+    </ul>
+  </div></details>
+
+  <details class="guide-item" id="guida-problemi"><summary>Problemi frequenti: controlli in ordine</summary><div class="guide-body">
+    <ol>
+      <li><strong>Tempo fermo o dati vecchi</strong>: guarda in Home la card Comunicazione (versione app figlio, ultimo contatto, causa). Controlla che sul telefono del figlio l’app sia aggiornata e i permessi attivi; la diagnosi nell’app figlio dice versione, ultimo sync ed eventuali permessi mancanti.</li>
+      <li><strong>Posizione imprecisa o vecchia</strong>: «Aggiorna posizione» all’aperto o vicino a una finestra, attendi fino a 2 minuti; verifica posizione precisa + «Consenti sempre» e posizione del telefono attiva. La card indica causa e ultimo tentativo.</li>
+      <li><strong>Installazione bloccata</strong>: Play Protect e Installazioni Sotto controllo possono coprire l’installer; segui i passaggi nella sezione Installazione e riattiva tutto dopo.</li>
+      <li><strong>Richiesta non arrivata</strong>: controlla campanella/Notifiche e sezione Richieste in Oggi; verifica avvisi a webapp chiusa attivi e connessione di entrambi i telefoni.</li>
+      <li><strong>App assente dall’elenco</strong>: «Aggiorna elenco» in scheda App e telefono del figlio acceso e online; un’app disinstallata sparisce correttamente.</li>
+      <li><strong>Grafica vecchia sul computer</strong>: ricarica la pagina con <strong>Ctrl+F5</strong> per aggiornare la cache.</li>
+    </ol>
+    <div class="row">
+      <button type="button" data-goto="impostazioni">Apri Impostazioni</button>
+      <button type="button" class="secondary" data-goto="home">Torna alla Dashboard</button>
+    </div>
+  </div></details>
+  <p class="guide-empty hidden" id="guide-empty">Nessuna sezione trovata per questa ricerca: prova con un’altra parola, ad esempio «posizione» o «PIN».</p>
+</section>
+</section>
+<footer><footer>
+  <p><button type="button" class="secondary" data-goto="linee-guida">📖 Linee guida</button></p>
   <p>Questo progetto è una visione di Marco D'Adamo</p>
 </footer>
 </div>
@@ -4265,10 +4630,11 @@ $("btn-copy").addEventListener("click", function(){
 
 
 /* ---------- Webapp Genitori: schede, Oggi, preset, strumenti app ---------- */
-var SCHEDE = ["home","oggi","regole","app","calcolatore","impostazioni"];
+var SCHEDE = ["home","oggi","regole","app","calcolatore","impostazioni","linee-guida"];
 function pfNormalizeScheda(name){
   name = String(name || "").toLowerCase();
   if (name === "altro") return "impostazioni";
+  if (name === "aiuto") return "linee-guida";
   if (name === "dashboard") return "home";
   return SCHEDE.indexOf(name) >= 0 ? name : "home";
 }
@@ -4313,16 +4679,83 @@ function showPanel(name){
   } catch(e){}
   var settingsBtn = $("btn-header-settings");
   if (settingsBtn) settingsBtn.classList.toggle("is-on", name === "impostazioni");
+  pfSyncSidebar(name);
   if (name === "oggi") renderOggi();
   if (name === "home") renderDashboard();
   if ((name === "home" || name === "calcolatore" || name === "app") && session) loadUsage();
   window.scrollTo({top:0, behavior:"smooth"});
 }
 document.querySelectorAll("#pf-nav [data-scheda]").forEach(function(b){
-  b.addEventListener("click", function(){ showPanel(b.getAttribute("data-scheda")); });
+  b.addEventListener("click", function(){ window.__pfSideChoice = null; showPanel(b.getAttribute("data-scheda")); });
+});
+/* Sidebar desktop (v64, grafica foto Marco): Home e Dashboard aprono
+   la stessa Dashboard con voce attiva coerente con la scelta;
+   Notifiche apre Oggi sulle richieste; Linee guida apre la raccolta
+   completa delle spiegazioni (anche da mobile via Impostazioni/footer). */
+function pfSideForScheda(name){
+  if (name === "home") return window.__pfSideChoice === "dashboard" ? "dashboard" : "home";
+  if (name === "oggi") return window.__pfSideChoice === "notifiche" ? "notifiche" : null;
+  if (name === "impostazioni" || name === "linee-guida") return name;
+  return null;
+}
+function pfSyncSidebar(name){
+  var active = pfSideForScheda(name);
+  document.querySelectorAll(".pf-side-btn").forEach(function(b){
+    var on = b.getAttribute("data-side") === active;
+    b.classList.toggle("is-active", on);
+    if (on) b.setAttribute("aria-current", "page");
+    else b.removeAttribute("aria-current");
+  });
+}
+document.querySelectorAll(".pf-side-btn").forEach(function(b){
+  b.addEventListener("click", function(){
+    var side = b.getAttribute("data-side");
+    window.__pfSideChoice = side;
+    if (side === "home" || side === "dashboard") showPanel("home");
+    else if (side === "notifiche") {
+      showPanel("oggi");
+      if (typeof pfSetFold === "function") pfSetFold("oggi-richieste", true, false);
+    }
+    else showPanel(side);
+  });
+});
+/* Linee guida (v64): ricerca testo e indice sulle sezioni a comparsa. */
+function pfGuideFilter(query){
+  var q = String(query || "").trim().toLowerCase();
+  var items = document.querySelectorAll("details.guide-item");
+  var shown = 0;
+  items.forEach(function(d){
+    var hit = !q || d.textContent.toLowerCase().indexOf(q) >= 0;
+    d.classList.toggle("hidden", !hit);
+    if (hit) { shown++; if (q) d.open = true; }
+  });
+  var empty = $("guide-empty");
+  if (empty) empty.classList.toggle("hidden", shown > 0);
+  var status = $("guide-search-status");
+  if (status) status.textContent = q
+    ? (shown === 1 ? "1 sezione trovata." : shown + " sezioni trovate.")
+    : "";
+  return shown;
+}
+var guideSearch = $("guide-search");
+if (guideSearch) guideSearch.addEventListener("input", function(){
+  pfGuideFilter(guideSearch.value);
+});
+document.querySelectorAll("[data-guide-target]").forEach(function(b){
+  b.addEventListener("click", function(){
+    var d = $(b.getAttribute("data-guide-target"));
+    if (!d) return;
+    if (guideSearch && guideSearch.value) { guideSearch.value = ""; pfGuideFilter(""); }
+    d.classList.remove("hidden");
+    d.open = true;
+    d.scrollIntoView({behavior:"smooth", block:"start"});
+    var sum = d.querySelector("summary");
+    if (sum) sum.focus();
+  });
 });
 var headerBellBtn = $("btn-header-bell");
 if (headerBellBtn) headerBellBtn.addEventListener("click", function(){
+  window.__pfSideChoice = "notifiche";
   showPanel("oggi");
   if (typeof pfSetFold === "function") pfSetFold("oggi-richieste", true, false);
   setTimeout(function(){
@@ -5788,6 +6221,13 @@ function renderBrowserRequests(){
   if (bellBadge) {
     bellBadge.textContent = pending.length;
     bellBadge.classList.toggle("hidden", pending.length === 0);
+  }
+  var sideBadge = $("side-notif-badge");
+  if (sideBadge) {
+    sideBadge.textContent = pending.length;
+    sideBadge.classList.toggle("hidden", pending.length === 0);
+    sideBadge.setAttribute("aria-label", pending.length === 1
+      ? "1 richiesta in attesa" : pending.length + " richieste in attesa");
   }
   var bellBtn = $("btn-header-bell");
   if (bellBtn) bellBtn.setAttribute("aria-label", pending.length
