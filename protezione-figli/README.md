@@ -1,3 +1,15 @@
+## Webapp v66 — 2026-12-30: allineamento desktop header/schede/contenuto
+
+Solo webapp, cache **v66**, app figlio invariata **3.16**, nessun APK/SQL.
+Foto Marco scheda Regole: la barra orizzontale sopra non raggiungeva il
+lato destro come nel modello. Causa: header con margini negativi e
+contenitore max-width centrato, header traslato a sinistra e piu' corto
+di barra schede/card. Ora desktop >=1024px: header, barra schede e card
+stessa larghezza e stessi bordi sinistro/destro, colonna fluida fino
+quasi al lato destro con piccolo margine uniforme. Barra salva Regole/App
+con spazio in fondo e margine di scorrimento: titoli e campi non restano
+coperti. Mobile invariato. Verifica: ?v=66, Ctrl+F5 se cache vecchia.
+
 ## Webapp v65 — 2026-12-30: fedeltà desktop foto Marco, Home ≠ Dashboard
 
 Solo webapp, cache **v65**, app figlio invariata **3.16**, nessun APK/SQL.

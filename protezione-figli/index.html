@@ -625,6 +625,30 @@ details.guide-item ul,details.guide-item ol{padding-left:1.3em}
   .pf-nav-svg{width:32px;height:32px}
   .card{padding:26px 28px}
 }
+
+/* ===== v66: allineamento desktop header/schede/contenuto stesso bordo =====
+   Causa v65: header con margini negativi (-26px) e .wrap max-width 1520px
+   centrato: header traslato a sinistra e piu' corto di barra schede/card,
+   colonna principale lontana dal lato destro. Ora un'unica colonna fluida:
+   header, barra schede e card stessa larghezza, stessi bordi sinistro/destro,
+   piccolo margine uniforme verso il lato destro (scrollbar inclusa). */
+@media(min-width:1024px){
+  html{scroll-padding-bottom:160px}
+  .wrap{max-width:none;width:100%;margin:0;padding:14px 18px 104px;box-sizing:border-box}
+  header{margin:0;width:100%;box-sizing:border-box;top:10px;border-radius:30px;padding:24px 40px 32px}
+  .pf-nav{width:100%;box-sizing:border-box}
+  .card{width:100%;box-sizing:border-box}
+  .offline-banner{margin-left:0;margin-right:0}
+  /* Barra salva fissa: spazio in fondo e margine di scorrimento cosi'
+     titoli e campi si possono portare sopra la barra senza restare coperti. */
+  #panel-regole,#panel-app{padding-bottom:160px}
+  #panel-regole .pf-fold,#panel-regole .card,#panel-app .card{scroll-margin-bottom:160px}
+  .save-bar{bottom:14px;z-index:45;padding:10px 14px}
+}
+@media(min-width:1024px) and (max-width:1250px){
+  .wrap{padding-left:14px;padding-right:14px}
+  header{margin:0;padding-left:32px;padding-right:32px}
+}
 </style>
 </head>
 <body>
