@@ -1,3 +1,16 @@
+## Webapp v68 — 2026-12-30: grafici Calcolatore desktop chiari
+
+Solo webapp, cache **v68**, app figlio invariata **3.16**, nessun APK/SQL.
+Foto Marco Ultimi 7 giorni con grandi blocchi gialli: in modalita' desktop
+(>=1024px) vero grafico a colonne verticali blu da baseline zero, griglia
+con scala ore (0,2,4,6,8 h per massimo 6 h 14), valore sopra ogni colonna,
+oggi blu pieno, massimo con bordo oro ed etichetta, linea media tratteggiata
+oro con etichetta, giorno senza dati colonna vuota tratteggiata "non
+disponibile", click giorno principali app con stato selezionato e
+aria-pressed. Barre app orizzontali sottili blu con minuti/percentuale
+allineati; barra usato/residuo/limite con etichette. Mobile invariato.
+Verifica: ?v=68, Ctrl+F5 se cache vecchia.
+
 ## Webapp v67 — 2026-12-30: grafica desktop uguale alla foto modello Marco
 
 Solo webapp, cache **v67**, app figlio invariata **3.16**, nessun APK/SQL.

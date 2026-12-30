@@ -724,6 +724,76 @@ details.guide-item ul,details.guide-item ol{padding-left:1.3em}
   .pf-nav-svg{width:32px;height:32px}
   .card{padding:24px}
 }
+
+/* ===== v68: grafici Calcolatore desktop chiari (richiesta Marco 30/12) =====
+   Solo >=1024px. Mobile invariato: nuovi elementi nascosti sotto 1024. */
+.week-yaxis,.week-grid,.week-avgline,.week-value,.week-maxbadge,.calc-limitbar{display:none}
+.week-plot,.week-days{display:contents}
+@media(min-width:1024px){
+  #panel-calcolatore .week-box{background:linear-gradient(180deg,#ffffff,#f2f8ff);border:1.5px solid #c4dcf7;border-radius:24px;padding:22px 26px}
+  #panel-calcolatore .week-title{font-size:1.45rem}
+  .week-chart{display:flex;align-items:stretch;gap:10px;margin:18px 0 8px;
+    --week-plot-h:270px;--week-value-h:34px;--week-label-h:58px}
+  .week-yaxis{display:block;position:relative;flex:0 0 52px;
+    height:calc(var(--week-value-h) + var(--week-plot-h) + var(--week-label-h))}
+  .week-ytick{position:absolute;right:2px;transform:translateY(50%);font-size:.86rem;font-weight:700;color:#5b7a99;white-space:nowrap}
+  .week-plot{display:block;position:relative;flex:1 1 auto;min-width:0}
+  .week-grid{display:block;position:absolute;left:0;right:0;top:var(--week-value-h);height:var(--week-plot-h);pointer-events:none}
+  .week-gridline{position:absolute;left:0;right:0;border-top:1px solid #d9e9f8}
+  .week-gridline.is-zero{border-top:2px solid #9dbfdd}
+  .week-avgline{display:block;position:absolute;left:0;right:0;z-index:3;pointer-events:none;
+    bottom:calc(var(--week-label-h) + var(--avg-frac,0) * var(--week-plot-h));
+    border-top:2.5px dashed #e8a400}
+  .week-avglabel{position:absolute;right:0;top:-26px;background:#fff7e0;border:1.5px solid #e8a400;color:#7a5600;
+    border-radius:999px;padding:2px 12px;font-size:.86rem;font-weight:850;white-space:nowrap}
+  .week-days{display:flex;align-items:flex-start;gap:14px;position:relative;z-index:2}
+  .week-day{flex:1 1 0;display:flex;flex-direction:column;align-items:center;border-radius:16px;padding:0 2px;background:transparent;box-shadow:none}
+  .week-day:hover{background:rgba(10,134,255,.05)}
+  .week-day:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+  .week-value{display:block;height:var(--week-value-h);line-height:var(--week-value-h);
+    font-size:1rem;font-weight:850;color:#07295e;white-space:nowrap}
+  .week-day.is-today .week-value{color:#0456b8}
+  .week-maxbadge{display:inline-block;background:#fff7e0;border:1.5px solid #e8a400;color:#7a5600;border-radius:999px;
+    padding:0 9px;font-size:.74rem;font-weight:850;line-height:1.5;vertical-align:2px;margin-left:6px}
+  .week-barwrap{height:var(--week-plot-h);width:min(88px,72%);display:flex;align-items:flex-end;
+    background:transparent;border-radius:0;overflow:visible}
+  .week-bar{width:100%;border-radius:10px 10px 3px 3px;
+    background:linear-gradient(180deg,#5ea9ec,#2f7fd0);box-shadow:inset 0 0 0 1.5px rgba(4,86,184,.25)}
+  .week-day.is-today .week-bar{background:linear-gradient(180deg,#0a86ff,#0456b8);
+    box-shadow:inset 0 0 0 2px #03407f,0 8px 18px rgba(4,86,184,.30)}
+  .week-day.is-max .week-bar{box-shadow:inset 0 0 0 3px #e8a400}
+  .week-day.is-today.is-max .week-bar{box-shadow:inset 0 0 0 3px #e8a400,0 8px 18px rgba(4,86,184,.30)}
+  .week-day.is-missing .week-bar{background:transparent;border:2px dashed #a9c2da;box-sizing:border-box}
+  .week-day.is-selected{background:rgba(10,134,255,.08);box-shadow:inset 0 0 0 2px #0a86ff}
+  .week-day.is-selected .week-barwrap{outline:none}
+  .week-daylabel{font-size:.98rem;font-weight:800;color:#16324f;margin-top:9px}
+  .week-day.is-today .week-daylabel{color:#0456b8}
+  .week-daytotal{display:none}
+  .week-day.is-missing .week-daytotal{display:block;font-size:.82rem;color:#5b7a99}
+  /* Barre app orizzontali chiare */
+  #panel-calcolatore .calc-row{grid-template-columns:52px minmax(0,1fr) 150px;padding:14px 18px;border-radius:18px}
+  #panel-calcolatore .calc-row .app-name{font-size:1.08rem;font-weight:800;color:#07295e}
+  #panel-calcolatore .calc-bar{height:12px;background:#e3eef9;margin-top:8px}
+  #panel-calcolatore .calc-fill{background:linear-gradient(90deg,#5ea9ec,#0456b8)}
+  #panel-calcolatore .calc-time{font-size:1.12rem}
+  #panel-calcolatore .calc-pct{font-size:.92rem}
+  #panel-calcolatore .calc-total{font-size:1.55rem}
+  /* Barra usato/limite con etichette */
+  .calc-limitbar{display:block;margin:12px 0 4px;background:#fff;border:1.5px solid #c4dcf7;border-radius:18px;padding:14px 18px}
+  .calc-limitbar-track{height:16px;border-radius:99px;background:#e3eef9;overflow:hidden}
+  .calc-limitbar-fill{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#5ea9ec,#0456b8)}
+  .calc-limitbar-fill.is-over{background:linear-gradient(90deg,#e8a400,#c47f00)}
+  .calc-limitbar-labels{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:9px;
+    font-size:.98rem;font-weight:750;color:#33526e}
+  .calc-limitbar-labels strong{color:#07295e}
+}
+@media(min-width:1024px) and (max-width:1250px){
+  .week-chart{--week-value-h:54px;gap:6px}
+  .week-days{gap:6px}
+  .week-value{font-size:.86rem;line-height:1.25;white-space:normal;text-align:center}
+  .week-maxbadge{display:block;width:fit-content;margin:2px auto 0}
+  .week-daylabel{font-size:.88rem;text-align:center}
+}
 </style>
 </head>
 <body>
@@ -4634,6 +4704,21 @@ function renderCurrentApp(){
 }
 
 var pfWeekSelectedDate = "";
+/* v68: scala asse Y grafico 7 giorni: baseline zero, tacche in ore
+   (30 min fino a 2 h, 1 h fino a 4 h, poi 2 h: es. 6 h 14 -> 0..8 h). */
+function pfWeekChartScale(maxTotal){
+  maxTotal = Math.max(0, Number(maxTotal) || 0);
+  var step = maxTotal <= 120 ? 30 : (maxTotal <= 240 ? 60 : 120);
+  var maxScale = Math.max(step, Math.ceil(maxTotal / step) * step);
+  var ticks = [];
+  for (var t = 0; t <= maxScale; t += step) ticks.push(t);
+  return {step: step, maxScale: maxScale, ticks: ticks};
+}
+function pfWeekTickLabel(min){
+  if (min === 0) return "0";
+  if (min % 60 === 0) return (min / 60) + " h";
+  return fmtMinutes(min);
+}
 function renderWeekStats(){
   var body = $("calc-week-body");
   if (!body) return;
@@ -4659,28 +4744,62 @@ function renderWeekStats(){
     ? " · aggiornato alle " + fmtTime(lastUsage.updatedAt) : "";
   var offlineNote = !navigator.onLine
     ? " · 📴 offline: ultimi dati ricevuti" : "";
+  var scale = pfWeekChartScale(maxTotal);
+  var avgFrac = (stats.average !== null && scale.maxScale > 0)
+    ? Math.min(1, stats.average / scale.maxScale) : 0;
   var html = '<p class="small muted">Tempo reale a schermo acceso e ' +
     'telefono sbloccato, stesso metodo del Calcolatore' + upd +
     offlineNote + '. Tocca un giorno per le principali app.</p>' +
     '<div class="week-chart" role="group" ' +
     'aria-label="Utilizzo ultimi 7 giorni">' +
+    '<div class="week-yaxis" aria-hidden="true">' +
+    scale.ticks.map(function(t){
+      var frac = scale.maxScale > 0 ? t / scale.maxScale : 0;
+      return '<span class="week-ytick" style="bottom:calc(var(--week-label-h) + ' +
+        frac.toFixed(4) + ' * var(--week-plot-h))">' +
+        esc(pfWeekTickLabel(t)) + '</span>';
+    }).join("") + '</div>' +
+    '<div class="week-plot">' +
+    '<div class="week-grid" aria-hidden="true">' +
+    scale.ticks.map(function(t){
+      var pct = scale.maxScale > 0 ? t * 100 / scale.maxScale : 0;
+      return '<span class="week-gridline' + (t === 0 ? " is-zero" : "") +
+        '" style="bottom:' + pct.toFixed(2) + '%"></span>';
+    }).join("") + '</div>' +
+    (stats.average !== null
+      ? '<div class="week-avgline" aria-hidden="true" style="--avg-frac:' +
+        avgFrac.toFixed(4) + '"><span class="week-avglabel">Media ' +
+        esc(fmtMinutes(stats.average)) + '</span></div>'
+      : '') +
+    '<div class="week-days">' +
     stats.days.map(function(d){
       var h = d.available
-        ? Math.max(3, Math.round(d.total * 100 / maxTotal)) : 100;
+        ? Math.max(1.5, d.total * 100 / scale.maxScale) : 100;
       var label = pfWeekDayLabel(d.date, todayStr);
       var totalTxt = d.available ? fmtMinutes(d.total) : "non disponibile";
+      var isMax = !!(stats.maxDay && d.available &&
+        d.date === stats.maxDay.date && d.total > 0);
       return '<button type="button" class="week-day' +
         (d.date === todayStr ? " is-today" : "") +
         (selected && d.date === selected.date ? " is-selected" : "") +
+        (isMax ? " is-max" : "") +
         (d.available ? "" : " is-missing") +
-        '" data-week-date="' + esc(d.date) + '" aria-label="' +
-        esc(label + ": " + totalTxt) + '">' +
+        '" data-week-date="' + esc(d.date) + '" aria-pressed="' +
+        (selected && d.date === selected.date ? "true" : "false") +
+        '" title="' + esc(label + ": " + totalTxt +
+          (isMax ? " (massimo)" : "")) +
+        '" aria-label="' + esc(label + ": " + totalTxt +
+          (isMax ? ", giorno di massimo utilizzo" : "")) + '">' +
+        '<span class="week-value">' +
+        (d.available ? esc(totalTxt) : "—") +
+        (isMax ? '<span class="week-maxbadge">Massimo</span>' : '') +
+        '</span>' +
         '<span class="week-barwrap"><span class="week-bar" ' +
-        'style="height:' + h + '%"></span></span>' +
+        'style="height:' + h.toFixed(2) + '%"></span></span>' +
         '<span class="week-daylabel">' + esc(label) + '</span>' +
         '<span class="week-daytotal">' + esc(totalTxt) + '</span>' +
         '</button>';
-    }).join("") + '</div>';
+    }).join("") + '</div></div></div>';
   if (stats.average !== null) {
     html += '<p class="small"><strong>Media giornaliera:</strong> ' +
       fmtMinutes(stats.average) + ' · <strong>giorno di massimo ' +
@@ -4776,17 +4895,34 @@ function loadUsage(quiet){
         updatedAt: updated && !isNaN(updated) ? updated.getTime() : null };
     }
     var lim = pfLimitForDay(child, targetDate, pfLocalDateStr(new Date()));
-    var confronto = total >= lim.total
+    var confronto = lim.total <= 0
+      ? "Nessun limite giornaliero impostato: usato " + fmtMinutes(total) + "."
+      : total >= lim.total
       ? "Limite giornaliero raggiunto/superato: " + fmtMinutes(total) + " su " + fmtMinutes(lim.total) + "."
       : "Residuo: " + fmtMinutes(lim.total - total) + " su un limite di " + fmtMinutes(lim.total) +
         (lim.extra ? " (inclusi +" + lim.extra + " min extra di oggi)" : "") + ".";
+    var limitBar = lim.total > 0
+      ? '<div class="calc-limitbar" role="img" aria-label="' +
+        esc("Usato " + fmtMinutes(total) + " su limite " +
+          fmtMinutes(lim.total) + ", residuo " +
+          fmtMinutes(Math.max(0, lim.total - total))) + '">' +
+        '<div class="calc-limitbar-track"><span class="calc-limitbar-fill' +
+        (total >= lim.total ? " is-over" : "") + '" style="width:' +
+        Math.min(100, Math.round(total * 100 / lim.total)) + '%"></span></div>' +
+        '<div class="calc-limitbar-labels"><span>Usato <strong>' +
+        esc(fmtMinutes(total)) + '</strong></span><span>Residuo <strong>' +
+        esc(fmtMinutes(Math.max(0, lim.total - total))) +
+        '</strong></span><span>Limite <strong>' + esc(fmtMinutes(lim.total)) +
+        (lim.extra ? " (inclusi +" + lim.extra + " min extra)" : "") +
+        '</strong></span></div></div>'
+      : "";
     var staleNote = (calcDayOffset === 0 && updated && pfUsageStale(updated.getTime()))
       ? '<p class="note small">' + esc(pfStaleText(updated.getTime())) + '</p>' : '';
     if (staleNote) setCalcStatus(pfStaleText(updated.getTime()), false);
     var htmlOut = staleNote + '<p class="calc-total">Totale ' + dayLabel + ' di ' + esc(child.name) +
       ': ' + fmtMinutes(total) + '</p><p class="small muted">' + esc(child.name) + updTxt +
       ' · solo minuti per app, nessun contenuto.</p>' +
-      '<p class="note small">' + esc(confronto) + '</p>';
+      '<p class="note small">' + esc(confronto) + '</p>' + limitBar;
     if (!apps.length) {
       htmlOut += '<p class="muted">Nessuna app conteggiata finora ' + dayLabel + '.</p>';
     }
@@ -4802,7 +4938,7 @@ function loadUsage(quiet){
         '<div class="app-meta"><span class="app-name" title="' + esc(a.name || a.pkg) + '">' + esc(a.name || a.pkg) + '</span>' +
         (a.pkg ? '<span class="pkg" title="' + esc(a.pkg) + '">' + esc(a.pkg) + '</span>' : '') +
         (a.installed === false ? '<span class="badge">disinstallata</span>' : '') +
-        '<div class="calc-bar"><div class="calc-fill" style="width:' + Math.max(2, pct) + '%"></div></div></div>' +
+        '<div class="calc-bar" role="img" aria-label="' + esc((a.name || a.pkg) + ": " + fmtMinutes(min) + ", " + pct + "% del totale") + '"><div class="calc-fill" style="width:' + Math.max(2, pct) + '%"></div></div></div>' +
         '<div><div class="calc-time">' + fmtMinutes(min) + '</div>' +
         '<div class="calc-pct">' + pct + '% del totale</div></div></div>';
     }).join("");
