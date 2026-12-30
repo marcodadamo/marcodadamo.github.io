@@ -1,3 +1,22 @@
+## Webapp v69 — 2026-12-30: collegamento database con retry e banner unico
+
+Solo webapp, cache **v69**, app figlio invariata **3.16**, nessun APK/SQL.
+Foto Marco mobile Regole: banner "servizio account non raggiungibile"
+duplicato. Verifica endpoint: Supabase attivo (Auth health 200), ma
+connessioni singole possono cadere (rete 4G/server) e il client non
+aveva retry: un fetch fallito durante il refresh sessione mostrava
+subito il banner. Ora api() riprova rete/timeout/5xx/429 con backoff
+(0,8/2/4,5 s, timeout 15 s a tentativo), refresh sessione
+single-flight (niente refresh paralleli che invalidano il token),
+errori classificati (rete/timeout/sessione/permessi/schema/server),
+banner unico con causa leggibile, ultimo contatto riuscito, copia
+locale dichiarata cache e pulsante "Riprova collegamento" (+ "Accedi
+di nuovo" se sessione scaduta, profili/regole/coda locali conservati).
+Salvataggio regole fallito anche online entra in coda e parte da solo
+al ritorno del collegamento (retry automatico 15/30/60/120 s).
+Barra salva mobile: spazio in fondo Regole/App, non copre titolo/campi.
+Verifica: ?v=69, Ctrl+F5 se cache vecchia.
+
 ## Webapp v68 — 2026-12-30: grafici Calcolatore desktop chiari
 
 Solo webapp, cache **v68**, app figlio invariata **3.16**, nessun APK/SQL.

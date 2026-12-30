@@ -159,6 +159,17 @@ footer{font-weight:650}
 .calc-now-pkg{font-size:.85rem;color:var(--muted);overflow-wrap:anywhere}
 .calc-now-fresh{margin-top:8px;font-weight:700}
 .offline-banner{position:sticky;top:64px;z-index:40;margin:10px 14px 0;padding:10px 14px;border-radius:14px;background:#fff3cd;border:1px solid #e6c65c;color:#5c4a00;font-weight:600;font-size:.95rem}
+/* v69: banner collegamento unico con causa e pulsante Riprova */
+.conn-banner{margin:10px 14px 0;padding:12px 14px;border-radius:14px;background:#fff3cd;border:1.5px solid #e6c65c;color:#5c4a00;font-weight:600;font-size:.95rem;line-height:1.45}
+.conn-banner .conn-actions{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.conn-banner button{padding:10px 16px;border-radius:999px;font-weight:800}
+@media(max-width:899px){
+  /* v69: la barra salva fissa non copre titolo/campi Regole e App:
+     spazio in fondo al pannello e margine di scorrimento */
+  html{scroll-padding-bottom:190px;scroll-padding-top:120px}
+  #panel-regole,#panel-app{padding-bottom:190px}
+  #panel-regole h2,#panel-regole h3,#panel-app h2,#panel-app h3{scroll-margin-bottom:190px}
+}
 .week-box{border:1.5px solid var(--line);background:#fff;border-radius:18px;padding:14px;margin:12px 0}
 .yt-box{border:1.5px solid #e5b4ae;background:linear-gradient(180deg,#fff5f3,#fff);border-radius:18px;padding:14px;margin:12px 0}
 .yt-title{font-size:1rem;font-weight:900;color:var(--navy);margin:0 0 4px}
@@ -867,6 +878,13 @@ details.guide-item ul,details.guide-item ol{padding-left:1.3em}
 </header>
 
 <div id="offline-banner" class="offline-banner hidden" role="status" aria-live="polite"></div>
+<div id="conn-banner" class="conn-banner hidden" role="alert">
+  <div id="conn-banner-text"></div>
+  <div class="conn-actions">
+    <button type="button" id="btn-conn-retry">🔄 Riprova collegamento</button>
+    <button type="button" id="btn-conn-login" class="secondary hidden">Accedi di nuovo</button>
+  </div>
+</div>
 <div id="msg" class="msg" role="status" aria-live="polite"></div>
 <nav class="pf-nav" id="pf-nav" aria-label="Schede Protezione Figli Genitori">
   <button type="button" data-scheda="oggi" aria-label="Scheda Oggi"><span class="pf-nav-ico" aria-hidden="true"><span class="pf-nav-emoji">☀️</span><span class="pf-nav-svg"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="10" fill="#ffb300"/><g stroke="#ff8f00" stroke-width="4" stroke-linecap="round"><path d="M24 4v7M24 37v7M4 24h7M37 24h7M10 10l5 5M33 33l5 5M38 10l-5 5M15 33l-5 5"/></g></svg></span></span>Oggi<span class="nav-badge hidden" id="nav-browser-badge" aria-label="Richieste in attesa (browser e installazioni)">0</span></button>
@@ -2839,6 +2857,53 @@ function pfFoldRequestsSummary(timeCount, siteCount, appCount){
   if (!t && !si && !a) return "nessuna in attesa";
   return "⏳ " + t + " · 🌐 " + si + " · 📲 " + a;
 }
+/* v69 collegamento database: classificazione errori e retry.
+   Un singolo fetch caduto (connessione chiusa dal server/rete 4G)
+   non deve diventare subito "servizio non raggiungibile":
+   retry con backoff, causa leggibile, banner unico. */
+function pfConnClassify(kind, status){
+  if (kind === "timeout") return "timeout";
+  if (kind === "network") return "network";
+  status = Number(status) || 0;
+  if (status === 401) return "auth";
+  if (status === 403) return "forbidden";
+  if (status === 404) return "schema";
+  if (status === 429) return "rate";
+  if (status >= 500) return "server";
+  if (status >= 400) return "request";
+  return "unknown";
+}
+function pfConnCauseText(cls){
+  return cls === "timeout" ? "il server non ha risposto in tempo (connessione lenta)"
+    : cls === "network" ? "la connessione si è interrotta durante la richiesta"
+    : cls === "auth" ? "la sessione di accesso è scaduta o non è più valida"
+    : cls === "forbidden" ? "il database ha rifiutato l’accesso ai dati (permessi)"
+    : cls === "schema" ? "una tabella del database non risulta attivata"
+    : cls === "rate" ? "troppe richieste ravvicinate: il server chiede di aspettare"
+    : cls === "server" ? "il server del database ha risposto con un errore temporaneo"
+    : "errore di collegamento non classificato";
+}
+function pfRetryDelayMs(attempt){
+  var delays = [800, 2000, 4500, 9000];
+  return delays[Math.min(Math.max(0, Number(attempt) || 0), delays.length - 1)];
+}
+function pfShouldRetry(method, cls, attempt){
+  if ((Number(attempt) || 0) >= 3) return false;
+  if (cls !== "network" && cls !== "timeout" && cls !== "server" && cls !== "rate") return false;
+  method = String(method || "GET").toUpperCase();
+  return method === "GET" || method === "PUT" || method === "PATCH" || method === "POST";
+}
+function pfConnBannerText(cls, lastContactAt, queueCount){
+  var t = "⚠ Collegamento al database non riuscito: " + pfConnCauseText(cls) + ".";
+  if (lastContactAt) t += " Ultimo contatto riuscito alle " + pfFmtTimeSec(lastContactAt) + ".";
+  t += " Stai vedendo la copia salvata su questo dispositivo (cache):" +
+    " il database resta la fonte dei dati e nessuna modifica locale viene persa";
+  t += queueCount ? " (" + queueCount + (queueCount === 1
+      ? " modifica in attesa di invio" : " modifiche in attesa di invio") +
+      ", partirà da sola appena il collegamento torna)."
+    : ".";
+  return t;
+}
 /* PF-PURE-END */
 
 var session = null;          // {access_token, refresh_token, expires_at, user}
@@ -2940,15 +3005,75 @@ function pfUpdateRulesFoldSummaries(){
 }
 
 /* ---------- Supabase Auth (REST) ---------- */
+var pfLastServerContactAt = 0;
+var pfConnRetryTimer = null;
+var pfConnRetryStep = 0;
+function pfNoteServerContact(){
+  pfLastServerContactAt = Date.now();
+  pfConnRetryStep = 0;
+  pfHideConnBanner();
+}
+function pfShowConnBanner(err){
+  var el = $("conn-banner"), txt = $("conn-banner-text");
+  if (!el || !txt) return;
+  var cls = (err && err.connClass) ||
+    pfConnClassify(err && err.network ? "network" : "", err && err.status);
+  txt.textContent = pfConnBannerText(cls, pfLastServerContactAt,
+    (typeof pfActionQueue !== "undefined" ? pfActionQueue.length : 0));
+  var loginBtn = $("btn-conn-login");
+  if (loginBtn) loginBtn.classList.toggle("hidden", cls !== "auth");
+  el.classList.remove("hidden");
+}
+function pfHideConnBanner(){
+  var el = $("conn-banner");
+  if (el) el.classList.add("hidden");
+}
+function pfScheduleConnRetry(){
+  if (pfConnRetryTimer) return;
+  var delays = [15000, 30000, 60000, 120000];
+  var wait = delays[Math.min(pfConnRetryStep, delays.length - 1)];
+  pfConnRetryStep++;
+  pfConnRetryTimer = setTimeout(function(){
+    pfConnRetryTimer = null;
+    if (!navigator.onLine || !session) return;
+    pfRetryConnection(true);
+  }, wait);
+}
+function pfRetryConnection(silent){
+  var btn = $("btn-conn-retry");
+  if (btn && !silent) { btn.disabled = true; btn.textContent = "⏳ Riprovo…"; }
+  var done = function(ok){
+    if (btn) { btn.disabled = false; btn.textContent = "🔄 Riprova collegamento"; }
+    if (ok) {
+      pfHideConnBanner();
+      if (!silent) showMsg("✅ Collegamento al database ripristinato.", "ok");
+    } else {
+      pfScheduleConnRetry();
+    }
+    return ok;
+  };
+  return ensureFreshSession(true).then(function(ok){
+    if (!ok || !session) return done(false);
+    return pfLoadChildrenFromDb(true).then(function(loaded){
+      return pfFlushActionQueue().then(function(){
+        if (loaded) { loadUsage(true); loadBrowserRequests(); }
+        return done(!!loaded);
+      });
+    });
+  }).catch(function(){ return done(false); });
+}
 function api(path, options){
   options = options || {};
+  var method = options.method || "GET";
+  var attempt = options._attempt || 0;
   var headers = {"apikey": SUPABASE_KEY, "Content-Type": "application/json"};
   if (options.token) headers["Authorization"] = "Bearer " + options.token;
   if (options.headers) { for (var h in options.headers) headers[h] = options.headers[h]; }
   var ctrl = ("AbortController" in window) ? new AbortController() : null;
-  var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 20000) : null;
+  var timedOut = false;
+  var timer = ctrl ? setTimeout(function(){ timedOut = true; ctrl.abort(); }, 15000) : null;
   return fetch(SUPABASE_URL + path, {
-    method: options.method || "GET",
+    method: method,
     headers: headers,
     body: options.body ? JSON.stringify(options.body) : undefined,
     signal: ctrl ? ctrl.signal : undefined
@@ -2959,14 +3084,35 @@ function api(path, options){
       try { data = text ? JSON.parse(text) : null; } catch(e) { data = null; }
       if (!res.ok) {
         var detail = (data && (data.msg || data.message || data.error_description || data.error)) || ("Errore " + res.status);
-        var err = new Error(detail); err.status = res.status; err.data = data; throw err;
+        var err = new Error(detail); err.status = res.status; err.data = data;
+        err.connClass = pfConnClassify("", res.status);
+        /* 5xx/429: il server ha risposto, contatto avvenuto ma errore */
+        if (res.status < 500 && res.status !== 429) pfNoteServerContact();
+        if (options.retry !== false && pfShouldRetry(method, err.connClass, attempt)) {
+          return new Promise(function(r){ setTimeout(r, pfRetryDelayMs(attempt)); })
+            .then(function(){
+              var next = {}; for (var k in options) next[k] = options[k];
+              next._attempt = attempt + 1; return api(path, next);
+            });
+        }
+        throw err;
       }
+      pfNoteServerContact();
       return data;
     });
   }, function(e){
     if (timer) clearTimeout(timer);
-    var err = new Error("Servizio account non raggiungibile. Controlla la connessione e riprova: nessun dato è stato salvato sul server.");
-    err.network = true; throw err;
+    var cls = timedOut ? "timeout" : "network";
+    if (options.retry !== false && pfShouldRetry(method, cls, attempt)) {
+      return new Promise(function(r){ setTimeout(r, pfRetryDelayMs(attempt)); })
+        .then(function(){
+          var next = {}; for (var k in options) next[k] = options[k];
+          next._attempt = attempt + 1; return api(path, next);
+        });
+    }
+    var err = new Error("Collegamento al database non riuscito: " + pfConnCauseText(cls) + ".");
+    err.network = cls === "network"; err.timeout = cls === "timeout";
+    err.connClass = cls; throw err;
   });
 }
 function saveSession(data){
@@ -2989,22 +3135,49 @@ function clearSession(){
   session = null;
   try { localStorage.removeItem("pf_session"); } catch(e){}
 }
+var pfRefreshPromise = null;
 function refreshSession(){
-  if (!session || !session.refresh_token) return Promise.reject(new Error("Sessione scaduta: accedi di nuovo."));
-  return api("/auth/v1/token?grant_type=refresh_token", {method:"POST", body:{refresh_token: session.refresh_token}})
-    .then(function(data){ saveSession(data); return data; });
+  if (!session || !session.refresh_token) {
+    var e = new Error("Sessione scaduta: accedi di nuovo.");
+    e.connClass = "auth"; return Promise.reject(e);
+  }
+  /* v69: un solo refresh alla volta. I polling paralleli che
+     rinnovavano insieme potevano invalidare il refresh token
+     ruotato e far cadere la sessione. */
+  if (pfRefreshPromise) return pfRefreshPromise;
+  pfRefreshPromise = api("/auth/v1/token?grant_type=refresh_token",
+    {method:"POST", body:{refresh_token: session.refresh_token}})
+    .then(function(data){ saveSession(data); return data; })
+    .then(function(d){ pfRefreshPromise = null; return d; },
+          function(e){ pfRefreshPromise = null; throw e; });
+  return pfRefreshPromise;
 }
-function ensureFreshSession(){
+function ensureFreshSession(force){
   if (!session) return Promise.resolve(false);
   var now = Math.floor(Date.now()/1000);
-  if (session.expires_at && session.expires_at > now + 60) return Promise.resolve(true);
+  if (!force && session.expires_at && session.expires_at > now + 60) {
+    return Promise.resolve(true);
+  }
+  if (force && session.expires_at && session.expires_at > now + 60) {
+    return Promise.resolve(true);
+  }
   return refreshSession().then(function(){ return true; }, function(e){
-    if (e.network) {
-      showMsg("Sei già collegato su questo dispositivo, ma ora il servizio account non è raggiungibile: puoi usare le regole salvate in locale. " + e.message, "warn");
+    if (e.connClass === "network" || e.connClass === "timeout" ||
+        e.connClass === "server" || e.connClass === "rate") {
+      /* Sessione conservata: si usa la cache locale e si riprova
+         da soli con backoff, senza perdere profili o modifiche. */
+      pfShowConnBanner(e);
+      pfScheduleConnRetry();
       return true;
     }
+    /* Refresh rifiutato (400/401): sessione scaduta davvero.
+       Profili/regole locali e coda NON vengono cancellati:
+       restano salvati per lo stesso account e si ricaricano
+       dopo il nuovo accesso. */
     clearSession();
-    showMsg("La sessione è scaduta: accedi di nuovo.", "warn");
+    pfShowConnBanner(e);
+    showMsg("La sessione è scaduta: accedi di nuovo. Profili, regole e modifiche in attesa su questo dispositivo sono conservati.", "warn");
+    renderAuthState();
     return false;
   });
 }
@@ -3763,7 +3936,16 @@ function pfLoadChildrenFromDb(force){
        database, cosi' desktop e telefono leggono la stessa fonte. */
     localOnly.forEach(function(c){ if (c.syncSecret) syncChild(c); });
     return true;
-  }).catch(function(){ return false; });
+  }).catch(function(e){
+    if (e && (e.connClass || e.network || e.status)) {
+      pfShowConnBanner(e);
+      if (e.connClass === "network" || e.connClass === "timeout" ||
+          e.connClass === "server" || e.connClass === "rate") {
+        pfScheduleConnRetry();
+      }
+    }
+    return false;
+  });
 }
 function syncChildNow(child){
   if (!child) return Promise.resolve(false);
@@ -3839,7 +4021,15 @@ function syncChild(child){
     return Promise.resolve(false);
   }
   return syncChildNow(child).then(function(ok){
-    if (!ok && !navigator.onLine) return syncChild(child);
+    if (!ok) {
+      /* v69: anche online, se l'invio al database fallisce per
+         rete/timeout/server la modifica entra in coda e parte da
+         sola al ritorno del collegamento: mai persa in silenzio. */
+      pfActionQueue = pfQueueAdd(pfActionQueue,
+        {type:"sync", childId:child.id, at:Date.now()});
+      pfSaveQueue();
+      pfScheduleConnRetry();
+    }
     return ok;
   });
 }
@@ -3869,6 +4059,11 @@ $("btn-sync-now").addEventListener("click", function(){
   syncChild(child).then(function(ok){
     if (ok) showMsg("Regole di " + child.name + " sincronizzate: il suo telefono le riceve entro circa un minuto.", "ok");
   });
+});
+$("btn-conn-retry").addEventListener("click", function(){ pfRetryConnection(false); });
+$("btn-conn-login").addEventListener("click", function(){
+  pfHideConnBanner(); showPanel("impostazioni");
+  var em = $("login-email"); if (em) em.focus();
 });
 $("btn-copy-sql").addEventListener("click", function(){
   var text = $("sync-sql").value;
@@ -4667,7 +4862,7 @@ function pfFlushActionQueue(){
         (sent === 1 ? " modifica in coda inviata." : " modifiche in coda inviate."), "ok");
       loadUsage(true); loadBrowserRequests();
     } else if (pfActionQueue.length) {
-      showMsg("⚠ Modifiche ancora in attesa di invio: riprovo da sola appena la connessione torna stabile.", "warn");
+      pfScheduleConnRetry();
     }
     return sent > 0;
   }, function(){
