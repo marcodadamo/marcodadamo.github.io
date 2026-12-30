@@ -3280,7 +3280,7 @@ function renderWhatsappContacts(){
   var info = pfWhatsappContacts(meta);
   if (!info) {
     body.innerHTML = '<p class="muted small">Installa Protezione ' +
-      'Figli 3.15 sul telefono figlio: qui compaiono gli ultimi 5 ' +
+      'Figli 3.16 sul telefono figlio: qui compaiono gli ultimi 5 ' +
       'contatti WhatsApp con cui ha chattato.</p>';
     return;
   }
@@ -3373,7 +3373,7 @@ function renderCallLog(){
   var info = pfCallLog(meta);
   if (!info) {
     body.innerHTML = '<p class="muted small">Installa Protezione ' +
-      'Figli 3.15 sul telefono figlio: qui compaiono le ultime 10 ' +
+      'Figli 3.16 sul telefono figlio: qui compaiono le ultime 10 ' +
       'chiamate telefoniche ricevute, avviate e perse.</p>';
     return;
   }
@@ -3436,12 +3436,19 @@ function pfLocationInfo(meta, nowMs){
         at: Number(meta.locLast.at),
         provider: String(meta.locLast.provider || ""),
         speed: Number(meta.locLast.speed),
-        bearing: Number(meta.locLast.bearing) }
+        bearing: Number(meta.locLast.bearing),
+        fixes: Number(meta.locLast.fixes) || 1,
+        satsUsed: Number(meta.locLast.satsUsed),
+        satsSeen: Number(meta.locLast.satsSeen) }
     : null;
   // 3.15: attuale solo fix entro 2 minuti; approssimativa se
   // precisione >200 m o provider rete/passivo (mai verde).
   var approx = !!last && (last.acc <= 0 || last.acc > 200 ||
     last.provider === "network" || last.provider === "passive");
+  // 3.16: via come certa solo GPS/combinata entro 50 m. A 162 m
+  // (foto Marco 30/12) «Vico Ticino» in grande era fuorviante.
+  var streetReliable = !!last && last.acc > 0 && last.acc <= 50 &&
+    (last.provider === "gps" || last.provider === "fused");
   return {
     permLevel: String(meta.locPermLevel || "none"),
     enabled: meta.locEnabled !== false,
@@ -3449,8 +3456,11 @@ function pfLocationInfo(meta, nowMs){
     coarseOnly: meta.locCoarseOnly === true,
     gpsEnabled: meta.locGpsEnabled !== false,
     searching: meta.locSearching === true &&
-      nowMs - (Number(meta.locSearchAt) || 0) < 90000,
+      nowMs - (Number(meta.locSearchAt) || 0) < 150000,
     diag: String(meta.locDiag || ""),
+    staleCause: String(meta.locStaleCause || ""),
+    lastAttemptAt: Number(meta.locLastAttemptAt) || 0,
+    streetReliable: streetReliable,
     last: last,
     approx: approx,
     current: !!last && nowMs - last.at <= 2 * 60000,
@@ -3466,9 +3476,25 @@ function pfLocationProviderLabel(provider){
   if (provider === "fused") return "combinata";
   return provider || "provider non noto";
 }
+function pfLocationCauseText(info){
+  var c = info ? info.staleCause : "";
+  var map = {
+    no_permission: "permesso posizione assente sul telefono figlio",
+    location_off: "posizione del telefono figlio spenta",
+    coarse_only: "permesso solo «approssimativa», manca la precisa",
+    while_in_use: "permesso solo «durante l’uso», manca «Consenti sempre»: in background non si aggiorna",
+    gps_off: "GPS spento sul telefono figlio",
+    searching: "ricerca GPS in corso",
+    no_fix: "ultima ricerca senza fix GPS (interni o satelliti deboli): avvicina il telefono a una finestra o all’aperto",
+    attempt_overdue: "tentativo in ritardo: telefono spento, offline o servizio fermato dalla batteria",
+    no_fix_yet: "nessun fix ancora ricevuto",
+    waiting_next: "prossimo tentativo automatico entro circa 10 minuti"
+  };
+  return map[c] || "";
+}
 var pfLocPlaceCache = {};
-function pfLocationPlace(lat, lon, el){
-  var key = lat.toFixed(4) + "," + lon.toFixed(4);
+function pfLocationPlace(lat, lon, el, townOnly){
+  var key = (townOnly ? "town:" : "") + lat.toFixed(4) + "," + lon.toFixed(4);
   if (pfLocPlaceCache[key]) {
     if (el) el.textContent = pfLocPlaceCache[key];
     return;
@@ -3476,11 +3502,19 @@ function pfLocationPlace(lat, lon, el){
   if (!navigator.onLine) return;
   fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2" +
       "&lat=" + encodeURIComponent(lat) +
-      "&lon=" + encodeURIComponent(lon) + "&zoom=16",
+      "&lon=" + encodeURIComponent(lon) +
+      "&zoom=" + (townOnly ? "10" : "16") + "&addressdetails=1",
       {headers: {"Accept": "application/json"}})
     .then(function(r){ return r.ok ? r.json() : null; })
     .then(function(j){
-      var name = j && j.display_name ? String(j.display_name) : "";
+      var name = "";
+      if (townOnly && j && j.address) {
+        var a = j.address;
+        var town = a.city || a.town || a.village || a.municipality || "";
+        if (town) name = "Zona approssimativa · " + town;
+      } else if (j && j.display_name) {
+        name = String(j.display_name);
+      }
       if (name) {
         pfLocPlaceCache[key] = name;
         if (el && document.body.contains(el)) el.textContent = name;
@@ -3493,7 +3527,7 @@ function renderLocationCard(meta, child){
   var info = pfLocationInfo(meta);
   if (!info) {
     body.innerHTML = '<p class="muted small">Installa Protezione ' +
-      'Figli 3.15 sul telefono figlio e attiva la posizione ' +
+      'Figli 3.16 sul telefono figlio e attiva la posizione ' +
       '«Consenti sempre» (card «📍 Posizione per il genitore» → ' +
       'pulsante genitore con PIN).</p>';
     return;
@@ -3533,8 +3567,8 @@ function renderLocationCard(meta, child){
   }
   if (info.searching) {
     html += '<p class="small"><strong>⏳ Ricerca posizione ' +
-      'precisa in corso…</strong> attendi circa un minuto e ' +
-      'ricarica la Home.</p>';
+      'precisa in corso…</strong> la ricerca dura fino a ' +
+      '2 minuti e questa card si aggiorna da sola.</p>';
   }
   if (info.last) {
     var l = info.last;
@@ -3550,8 +3584,9 @@ function renderLocationCard(meta, child){
         ' (' + ageMin + ' min fa, non attuale)' +
         (info.approx ? ' · approssimativa' : '');
     html += '<div class="loc-place" id="dash-location-place">' +
-      esc(info.approx ? "Zona approssimativa" :
-        l.lat.toFixed(5) + ", " + l.lon.toFixed(5)) + '</div>' +
+      esc(info.streetReliable
+        ? l.lat.toFixed(5) + ", " + l.lon.toFixed(5)
+        : "Zona approssimativa") + '</div>' +
       '<p class="small muted">' + status +
       ' · precisione circa ' + Math.max(1, Math.round(l.acc)) + ' m' +
       ' · fonte: ' + esc(pfLocationProviderLabel(l.provider)) +
@@ -3563,12 +3598,21 @@ function renderLocationCard(meta, child){
       '<p class="small muted">Coordinate: ' +
       esc(l.lat.toFixed(5) + ", " + l.lon.toFixed(5)) +
       (info.diag ? ' · diagnosi: ' + esc(info.diag) : '') + '</p>' +
-      (info.approx
-        ? '<p class="small muted">Indirizzo non mostrato: con ' +
-          'precisione scarsa sarebbe fuorviante. Tocca «Aggiorna ' +
-          'posizione» per una ricerca GPS precisa.</p>'
-        : '<p class="small muted">Indirizzo ricavato da ' +
-          'OpenStreetMap Nominatim dalle coordinate.</p>') +
+      (info.streetReliable
+        ? '<p class="small muted">Indirizzo ricavato da ' +
+          'OpenStreetMap Nominatim dalle coordinate.</p>'
+        : '<p class="small muted">Precisione circa ' +
+          Math.max(1, Math.round(l.acc)) + ' m: la via può non ' +
+          'essere quella esatta, per questo non è mostrata come ' +
+          'certa. Tocca «Aggiorna posizione» all’aperto o vicino ' +
+          'a una finestra.</p>') +
+      (!info.current && pfLocationCauseText(info)
+        ? '<p class="small"><strong>Perché non è attuale:</strong> ' +
+          esc(pfLocationCauseText(info)) +
+          (info.lastAttemptAt
+            ? ' · ultimo tentativo alle ' +
+              fmtTime(info.lastAttemptAt) : '') + '.</p>'
+        : '') +
       '<div class="loc-actions">' +
       '<a class="button secondary" target="_blank" rel="noopener" ' +
       'href="' + esc(maps) + '">🗺️ Apri nella mappa</a>' +
@@ -3581,21 +3625,25 @@ function renderLocationCard(meta, child){
       'id="btn-loc-refresh">📍 Aggiorna posizione</button></div>';
   }
   body.innerHTML = html;
-  if (info.last && !info.approx) {
+  if (info.last && info.streetReliable) {
     pfLocationPlace(info.last.lat, info.last.lon,
-      $("dash-location-place"));
+      $("dash-location-place"), false);
+  } else if (info.last && info.last.acc > 0 && info.last.acc <= 500) {
+    pfLocationPlace(info.last.lat, info.last.lon,
+      $("dash-location-place"), true);
   }
   var btn = $("btn-loc-refresh");
   if (btn && child) {
     btn.addEventListener("click", function(){
       child.locRequestAt = Date.now();
+      window.pfLocRefreshAt = Date.now();
       persistChildren();
       btn.disabled = true;
       btn.textContent = "⏳ Ricerca posizione precisa…";
       syncChild(child);
       showMsg("Ricerca posizione precisa avviata: il telefono " +
-        "figlio cerca il GPS per circa un minuto. Poi ricarica " +
-        "la Home: deve risultare il paese giusto con fonte GPS.", "ok");
+        "figlio cerca il GPS fino a 2 minuti e questa card si " +
+        "aggiorna da sola con esito e ora.", "ok");
     });
   }
 }
@@ -4080,6 +4128,14 @@ setInterval(function(){
   if (typeof currentScheda !== "undefined" &&
       currentScheda === "calcolatore" && session && !document.hidden) {
     renderCurrentApp();
+    loadUsage(true);
+  }
+  // 3.16: durante la ricerca posizione (o 3 min dopo il tocco)
+  // la Home si aggiorna da sola finche' arriva l'esito.
+  if (typeof currentScheda !== "undefined" &&
+      currentScheda === "home" && session && !document.hidden &&
+      window.pfLocRefreshAt &&
+      Date.now() - window.pfLocRefreshAt < 180000) {
     loadUsage(true);
   }
 }, 12000);

@@ -1,3 +1,21 @@
+## 3.16 — 2026-12-30: posizione figlio precisa (webapp v63)
+
+Segnalazione Marco 30/12: «Vico Ticino, Ascoli Satriano» con
+precisione 162 m e dato vecchio 28 minuti. Cause: ricerca GPS
+25/60 s con fine anticipata a 150 m, via mostrata come certa a
+162 m, cadenza da fermo 15 minuti, nessuna causa del dato vecchio,
+servizio foreground senza tipo location su Android 14.
+Ora: ricerca 45 s periodica / 120 s manuale, fine solo ≤30 m
+(≤50 m dopo 60/30 s), media ponderata fix GPS buoni (precisione
+mai migliore del miglior fix), satelliti GNSS in diagnosi,
+cadenza 5 min movimento / 10 fermo, tipo FGS location.
+PF Genitori: via certa solo ≤50 m GPS, oltre zona
+approssimativa/paese con «la via può non essere quella esatta»,
+causa dato vecchio + ultimo tentativo, polling card durante
+ricerca. Storico max 48 punti utili deduplicati.
+App figlio **3.16 (versionCode 37)**, stessa firma, sopra 3.15;
+cache webapp **v63**; nessun SQL/reset/Accessibilità.
+
 # Protezione Figli — Genitori (webapp PWA del genitore)
 
 Pagina web/PWA per il genitore: account, profili figli, regole (limite
