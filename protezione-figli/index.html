@@ -649,6 +649,81 @@ details.guide-item ul,details.guide-item ol{padding-left:1.3em}
   .wrap{padding-left:14px;padding-right:14px}
   header{margin:0;padding-left:32px;padding-right:32px}
 }
+
+/* ===== v67: grafica desktop uguale alla foto modello Marco 1600x900 =====
+   Misure modello: sidebar 260, logo 155, menu da y245 voci 78-80,
+   header a filo alto/destro h145, schede/card inset 25px nella colonna. */
+@media(min-width:1024px){
+  :root{--pf-side-w:clamp(232px,16.25vw,300px);--pf-main-inset:clamp(16px,1.5625vw,28px)}
+  html{scroll-padding-top:92px;scroll-padding-bottom:160px}
+  body{padding-left:var(--pf-side-w);overflow-x:clip;background:linear-gradient(180deg,#dff0ff 0,#f2f8ff 42%,#e2f2ff 100%)}
+  body::after{left:0;height:clamp(54px,7.5vh,92px);z-index:0;opacity:1}
+  .wrap{position:relative;z-index:1;width:calc(100vw - var(--pf-side-w));max-width:none;margin:0;padding:0 0 92px;box-sizing:border-box}
+  .pf-sidebar{width:var(--pf-side-w);padding:clamp(24px,3.9vh,35px) 15px 0;overflow:hidden;
+    background:radial-gradient(480px 300px at 115% 4%,rgba(0,150,255,.55),transparent 62%),radial-gradient(420px 320px at -25% 88%,rgba(0,170,255,.65),transparent 64%),linear-gradient(180deg,#075cbf 0,#04418f 48%,#032d6d 100%)}
+  .pf-sidebar::before{left:-32%;right:-38%;bottom:-190px;height:clamp(300px,37vh,390px);transform:rotate(-6deg)}
+  .pf-side-logo{width:clamp(132px,9.7vw,168px);margin:0 auto clamp(34px,6.1vh,55px);border-radius:30px}
+  .pf-side-nav{gap:0}
+  .pf-side-btn{min-height:clamp(64px,8.7vh,80px);padding:0 clamp(14px,1.5vw,24px);gap:clamp(12px,1.25vw,20px);border-radius:18px;font-size:clamp(18px,1.31vw,22px);font-weight:500;line-height:1.15;white-space:nowrap}
+  .pf-side-btn.is-active{font-weight:600;background:linear-gradient(90deg,#1598ff,#0573e8)}
+  .pf-side-ico{flex-basis:clamp(28px,2.1vw,34px);width:clamp(28px,2.1vw,34px);height:clamp(28px,2.1vw,34px)}
+  .pf-side-ico svg{width:100%;height:100%}
+  .pf-side-badge{margin-left:4px;min-width:28px;height:28px;font-size:16px}
+  .pf-side-foot{margin-top:auto;padding:18px 8px clamp(24px,3.9vh,35px)}
+  .pf-side-shield{width:clamp(52px,3.9vw,64px);height:clamp(52px,3.9vw,64px);margin-bottom:12px}
+  .pf-side-motto{font-size:clamp(19px,1.375vw,23px);line-height:1.38;font-weight:500}
+  header{position:relative;top:auto;margin:0;width:100%;min-height:clamp(126px,16.1vh,145px);box-sizing:border-box;
+    padding:22px clamp(34px,2.8vw,48px) 30px clamp(42px,4.1vw,66px);
+    border-radius:0 0 0 44px;overflow:hidden;box-shadow:none;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1340 145' preserveAspectRatio='none'%3E%3Cpath d='M520 0c210 62 390 48 570-12 92-31 176-24 250 12v52C1120 112 900 92 720 48 620 24 560 10 520 0z' fill='%2339b6ff' opacity='.30'/%3E%3Cpath d='M700 145c190-58 390-58 640-24v24z' fill='%237fd0ff' opacity='.42'/%3E%3Cpath d='M0 118c280 38 540-24 850-4 190 12 350 0 490-26v57H0z' fill='%23009bf2' opacity='.22'/%3E%3Cpath d='M880 0c130 42 260 34 460-16v34c-150 58-320 48-460-18z' fill='%23b9e8ff' opacity='.30'/%3E%3C/svg%3E") center/100% 100% no-repeat,linear-gradient(100deg,#052f73 0,#064a9f 52%,#0870d8 100%)}
+  header h1{font-size:clamp(38px,3.25vw,54px);line-height:1.05;font-weight:850;letter-spacing:-.025em;white-space:nowrap}
+  header .subtitle{font-size:clamp(18px,1.375vw,22px);line-height:1.25;margin-top:8px;white-space:nowrap}
+  .header-actions{align-items:center;flex:0 0 auto}
+  .header-btn{width:clamp(54px,3.9vw,64px);height:clamp(54px,3.9vw,64px);background:rgba(3,48,110,.55);border:2px solid rgba(150,210,255,.75)}
+  .header-svg{width:clamp(27px,1.95vw,32px);height:clamp(27px,1.95vw,32px);color:#ffd400}
+  #btn-header-settings .header-svg{color:#fff}
+  .header-btn + .header-btn{margin-left:34px;box-shadow:-18px 0 0 -17px rgba(255,255,255,.7)}
+  .pf-nav{position:sticky;top:10px;z-index:55;width:calc(100% - (var(--pf-main-inset) * 2));margin:20px var(--pf-main-inset) 25px;
+    min-height:70px;padding:6px;box-sizing:border-box;border-radius:999px;gap:0;background:#fff;box-shadow:0 12px 30px rgba(10,50,110,.16)}
+  .pf-nav button{min-height:58px;padding:6px 10px;gap:12px;border-radius:999px;font-size:clamp(19px,1.5vw,24px);font-weight:750;line-height:1;flex-direction:row}
+  .pf-nav button[data-scheda="oggi"]{flex:1.05}.pf-nav button[data-scheda="regole"]{flex:1.28}
+  .pf-nav button[data-scheda="app"]{flex:.92}.pf-nav button[data-scheda="calcolatore"]{flex:1.48}
+  .pf-nav button[data-scheda="home"]{flex:1.32}
+  .pf-nav-ico{display:grid;place-items:center;flex:0 0 auto}
+  .pf-nav-svg{width:clamp(34px,2.625vw,43px);height:clamp(34px,2.625vw,43px)}
+  .pf-nav button[aria-current="page"]{background:linear-gradient(90deg,#0a86ff,#0563d8)}
+  .pf-panel,.offline-banner,#msg{margin-left:var(--pf-main-inset);margin-right:var(--pf-main-inset)}
+  .card{width:100%;box-sizing:border-box;border-radius:30px;padding:20px 30px 30px;margin:0 0 24px;box-shadow:0 18px 42px rgba(5,60,130,.13)}
+  .card h2{font-size:clamp(32px,2.5vw,40px);line-height:1.1;margin:0;padding-bottom:9px}
+  #dash-saluto{font-size:clamp(18px,1.375vw,22px);line-height:1.35;margin:8px 0 12px}
+  .pf-fold-bovser{border-radius:24px;margin:0 0 28px;border:2px solid #a9cdf3;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 150' preserveAspectRatio='none'%3E%3Cpath d='M560 150 850 0h175L760 150z' fill='%23ffffff' opacity='.36'/%3E%3Cpath d='M760 150 1050 0h150L940 150z' fill='%237fc4ff' opacity='.42'/%3E%3Cpath d='M0 124c260-38 520 24 820-10 150-17 280-12 380 4v32H0z' fill='%23ffffff' opacity='.30'/%3E%3C/svg%3E") center/100% 100% no-repeat,linear-gradient(100deg,#eef6ff,#d6ebff)}
+  .pf-fold-bovser .pf-fold-btn{min-height:113px;padding:12px 24px;gap:22px}
+  .bovser-fold-icon{width:clamp(72px,5.625vw,92px);height:clamp(72px,5.625vw,92px);border-radius:22px}
+  .pf-fold-bovser .pf-fold-title,#fold-title-home-bovser::after{font-size:clamp(28px,2.125vw,34px);line-height:1.1}
+  .pf-fold-bovser .pf-fold-summary{font-size:clamp(18px,1.375vw,22px);line-height:1.3;margin-top:7px}
+  .pf-fold-bovser .pf-fold-arrow{width:58px;height:58px;font-size:38px}
+  .pf-profile-block{margin-top:0}
+  .card .pf-profile-title,label[for="dash-child"]{font-size:clamp(26px,2vw,32px);line-height:1.15;margin:0;padding-bottom:10px}
+  .pf-profile-block .muted,#home-profile-text{font-size:clamp(18px,1.375vw,22px);line-height:1.35;margin:10px 0 24px}
+  .dash-summary{min-height:70px;box-sizing:border-box;display:flex;align-items:center;padding:16px 24px 16px 84px;border-radius:18px;font-size:clamp(17px,1.3vw,21px);line-height:1.3;margin:0 0 16px}
+  .dash-summary::before{left:22px;width:40px;height:40px;font-size:28px}
+  .loc-box{min-height:102px;box-sizing:border-box;padding:16px 138px 16px 28px;border-radius:24px;margin:0 0 18px}
+  .loc-title{font-size:clamp(25px,1.9vw,30px);line-height:1.15;margin:0;padding-bottom:7px}
+  .loc-box .muted,#dash-location-body{font-size:clamp(17px,1.3vw,21px);line-height:1.35}
+  .pf-location-pin{right:48px;width:58px}
+  .pf-home-access{margin-top:16px}
+  .loc-box p{margin:8px 0 0}
+  footer{display:none}
+}
+@media(min-width:1024px) and (max-width:1250px){
+  .wrap{padding-bottom:92px}
+  header h1{font-size:clamp(34px,3.4vw,42px)}
+  header .subtitle{font-size:17px}
+  .pf-nav button{font-size:18px;gap:8px;padding-left:6px;padding-right:6px}
+  .pf-nav-svg{width:32px;height:32px}
+  .card{padding:24px}
+}
 </style>
 </head>
 <body>

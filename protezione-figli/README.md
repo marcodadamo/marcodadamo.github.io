@@ -1,3 +1,15 @@
+## Webapp v67 — 2026-12-30: grafica desktop uguale alla foto modello Marco
+
+Solo webapp, cache **v67**, app figlio invariata **3.16**, nessun APK/SQL.
+A 1600x900: sidebar circa 260px con logo 155px e menu da y245, header blu
+a filo bordo superiore/destro alto circa 145px con onde, barra schede e
+card inset 25px nella colonna principale, icone/testi alle dimensioni del
+modello, Browser chiuso con soli 2 download, Profilo/banner giallo/Posizione
+come foto, onda fondo integrata. Header non piu' sticky sopra i titoli;
+barra schede sticky con offset. Home e Dashboard restano distinte, Linee
+guida/database/monitoraggio invariati, mobile invariato. Dati reali possono
+differire dalla foto. Verifica: ?v=67, Ctrl+F5 se cache vecchia.
+
 ## Webapp v66 — 2026-12-30: allineamento desktop header/schede/contenuto
 
 Solo webapp, cache **v66**, app figlio invariata **3.16**, nessun APK/SQL.
