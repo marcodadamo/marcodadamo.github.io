@@ -805,6 +805,71 @@ details.guide-item ul,details.guide-item ol{padding-left:1.3em}
   .week-maxbadge{display:block;width:fit-content;margin:2px auto 0}
   .week-daylabel{font-size:.88rem;text-align:center}
 }
+
+/* ===== v70: landing desktop pre-login uguale alla foto Marco =====
+   Solo >=1024px e senza sessione: scena 1672x941 intera, form reale
+   sovrapposto ai campi disegnati. Dopo login resta desktop v67-v69. */
+.pf-landing{display:none}
+.pf-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+@media(min-width:1024px){
+  body.pf-landing-active{padding-left:0!important;overflow:hidden;background:#064a9f}
+  body.pf-landing-active::after{display:none}
+  body.pf-landing-active .pf-sidebar,body.pf-landing-active .wrap{display:none!important}
+  body.pf-landing-active #pf-splash{display:none!important}
+  body.pf-landing-active .pf-landing{display:block;position:fixed;inset:0;z-index:90;background:linear-gradient(180deg,#043a86,#0870d8 55%,#043a86)}
+  .pf-landing-stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:min(100vw,177.68vh);height:min(100vh,56.28vw);aspect-ratio:1672/941;
+    container-type:size;overflow:hidden;background:#0870d8;box-shadow:0 0 60px rgba(0,25,70,.45)}
+  .pf-landing-img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;user-select:none;-webkit-user-drag:none}
+  .pf-landing-menu{position:absolute;top:1.2%;height:7.6%;background:transparent!important;box-shadow:none!important;
+    border:0;border-radius:999px;color:transparent;font-size:1px;padding:0;cursor:pointer}
+  .pf-landing-menu:hover{background:rgba(255,214,0,.14)!important;transform:none}
+  .pf-landing-menu:focus-visible,.pf-landing-link:focus-visible,.pf-landing-eye:focus-visible{
+    outline:.28cqw solid #ffd400;outline-offset:.18cqw}
+  .pf-landing-menu-home{left:29.4%;width:7.4%}
+  .pf-landing-menu-sicurezza{left:38.3%;width:8.7%}
+  .pf-landing-menu-funzioni{left:47.8%;width:11.2%}
+  .pf-landing-menu-info{left:59.2%;width:5.2%}
+  .pf-landing-menu-assistenza{left:64.8%;width:8.6%}
+  .pf-landing-field{position:absolute;left:67.46%;width:27.93%;height:6.16%}
+  .pf-landing-field-email{top:31.03%}
+  .pf-landing-field-password{top:38.79%}
+  .pf-landing-field input{width:100%;height:100%;box-sizing:border-box;border:.16cqw solid #a9cdec;border-radius:999px;
+    background:linear-gradient(180deg,#ffffff,#eaf5ff);color:#07295e;font-size:1.5cqw;font-weight:600;
+    padding:0 3.6cqw 0 4.15cqw;box-shadow:inset 0 .12cqw .35cqw rgba(5,70,150,.10);outline:none}
+  .pf-landing-field input::placeholder{color:#6d93b8;font-weight:500;opacity:1}
+  .pf-landing-field input:focus{border-color:#f2b705;box-shadow:0 0 0 .28cqw rgba(255,212,0,.55),inset 0 .12cqw .35cqw rgba(5,70,150,.10)}
+  .pf-landing-field-icon{position:absolute;left:1.25cqw;top:50%;transform:translateY(-50%);width:1.95cqw;height:1.95cqw;color:#075fbd;pointer-events:none}
+  .pf-landing-field-icon svg{width:100%;height:100%;display:block}
+  .pf-landing-eye{position:absolute;right:.65cqw;top:50%;transform:translateY(-50%);width:3cqw;height:78%;
+    display:grid;place-items:center;background:transparent!important;box-shadow:none!important;border:0;border-radius:999px;
+    color:#075fbd;padding:0;cursor:pointer}
+  .pf-landing-eye svg{width:2cqw;height:2cqw;display:block}
+  .pf-landing-submit{position:absolute;left:66.99%;top:48.03%;width:28.71%;height:7.44%;
+    display:flex;align-items:center;justify-content:center;gap:1cqw;border:.22cqw solid #ffd400;border-radius:999px;
+    background:linear-gradient(180deg,#0a86ff,#044a9f);color:#fff;font-size:2.05cqw;font-weight:850;letter-spacing:.01em;
+    box-shadow:0 .45cqw 1cqw rgba(3,45,105,.35),inset 0 .12cqw 0 rgba(255,255,255,.45);cursor:pointer;padding:0}
+  .pf-landing-submit:hover{background:linear-gradient(180deg,#1598ff,#0563d8)}
+  .pf-landing-submit:focus-visible,.pf-landing-recover:focus-visible{outline:.3cqw solid #ffd400;outline-offset:.22cqw}
+  .pf-landing-submit svg{width:2.2cqw;height:2.2cqw}
+  .pf-landing-submit:disabled{opacity:.72;cursor:wait}
+  .pf-landing-recover{position:absolute;left:71.47%;top:62.70%;width:20.33%;height:5.52%;
+    display:flex;align-items:center;justify-content:center;gap:.7cqw;border:.16cqw solid #075fbd;border-radius:999px;
+    background:linear-gradient(180deg,#ffffff,#eaf5ff);color:#064a9f;font-size:1.28cqw;font-weight:800;
+    box-shadow:0 .25cqw .7cqw rgba(3,45,105,.18);cursor:pointer;padding:0}
+  .pf-landing-recover:hover{background:#fff}
+  .pf-landing-recover svg{width:1.75cqw;height:1.75cqw;color:#075fbd}
+  .pf-landing-links{position:absolute;left:64.9%;top:72.35%;width:29.6%;display:flex;justify-content:center;align-items:center;gap:.45cqw;flex-wrap:wrap}
+  .pf-landing-link{background:rgba(3,45,105,.78)!important;color:#fff!important;box-shadow:none!important;border:1px solid rgba(255,255,255,.55);
+    border-radius:999px;padding:.42cqw .78cqw;font-size:.88cqw;font-weight:750;line-height:1.15;cursor:pointer;white-space:nowrap}
+  .pf-landing-link:hover{background:rgba(3,45,105,.94)!important;text-decoration:underline}
+  .pf-landing-status{position:absolute;left:58.5%;top:10.15%;width:38.5%;box-sizing:border-box;display:none;
+    background:#fff;border:.18cqw solid #f2b705;color:#7a2d00;border-radius:1.1cqw;padding:.75cqw 1cqw;
+    font-size:1.02cqw;font-weight:750;line-height:1.3;box-shadow:0 .5cqw 1.2cqw rgba(3,45,105,.30);z-index:3}
+  .pf-landing-status.show{display:block}
+  .pf-landing-status.ok{border-color:#00a878;color:#045c43}
+  .pf-landing-status.err{border-color:#e05252;color:#8f1d12}
+}
 </style>
 </head>
 <body>
@@ -813,6 +878,13 @@ details.guide-item ul,details.guide-item ol{padding-left:1.3em}
 (function(){
   var splash=document.getElementById("pf-splash");
   if(!splash) return;
+  try{
+    var pfStored=JSON.parse(localStorage.getItem("pf_session")||"null");
+    var pfExpired=!pfStored||!pfStored.access_token||(pfStored.expires_at&&pfStored.expires_at<Math.floor(Date.now()/1000));
+    if(window.innerWidth>=1024&&pfExpired&&!/type=recovery/.test(window.location.hash||"")){
+      document.body.classList.add("pf-landing-active"); splash.style.display="none"; return;
+    }
+  }catch(e){}
   var started=Date.now(), done=false, minTimer=null, maxTimer=null;
   function hide(){
     if(done) return; done=true;
@@ -832,6 +904,41 @@ details.guide-item ul,details.guide-item ol{padding-left:1.3em}
   else window.addEventListener("load",hideAfterMinimum,{once:true});
 })();
 </script>
+
+<section class="pf-landing" id="pf-landing" aria-label="Protezione Figli, accesso area personale">
+  <div class="pf-landing-stage">
+    <img class="pf-landing-img" src="landing-desktop.webp" alt="Protezione Figli: famiglia, scudo blu e oro, slogan Insieme per un mondo più sicuro" width="1672" height="941" fetchpriority="high" decoding="sync">
+    <nav aria-label="Menu pagina principale">
+      <button type="button" class="pf-landing-menu pf-landing-menu-home" data-landing-menu="home" aria-label="Home">Home</button>
+      <button type="button" class="pf-landing-menu pf-landing-menu-sicurezza" data-landing-menu="sicurezza" aria-label="Sicurezza">Sicurezza</button>
+      <button type="button" class="pf-landing-menu pf-landing-menu-funzioni" data-landing-menu="funzioni" aria-label="Funzionalità">Funzionalità</button>
+      <button type="button" class="pf-landing-menu pf-landing-menu-info" data-landing-menu="info" aria-label="Info">Info</button>
+      <button type="button" class="pf-landing-menu pf-landing-menu-assistenza" data-landing-menu="assistenza" aria-label="Assistenza">Assistenza</button>
+    </nav>
+    <div class="pf-landing-status" id="pf-landing-status" role="status" aria-live="polite"></div>
+    <form id="pf-landing-form" novalidate>
+      <div class="pf-landing-field pf-landing-field-email">
+        <label class="pf-sr-only" for="pf-landing-email">Email</label>
+        <span class="pf-landing-field-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M4 21c.8-4.2 3.8-6.4 8-6.4s7.2 2.2 8 6.4z" fill="currentColor"/></svg></span>
+        <input id="pf-landing-email" type="email" autocomplete="email" placeholder="Email" required>
+      </div>
+      <div class="pf-landing-field pf-landing-field-password">
+        <label class="pf-sr-only" for="pf-landing-password">Password</label>
+        <span class="pf-landing-field-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="12" cy="15" r="1.8" fill="#fff"/></svg></span>
+        <input id="pf-landing-password" type="password" autocomplete="current-password" placeholder="Password" required>
+        <button type="button" class="pf-landing-eye" id="pf-landing-eye" aria-label="Mostra password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></button>
+      </div>
+      <button type="submit" class="pf-landing-submit" id="pf-landing-submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h11M11 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Accedi</span></button>
+    </form>
+    <button type="button" class="pf-landing-recover" id="pf-landing-recover"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="4" fill="currentColor"/><path d="M2.5 21c.7-4 3.5-6.1 7.5-6.1 2.2 0 4 .7 5.3 2" fill="currentColor"/><path d="M17 15v6M14 18h6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Recupera password</button>
+    <div class="pf-landing-links" aria-label="Altre azioni">
+      <button type="button" class="pf-landing-link" id="pf-landing-register">Registrati</button>
+      <button type="button" class="pf-landing-link btn-download-apk" data-status="pf-landing-apk-status">⬇ App figlio 3.16 (APK)</button>
+      <button type="button" class="pf-landing-link" id="pf-landing-privacy">Privacy e termini</button>
+      <span class="pf-sr-only" id="pf-landing-apk-status" aria-live="polite"></span>
+    </div>
+  </div>
+</section>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="pf-ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#fcaf45"/><stop offset=".35" stop-color="#f56040"/><stop offset=".6" stop-color="#d62976"/><stop offset=".82" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient>
 <linearGradient id="pf-tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#37aef2"/><stop offset="1" stop-color="#1e96dc"/></linearGradient>
@@ -2904,6 +3011,9 @@ function pfConnBannerText(cls, lastContactAt, queueCount){
     : ".";
   return t;
 }
+function pfLandingEligible(width, hasSession, hasRecovery, dismissed){
+  return Number(width) >= 1024 && !hasSession && !hasRecovery && !dismissed;
+}
 /* PF-PURE-END */
 
 var session = null;          // {access_token, refresh_token, expires_at, user}
@@ -3227,6 +3337,93 @@ function persistChildren(){
   catch(e){ /* cache locale non disponibile: la fonte autorevole resta il database */ }
 }
 
+
+/* v70 landing desktop pre-login */
+var pfLandingDismissed = false;
+function pfUpdateLanding(){
+  var active = pfLandingEligible(window.innerWidth, !!session, !!recoveryToken, pfLandingDismissed);
+  document.body.classList.toggle("pf-landing-active", active);
+  if (active) {
+    var splash = $("pf-splash");
+    if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
+  }
+  return active;
+}
+function pfLandingStatus(text, kind){
+  var el = $("pf-landing-status"); if (!el) return;
+  el.textContent = text || "";
+  el.className = "pf-landing-status" + (text ? " show " + (kind || "") : "");
+}
+function pfLeaveLanding(panel, tab, guideId){
+  pfLandingDismissed = true;
+  pfUpdateLanding();
+  showPanel(panel || "impostazioni");
+  if (tab) selectTab(tab);
+  if (guideId) {
+    var d = $(guideId);
+    if (d) {
+      d.classList.remove("hidden"); d.open = true;
+      setTimeout(function(){ d.scrollIntoView({behavior:"smooth", block:"start"}); }, 60);
+    }
+  }
+}
+window.addEventListener("resize", pfUpdateLanding);
+document.querySelectorAll("[data-landing-menu]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var item = btn.getAttribute("data-landing-menu");
+    if (item === "home") { pfLandingDismissed = false; pfUpdateLanding(); $("pf-landing-email").focus(); return; }
+    var guide = item === "sicurezza" ? "guida-privacy"
+      : item === "funzioni" ? "guida-regole"
+      : item === "info" ? "guida-limiti" : "guida-problemi";
+    pfLeaveLanding("linee-guida", null, guide);
+  });
+});
+$("pf-landing-register").addEventListener("click", function(){
+  pfLeaveLanding("impostazioni", "register");
+  setTimeout(function(){ $("reg-name").focus(); }, 80);
+});
+$("pf-landing-recover").addEventListener("click", function(){
+  var email = $("pf-landing-email").value.trim();
+  pfLeaveLanding("impostazioni", "recover");
+  if (email) $("recover-email").value = email;
+  setTimeout(function(){ $(email ? "recover-email" : "recover-email").focus(); }, 80);
+});
+$("pf-landing-privacy").addEventListener("click", function(){
+  pfLeaveLanding("linee-guida", null, "guida-privacy");
+});
+$("pf-landing-eye").addEventListener("click", function(){
+  var input = $("pf-landing-password"), show = input.type === "password";
+  input.type = show ? "text" : "password";
+  this.setAttribute("aria-pressed", show ? "true" : "false");
+  this.setAttribute("aria-label", show ? "Nascondi password" : "Mostra password");
+  input.focus();
+});
+["pf-landing-email","pf-landing-password"].forEach(function(id){
+  $(id).addEventListener("input", function(){ pfLandingStatus(""); });
+});
+$("pf-landing-form").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var email = $("pf-landing-email").value.trim();
+  var password = $("pf-landing-password").value;
+  if (!email || !password) { pfLandingStatus("Inserisci email e password per accedere.", "err"); return; }
+  if (!navigator.onLine) { pfLandingStatus("Sei offline: l’accesso richiede internet. Riprova quando la connessione torna.", "err"); return; }
+  var btn = $("pf-landing-submit");
+  btn.disabled = true; btn.querySelector("span").textContent = "Accesso…";
+  pfLandingStatus("");
+  $("login-email").value = email; $("login-password").value = password;
+  api("/auth/v1/token?grant_type=password", {
+    method:"POST", body:{email: email, password: password}
+  }).then(function(data){
+    saveSession(data); pfLandingDismissed = false; renderAuthState(); showPanel("home");
+    showMsg("Accesso effettuato. Ecco la Dashboard con il riepilogo di oggi.", "ok");
+  }).catch(function(e){
+    btn.disabled = false; btn.querySelector("span").textContent = "Accedi";
+    if (/confirm/i.test(e.message)) pfLandingStatus("Account non ancora confermato: apri l’email di conferma e tocca il link, poi riprova ad accedere.", "err");
+    else if (!e.network) pfLandingStatus("Accesso non riuscito: controlla email e password.", "err");
+    else pfLandingStatus(e.message, "err");
+  });
+});
+
 function renderAuthState(){
   var logged = !!session && !recoveryToken;
   $("auth-card").classList.toggle("hidden", logged);
@@ -3255,6 +3452,7 @@ function renderAuthState(){
     pfUpdateOfflineBanner();
     startBrowserPolling();
   }
+  pfUpdateLanding();
   renderOggi();
 }
 
@@ -3319,7 +3517,7 @@ $("form-new-password").addEventListener("submit", function(ev){
 
 $("btn-logout").addEventListener("click", function(){
   var token = session && session.access_token;
-  clearSession(); children = []; selectedId = null; editingId = null;
+  clearSession(); pfLandingDismissed = false; children = []; selectedId = null; editingId = null;
   browserRequests = []; browserLastCheckAt = null; browserLastError = ""; renderBrowserRequests();
   $("child-form").classList.add("hidden");
   $("code-output").value = ""; $("btn-copy").disabled = true;
@@ -5345,6 +5543,10 @@ function parentName(){
 }
 function showPanel(name){
   name = pfNormalizeScheda(name);
+  if (!session && !recoveryToken && (name === "linee-guida" || name === "impostazioni")) pfLandingDismissed = true;
+  if (!session && !recoveryToken && name === "home" && window.__pfLandingHomeReturn) {
+    pfLandingDismissed = false; window.__pfLandingHomeReturn = false;
+  }
   currentScheda = name;
   var panelName = name === "dashboard" ? "home" : name;
   document.querySelectorAll("[data-panel]").forEach(function(p){
@@ -5458,7 +5660,9 @@ if (headerSettingsBtn) headerSettingsBtn.addEventListener("click", function(){
 });
 document.querySelectorAll("[data-goto]").forEach(function(b){
   b.addEventListener("click", function(){
+    if (b.getAttribute("data-goto") === "home") window.__pfLandingHomeReturn = true;
     showPanel(b.getAttribute("data-goto"));
+    if (typeof pfUpdateLanding === "function") pfUpdateLanding();
     var email = $("login-email");
     if (email && !session) setTimeout(function(){ email.focus(); }, 350);
   });
@@ -7636,7 +7840,9 @@ if ("serviceWorker" in navigator) {
   pfInitFolds();
   pfFillBovserIcons();
   pfUpdateRulesFoldSummaries();
-  showPanel(pfInitialScheda(window.location.search));
+  var pfInitScheda = pfInitialScheda(window.location.search);
+  if (pfInitScheda === "linee-guida" || pfInitScheda === "impostazioni") pfLandingDismissed = true;
+  showPanel(pfInitScheda);
   var hash = window.location.hash ? window.location.hash.slice(1) : "";
   var params = new URLSearchParams(hash);
   var type = params.get("type");

@@ -2,7 +2,7 @@
 /* Protezione Figli — Genitori (webapp PWA) — service worker.
    Cache solo dell'app shell statica. Mai in cache: dati di autenticazione,
    chiamate a Supabase, version.json e il file APK (.b64/.apk). */
-var CACHE = "protezione-figli-genitori-v69";
+var CACHE = "protezione-figli-genitori-v70";
 var SHELL = [
   "./",
   "./index.html",
@@ -15,7 +15,8 @@ var SHELL = [
   "./apple-touch-icon.png.b64",
   "./logo.png.b64",
   "./bovser.png.b64",
-  "./bovser-symbol.png.b64"
+  "./bovser-symbol.png.b64",
+  "./landing-desktop.webp.b64"
 ];
 
 self.addEventListener("install", function (event) {
@@ -41,7 +42,7 @@ self.addEventListener("activate", function (event) {
           var bytes = new Uint8Array(bin.length);
           for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
           return cache.put("./icon-192.png",
-            new Response(bytes, { headers: { "Content-Type": "image/png" } }));
+            new Response(bytes, { headers: { "Content-Type": /\.webp$/i.test(url.pathname) ? "image/webp" : /\.jpe?g$/i.test(url.pathname) ? "image/jpeg" : "image/png" } }));
         }).catch(function () {});
       });
     }).then(function () { return self.clients.claim(); })
@@ -57,14 +58,14 @@ self.addEventListener("fetch", function (event) {
   if (/\.(apk|zip)(\.b64(\.part\d+)?)?$/i.test(url.pathname) || /version\.json$/i.test(url.pathname) || /bovser-download\.json$/i.test(url.pathname)) return;
 
 
-  if (/\.png$/i.test(url.pathname)) {
+  if (/\.(png|webp|jpe?g)$/i.test(url.pathname)) {
     event.respondWith(
       caches.match(req).then(function (cached) {
         if (cached) return cached;
         return fetch(req.url + ".b64").then(function (res) { return res.text(); }).then(function (b64) {
           var bin = atob(b64.trim()); var bytes = new Uint8Array(bin.length);
           for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-          var resp = new Response(bytes, { headers: { "Content-Type": "image/png" } });
+          var resp = new Response(bytes, { headers: { "Content-Type": /\.webp$/i.test(url.pathname) ? "image/webp" : /\.jpe?g$/i.test(url.pathname) ? "image/jpeg" : "image/png" } });
           var copy = resp.clone();
           caches.open(CACHE).then(function (cache) { cache.put(req, copy); });
           return resp;

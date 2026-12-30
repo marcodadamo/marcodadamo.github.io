@@ -1,3 +1,19 @@
+## Webapp v70 — 2026-12-30: landing desktop pre-login come foto Marco
+
+Solo webapp, cache **v70**, app figlio invariata **3.16**, nessun APK/SQL.
+In modalita' desktop (>=1024px) prima del login la pagina principale e'
+la grafica allegata da Marco a tutto schermo (scena 1672x941 ottimizzata
+WebP, cache offline): top bar, famiglia, logo/slogan, card Accesso e
+fascia funzioni uguali alla foto. Email, password con occhio
+mostra/nascondi, Accedi e Recupera password sono controlli reali
+sovrapposti esattamente ai campi disegnati; login Supabase stesso
+account, errori leggibili sulla landing. Menu Home/Sicurezza/
+Funzionalita'/Info/Assistenza cliccabile verso Linee guida; sotto la
+card link secondari Registrati, App figlio 3.16 (APK senza login),
+Privacy e termini. Splash logo non ritarda la landing desktop
+pre-login. Dopo login desktop v67-v69 invariato; mobile invariato.
+Verifica: ?v=70, Ctrl+F5 se cache vecchia.
+
 ## Webapp v69 — 2026-12-30: collegamento database con retry e banner unico
 
 Solo webapp, cache **v69**, app figlio invariata **3.16**, nessun APK/SQL.
