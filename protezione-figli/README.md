@@ -20,6 +20,11 @@ del telefono (Dashboard/posizione, Oggi richieste e azioni, Regole con
 salvataggio/sincronizzazione, App, Calcolatore/YouTube/WhatsApp/chiamate,
 notifiche, Impostazioni, Linee guida), polling attivo; app figlio resta
 necessaria sul dispositivo del figlio.
+Database fonte autorevole: profili/regole in pf_rules (parentProfile,
+PIN/segreto solo hash, RLS esistente, nessun SQL nuovo), monitoraggio in
+pf_usage, richieste in pf_browser_requests; locale solo cache offline,
+coda invio, sessione e preferenze grafiche. Desktop e telefono stesso
+account leggono/scrivono gli stessi dati dal database.
 Verifica: link ?v=64, Ctrl+F5 se cache vecchia.
 
 ## 3.16 — 2026-12-30: posizione figlio precisa (webapp v63)
