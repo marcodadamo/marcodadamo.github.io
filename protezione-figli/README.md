@@ -1,3 +1,29 @@
+## Protezione Figli 3.20 / webapp v78 — 2026-12-31: mappa ricerca + ricerca veloce precisa
+
+Marco: «il genitore deve avere la possibilità di aprire anche la
+mappa e visionare la ricerca anche dentro la mappa. La ricerca è
+lenta. Velocitizza l'esecuzione così da ottenere e sapere la
+posizione del figlio» e «La ricerca deve ottenere la posizione
+precisa del figlio».
+PF Genitori v78: «Apri mappa ricerca» in barra superiore e card
+posizione; mappa grande mobile/desktop (tile Esri World Street Map, nessuna
+chiave/CDN), marker ultima posizione entro raggio o miglior
+tentativo etichettato, cerchio blu precisione reale, cerchio oro
+obiettivo scelto (rapidi 5/10/15/20 m o barra di scorrimento fino a 500 m, salvato database/sync figlio), barra avanzamento sopra mappa,
+centra/zoom/chiudi, Google Maps esterno. Nessun marker inventato
+prima del primo tentativo.
+Velocita' (audit colli): sync regole figlio 30 s/5 min -> 10 s/60 s,
+primo tentativo con coordinate subito, report live 15 s -> 3 s,
+campioni GPS/fused 500 -> 250 ms, controllo stima 5 s -> 1 s,
+finestra minima adattiva (20 m: 6 fix/8 s; 15: 8/10; 10: 10/12;
+5: 16/25), cache fresca entro raggio immediata con eta', GPS
+pre-riscaldato breve ogni ~60 s se posizione non attuale, polling
+PF Genitori 12 s -> 3 s durante ricerca/mappa.
+Precisione non ridotta: completamento/100% solo entro raggio scelto
+con stima onesta; oltre raggio continua cercare, causa chiara.
+Limite: interni GPS puo' restare oltre raggio.
+Verifica: ?v=78, version.json 3.20/41.
+
 ## Protezione Figli 3.19 / webapp v77 — 2026-12-31: raggio precisione scelto dal genitore
 
 Marco: prima «posizione nell'arco dei 10 metri», poi «Permetti al

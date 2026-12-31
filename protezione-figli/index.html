@@ -374,12 +374,40 @@ header{flex-wrap:wrap}
 #btn-header-loc:hover{background:rgba(255,255,255,.3);transform:none}
 #btn-header-loc:disabled{opacity:.75}
 .pf-loc-target-wrap{flex:0 0 auto;display:flex;align-items:center;gap:6px;color:#fff;font-size:.86rem;font-weight:800;white-space:nowrap}
+#btn-loc-target-slider{flex:0 0 auto;padding:8px 12px;border-radius:999px;font-size:.92rem;font-weight:850;background:rgba(255,255,255,.16);border:1.5px solid rgba(242,183,5,.85);color:#fff;box-shadow:none;white-space:nowrap}
+#pf-loc-slider{flex:1 1 100%;background:rgba(255,255,255,.14);border:1.5px solid rgba(242,183,5,.65);border-radius:16px;padding:10px 14px;color:#fff;font-weight:800}
+#pf-loc-slider[hidden]{display:none}
+#pf-loc-target-range{width:100%;accent-color:#f2b705;height:32px}
+.pf-loc-slider-ticks{display:flex;justify-content:space-between;font-size:.72rem;font-weight:750;opacity:.92}
+.pf-loc-slider-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+.pf-loc-slider-actions button{border-radius:999px;padding:9px 18px;font-weight:900;border:1.5px solid rgba(242,183,5,.9);background:rgba(255,255,255,.16);color:#fff}
+#btn-loc-slider-save{background:linear-gradient(180deg,#ffd400,#ffb300);color:#3a2a00}
 #pf-loc-target{padding:7px 8px;border-radius:999px;border:1.5px solid rgba(242,183,5,.85);background:rgba(255,255,255,.16);color:#fff;font-weight:850}
 #pf-loc-target option{color:#123}
 .pf-loc-progress{flex:1 1 auto;min-width:60px;height:12px;border-radius:999px;background:rgba(255,255,255,.28);overflow:hidden}
 .pf-loc-progress-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#ffd400,#ffb300);transition:width .6s ease}
 .pf-loc-progress-fill.is-done{background:linear-gradient(90deg,#2eaf5f,#57d977)}
 .pf-loc-progress-fill.is-fail{background:linear-gradient(90deg,#ff8a65,#e53935)}
+.pf-locmap-overlay{position:fixed;inset:0;z-index:200;background:rgba(4,32,74,.72);display:flex;align-items:center;justify-content:center;padding:10px}
+.pf-locmap-overlay[hidden]{display:none}
+.pf-locmap-box{background:#fff;border-radius:20px;overflow:hidden;width:min(980px,100%);max-height:96dvh;display:flex;flex-direction:column;box-shadow:0 18px 60px rgba(0,0,0,.4)}
+.pf-locmap-head{background:linear-gradient(135deg,#062a63,#0b4ea2);color:#fff;padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pf-locmap-head h2{margin:0;font-size:1.08rem;flex:1 1 auto}
+.pf-locmap-head button{border-radius:999px;padding:7px 12px;font-weight:850;border:1.5px solid rgba(242,183,5,.85);background:rgba(255,255,255,.16);color:#fff}
+.pf-locmap-progress{flex:1 1 100%;display:flex;align-items:center;gap:10px;font-size:.86rem;font-weight:750}
+.pf-locmap-progress .pf-loc-progress{flex:1 1 auto}
+.pf-locmap-view{position:relative;height:min(62dvh,560px);min-height:340px;background:#dbe9f6;overflow:hidden;touch-action:none;cursor:grab}
+.pf-locmap-view img.tile{position:absolute;width:256px;height:256px;user-select:none;-webkit-user-drag:none}
+.pf-locmap-circle{position:absolute;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.pf-locmap-circle.acc{background:rgba(11,78,162,.18);border:2px solid rgba(11,78,162,.75)}
+.pf-locmap-circle.target{border:2px dashed #e6a800;background:rgba(242,183,5,.10)}
+.pf-locmap-marker{position:absolute;transform:translate(-50%,-100%);font-size:34px;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+.pf-locmap-label{position:absolute;transform:translate(-50%,8px);background:rgba(6,42,99,.92);color:#fff;border-radius:999px;padding:4px 10px;font-size:.78rem;font-weight:800;white-space:nowrap;pointer-events:none}
+.pf-locmap-empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:#123;font-weight:750;background:linear-gradient(180deg,#e8f2fc,#cfe4f8)}
+.pf-locmap-foot{padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.82rem;color:#345}
+.pf-locmap-foot .spacer{flex:1}
+#btn-header-locmap{flex:0 0 auto;padding:8px 12px;border-radius:999px;font-size:.92rem;font-weight:850;background:rgba(255,255,255,.16);border:1.5px solid rgba(242,183,5,.85);color:#fff;box-shadow:none;white-space:nowrap}
+@media(max-width:560px){#btn-header-locmap{padding:7px 9px;font-size:.82rem}.pf-locmap-view{height:58dvh}}
 .pf-locbar-text{flex:0 1 auto;min-width:0;font-size:.86rem;font-weight:750;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:560px){.pf-locbar{gap:6px 8px;flex-wrap:wrap}#btn-header-loc{padding:7px 9px;font-size:.82rem}.pf-locbar-text{font-size:.78rem;flex:1 1 auto}.pf-loc-progress{order:4;flex:1 1 100%}.pf-loc-target-wrap{font-size:.78rem}#pf-loc-target{padding:6px}}
 .header-btn{position:relative;width:46px;height:46px;padding:0;border-radius:50%;background:rgba(255,255,255,.16);border:1.5px solid rgba(242,183,5,.75);box-shadow:none;font-size:1.28rem;line-height:1;display:grid;place-items:center;color:#fff}
@@ -1094,6 +1122,7 @@ window.pfLandingImgLoad = function () {
   </div>
   <div class="pf-locbar" id="pf-locbar" hidden>
     <button type="button" id="btn-header-loc">📍 Ricerca posizione figlio</button>
+    <button type="button" id="btn-header-locmap">🗺️ Apri mappa ricerca</button>
     <label class="pf-loc-target-wrap" for="pf-loc-target">Precisione
       <select id="pf-loc-target" aria-label="Raggio precisione posizione figlio">
         <option value="5">5 m</option>
@@ -1102,10 +1131,34 @@ window.pfLandingImgLoad = function () {
         <option value="20">20 m</option>
       </select>
     </label>
+    <button type="button" id="btn-loc-target-slider" aria-expanded="false" aria-controls="pf-loc-slider" title="Mostra barra di scorrimento precisione">🎚️ <span id="pf-loc-target-value">10 m</span></button>
+    <div id="pf-loc-slider" hidden>
+      <label for="pf-loc-target-range">Precisione <strong id="pf-loc-slider-value">10 m</strong></label>
+      <input type="range" id="pf-loc-target-range" min="5" max="500" step="5" value="10" aria-label="Barra di scorrimento raggio precisione da 5 a 500 metri">
+      <div class="pf-loc-slider-ticks" aria-hidden="true"><span>5</span><span>10</span><span>15</span><span>20</span><span>100</span><span>250</span><span>500 m</span></div>
+      <div class="pf-loc-slider-actions">
+        <button type="button" id="btn-loc-slider-cancel">Annulla</button>
+        <button type="button" id="btn-loc-slider-save">💾 Salva</button>
+      </div>
+    </div>
     <div class="pf-loc-progress" role="progressbar" aria-label="Avanzamento ricerca posizione nel raggio scelto" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="pf-loc-progress"><div class="pf-loc-progress-fill" id="pf-loc-progress-fill"></div></div>
     <span class="pf-locbar-text" id="pf-locbar-text" aria-live="polite"></span>
   </div>
 </header>
+<div class="pf-locmap-overlay" id="pf-locmap" hidden role="dialog" aria-modal="true" aria-label="Mappa ricerca posizione figlio">
+  <div class="pf-locmap-box">
+    <div class="pf-locmap-head">
+      <h2>🗺️ Mappa ricerca posizione figlio</h2>
+      <button type="button" id="pf-locmap-center">🎯 Centra</button>
+      <button type="button" id="pf-locmap-zoom-out" aria-label="Riduci zoom mappa">−</button>
+      <button type="button" id="pf-locmap-zoom-in" aria-label="Aumenta zoom mappa">+</button>
+      <button type="button" id="pf-locmap-close">✕ Chiudi</button>
+      <div class="pf-locmap-progress"><div class="pf-loc-progress" role="progressbar" aria-label="Avanzamento ricerca posizione in mappa" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="pf-locmap-progress"><div class="pf-loc-progress-fill" id="pf-locmap-progress-fill"></div></div><span id="pf-locmap-progress-text" aria-live="polite"></span></div>
+    </div>
+    <div class="pf-locmap-view" id="pf-locmap-view"></div>
+    <div class="pf-locmap-foot"><span id="pf-locmap-info"></span><span class="spacer"></span><a id="pf-locmap-google" href="#" target="_blank" rel="noopener" hidden>Apri in Google Maps ↗</a><span>Esri, HERE, Garmin, © OpenStreetMap contributors</span></div>
+  </div>
+</div>
 
 <div id="offline-banner" class="offline-banner hidden" role="status" aria-live="polite"></div>
 <div id="conn-banner" class="conn-banner hidden" role="alert">
@@ -1176,11 +1229,11 @@ window.pfLandingImgLoad = function () {
     <div class="dash-summary" id="dash-summary" aria-live="polite">In attesa dei dati…</div>
     <div class="loc-box" id="dash-location" aria-live="polite">
       <p class="loc-title">📌 Posizione del figlio</p>
-      <div id="dash-location-body"><p class="muted small">In attesa della 3.19 sul telefono figlio.</p></div>
+      <div id="dash-location-body"><p class="muted small">In attesa della 3.20 sul telefono figlio.</p></div>
       <span class="pf-location-pin" aria-hidden="true"><svg viewBox="0 0 48 64"><path d="M24 62S6 43 6 25a18 18 0 1 1 36 0c0 18-18 37-18 37z" fill="#0870d8"/><circle cx="24" cy="25" r="8" fill="#fff"/><ellipse cx="24" cy="61" rx="17" ry="3" fill="none" stroke="#39a7ff" stroke-width="2.5"/></svg></span>
     </div>
     <div class="row" data-requires-login>
-      <button type="button" class="btn-download-apk" data-status="apk-status-home">⬇ Scarica l’app Android figlio 3.19 (APK)</button>
+      <button type="button" class="btn-download-apk" data-status="apk-status-home">⬇ Scarica l’app Android figlio 3.20 (APK)</button>
     </div>
     <p class="small muted" id="apk-status-home" aria-live="polite"></p>
     <div class="view-home-only pf-home-quick" aria-label="Accessi rapidi Home">
@@ -1897,19 +1950,19 @@ grant execute on function public.pf_get_rules(text, text) to anon, authenticated
   <div class="pf-fold yt-box" id="calc-youtube" data-fold="calc-youtube" data-fold-default="closed" aria-live="polite">
     <h3 class="pf-fold-head"><button type="button" class="pf-fold-btn" id="fold-btn-calc-youtube" aria-expanded="false" aria-controls="fold-body-calc-youtube"><span class="pf-fold-text"><span class="pf-fold-title">▶️ Cronologia YouTube</span><span class="pf-fold-summary" id="fold-summary-calc-youtube">tocca per aprire</span></span><span class="pf-fold-arrow" aria-hidden="true">▸</span></button></h3>
     <div class="pf-fold-body" id="fold-body-calc-youtube" role="region" aria-labelledby="fold-btn-calc-youtube" hidden>
-      <div id="calc-youtube-body"><p class="muted small">In attesa della 3.19 sul telefono figlio.</p></div>
+      <div id="calc-youtube-body"><p class="muted small">In attesa della 3.20 sul telefono figlio.</p></div>
       <div class="row"><button type="button" id="btn-yt-refresh" class="secondary">Aggiorna cronologia</button></div>
     </div>
   </div>
   <div class="pf-fold yt-box" id="calc-whatsapp" data-fold="calc-whatsapp" data-fold-default="closed" aria-live="polite">
     <h3 class="pf-fold-head"><button type="button" class="pf-fold-btn" id="fold-btn-calc-whatsapp" aria-expanded="false" aria-controls="fold-body-calc-whatsapp"><span class="pf-fold-text"><span class="pf-fold-title">💬 WhatsApp — ultimi contatti</span><span class="pf-fold-summary" id="fold-summary-calc-whatsapp">tocca per aprire</span></span><span class="pf-fold-arrow" aria-hidden="true">▸</span></button></h3>
     <div class="pf-fold-body" id="fold-body-calc-whatsapp" role="region" aria-labelledby="fold-btn-calc-whatsapp" hidden>
-      <div id="calc-whatsapp-body"><p class="muted small">In attesa della 3.19 sul telefono figlio.</p></div>
+      <div id="calc-whatsapp-body"><p class="muted small">In attesa della 3.20 sul telefono figlio.</p></div>
     </div>
   </div>
   <div class="yt-box" id="calc-calls" aria-live="polite">
     <p class="yt-title">📞 Ultime chiamate</p>
-    <div id="calc-calls-body"><p class="muted small">In attesa della 3.19 sul telefono figlio.</p></div>
+    <div id="calc-calls-body"><p class="muted small">In attesa della 3.20 sul telefono figlio.</p></div>
   </div>
   <div class="week-box" id="calc-week" aria-live="polite">
     <p class="week-title">📊 Ultimi 7 giorni</p>
@@ -2106,13 +2159,13 @@ grant execute on function public.pf_report_usage(text, text, date, integer, json
 <!-- DOWNLOAD APK: solo dopo il login, dentro il pannello genitori (v72) -->
 <section class="card download-card hidden" id="download-apk-card" data-requires-login aria-labelledby="download-apk-title">
   <h2 id="download-apk-title">App Android per il telefono del figlio</h2>
-  <p class="muted"><img class="bovser-icon-lg" data-bovser-icon alt="Bovser" width="64" height="64">Scarica qui l’app <strong>Protezione Figli</strong> da installare sullo smartphone di tuo figlio. <strong>Versione 3.19</strong> — Novità: <strong>con il blocco attivo YouTube non continua più in finestra piccola (Picture-in-Picture) sopra la schermata di blocco</strong>: la riproduzione viene fermata (pausa media e audio focus), la finestra miniatura viene chiusa/riassorbita sotto lo scudo e i pulsanti «Chiedi più tempo» e PIN restano visibili e tappabili; diagnosi «Guardia video/PiP» sul telefono figlio. Dalla 3.10: <strong>Bovser, il browser interno all’app Protezione Figli, con design moderno e leggero</strong> (barra indirizzo a pillola con lucchetto/ricerca e Vai integrato, pagina iniziale pulita con ricerca grande e scorciatoie ai siti già autorizzati, navigazione fissa in fondo, richiesta autorizzazione a card chiara) e <strong>scelta del browser preferito del figlio dentro l’app</strong>: tuo figlio sceglie tra i browser installati (incluso Bovser) e tu vedi la scelta in Regole → Browser, con nome, pacchetto e ora. Le regole non cambiano: in <strong>Sotto controllo</strong> naviga da Bovser con autorizzazione per i siti nuovi e gli altri browser restano bloccati anche se scelti; in <strong>Libero</strong> può aprire il browser scelto. Nessuna impostazione browser di sistema Android viene modificata. Dalla 3.9: <strong>barra orizzontale fissa in fondo all’app figlio</strong> con i pulsanti principali uno a fianco all’altro (🔄 Aggiorna, 🌐 Browser, 📲 Installa, 🔑 Genitore), sempre visibili mentre scorri; stesse azioni, niente doppioni nelle card. Dalla 3.8: <strong>ricezione telefono figlio rilevata in modo robusto</strong> (tutte le reti presenti, fallback RSSI Wi-Fi senza leggere SSID/BSSID, niente permessi posizione/telefono; se il telefono è connesso ma non fornisce il livello, la Home lo dice chiaramente) <strong>statistica ultimi 7 giorni nel Calcolatore</strong> (grafico giornaliero, media, giorno massimo e principali app per giorno, stesso metodo credibile) e <strong>memoria del telefono figlio in Home</strong> (utilizzata, disponibile e totale in GB con barra; solo totali aggregati, nessun nome file). Dalla 3.7: <strong>app utilizzata adesso in cima al Calcolatore</strong> (nome app, pacchetto e ora di aggiornamento, solo al tuo account genitore), <strong>apertura sempre dalla scheda Home</strong> anche dalla vecchia icona installata e <strong>funzionamento offline</strong>: sul telefono del figlio tutti i blocchi restano attivi con le ultime regole ricevute anche in modalità aereo e dopo riavvio senza internet, le richieste create offline partono da sole al ritorno della connessione; nella webapp Genitori offline vedi gli ultimi dati con avviso e le modifiche restano in coda fino al ritorno online. Dalla 3.6: <strong>«Chiedi più tempo» vera</strong> (dalla schermata di blocco tuo figlio invia la richiesta al genitore: niente codice da dire a voce, ti arriva la notifica e approvi <strong>+15 o +30 minuti extra per oggi</strong> oppure rifiuti; serve eseguire una volta il <strong>SQL aggiornato 3.6</strong> dal pannello in scheda Regole, non cancella dati) e <strong>schermata di blocco fissa senza scorrimento</strong> (trascinando su/giù non si muove, contenuto dimensionato per stare tutto nello schermo); dalla 3.5: <strong>autorizzazione installazione immediata per una sola app</strong> (confermi e tuo figlio installa subito quell’app: niente finestra a minuti, per un’altra app serve un’altra richiesta; puoi annullare l’autorizzazione in corso da Oggi/Regole) e <strong>elenco app sincronizzato</strong> (un’app disinstallata sparisce dalla scheda App del genitore; minuti di oggi nel Calcolatore come «disinstallata», limite salvato si riapplica alla reinstallazione); dalla 3.4: <strong>tastiere in elenco genitore</strong> (anche senza icona in Home, badge ⌨️ Tastiera, minuti non conteggiati) <strong>batteria e ricezione del telefono figlio</strong> in Dashboard e Oggi, <strong>ricerca diretta app Google coperta da scudo</strong> in Browser Sotto controllo e <strong>scheda Play traslucida coperta da scudo</strong> (la scheda di installazione suggerita dal cassetto app non salta più Protezione Figli; diagnosi guardia con pacchetto/classe e motivo); restano test comunicazione bidirezionale figlio ↔ PF Genitori, campi richiesta leggibili, notifica richiesta corretta e diagnosi canale avvisi; restano <strong>avvisi anche a webapp chiusa via ntfy</strong> (attivali in scheda Oggi) e richiesta in attesa evidente con nome app. Prima: <strong>tap veloce su Installa non basta più</strong>: con Installazioni Sotto controllo il controllo gira ogni <strong>250 ms</strong> e lo scudo compare subito appena Play Store o un installatore viene in primo piano (prima il controllo da Home era ogni 1,5 secondi). Se attivi la <strong>protezione forte Device Owner</strong> (guida con avvisi in Area genitore del telefono figlio: può richiedere reset di fabbrica o rimozione account/ADB, backup prima, non farlo alla cieca), è Android stesso a vietare le installazioni senza un’autorizzazione attiva per una specifica app. Senza Device Owner resta la protezione standard: scudo rapido + quarantena, ma un download già partito in background non è fermabile in assoluto. Restano: l’autorizzazione vale solo per l’app richiesta e per installarla subito (si chiude a installazione avvenuta, se viene installata un’app diversa o se tuo figlio esce dall’installer senza installarla), un’app diversa o senza autorizzazione va in <strong>quarantena bloccata</strong> finché non la riconosci/limiti/blocchi in scheda App, watchdog che riavvia il servizio e diagnosi con ultimo segnale. Resta il <strong>blocco permanente</strong>: la schermata di blocco è uno scudo fisso sopra l’app bloccata e la Home (permesso «Mostra sopra altre app»): swipe, Home, Recents e Indietro non la tolgono e l’app sotto non è visibile né toccabile finché il blocco è attivo. Senza quel permesso si usa la schermata classica: concedilo sul telefono del figlio in Area genitore → Guida permessi. Restano <strong>📲 Installazioni app Libere o Sotto controllo</strong> (scheda Regole): in Sotto controllo tuo figlio scrive il nome esatto dell’app da installare e invia la richiesta: la notifica ti mostra quel nome e l’installazione non può partire finché non confermi; la tua conferma autorizza solo quell’app, da installare subito in quella sessione; per un’altra app serve un’altra richiesta. Diagnosi visibile su telefono figlio e webapp (versione app, modalità installazioni, sblocco PIN). Se non lo hai ancora fatto, esegui una volta il SQL aggiornato 3.6 dal pannello in scheda Regole (non cancella dati): senza, «Chiedi più tempo» non è attivo sul server. Browser libero o sotto controllo con autorizzazione per ogni nuovo sito; vedi tutte le app installate nella scheda App con badge 🆕 Nuova — il download è disponibile solo dopo il login, dentro il pannello di controllo genitori.</p>
+  <p class="muted"><img class="bovser-icon-lg" data-bovser-icon alt="Bovser" width="64" height="64">Scarica qui l’app <strong>Protezione Figli</strong> da installare sullo smartphone di tuo figlio. <strong>Versione 3.20</strong> — Novità: <strong>con il blocco attivo YouTube non continua più in finestra piccola (Picture-in-Picture) sopra la schermata di blocco</strong>: la riproduzione viene fermata (pausa media e audio focus), la finestra miniatura viene chiusa/riassorbita sotto lo scudo e i pulsanti «Chiedi più tempo» e PIN restano visibili e tappabili; diagnosi «Guardia video/PiP» sul telefono figlio. Dalla 3.10: <strong>Bovser, il browser interno all’app Protezione Figli, con design moderno e leggero</strong> (barra indirizzo a pillola con lucchetto/ricerca e Vai integrato, pagina iniziale pulita con ricerca grande e scorciatoie ai siti già autorizzati, navigazione fissa in fondo, richiesta autorizzazione a card chiara) e <strong>scelta del browser preferito del figlio dentro l’app</strong>: tuo figlio sceglie tra i browser installati (incluso Bovser) e tu vedi la scelta in Regole → Browser, con nome, pacchetto e ora. Le regole non cambiano: in <strong>Sotto controllo</strong> naviga da Bovser con autorizzazione per i siti nuovi e gli altri browser restano bloccati anche se scelti; in <strong>Libero</strong> può aprire il browser scelto. Nessuna impostazione browser di sistema Android viene modificata. Dalla 3.9: <strong>barra orizzontale fissa in fondo all’app figlio</strong> con i pulsanti principali uno a fianco all’altro (🔄 Aggiorna, 🌐 Browser, 📲 Installa, 🔑 Genitore), sempre visibili mentre scorri; stesse azioni, niente doppioni nelle card. Dalla 3.8: <strong>ricezione telefono figlio rilevata in modo robusto</strong> (tutte le reti presenti, fallback RSSI Wi-Fi senza leggere SSID/BSSID, niente permessi posizione/telefono; se il telefono è connesso ma non fornisce il livello, la Home lo dice chiaramente) <strong>statistica ultimi 7 giorni nel Calcolatore</strong> (grafico giornaliero, media, giorno massimo e principali app per giorno, stesso metodo credibile) e <strong>memoria del telefono figlio in Home</strong> (utilizzata, disponibile e totale in GB con barra; solo totali aggregati, nessun nome file). Dalla 3.7: <strong>app utilizzata adesso in cima al Calcolatore</strong> (nome app, pacchetto e ora di aggiornamento, solo al tuo account genitore), <strong>apertura sempre dalla scheda Home</strong> anche dalla vecchia icona installata e <strong>funzionamento offline</strong>: sul telefono del figlio tutti i blocchi restano attivi con le ultime regole ricevute anche in modalità aereo e dopo riavvio senza internet, le richieste create offline partono da sole al ritorno della connessione; nella webapp Genitori offline vedi gli ultimi dati con avviso e le modifiche restano in coda fino al ritorno online. Dalla 3.6: <strong>«Chiedi più tempo» vera</strong> (dalla schermata di blocco tuo figlio invia la richiesta al genitore: niente codice da dire a voce, ti arriva la notifica e approvi <strong>+15 o +30 minuti extra per oggi</strong> oppure rifiuti; serve eseguire una volta il <strong>SQL aggiornato 3.6</strong> dal pannello in scheda Regole, non cancella dati) e <strong>schermata di blocco fissa senza scorrimento</strong> (trascinando su/giù non si muove, contenuto dimensionato per stare tutto nello schermo); dalla 3.5: <strong>autorizzazione installazione immediata per una sola app</strong> (confermi e tuo figlio installa subito quell’app: niente finestra a minuti, per un’altra app serve un’altra richiesta; puoi annullare l’autorizzazione in corso da Oggi/Regole) e <strong>elenco app sincronizzato</strong> (un’app disinstallata sparisce dalla scheda App del genitore; minuti di oggi nel Calcolatore come «disinstallata», limite salvato si riapplica alla reinstallazione); dalla 3.4: <strong>tastiere in elenco genitore</strong> (anche senza icona in Home, badge ⌨️ Tastiera, minuti non conteggiati) <strong>batteria e ricezione del telefono figlio</strong> in Dashboard e Oggi, <strong>ricerca diretta app Google coperta da scudo</strong> in Browser Sotto controllo e <strong>scheda Play traslucida coperta da scudo</strong> (la scheda di installazione suggerita dal cassetto app non salta più Protezione Figli; diagnosi guardia con pacchetto/classe e motivo); restano test comunicazione bidirezionale figlio ↔ PF Genitori, campi richiesta leggibili, notifica richiesta corretta e diagnosi canale avvisi; restano <strong>avvisi anche a webapp chiusa via ntfy</strong> (attivali in scheda Oggi) e richiesta in attesa evidente con nome app. Prima: <strong>tap veloce su Installa non basta più</strong>: con Installazioni Sotto controllo il controllo gira ogni <strong>250 ms</strong> e lo scudo compare subito appena Play Store o un installatore viene in primo piano (prima il controllo da Home era ogni 1,5 secondi). Se attivi la <strong>protezione forte Device Owner</strong> (guida con avvisi in Area genitore del telefono figlio: può richiedere reset di fabbrica o rimozione account/ADB, backup prima, non farlo alla cieca), è Android stesso a vietare le installazioni senza un’autorizzazione attiva per una specifica app. Senza Device Owner resta la protezione standard: scudo rapido + quarantena, ma un download già partito in background non è fermabile in assoluto. Restano: l’autorizzazione vale solo per l’app richiesta e per installarla subito (si chiude a installazione avvenuta, se viene installata un’app diversa o se tuo figlio esce dall’installer senza installarla), un’app diversa o senza autorizzazione va in <strong>quarantena bloccata</strong> finché non la riconosci/limiti/blocchi in scheda App, watchdog che riavvia il servizio e diagnosi con ultimo segnale. Resta il <strong>blocco permanente</strong>: la schermata di blocco è uno scudo fisso sopra l’app bloccata e la Home (permesso «Mostra sopra altre app»): swipe, Home, Recents e Indietro non la tolgono e l’app sotto non è visibile né toccabile finché il blocco è attivo. Senza quel permesso si usa la schermata classica: concedilo sul telefono del figlio in Area genitore → Guida permessi. Restano <strong>📲 Installazioni app Libere o Sotto controllo</strong> (scheda Regole): in Sotto controllo tuo figlio scrive il nome esatto dell’app da installare e invia la richiesta: la notifica ti mostra quel nome e l’installazione non può partire finché non confermi; la tua conferma autorizza solo quell’app, da installare subito in quella sessione; per un’altra app serve un’altra richiesta. Diagnosi visibile su telefono figlio e webapp (versione app, modalità installazioni, sblocco PIN). Se non lo hai ancora fatto, esegui una volta il SQL aggiornato 3.6 dal pannello in scheda Regole (non cancella dati): senza, «Chiedi più tempo» non è attivo sul server. Browser libero o sotto controllo con autorizzazione per ogni nuovo sito; vedi tutte le app installate nella scheda App con badge 🆕 Nuova — il download è disponibile solo dopo il login, dentro il pannello di controllo genitori.</p>
   <div class="row">
-    <button type="button" class="btn-download-apk" data-status="apk-status-public">⬇ Scarica l’app Android figlio 3.19 (APK)</button>
+    <button type="button" class="btn-download-apk" data-status="apk-status-public">⬇ Scarica l’app Android figlio 3.20 (APK)</button>
   </div>
   <p class="small muted" id="apk-status-public" aria-live="polite"></p>
 <p class="small muted" style="margin:16px 0 0"><strong>Le app che puoi limitare, con i loro loghi:</strong></p><div class="logo-strip" aria-label="App limitabili"><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo YouTube"><use href="#pf-youtube"></use></svg><figcaption>YouTube</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo TikTok"><use href="#pf-tiktok"></use></svg><figcaption>TikTok</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Instagram"><use href="#pf-instagram"></use></svg><figcaption>Instagram</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo WhatsApp"><use href="#pf-whatsapp"></use></svg><figcaption>WhatsApp</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Telegram"><use href="#pf-telegram"></use></svg><figcaption>Telegram</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Chrome"><use href="#pf-chrome"></use></svg><figcaption>Chrome</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Roblox"><use href="#pf-roblox"></use></svg><figcaption>Roblox</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Minecraft"><use href="#pf-minecraft"></use></svg><figcaption>Minecraft</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Snapchat"><use href="#pf-snapchat"></use></svg><figcaption>Snapchat</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Facebook"><use href="#pf-facebook"></use></svg><figcaption>Facebook</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Netflix"><use href="#pf-netflix"></use></svg><figcaption>Netflix</figcaption></figure></div>
-  <p class="small muted">Dopo il download tocca il file <strong>ProtezioneFigli-3.19.apk</strong> e installalo. Se Android chiede di consentire l’installazione da questa fonte, è normale per un’app fuori dal Play Store: consenti e continua. Si installa anche sopra una versione precedente, conservando permessi e regole.</p>
+  <p class="small muted">Dopo il download tocca il file <strong>ProtezioneFigli-3.20.apk</strong> e installalo. Se Android chiede di consentire l’installazione da questa fonte, è normale per un’app fuori dal Play Store: consenti e continua. Si installa anche sopra una versione precedente, conservando permessi e regole.</p>
   <h3>Installa la webapp Genitori su questo telefono</h3>
   <div class="row"><button type="button" class="green btn-install-pwa hidden">Installa webapp Genitori</button></div>
   <p class="small muted"><strong>Android (Chrome):</strong> tocca «Installa webapp Genitori» se compare, oppure menu ⋮ → «Installa app» / «Aggiungi a schermata Home». <strong>iPhone (Safari):</strong> tocca Condividi → «Aggiungi alla schermata Home». Si aprirà come «PF Genitori», a tutto schermo, sulla scheda Home (Dashboard).</p>
@@ -2133,7 +2186,7 @@ grant execute on function public.pf_report_usage(text, text, date, integer, json
   <h3>App per il telefono del figlio</h3>
   <p class="muted">Scarica l’app Android da installare sul telefono di tuo figlio. Il download è disponibile qui, dentro il pannello di controllo genitori, dopo il login: scaricala qui e passagliela sul suo telefono.</p>
   <div class="row">
-    <button type="button" class="btn-download-apk" data-status="apk-status">⬇ Scarica l’app Android figlio 3.19 (APK)</button>
+    <button type="button" class="btn-download-apk" data-status="apk-status">⬇ Scarica l’app Android figlio 3.20 (APK)</button>
   </div>
   <p class="small muted" id="apk-status" aria-live="polite"></p>
 
@@ -2191,7 +2244,7 @@ grant execute on function public.pf_report_usage(text, text, date, integer, json
     <li><strong>Crea il profilo del figlio e le regole:</strong> limite giornaliero (giorni di scuola/lavoro e weekend), fascia notte automatica, pausa immediata manuale, eventuali limiti per singola app e PIN genitore.</li>
     <li id="step-sync-activation" class="hidden"><strong>Attiva la sincronizzazione (una volta sola):</strong> copia il codice SQL del pannello di attivazione qui sopra ed eseguilo in Supabase → SQL Editor, poi tocca «Sincronizza ora».</li>
     <li><strong>Genera il codice di collegamento PF2</strong> per quel figlio e copialo: serve una volta sola per collegare il suo telefono; dopo, le modifiche arrivano da sole.</li>
-    <li><strong>Scarica e installa l’app</strong> «Protezione Figli» sul telefono del figlio con il pulsante «Scarica l’app Android figlio 3.19 (APK)» in Home o in ⚙️ Impostazioni, dentro il pannello di controllo genitori dopo il login. Android potrebbe chiedere di consentire l’installazione da questa fonte: è normale per un’app scaricata fuori dal Play Store.</li>
+    <li><strong>Scarica e installa l’app</strong> «Protezione Figli» sul telefono del figlio con il pulsante «Scarica l’app Android figlio 3.20 (APK)» in Home o in ⚙️ Impostazioni, dentro il pannello di controllo genitori dopo il login. Android potrebbe chiedere di consentire l’installazione da questa fonte: è normale per un’app scaricata fuori dal Play Store.</li>
     <li><strong>Incolla il codice</strong> nell’app sul telefono del figlio, insieme a lui, e conferma l’attivazione delle regole.</li>
     <li><strong>Concedi i permessi</strong> che l’app chiede sul telefono del figlio: <em>Accesso ai dati di utilizzo</em>, <em>Visualizza sopra altre app</em> e l’esenzione dall’ottimizzazione della <em>batteria</em>. L’app non usa l’Accessibilità e usa internet per sincronizzare regole, calcolatore ed eventuali richieste browser. Senza questi permessi il blocco non può funzionare.</li>
     <li><strong>Attiva Device Admin (opzionale ma consigliato):</strong> rende più difficile disinstallare l’app senza il PIN genitore.</li>
@@ -2250,11 +2303,11 @@ grant execute on function public.pf_report_usage(text, text, date, integer, json
     </ol>
   </div></details>
 
-  <details class="guide-item" id="guida-installazione"><summary>Installazione dell’app sul telefono del figlio (3.19)</summary><div class="guide-body">
+  <details class="guide-item" id="guida-installazione"><summary>Installazione dell’app sul telefono del figlio (3.20)</summary><div class="guide-body">
     <ol>
-      <li>Dopo il login, scarica l’app Android figlio <strong>3.19</strong> dai pulsanti in Home o in Impostazioni, dentro il pannello di controllo genitori, e installala sul telefono del figlio <strong>sopra la versione attuale, senza disinstallare</strong>: impostazioni e collegamento restano.</li>
+      <li>Dopo il login, scarica l’app Android figlio <strong>3.20</strong> dai pulsanti in Home o in Impostazioni, dentro il pannello di controllo genitori, e installala sul telefono del figlio <strong>sopra la versione attuale, senza disinstallare</strong>: impostazioni e collegamento restano.</li>
       <li>Se il file arriva da un’app di messaggistica e risulta rinominato o generico, scaricalo di nuovo dal sito sul telefono del figlio: il nome deve restare quello dell’app installabile.</li>
-      <li><strong>Play Protect</strong> può bloccare l’installazione perché l’app usa permessi sensibili (accesso alle notifiche, posizione sempre, registro chiamate) fuori dal Play Store. In quel caso: metti temporaneamente <strong>Installazioni Libere</strong> in PF Genitori, sul telefono del figlio disattiva temporaneamente <strong>«Analizza le app con Play Protect»</strong> (Play Store → profilo → Play Protect → ingranaggio), installa la 3.19, poi <strong>riattiva Play Protect e rimetti Installazioni Sotto controllo</strong>.</li>
+      <li><strong>Play Protect</strong> può bloccare l’installazione perché l’app usa permessi sensibili (accesso alle notifiche, posizione sempre, registro chiamate) fuori dal Play Store. In quel caso: metti temporaneamente <strong>Installazioni Libere</strong> in PF Genitori, sul telefono del figlio disattiva temporaneamente <strong>«Analizza le app con Play Protect»</strong> (Play Store → profilo → Play Protect → ingranaggio), installa la 3.20, poi <strong>riattiva Play Protect e rimetti Installazioni Sotto controllo</strong>.</li>
       <li>Android può chiedere di consentire l’installazione da questa fonte: è normale per un’app scaricata fuori dal Play Store.</li>
       <li>Dopo l’installazione concedi i permessi con il PIN genitore (vedi «Permessi»).</li>
     </ol>
@@ -2360,9 +2413,9 @@ grant execute on function public.pf_report_usage(text, text, date, integer, json
 
   <details class="guide-item" id="guida-posizione"><summary>Posizione del figlio: precisione e aggiornamento</summary><div class="guide-body">
     <ul>
-      <li>La card <strong>«📍 Posizione del figlio»</strong> in Home mostra luogo, coordinate, precisione in metri, fonte (GPS o rete), ora e storico 24 ore, con «Apri nella mappa» e «Aggiorna posizione». I dati vanno solo al tuo account genitore.</li>
-      <li>Il genitore sceglie il <strong>raggio di precisione: 5, 10, 15 o 20 metri</strong> (predefinito 10) in alto in PF Genitori, vicino alla barra di avanzamento. La scelta è salvata nel profilo nel database, vale su telefono e computer con lo stesso account, viene sincronizzata all’app del figlio e al cambio parte una nuova ricerca. Il figlio non può modificarla.</li>
-      <li>«Aggiorna posizione» cerca la posizione <strong>entro il raggio scelto</strong> fino a 5 minuti, campionando GPS ogni mezzo secondo e stimando la posizione da fermo con più fix. Se resta oltre il raggio riprova automaticamente ogni 90 secondi e la card mostra il miglior tentativo finora, senza dichiararlo posizione precisa.</li>
+      <li>La card <strong>«📍 Posizione del figlio»</strong> in Home mostra luogo, coordinate, precisione in metri, fonte (GPS o rete), ora e storico 24 ore, con «Apri mappa ricerca» (mappa dentro PF Genitori con marker, cerchio di precisione reale, cerchio oro dell'obiettivo e barra di avanzamento), «Apri in Google Maps» e «Aggiorna posizione». I dati vanno solo al tuo account genitore.</li>
+      <li>Il genitore sceglie il <strong>raggio di precisione: scelte rapide 5, 10, 15 o 20 metri oppure barra di scorrimento fino a 500 metri</strong> (predefinito 10) in alto in PF Genitori, vicino alla barra di avanzamento. La scelta è salvata nel profilo nel database, vale su telefono e computer con lo stesso account, viene sincronizzata all’app del figlio e al cambio parte una nuova ricerca. Il figlio non può modificarla.</li>
+      <li>«Aggiorna posizione» cerca la posizione <strong>entro il raggio scelto</strong> fino a 5 minuti, campionando GPS ogni quarto di secondo, con primo tentativo in mappa entro pochi secondi e aggiornamenti ogni 3 secondi e stimando la posizione da fermo con più fix. Se resta oltre il raggio riprova automaticamente ogni 90 secondi e la card mostra il miglior tentativo finora, senza dichiararlo posizione precisa.</li>
       <li>La <strong>via è mostrata come certa solo con precisione entro il raggio scelto</strong>; un tentativo oltre il raggio non viene mai mostrato come posizione precisa finale: resta l’ultima posizione entro il raggio nota con la sua ora, con ricerca in corso, satelliti usati/visti e causa. Dentro gli edifici il GPS può restare oltre il raggio nonostante la ricerca: l’app continua a cercare e dichiara il migliore reale, non falsifica il raggio.</li>
       <li>«Attuale» solo entro 2 minuti; oltre è <strong>«ultima posizione nota»</strong> con ora, età e causa (permesso solo approssimativa o solo durante l’uso, posizione spenta, GPS che non aggancia in interni, telefono offline o spento) e ora dell’ultimo tentativo.</li>
       <li>Servono permesso <strong>posizione precisa + «Consenti sempre»</strong> e posizione del telefono attiva, concessi con il PIN nell’app del figlio.</li>
@@ -2644,7 +2697,7 @@ function pfValidateImportedProfile(obj){
       prof.installMode !== "free" && prof.installMode !== "controlled")
     return "File non valido: modalità installazioni non valida.";
   if (prof.locTargetM !== undefined &&
-      [5,10,15,20].indexOf(Number(prof.locTargetM)) < 0)
+      (Number(prof.locTargetM) < 5 || Number(prof.locTargetM) > 500))
     return "File non valido: raggio precisione posizione non valido.";
   if (prof.recognizedInstalls !== undefined &&
       (typeof prof.recognizedInstalls !== "object" || prof.recognizedInstalls === null ||
@@ -2848,11 +2901,12 @@ function pfInstallMode(child){
 function pfInstallModeLabel(mode){
   return mode === "controlled" ? "Sotto controllo" : "Libere";
 }
-/* 3.19: raggio precisione posizione scelto dal genitore. */
+/* 3.20: raggio precisione posizione scelto dal genitore. */
 function pfLocTarget(value){
   var v = Math.round(Number(value && typeof value === "object"
     ? value.locTargetM : value));
-  return [5,10,15,20].indexOf(v) >= 0 ? v : 10;
+  if (!isFinite(v) || v <= 0) return 10;
+  return Math.max(5, Math.min(500, v));
 }
 function pfChildMeta(apps){
   var list = Array.isArray(apps) ? apps : [];
@@ -4630,7 +4684,7 @@ function renderWhatsappContacts(){
   }
   if (!info) {
     body.innerHTML = '<p class="muted small">Installa Protezione ' +
-      'Figli 3.19 sul telefono figlio: qui compaiono gli ultimi 5 ' +
+      'Figli 3.20 sul telefono figlio: qui compaiono gli ultimi 5 ' +
       'contatti WhatsApp con cui ha chattato.</p>';
     return;
   }
@@ -4723,7 +4777,7 @@ function renderCallLog(){
   var info = pfCallLog(meta);
   if (!info) {
     body.innerHTML = '<p class="muted small">Installa Protezione ' +
-      'Figli 3.19 sul telefono figlio: qui compaiono le ultime 10 ' +
+      'Figli 3.20 sul telefono figlio: qui compaiono le ultime 10 ' +
       'chiamate telefoniche ricevute, avviate e perse.</p>';
     return;
   }
@@ -4798,16 +4852,17 @@ function pfLocationInfo(meta, nowMs, targetM){
   var attemptRaw = meta.locBestAttempt &&
       Number(meta.locBestAttempt.at) > 0 ? meta.locBestAttempt : null;
   var attempt = attemptRaw ? {
+        lat: Number(attemptRaw.lat), lon: Number(attemptRaw.lon),
         acc: Number(attemptRaw.acc) || 0,
         at: Number(attemptRaw.at),
         provider: String(attemptRaw.provider || "") } : null;
-  // 3.19: raggio scelto dal genitore (5/10/15/20, default 10).
+  // 3.20: raggio scelto dal genitore (5/10/15/20, default 10).
   // locLast oltre il raggio e' solo miglior tentativo, mai
   // posizione precisa finale mostrata al genitore.
   if (last && !(last.acc > 0 && last.acc <= target &&
       ["gps","fused"].indexOf(last.provider) >= 0)) {
-    if (!attempt) attempt = {acc: last.acc, at: last.at,
-      provider: last.provider};
+    if (!attempt) attempt = {lat: last.lat, lon: last.lon,
+      acc: last.acc, at: last.at, provider: last.provider};
     last = null;
   }
   var approx = false;
@@ -4919,7 +4974,7 @@ function pfLocProgress(info, nowMs){
     : (info.attempt && info.attempt.acc > 0 ? info.attempt.acc : 0);
   var accPct = best > target
     ? Math.max(0, Math.min(95, Math.round(100 *
-        (1 - Math.log(best / target) / Math.log(200 / target))))) : 0;
+        (1 - Math.log(best / target) / Math.log(Math.max(200, target * 4) / target))))) : 0;
   var optimistic = typeof window !== "undefined" &&
     window.pfLocRefreshAt &&
     nowMs - window.pfLocRefreshAt < 330000;
@@ -4943,6 +4998,193 @@ function pfLocProgress(info, nowMs){
   return {pct: 0, state: "none", target: target,
     text: "Posizione entro " + target + " m non ancora agganciata · 0%"};
 }
+/* v78: mappa ricerca posizione dentro PF Genitori (tile Esri World Street Map, nessuna chiave/CDN). Marker ultima posizione entro
+   raggio o miglior tentativo etichettato, cerchio precisione reale
+   + cerchio obiettivo scelto, progresso sopra la mappa, live 3 s. */
+var pfLocMapState = {open: false, zoom: 18, dx: 0, dy: 0,
+  follow: true, info: null, child: null};
+function pfLocMapPoint(info){
+  if (!info) return null;
+  if (info.last && isFinite(info.last.lat) && isFinite(info.last.lon)) {
+    return {lat: info.last.lat, lon: info.last.lon,
+      acc: info.last.acc, at: info.last.at, kind: "precise",
+      label: "Posizione entro " + pfLocTarget(info.target) + " m · circa " +
+        Math.max(1, Math.round(info.last.acc)) + " m"};
+  }
+  var a = info.attempt;
+  if (a && isFinite(a.lat) && isFinite(a.lon) &&
+      (a.lat !== 0 || a.lon !== 0)) {
+    return {lat: a.lat, lon: a.lon, acc: a.acc, at: a.at,
+      kind: "attempt",
+      label: "Tentativo · circa " + Math.max(1, Math.round(a.acc)) +
+        " m → obiettivo " + pfLocTarget(info.target) + " m"};
+  }
+  return null;
+}
+function pfLocMapTileXY(lat, lon, zoom){
+  var world = 256 * Math.pow(2, zoom);
+  var x = (lon + 180) / 360 * world;
+  var sin = Math.sin(lat * Math.PI / 180);
+  var y = (0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)) * world;
+  return {x: x, y: y, world: world};
+}
+function pfLocMapMetersPerPixel(lat, zoom){
+  return 156543.03392 * Math.cos(lat * Math.PI / 180) /
+    Math.pow(2, zoom);
+}
+function pfRenderLocMap(){
+  var overlay = $("pf-locmap");
+  if (!overlay || overlay.hidden) return;
+  var view = $("pf-locmap-view");
+  var info = pfLocMapState.info;
+  var target = pfLocTarget(info && info.target);
+  var prog = pfLocProgress(info || {target: target});
+  var fill = $("pf-locmap-progress-fill");
+  var track = $("pf-locmap-progress");
+  var ptext = $("pf-locmap-progress-text");
+  if (fill && fill.style) {
+    fill.style.width = prog.pct + "%";
+    fill.className = "pf-loc-progress-fill" +
+      (prog.state === "done" ? " is-done"
+        : prog.state === "fail" ? " is-fail" : "");
+  }
+  if (track) track.setAttribute("aria-valuenow", String(prog.pct));
+  if (ptext) ptext.textContent = prog.text;
+  var pt = pfLocMapPoint(info);
+  var foot = $("pf-locmap-info");
+  var google = $("pf-locmap-google");
+  if (!pt) {
+    view.innerHTML = '<div class="pf-locmap-empty">⏳ Ricerca posizione ' +
+      'entro ' + target + ' m in corso…<br>Il marker comparirà in ' +
+      'mappa appena arriva il primo tentativo dal telefono figlio, ' +
+      'senza posizioni inventate.</div>';
+    if (foot) foot.textContent = "Nessuna coordinata ancora ricevuta.";
+    if (google) google.hidden = true;
+    return;
+  }
+  var w = view.clientWidth || 390;
+  var h = view.clientHeight || 420;
+  var zoom = pfLocMapState.zoom;
+  var c = pfLocMapTileXY(pt.lat, pt.lon, zoom);
+  var cx = c.x - pfLocMapState.dx;
+  var cy = c.y - pfLocMapState.dy;
+  var left = cx - w / 2, top = cy - h / 2;
+  var html = "";
+  var tx0 = Math.floor(left / 256), tx1 = Math.floor((left + w) / 256);
+  var ty0 = Math.floor(top / 256), ty1 = Math.floor((top + h) / 256);
+  var maxTile = Math.pow(2, zoom);
+  for (var tx = tx0; tx <= tx1; tx++) {
+    for (var ty = ty0; ty <= ty1; ty++) {
+      if (ty < 0 || ty >= maxTile) continue;
+      var wx = ((tx % maxTile) + maxTile) % maxTile;
+      html += '<img class="tile" alt="" draggable="false" src="' +
+        "https://server.arcgisonline.com/ArcGIS/rest/services/" +
+        "World_Street_Map/MapServer/tile/" + zoom + "/" + ty + "/" +
+        wx + '" style="left:' + Math.round(tx * 256 - left) +
+        "px;top:" + Math.round(ty * 256 - top) + 'px">';
+    }
+  }
+  var mx = w / 2 + pfLocMapState.dx;
+  var my = h / 2 + pfLocMapState.dy;
+  var mpp = pfLocMapMetersPerPixel(pt.lat, zoom);
+  var accR = Math.max(6, (pt.acc || target) / mpp);
+  var tgtR = Math.max(4, target / mpp);
+  html += '<div class="pf-locmap-circle acc" style="left:' + mx +
+    "px;top:" + my + "px;width:" + Math.round(accR * 2) +
+    "px;height:" + Math.round(accR * 2) + 'px"></div>';
+  html += '<div class="pf-locmap-circle target" style="left:' + mx +
+    "px;top:" + my + "px;width:" + Math.round(tgtR * 2) +
+    "px;height:" + Math.round(tgtR * 2) + 'px"></div>';
+  html += '<div class="pf-locmap-marker" style="left:' + mx +
+    "px;top:" + my + 'px">📍</div>';
+  html += '<div class="pf-locmap-label" style="left:' + mx +
+    "px;top:" + my + 'px">' + esc(pt.label) + "</div>";
+  view.innerHTML = html;
+  if (foot) foot.textContent = (pt.kind === "precise"
+      ? "Posizione entro " + target + " m" : "Miglior tentativo") +
+    " · " + pt.lat.toFixed(5) + ", " + pt.lon.toFixed(5) +
+    " · precisione circa " + Math.max(1, Math.round(pt.acc)) +
+    " m · cerchio blu = precisione reale, cerchio oro tratteggiato = obiettivo " +
+    target + " m" + (pt.at ? " · " + fmtTime(pt.at) : "");
+  if (google) {
+    google.hidden = false;
+    google.href = "https://www.google.com/maps?q=" +
+      encodeURIComponent(pt.lat + "," + pt.lon) + "&z=19";
+  }
+}
+function pfOpenLocMap(){
+  var overlay = $("pf-locmap");
+  if (!overlay) return;
+  overlay.hidden = false;
+  pfLocMapState.open = true;
+  pfLocMapState.follow = true;
+  pfLocMapState.dx = 0; pfLocMapState.dy = 0;
+  pfRenderLocMap();
+}
+function pfCloseLocMap(){
+  var overlay = $("pf-locmap");
+  if (overlay) overlay.hidden = true;
+  pfLocMapState.open = false;
+}
+function pfLocMapInit(){
+  var openBtn = $("btn-header-locmap");
+  if (openBtn && !openBtn.__pfMapBound) {
+    openBtn.__pfMapBound = true;
+    openBtn.addEventListener("click", pfOpenLocMap);
+  }
+  var closeBtn = $("pf-locmap-close");
+  if (closeBtn && !closeBtn.__pfMapBound) {
+    closeBtn.__pfMapBound = true;
+    closeBtn.addEventListener("click", pfCloseLocMap);
+  }
+  var centerBtn = $("pf-locmap-center");
+  if (centerBtn && !centerBtn.__pfMapBound) {
+    centerBtn.__pfMapBound = true;
+    centerBtn.addEventListener("click", function(){
+      pfLocMapState.dx = 0; pfLocMapState.dy = 0;
+      pfLocMapState.follow = true; pfRenderLocMap();
+    });
+  }
+  [["pf-locmap-zoom-in", 1], ["pf-locmap-zoom-out", -1]]
+      .forEach(function(pair){
+    var b = $(pair[0]);
+    if (b && !b.__pfMapBound) {
+      b.__pfMapBound = true;
+      b.addEventListener("click", function(){
+        pfLocMapState.zoom = Math.max(3, Math.min(19,
+          pfLocMapState.zoom + pair[1]));
+        pfRenderLocMap();
+      });
+    }
+  });
+  var view = $("pf-locmap-view");
+  if (view && !view.__pfMapBound) {
+    view.__pfMapBound = true;
+    var drag = null;
+    view.addEventListener("pointerdown", function(e){
+      drag = {x: e.clientX, y: e.clientY,
+        dx: pfLocMapState.dx, dy: pfLocMapState.dy};
+      try { view.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    view.addEventListener("pointermove", function(e){
+      if (!drag) return;
+      pfLocMapState.dx = drag.dx + (e.clientX - drag.x);
+      pfLocMapState.dy = drag.dy + (e.clientY - drag.y);
+      pfLocMapState.follow = false;
+      pfRenderLocMap();
+    });
+    ["pointerup", "pointercancel"].forEach(function(ev){
+      view.addEventListener(ev, function(){ drag = null; });
+    });
+  }
+  var overlay = $("pf-locmap");
+  if (overlay && !overlay.__pfMapBound) {
+    overlay.__pfMapBound = true;
+    overlay.addEventListener("click", function(e){
+      if (e.target === overlay) pfCloseLocMap();
+    });
+  }
+}
 function pfRenderHeaderLocation(meta, child){
   var bar = $("pf-locbar");
   if (!bar) return;
@@ -4953,8 +5195,28 @@ function pfRenderHeaderLocation(meta, child){
   if (!info) info = {target: pfLocTarget(child)};
   if (info) info.searchAt = meta ? Number(meta.locSearchAt) || 0 : 0;
   var targetSel = $("pf-loc-target");
-  if (targetSel) targetSel.value = String(pfLocTarget(child));
+  if (targetSel) {
+    var tv = pfLocTarget(child);
+    targetSel.value = [5,10,15,20].indexOf(tv) >= 0 ? String(tv) : "10";
+  }
+  var targetRange = $("pf-loc-target-range");
+  if (targetRange && document.activeElement !== targetRange) {
+    targetRange.value = String(pfLocTarget(child));
+  }
+  var targetVal = $("pf-loc-target-value");
+  if (targetVal) targetVal.textContent = pfLocTarget(child) + " m";
+  var sliderVal = $("pf-loc-slider-value");
+  if (sliderVal && document.activeElement !== targetRange) {
+    sliderVal.textContent = pfLocTarget(child) + " m";
+  }
   var prog = pfLocProgress(info);
+  if (typeof pfLocMapState !== "undefined") {
+    pfLocMapState.info = info;
+    pfLocMapState.child = child;
+    if (typeof pfLocMapInit === "function") pfLocMapInit();
+    if (pfLocMapState.open &&
+        typeof pfRenderLocMap === "function") pfRenderLocMap();
+  }
   var fill = $("pf-loc-progress-fill");
   var track = $("pf-loc-progress");
   var text = $("pf-locbar-text");
@@ -4999,11 +5261,11 @@ function pfHeaderLocInit(){
     showMsg("Ricerca posizione entro " + pfLocTarget(child) +
       " m avviata: guarda la barra di avanzamento in alto.", "ok");
   });
-  if (targetSel) targetSel.addEventListener("change", function(){
+  function applyLocTarget(rawValue){
     var child = typeof selectedChild === "function"
       ? selectedChild() : null;
     if (!child) return;
-    child.locTargetM = pfLocTarget(targetSel.value);
+    child.locTargetM = pfLocTarget(rawValue);
     child.locRequestAt = Date.now();
     window.pfLocRefreshAt = Date.now();
     persistChildren();
@@ -5012,7 +5274,58 @@ function pfHeaderLocInit(){
     showMsg("Precisione posizione impostata a " +
       child.locTargetM + " m: nuova ricerca avviata e scelta " +
       "salvata nel profilo.", "ok");
+  }
+  if (targetSel) targetSel.addEventListener("change", function(){
+    applyLocTarget(targetSel.value);
   });
+  var sliderBtn = $("btn-loc-target-slider");
+  var sliderBox = $("pf-loc-slider");
+  if (sliderBtn && sliderBox && !sliderBtn.__pfSliderBound) {
+    sliderBtn.__pfSliderBound = true;
+    sliderBtn.addEventListener("click", function(){
+      var show = sliderBox.hidden;
+      sliderBox.hidden = !show;
+      sliderBtn.setAttribute("aria-expanded", String(show));
+    });
+  }
+  var targetRange = $("pf-loc-target-range");
+  if (targetRange && !targetRange.__pfSliderBound) {
+    targetRange.__pfSliderBound = true;
+    targetRange.addEventListener("input", function(){
+      var v = pfLocTarget(targetRange.value);
+      var sv = $("pf-loc-slider-value");
+      if (sv) sv.textContent = v + " m";
+      var tv = $("pf-loc-target-value");
+      if (tv) tv.textContent = v + " m";
+    });
+    // 3.20: muovere la barra aggiorna solo il valore mostrato;
+    // salvataggio/ricerca solo premendo «Salva».
+    var saveBtn = $("btn-loc-slider-save");
+    if (saveBtn && !saveBtn.__pfSliderBound) {
+      saveBtn.__pfSliderBound = true;
+      saveBtn.addEventListener("click", function(){
+        applyLocTarget(targetRange.value);
+        if (sliderBox) sliderBox.hidden = true;
+        if (sliderBtn) sliderBtn.setAttribute("aria-expanded", "false");
+      });
+    }
+    var cancelBtn = $("btn-loc-slider-cancel");
+    if (cancelBtn && !cancelBtn.__pfSliderBound) {
+      cancelBtn.__pfSliderBound = true;
+      cancelBtn.addEventListener("click", function(){
+        var child = typeof selectedChild === "function"
+          ? selectedChild() : null;
+        var v = pfLocTarget(child);
+        targetRange.value = String(v);
+        var sv = $("pf-loc-slider-value");
+        if (sv) sv.textContent = v + " m";
+        var tv = $("pf-loc-target-value");
+        if (tv) tv.textContent = v + " m";
+        if (sliderBox) sliderBox.hidden = true;
+        if (sliderBtn) sliderBtn.setAttribute("aria-expanded", "false");
+      });
+    }
+  }
 }
 function renderLocationCard(meta, child){
   pfHeaderLocInit();
@@ -5022,7 +5335,7 @@ function renderLocationCard(meta, child){
   var info = pfLocationInfo(meta, Date.now(), pfLocTarget(child));
   if (!info) {
     body.innerHTML = '<p class="muted small">Installa Protezione ' +
-      'Figli 3.19 sul telefono figlio e attiva la posizione ' +
+      'Figli 3.20 sul telefono figlio e attiva la posizione ' +
       '«Consenti sempre» (card «📍 Posizione per il genitore» → ' +
       'pulsante genitore con PIN).</p>';
     return;
@@ -5031,7 +5344,7 @@ function renderLocationCard(meta, child){
   var target = pfLocTarget(info.target);
   html += '<p class="small"><strong>Precisione scelta dal genitore: ' +
     target + ' m</strong> (cambiala in alto, vicino alla barra di ' +
-    'avanzamento: 5, 10, 15 o 20 m).</p>';
+    'avanzamento: scelte rapide 5/10/15/20 m o barra di scorrimento fino a 500 m).</p>';
   if (info.permLevel === "none") {
     html += '<p class="small"><strong>⚠ Posizione non attiva:</strong> ' +
       'sul telefono figlio apri Protezione Figli → card «📍 Posizione ' +
@@ -5123,7 +5436,9 @@ function renderLocationCard(meta, child){
         : '') +
       '<div class="loc-actions">' +
       '<a class="button secondary" target="_blank" rel="noopener" ' +
-      'href="' + esc(maps) + '">🗺️ Apri nella mappa</a>' +
+      'href="' + esc(maps) + '">🗺️ Apri in Google Maps</a>' +
+      '<button type="button" class="secondary" ' +
+      'id="btn-loc-map">🗺️ Apri mappa ricerca</button>' +
       '<button type="button" class="secondary" ' +
       'id="btn-loc-refresh">📍 Aggiorna posizione</button></div>';
   } else {
@@ -5139,6 +5454,8 @@ function renderLocationCard(meta, child){
         "La ricerca continua automaticamente ogni 90 secondi.") +
       (info.diag ? ' Diagnosi: ' + esc(info.diag) + '.' : '') +
       '</p><div class="loc-actions">' +
+      '<button type="button" class="secondary" ' +
+      'id="btn-loc-map">🗺️ Apri mappa ricerca</button>' +
       '<button type="button" class="secondary" ' +
       'id="btn-loc-refresh">📍 Aggiorna posizione</button></div>';
   }
@@ -5161,6 +5478,8 @@ function renderLocationCard(meta, child){
         "sola con migliore precisione, satelliti ed esito.", "ok");
     });
   }
+  var mapBtn = $("btn-loc-map");
+  if (mapBtn) mapBtn.addEventListener("click", pfOpenLocMap);
 }
 function pfPermissionInstructions(codes){
   var list = String(codes || "").split(",").map(function(c){
@@ -5712,7 +6031,7 @@ setInterval(function(){
     renderCurrentApp();
     loadUsage(true);
   }
-  // 3.19: durante la ricerca posizione nel raggio scelto (o 5 min dopo il tocco)
+  // 3.20: durante la ricerca posizione nel raggio scelto (o 5 min dopo il tocco)
   // la Home si aggiorna da sola finche' arriva l'esito.
   if (typeof currentScheda !== "undefined" &&
       (currentScheda === "home" || currentScheda === "dashboard") && session && !document.hidden &&
@@ -5721,6 +6040,19 @@ setInterval(function(){
     loadUsage(true);
   }
 }, 12000);
+/* v78 velocita': durante ricerca posizione o mappa aperta,
+   aggiornamento ogni 3 secondi (prima 12); si ferma a esito. */
+setInterval(function(){
+  if (!session || document.hidden) return;
+  var searching = window.pfLocRefreshAt &&
+    Date.now() - window.pfLocRefreshAt < 330000;
+  var info = pfLocMapState.info;
+  var done = info && info.last &&
+    info.last.acc <= pfLocTarget(info.target) &&
+    window.pfLocRefreshAt && info.last.at >= window.pfLocRefreshAt;
+  if (done && !pfLocMapState.open) { window.pfLocRefreshAt = 0; return; }
+  if (searching || pfLocMapState.open) loadUsage(true);
+}, 3000);
 $("btn-refresh-apps").addEventListener("click", function(){
   var btn = this;
   btn.disabled = true;
@@ -8075,10 +8407,10 @@ btn.addEventListener("click", function(){
       var blob = new Blob(chunks, {type: "application/vnd.android.package-archive"});
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
-      a.href = url; a.download = "ProtezioneFigli-3.19.apk";
+      a.href = url; a.download = "ProtezioneFigli-3.20.apk";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
-      status.textContent = "Download avviato: ProtezioneFigli-3.19.apk. Se Android chiede conferma per installare da questa fonte, consenti l’installazione.";
+      status.textContent = "Download avviato: ProtezioneFigli-3.20.apk. Se Android chiede conferma per installare da questa fonte, consenti l’installazione.";
     })
     .catch(function(e){
       status.textContent = "Download non riuscito: " + e.message + ". Se il file dell’app non è ancora stato pubblicato, riprova più tardi.";
