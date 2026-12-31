@@ -1,3 +1,15 @@
+## Webapp v87 (31 dicembre 2026) — nuova foto verticale Altre novità
+
+Solo schermata mobile «Altre novità»: sostituita la foto precedente
+con la nuova immagine verticale di Marco (941×1672), asset WebP
+ottimizzato `landing-mobile-news.webp.b64`. Responsive
+100vw/100dvh, immagine intera alla massima dimensione possibile,
+senza deformazioni né tagli ai testi, centrata con sfondo blu/oro
+coerente se il rapporto dello schermo differisce; pulsante Indietro
+in overlay. Pagina principale, desktop, post-login, guardia
+pannello e app figlio 3.23 invariati. Verifica: ?v=87,
+version.json 3.23/44.
+
 ## Webapp v86 (31 dicembre 2026) — Altre novità responsive a tutto schermo
 
 Solo schermata mobile «Altre novità»: viewport 100dvh, immagine
