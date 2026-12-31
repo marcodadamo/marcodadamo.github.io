@@ -1,3 +1,19 @@
+## Webapp v71 — 2026-12-31: landing mobile pre-login come foto Marco
+
+Solo webapp, cache **v71**, app figlio invariata **3.16**, nessun APK/SQL.
+In modalita' mobile (<1024px) prima del login la pagina principale e'
+la grafica verticale allegata da Marco (scena 1024x1536 ottimizzata
+WebP, cache offline), intera senza tagli ne deformazioni: logo/slogan,
+famiglia e globo, card Accesso e fascia con le 5 funzioni uguali alla
+foto. Email, password con occhio mostra/nascondi, Accedi e Recupera
+password sono controlli reali sovrapposti esattamente ai campi
+disegnati; login Supabase stesso account, errori leggibili, tastiera
+con campo visibile. Sotto la grafica link secondari discreti
+Registrati, App figlio 3.16 (APK senza login), Privacy e termini.
+Splash logo non copre ne ritarda la landing mobile pre-login.
+Desktop pre-login v70 e mobile/desktop dopo login invariati.
+Verifica: ?v=71, ricaricare se cache vecchia.
+
 ## Webapp v70 — 2026-12-30: landing desktop pre-login come foto Marco
 
 Solo webapp, cache **v70**, app figlio invariata **3.16**, nessun APK/SQL.

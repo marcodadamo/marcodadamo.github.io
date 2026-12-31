@@ -870,6 +870,62 @@ details.guide-item ul,details.guide-item ol{padding-left:1.3em}
   .pf-landing-status.ok{border-color:#00a878;color:#045c43}
   .pf-landing-status.err{border-color:#e05252;color:#8f1d12}
 }
+
+/* ===== v71: landing mobile pre-login uguale alla foto Marco =====
+   Solo <1024px e senza sessione: scena 1024x1536 intera, senza tagli
+   ne deformazioni; form reale sovrapposto ai campi disegnati.
+   Desktop v70 e mobile dopo login invariati. */
+@media(max-width:1023.98px){
+  body.pf-landing-active{overflow:hidden;background:#064a9f}
+  body.pf-landing-active::after{display:none}
+  body.pf-landing-active .pf-sidebar,body.pf-landing-active .wrap{display:none!important}
+  body.pf-landing-active #pf-splash{display:none!important}
+  body.pf-landing-active .pf-landing{display:flex;flex-direction:column;align-items:center;
+    position:fixed;inset:0;z-index:90;overflow-y:auto;overscroll-behavior:contain;
+    background:linear-gradient(180deg,#043a86,#0870d8 55%,#043a86);-webkit-overflow-scrolling:touch}
+  .pf-landing-stage{position:relative;flex:none;margin:auto 0 158px;
+    width:min(100vw,66.6667vh);width:min(100vw,66.6667dvh);aspect-ratio:1024/1536;
+    container-type:size;overflow:visible;background:#0870d8;box-shadow:0 0 60px rgba(0,25,70,.45)}
+  .pf-landing-stage picture{position:absolute;inset:0;display:block;overflow:hidden}
+  .pf-landing-img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;user-select:none;-webkit-user-drag:none}
+  .pf-landing-menu{display:none!important}
+  .pf-landing-field{position:absolute;left:13.67%;width:72.66%;height:3.91%}
+  .pf-landing-field-email{top:56.64%}
+  .pf-landing-field-password{top:61.85%;height:4.82%}
+  .pf-landing-field input{width:100%;height:100%;box-sizing:border-box;border:.45cqw solid #a9cdec;border-radius:999px;
+    background:linear-gradient(180deg,#ffffff,#eaf5ff);color:#07295e;font-size:max(16px,4.2cqw);font-weight:600;
+    padding:0 12cqw 0 13.5cqw;box-shadow:inset 0 .3cqw 1cqw rgba(5,70,150,.10);outline:none}
+  .pf-landing-field input::placeholder{color:#6d93b8;font-weight:500;opacity:1}
+  .pf-landing-field input:focus{border-color:#f2b705;box-shadow:0 0 0 .8cqw rgba(255,212,0,.55),inset 0 .3cqw 1cqw rgba(5,70,150,.10)}
+  .pf-landing-field-icon{position:absolute;left:3.6cqw;top:50%;transform:translateY(-50%);width:6.2cqw;height:6.2cqw;color:#075fbd;pointer-events:none}
+  .pf-landing-field-icon svg{width:100%;height:100%;display:block}
+  .pf-landing-eye{position:absolute;right:1.6cqw;top:50%;transform:translateY(-50%);width:10cqw;height:86%;
+    display:grid;place-items:center;background:transparent!important;box-shadow:none!important;border:0;border-radius:999px;
+    color:#075fbd;padding:0;cursor:pointer}
+  .pf-landing-eye svg{width:6.4cqw;height:6.4cqw;display:block}
+  .pf-landing-eye:focus-visible,.pf-landing-link:focus-visible{outline:.8cqw solid #ffd400;outline-offset:.5cqw}
+  .pf-landing-submit{position:absolute;left:13.67%;top:67.84%;width:72.66%;height:5.86%;
+    display:flex;align-items:center;justify-content:center;gap:2.6cqw;border:.6cqw solid #ffd400;border-radius:999px;
+    background:linear-gradient(180deg,#0a86ff,#044a9f);color:#fff;font-size:5.9cqw;font-weight:850;letter-spacing:.01em;
+    box-shadow:0 1.2cqw 2.6cqw rgba(3,45,105,.35),inset 0 .3cqw 0 rgba(255,255,255,.45);cursor:pointer;padding:0}
+  .pf-landing-submit:focus-visible,.pf-landing-recover:focus-visible{outline:.8cqw solid #ffd400;outline-offset:.6cqw}
+  .pf-landing-submit svg{width:6.4cqw;height:6.4cqw}
+  .pf-landing-submit:disabled{opacity:.72;cursor:wait}
+  .pf-landing-recover{position:absolute;left:25.98%;top:76.30%;width:48.05%;height:4.17%;
+    display:flex;align-items:center;justify-content:center;gap:1.8cqw;border:.45cqw solid #075fbd;border-radius:999px;
+    background:linear-gradient(180deg,#ffffff,#eaf5ff);color:#064a9f;font-size:3.95cqw;font-weight:800;
+    box-shadow:0 .7cqw 1.8cqw rgba(3,45,105,.18);cursor:pointer;padding:0;white-space:nowrap}
+  .pf-landing-recover svg{width:5.2cqw;height:5.2cqw;color:#075fbd;flex:none}
+  .pf-landing-status{position:absolute;left:3%;top:calc(100% + 12px);width:94%;box-sizing:border-box;display:none;
+    background:#fff;border:.5cqw solid #f2b705;color:#7a2d00;border-radius:3cqw;padding:2.4cqw 3cqw;
+    font-size:3.8cqw;font-weight:750;line-height:1.3;box-shadow:0 1.4cqw 3.4cqw rgba(3,45,105,.30);z-index:3}
+  .pf-landing-status.show{display:block}
+  .pf-landing-status.ok{border-color:#00a878;color:#045c43}
+  .pf-landing-status.err{border-color:#e05252;color:#8f1d12}
+  .pf-landing-links{position:absolute;left:2%;top:calc(100% + 82px);width:96%;display:flex;justify-content:center;align-items:center;gap:1.2cqw;flex-wrap:nowrap}
+  .pf-landing-link{background:rgba(3,45,105,.78)!important;color:#fff!important;box-shadow:none!important;border:1px solid rgba(255,255,255,.55);
+    border-radius:999px;padding:1.7cqw 2.4cqw;font-size:3.05cqw;font-weight:750;line-height:1.15;cursor:pointer;white-space:nowrap}
+}
 </style>
 </head>
 <body>
@@ -881,7 +937,7 @@ details.guide-item ul,details.guide-item ol{padding-left:1.3em}
   try{
     var pfStored=JSON.parse(localStorage.getItem("pf_session")||"null");
     var pfExpired=!pfStored||!pfStored.access_token||(pfStored.expires_at&&pfStored.expires_at<Math.floor(Date.now()/1000));
-    if(window.innerWidth>=1024&&pfExpired&&!/type=recovery/.test(window.location.hash||"")){
+    if(pfExpired&&!/type=recovery/.test(window.location.hash||"")){
       document.body.classList.add("pf-landing-active"); splash.style.display="none"; return;
     }
   }catch(e){}
@@ -907,7 +963,7 @@ details.guide-item ul,details.guide-item ol{padding-left:1.3em}
 
 <section class="pf-landing" id="pf-landing" aria-label="Protezione Figli, accesso area personale">
   <div class="pf-landing-stage">
-    <img class="pf-landing-img" src="landing-desktop.webp" alt="Protezione Figli: famiglia, scudo blu e oro, slogan Insieme per un mondo più sicuro" width="1672" height="941" fetchpriority="high" decoding="sync">
+    <picture><source media="(max-width:1023.98px)" srcset="landing-mobile.webp"><img class="pf-landing-img" src="landing-desktop.webp" alt="Protezione Figli: famiglia, scudo blu e oro, slogan Insieme per un mondo più sicuro" width="1672" height="941" fetchpriority="high" decoding="sync"></picture>
     <nav aria-label="Menu pagina principale">
       <button type="button" class="pf-landing-menu pf-landing-menu-home" data-landing-menu="home" aria-label="Home">Home</button>
       <button type="button" class="pf-landing-menu pf-landing-menu-sicurezza" data-landing-menu="sicurezza" aria-label="Sicurezza">Sicurezza</button>
@@ -3012,7 +3068,7 @@ function pfConnBannerText(cls, lastContactAt, queueCount){
   return t;
 }
 function pfLandingEligible(width, hasSession, hasRecovery, dismissed){
-  return Number(width) >= 1024 && !hasSession && !hasRecovery && !dismissed;
+  return !hasSession && !hasRecovery && !dismissed;
 }
 /* PF-PURE-END */
 
@@ -3400,6 +3456,12 @@ $("pf-landing-eye").addEventListener("click", function(){
 });
 ["pf-landing-email","pf-landing-password"].forEach(function(id){
   $(id).addEventListener("input", function(){ pfLandingStatus(""); });
+  $(id).addEventListener("focus", function(){
+    if (window.innerWidth < 1024) {
+      var el = this;
+      setTimeout(function(){ el.scrollIntoView({block:"center", behavior:"smooth"}); }, 320);
+    }
+  });
 });
 $("pf-landing-form").addEventListener("submit", function(ev){
   ev.preventDefault();
