@@ -1,3 +1,17 @@
+## Webapp v83 (31 dicembre 2026) — pannello solo con account e login
+
+Marco: «Soltanto chi ha l'account e dopo avere effettuato il login
+può entrare nel pannello di controllo dei figli». Guardia rafforzata:
+senza sessione valida nessuna scheda pannello (Home/Dashboard/Oggi/
+Regole/App/Calcolatore/Impostazioni complete), dati o download app,
+anche da URL ?scheda=..., scorciatoie e cache/offline con sessione
+scaduta (prima refresh riuscito o nuovo login). Ospite solo landing
+login+grafica informativa, Registrati, Recupera password e Privacy
+(altre sezioni Impostazioni/Linee guida nascoste da ospite, nav e
+azioni header nascoste). Dopo login pannello; logout torna alla
+landing e pulisce la vista dati. App figlio 3.23 invariata.
+Verifica: ?v=83, version.json 3.23/44.
+
 ## Webapp v82 (31 dicembre 2026) — pagina mobile completa pre-login
 
 Marco: nella pagina principale mobile, oltre alla grafica login,

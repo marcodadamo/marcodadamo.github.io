@@ -852,6 +852,16 @@ details.guide-item ul,details.guide-item ol{padding-left:1.3em}
    sovrapposto ai campi disegnati. Dopo login resta desktop v67-v69. */
 .pf-landing{display:none}
 .pf-landing-more{display:none}
+/* v83: guardia pannello — senza account e login valido niente pannello
+   di controllo figli: ospite solo landing, Registrati, Recupera
+   password e Privacy. Nav/sidebar/azioni header nascosti da ospite. */
+body.pf-guest .pf-nav,body.pf-guest .pf-sidebar,body.pf-guest #btn-header-bell,
+body.pf-guest #btn-header-settings,body.pf-guest .pf-locbar{display:none!important}
+body.pf-guest #panel-impostazioni .card:not(#auth-card){display:none!important}
+body.pf-guest #panel-linee-guida .guide-search,body.pf-guest #panel-linee-guida .guide-index,
+body.pf-guest #panel-linee-guida details:not(#guida-privacy){display:none!important}
+.pf-guest-back{display:none}
+body.pf-guest .pf-guest-back{display:inline-flex;margin:0 0 12px}
 .pf-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 @media(min-width:1024px){
   body.pf-landing-active{padding-left:0!important;overflow:hidden;background:#064a9f}
@@ -2142,6 +2152,7 @@ grant execute on function public.pf_report_usage(text, text, date, integer, json
 <section class="pf-panel hidden" id="panel-impostazioni" data-panel="impostazioni" aria-label="Impostazioni">
 <!-- ACCOUNT -->
 <section class="card" id="auth-card" aria-labelledby="auth-title">
+  <button type="button" class="secondary pf-guest-back" data-guest-back>← Torna alla pagina principale</button>
   <h2 id="auth-title">Account genitore</h2>
   <p class="muted">Per creare profili e regole devi prima accedere con il tuo account genitore. Le regole si salvano su questo dispositivo e, con la sincronizzazione automatica attiva, arrivano da sole al telefono del figlio entro circa un minuto. Il codice di collegamento serve una volta sola per collegare il telefono (e resta come riserva offline).</p>
 
@@ -2313,6 +2324,7 @@ grant execute on function public.pf_report_usage(text, text, date, integer, json
 </section>
 <section class="pf-panel hidden" id="panel-linee-guida" data-panel="linee-guida" aria-label="Linee guida">
 <section class="card" aria-labelledby="linee-guida-title">
+  <button type="button" class="secondary pf-guest-back" data-guest-back>← Torna alla pagina principale</button>
   <h2 id="linee-guida-title">📖 Linee guida</h2>
   <p class="muted">Tutte le spiegazioni della piattaforma raccolte in un unico posto: installazione, permessi, regole, browser e installazioni sotto controllo, posizione, cronologie, comunicazione, privacy e limiti onesti. Le spiegazioni brevi restano anche nelle schede dove servono.</p>
   <div class="guide-search">
@@ -3252,6 +3264,16 @@ function pfConnBannerText(cls, lastContactAt, queueCount){
 function pfLandingEligible(width, hasSession, hasRecovery, dismissed){
   return !hasSession && !hasRecovery && !dismissed;
 }
+/* v83: sessione valida = token presente e non scaduto. Una sessione
+   scaduta in cache/offline non apre il pannello: prima refresh o login. */
+function pfSessionValid(s, nowSec){
+  if (!s || !s.access_token) return false;
+  if (s.expires_at && Number(s.expires_at) <= Number(nowSec || 0)) return false;
+  return true;
+}
+function pfGuestSchedaAllowed(name){
+  return name === "impostazioni" || name === "linee-guida";
+}
 /* PF-PURE-END */
 
 var session = null;          // {access_token, refresh_token, expires_at, user}
@@ -3580,8 +3602,13 @@ function persistChildren(){
 
 /* v70 landing desktop pre-login */
 var pfLandingDismissed = false;
+var pfGuestAllowed = false;   // v83: ospite solo da landing (Registrati/Recupera/Privacy)
+var pfPendingScheda = null;   // scheda richiesta con sessione da rinnovare
+function pfHasValidSession(){ return pfSessionValid(session, Math.floor(Date.now()/1000)); }
 function pfUpdateLanding(){
-  var active = pfLandingEligible(window.innerWidth, !!session, !!recoveryToken, pfLandingDismissed);
+  var valid = pfHasValidSession();
+  document.body.classList.toggle("pf-guest", !valid && !recoveryToken);
+  var active = pfLandingEligible(window.innerWidth, valid, !!recoveryToken, pfLandingDismissed);
   document.body.classList.toggle("pf-landing-active", active);
   if (active) {
     var splash = $("pf-splash");
@@ -3596,6 +3623,7 @@ function pfLandingStatus(text, kind){
   el.className = "pf-landing-status" + (text ? " show " + (kind || "") : "");
 }
 function pfLeaveLanding(panel, tab, guideId){
+  pfGuestAllowed = true;
   pfLandingDismissed = true;
   pfUpdateLanding();
   showPanel(panel || "impostazioni");
@@ -3649,6 +3677,13 @@ $("pf-landing-more-register").addEventListener("click", function(){
 $("pf-landing-more-privacy").addEventListener("click", function(){
   pfLeaveLanding("linee-guida", null, "guida-privacy");
 });
+document.querySelectorAll("[data-guest-back]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    pfGuestAllowed = false; pfLandingDismissed = false;
+    showPanel("home"); pfUpdateLanding();
+    window.scrollTo(0, 0);
+  });
+});
 $("pf-landing-eye").addEventListener("click", function(){
   var input = $("pf-landing-password"), show = input.type === "password";
   input.type = show ? "text" : "password";
@@ -3689,7 +3724,7 @@ $("pf-landing-form").addEventListener("submit", function(ev){
 });
 
 function renderAuthState(){
-  var logged = !!session && !recoveryToken;
+  var logged = pfHasValidSession() && !recoveryToken;
   $("auth-card").classList.toggle("hidden", logged);
   $("profile-card").classList.toggle("hidden", !logged);
   document.querySelectorAll("[data-requires-login]").forEach(function(el){
@@ -3717,6 +3752,9 @@ function renderAuthState(){
     startBrowserPolling();
   }
   pfUpdateLanding();
+  if (logged && pfPendingScheda) {
+    var pending = pfPendingScheda; pfPendingScheda = null; showPanel(pending);
+  }
   renderOggi();
 }
 
@@ -3781,11 +3819,12 @@ $("form-new-password").addEventListener("submit", function(ev){
 
 $("btn-logout").addEventListener("click", function(){
   var token = session && session.access_token;
-  clearSession(); pfLandingDismissed = false; children = []; selectedId = null; editingId = null;
+  clearSession(); pfLandingDismissed = false; pfGuestAllowed = false; pfPendingScheda = null; children = []; selectedId = null; editingId = null; lastUsage = null;
   browserRequests = []; browserLastCheckAt = null; browserLastError = ""; renderBrowserRequests();
   $("child-form").classList.add("hidden");
   $("code-output").value = ""; $("btn-copy").disabled = true;
   renderAuthState();
+  showPanel("home"); pfUpdateLanding();
   showMsg("Sei uscito/a. Le regole restano salvate in locale su questo dispositivo per il prossimo accesso.", "ok");
   if (token) api("/auth/v1/logout", {method:"POST", token: token}).catch(function(){});
 });
@@ -6311,9 +6350,19 @@ function parentName(){
 }
 function showPanel(name){
   name = pfNormalizeScheda(name);
-  if (!session && !recoveryToken && (name === "linee-guida" || name === "impostazioni")) pfLandingDismissed = true;
-  if (!session && !recoveryToken && name === "home" && window.__pfLandingHomeReturn) {
-    pfLandingDismissed = false; window.__pfLandingHomeReturn = false;
+  /* v83 guardia pannello: senza sessione valida nessuna scheda del
+     pannello (Home/Dashboard/Oggi/Regole/App/Calcolatore/Impostazioni
+     complete/dati/download), anche da URL ?scheda= o scorciatoie.
+     Ospite solo Registrati/Recupera/Privacy aperti dalla landing. */
+  if (!pfHasValidSession() && !recoveryToken) {
+    if (pfGuestSchedaAllowed(name) && pfGuestAllowed) {
+      pfLandingDismissed = true;
+    } else {
+      if (session && session.refresh_token && !pfGuestSchedaAllowed(name)) pfPendingScheda = name;
+      pfGuestAllowed = false; pfLandingDismissed = false;
+      window.__pfLandingHomeReturn = false;
+      name = "home";
+    }
   }
   currentScheda = name;
   var panelName = name === "dashboard" ? "home" : name;
@@ -8481,7 +8530,7 @@ $("btn-notify-guided-test").addEventListener("click",function(){
 document.querySelectorAll(".btn-download-apk").forEach(function(btn){
 btn.addEventListener("click", function(){
   var status = $(btn.getAttribute("data-status"));
-  if (!session || recoveryToken) {
+  if (!pfHasValidSession() || recoveryToken) {
     if (status) status.textContent = "Accedi con l’account genitore: il download dell’app figlio è disponibile solo dentro il pannello di controllo genitori, dopo il login.";
     return;
   }
@@ -8612,8 +8661,8 @@ if ("serviceWorker" in navigator) {
   pfInitFolds();
   pfFillBovserIcons();
   pfUpdateRulesFoldSummaries();
+  loadSession();
   var pfInitScheda = pfInitialScheda(window.location.search);
-  if (pfInitScheda === "linee-guida" || pfInitScheda === "impostazioni") pfLandingDismissed = true;
   showPanel(pfInitScheda);
   var hash = window.location.hash ? window.location.hash.slice(1) : "";
   var params = new URLSearchParams(hash);
@@ -8636,12 +8685,12 @@ if ("serviceWorker" in navigator) {
       expires_in: parseInt(params.get("expires_in") || "3600", 10)
     });
     showMsg("Email confermata: benvenuto/a in Protezione Figli.", "ok");
+    showPanel("home");
   }
   if (hash) {
     try { history.replaceState(null, "", window.location.pathname + window.location.search); } catch(e){}
   }
-  loadSession();
-  if (session && session.access_token && !session.user) {
+  if (session && session.access_token && pfHasValidSession() && !session.user) {
     api("/auth/v1/user", {token: session.access_token}).then(function(user){
       session.user = user;
       try { localStorage.setItem("pf_session", JSON.stringify(session)); } catch(e){}
