@@ -1,3 +1,21 @@
+## Protezione Figli 3.21 / webapp v79 — 2026-12-31: posizione visibile durante ricerca
+
+Marco: «Fa sempre il tentativo di ricerca ma non compare mai la
+posizione del figlio». Causa: il tentativo con coordinate arrivava,
+ma card PF Genitori lo nascondeva finche' non raggiungeva il raggio
+scelto; un tentativo gia' entro un raggio piu' largo poteva restare
+solo tentativo nelle versioni vecchie.
+Ora appena arriva un tentativo con coordinate, card e mappa mostrano
+subito la posizione migliore disponibile: via/localita' se ricavabile,
+coordinate, ora, precisione reale, «Posizione rilevata · ricerca
+precisione in corso» oltre raggio; entro raggio «Posizione precisa»
+100%. Tentativo entro raggio promosso subito (14 m/obiettivo 100 m).
+Timeout con esito «Posizione migliore disponibile», causa e retry
+90 s, stato non bloccato. App figlio invia miglior tentativo, ultimo
+tentativo, stato e ora esito; diagnosi versione figlio, coordinate,
+precisione, satelliti, obiettivo e causa.
+Verifica: ?v=79, version.json 3.21/42.
+
 ## Protezione Figli 3.20 / webapp v78 — 2026-12-31: mappa ricerca + ricerca veloce precisa
 
 Marco: «il genitore deve avere la possibilità di aprire anche la
