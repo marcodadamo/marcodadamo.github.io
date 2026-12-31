@@ -1,3 +1,16 @@
+## Webapp v82 (31 dicembre 2026) — pagina mobile completa pre-login
+
+Marco: nella pagina principale mobile, oltre alla grafica login,
+scorrendo in basso compare anche la grafica informativa allegata
+(«Cosa fa Protezione Figli?», 1211x1299) intera a tutta larghezza,
+senza tagli ne deformazioni (asset landing-mobile-info.webp.b64,
+decodificato in pagina come le altre landing, in cache offline).
+Indicatore «Scorri per scoprire Protezione Figli», dopo la grafica
+pulsanti Accedi (torna su al login), Registrati, Privacy e termini;
+nessun download app prima del login. Solo mobile pre-login;
+desktop e post-login invariati, app figlio 3.23 invariata.
+Verifica: ?v=82, version.json 3.23/44.
+
 ## 3.23 / v81 (31 dicembre 2026)
 
 Marco: «Per il rilevamento della posizione usa la tecnologia di

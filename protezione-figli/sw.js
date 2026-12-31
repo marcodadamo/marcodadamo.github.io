@@ -2,7 +2,7 @@
 /* Protezione Figli — Genitori (webapp PWA) — service worker.
    Cache solo dell'app shell statica. Mai in cache: dati di autenticazione,
    chiamate a Supabase, version.json e il file APK (.b64/.apk). */
-var CACHE = "protezione-figli-genitori-v81";
+var CACHE = "protezione-figli-genitori-v82";
 var SHELL = [
   "./",
   "./index.html",
@@ -17,7 +17,8 @@ var SHELL = [
   "./bovser.png.b64",
   "./bovser-symbol.png.b64",
   "./landing-desktop.webp.b64",
-  "./landing-mobile.webp.b64"
+  "./landing-mobile.webp.b64",
+  "./landing-mobile-info.webp.b64"
 ];
 
 self.addEventListener("install", function (event) {
