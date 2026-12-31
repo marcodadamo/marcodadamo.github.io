@@ -1,3 +1,16 @@
+## Protezione Figli 3.17 / webapp v74 — 2026-12-31: posizione reale precisa
+
+Foto Marco: zona approssimativa Ascoli Satriano, 200 m fused, dato
+5 minuti, satelliti 0/21. Ora un fix oltre 50 m non diventa mai la
+posizione del figlio: PF Genitori mostra ultima posizione precisa nota
+con ora, ricerca reale in corso con satelliti/migliore precisione e
+causa esatta (permesso approssimativa, Consenti sempre, GPS, scansione
+Wi-Fi, batteria). Ricerca manuale fino a 3 minuti obiettivo 30 m
+accettata 50 m; retry ogni 90 s finche imprecisa, poi 5/10 minuti.
+Limite onesto: in interni il GPS puo non agganciare i satelliti;
+l'app continua a cercare e lo dichiara, non inventa precisione.
+Verifica: ?v=74, version.json 3.17/38.
+
 ## Webapp v73 — 2026-12-31: landing mobile a tutta larghezza
 
 Solo webapp, cache **v73**, app figlio invariata **3.16**, nessun SQL.
