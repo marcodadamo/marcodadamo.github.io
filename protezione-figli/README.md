@@ -1,3 +1,18 @@
+## Webapp v84 (31 dicembre 2026) — pagina mobile pubblicitaria ordinata
+
+Marco ha segnalato dalla foto mobile che la pagina pre-login era
+disordinata: grande vuoto blu sotto il login, Registrati/Privacy
+isolati e fascia «Scorri» ridondante. Solo mobile pre-login:
+apertura sempre dall'alto con logo/famiglia interi, Registrati e
+Privacy subito sotto il login in una fascia chiara, indicatore
+«Scopri Protezione Figli» piccolo e integrato, sezioni HTML
+leggibili blu/oro «Cosa fa Protezione Figli?» con le 5 funzioni,
+poster grafico Marco intero a tutta larghezza, «Perché
+utilizzarla?», accesso riservato solo con account e login,
+sviluppatore Marco D'Adamo e CTA Accedi/Registrati/Privacy.
+Desktop, post-login, guardia pannello v83 e app figlio 3.23
+invariati. Verifica: ?v=84, version.json 3.23/44.
+
 ## Webapp v83 (31 dicembre 2026) — pannello solo con account e login
 
 Marco: «Soltanto chi ha l'account e dopo avere effettuato il login

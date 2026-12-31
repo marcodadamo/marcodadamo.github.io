@@ -971,31 +971,63 @@ body.pf-guest .pf-guest-back{display:inline-flex;margin:0 0 12px}
     background:linear-gradient(180deg,#ffffff,#eaf5ff);color:#064a9f;font-size:3.95cqw;font-weight:800;
     box-shadow:0 .7cqw 1.8cqw rgba(3,45,105,.18);cursor:pointer;padding:0;white-space:nowrap}
   .pf-landing-recover svg{width:5.2cqw;height:5.2cqw;color:#075fbd;flex:none}
-  .pf-landing-status{position:absolute;left:3%;top:calc(100% + 12px);width:94%;box-sizing:border-box;display:none;
-    background:#fff;border:.5cqw solid #f2b705;color:#7a2d00;border-radius:3cqw;padding:2.4cqw 3cqw;
-    font-size:3.8cqw;font-weight:750;line-height:1.3;box-shadow:0 1.4cqw 3.4cqw rgba(3,45,105,.30);z-index:3}
+  .pf-landing-status{position:absolute;left:16px;right:16px;top:calc(100% + 62px);box-sizing:border-box;display:none;
+    background:#fff;border:2px solid #f2b705;color:#7a2d00;border-radius:16px;padding:11px 14px;
+    font-size:15px;font-weight:750;line-height:1.35;box-shadow:0 8px 22px rgba(3,45,105,.28);z-index:5}
   .pf-landing-status.show{display:block}
   .pf-landing-status.ok{border-color:#00a878;color:#045c43}
   .pf-landing-status.err{border-color:#e05252;color:#8f1d12}
-  .pf-landing-links{position:absolute;left:2%;top:calc(100% + 82px);width:96%;display:flex;justify-content:center;align-items:center;gap:1.2cqw;flex-wrap:nowrap}
-  .pf-landing-link{background:rgba(3,45,105,.78)!important;color:#fff!important;box-shadow:none!important;border:1px solid rgba(255,255,255,.55);
-    border-radius:999px;padding:1.7cqw 2.4cqw;font-size:3.05cqw;font-weight:750;line-height:1.15;cursor:pointer;white-space:nowrap}
-  /* v82: pagina mobile completa pre-login: sotto la grafica login,
-     scorrendo, grafica informativa Marco intera a tutta larghezza. */
-  .pf-landing-more{display:block;width:100%;flex:none;margin-top:158px;
-    background:linear-gradient(180deg,#043a86,#0870d8 30%,#043a86)}
-  .pf-landing-scroll-hint{display:flex;align-items:center;justify-content:center;gap:8px;
-    width:100%;box-sizing:border-box;background:transparent!important;box-shadow:none!important;
-    color:#fff;font-size:15px;font-weight:750;padding:14px 16px 10px;cursor:pointer}
-  .pf-landing-scroll-hint span{font-size:20px;line-height:1;animation:pf-landing-bounce 1.6s ease-in-out infinite}
-  @keyframes pf-landing-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+  /* v84: pagina mobile pubblicitaria/informativa ordinata. Niente grande
+     vuoto blu: Registrati/Privacy subito sotto il login in una fascia
+     chiara, poi contenuti HTML leggibili e poster Marco intero. */
+  .pf-landing-links{position:absolute;left:16px;right:16px;top:calc(100% + 10px);display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:nowrap;
+    box-sizing:border-box;background:rgba(255,255,255,.97);border:1px solid #cfe6ff;border-radius:999px;
+    padding:6px;box-shadow:0 8px 22px rgba(3,45,105,.20);z-index:4}
+  .pf-landing-links .pf-landing-link{flex:1}
+  .pf-landing-link{background:#043a86!important;color:#fff!important;box-shadow:none!important;border:1px solid #0a63c9;
+    border-radius:999px;padding:10px 14px;font-size:14px;font-weight:800;line-height:1.15;cursor:pointer;white-space:nowrap}
+  .pf-landing-more{display:block;width:100%;flex:none;margin-top:62px;color:#07295e;
+    background:linear-gradient(180deg,#eaf5ff 0,#ffffff 34%,#eaf5ff 100%)}
+  .pf-landing.pf-landing-has-status .pf-landing-more{margin-top:140px}
+  .pf-landing-scroll-hint{display:flex;align-items:center;justify-content:center;gap:6px;
+    width:fit-content;max-width:calc(100% - 32px);box-sizing:border-box;margin:14px auto 2px;
+    background:#043a86!important;border:1px solid #ffd400;border-radius:999px;
+    box-shadow:0 6px 16px rgba(3,45,105,.22)!important;color:#fff;font-size:13px;font-weight:800;padding:8px 14px;cursor:pointer}
+  .pf-landing-scroll-hint span{font-size:16px;line-height:1;animation:pf-landing-bounce 1.6s ease-in-out infinite}
+  @keyframes pf-landing-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
   @media(prefers-reduced-motion:reduce){.pf-landing-scroll-hint span{animation:none}}
-  .pf-landing-info{margin:0;width:100%}
+  .pf-promo{box-sizing:border-box;width:100%;max-width:680px;margin:0 auto;padding:24px 18px 8px}
+  .pf-promo-eyebrow{display:inline-block;background:#043a86;color:#ffd400;border-radius:999px;
+    padding:6px 12px;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+  .pf-promo h2{margin:12px 0 8px;font-size:29px;line-height:1.12;color:#043a86}
+  .pf-promo h2 span{color:#f2b705}
+  .pf-promo-lead{margin:0;font-size:16.5px;line-height:1.55;color:#174a7c}
+  .pf-promo-features{display:grid;gap:10px;margin-top:18px}
+  .pf-promo-feature{display:flex;gap:13px;align-items:flex-start;background:#fff;border:1px solid #cfe6ff;
+    border-radius:18px;padding:14px;box-shadow:0 5px 16px rgba(3,45,105,.08)}
+  .pf-promo-icon{flex:0 0 auto;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff}
+  .pf-promo-icon svg{width:25px;height:25px;display:block}
+  .pf-promo-feature h3{margin:1px 0 3px;font-size:17px;line-height:1.25;color:#043a86}
+  .pf-promo-feature p{margin:0;font-size:14.5px;line-height:1.45;color:#365f87}
+  .pf-landing-info{margin:24px 0 0;width:100%;border-top:3px solid #ffd400;border-bottom:3px solid #ffd400;background:#0870d8}
   .pf-landing-info img{display:block;width:100%;height:auto;aspect-ratio:1211/1299;
     object-fit:contain;user-select:none;-webkit-user-drag:none;background:#0870d8}
+  .pf-promo-why{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .pf-promo-benefit{background:#eaf5ff;border:1px solid #cfe6ff;border-radius:16px;padding:13px;
+    font-size:14.5px;line-height:1.4;font-weight:700;color:#174a7c}
+  .pf-promo-benefit:last-child{grid-column:1/-1;text-align:center}
+  .pf-promo-benefit b{display:block;color:#043a86;font-size:15.5px;margin-bottom:2px}
+  .pf-promo-security{margin-top:18px;background:linear-gradient(135deg,#043a86,#0870d8);color:#fff;
+    border:2px solid #ffd400;border-radius:20px;padding:18px;box-shadow:0 10px 24px rgba(3,45,105,.22)}
+  .pf-promo-security h3{margin:0 0 7px;font-size:20px;color:#ffd400}
+  .pf-promo-security p{margin:0;font-size:15.5px;line-height:1.55}
+  .pf-promo-developer{text-align:center;padding:24px 18px 4px;color:#174a7c;font-size:15px;line-height:1.45}
+  .pf-promo-developer strong{display:block;font-size:25px;color:#043a86}
+  .pf-promo-developer strong span{color:#f2b705}
   .pf-landing-more-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;
-    gap:10px;padding:20px 14px calc(26px + env(safe-area-inset-bottom))}
-  .pf-landing-more-actions .pf-landing-link{font-size:15px;padding:11px 18px}
+    gap:10px;max-width:680px;margin:0 auto;padding:16px 18px calc(28px + env(safe-area-inset-bottom))}
+  .pf-landing-more-actions .pf-landing-link{font-size:15px;padding:12px 18px;flex:1}
+  .pf-landing-more-actions .pf-landing-more-login{flex:1 1 100%;font-size:17px;padding:14px 18px}
   .pf-landing-more-login{background:linear-gradient(180deg,#0a86ff,#044a9f)!important;
     border:2px solid #ffd400!important;font-weight:850!important}
 }
@@ -1066,10 +1098,38 @@ body.pf-guest .pf-guest-back{display:inline-flex;margin:0 0 12px}
     </div>
   </div>
   <div class="pf-landing-more" id="pf-landing-more">
-    <button type="button" class="pf-landing-scroll-hint" id="pf-landing-scroll-hint">Scorri per scoprire Protezione Figli <span aria-hidden="true">⌄</span></button>
+    <button type="button" class="pf-landing-scroll-hint" id="pf-landing-scroll-hint">Scopri Protezione Figli <span aria-hidden="true">⌄</span></button>
+    <section class="pf-promo" id="pf-landing-promo" aria-labelledby="pf-promo-title">
+      <span class="pf-promo-eyebrow">Insieme per un mondo più sicuro</span>
+      <h2 id="pf-promo-title">Cosa fa <span>Protezione Figli?</span></h2>
+      <p class="pf-promo-lead">Ti aiuta a monitorare, proteggere e accompagnare i tuoi figli nel mondo digitale, con strumenti semplici ed efficaci per una navigazione sicura e responsabile.</p>
+      <div class="pf-promo-features">
+        <article class="pf-promo-feature"><span class="pf-promo-icon" style="background:#0870d8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-2.9 8-7 10-4.1-2-7-5.4-7-10V6z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><div><h3>Controllo sicuro</h3><p>Monitora le attività online in modo sicuro e discreto.</p></div></article>
+        <article class="pf-promo-feature"><span class="pf-promo-icon" style="background:#159947"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6-5.4 6-11a6 6 0 1 0-12 0c0 5.6 6 11 6 11z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.4" fill="currentColor"/></svg></span><div><h3>Geolocalizzazione in tempo reale</h3><p>Conosci sempre dove si trovano i tuoi figli.</p></div></article>
+        <article class="pf-promo-feature"><span class="pf-promo-icon" style="background:#f28c00"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><div><h3>Monitoraggio attività</h3><p>Scopri come utilizzano i dispositivi e le app.</p></div></article>
+        <article class="pf-promo-feature"><span class="pf-promo-icon" style="background:#7b2cbf"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><div><h3>Gestione del tempo</h3><p>Imposta limiti e orari di utilizzo.</p></div></article>
+        <article class="pf-promo-feature"><span class="pf-promo-icon" style="background:#0aa6a6"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3" fill="currentColor"/><circle cx="17" cy="10" r="2.4" fill="currentColor"/><path d="M3.5 20c.6-3.4 2.7-5 5.5-5s4.9 1.6 5.5 5M15.5 15.4c2.4.2 4.2 1.7 4.8 4.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div><h3>Protezione completa</h3><p>Un unico strumento per la loro sicurezza.</p></div></article>
+      </div>
+    </section>
     <figure class="pf-landing-info" id="pf-landing-info">
       <img id="pf-landing-info-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="1211" height="1299" loading="lazy" decoding="async" alt="Cosa fa Protezione Figli? App innovativa per monitorare, proteggere e accompagnare i figli nel mondo digitale: controllo sicuro, geolocalizzazione in tempo reale, monitoraggio attività, gestione del tempo e protezione completa. Perché utilizzarla: proteggi i tuoi figli dai rischi online, accompagni la loro crescita digitale, vivi la tranquillità di sapere che sono al sicuro, costruisci insieme a loro un uso consapevole della tecnologia e regali loro un futuro più sicuro e sereno. Insieme per un mondo più sicuro. Studiata, scritta e progettata dallo sviluppatore Marco D’Adamo.">
     </figure>
+    <section class="pf-promo" aria-labelledby="pf-promo-why-title">
+      <span class="pf-promo-eyebrow">Per la famiglia</span>
+      <h2 id="pf-promo-why-title">Perché <span>utilizzarla?</span></h2>
+      <div class="pf-promo-why">
+        <div class="pf-promo-benefit"><b>Più protezione</b>Proteggi i tuoi figli dai rischi online.</div>
+        <div class="pf-promo-benefit"><b>Crescita accompagnata</b>Segui la loro crescita digitale.</div>
+        <div class="pf-promo-benefit"><b>Più tranquillità</b>Sai che sono al sicuro.</div>
+        <div class="pf-promo-benefit"><b>Uso consapevole</b>Costruisci insieme a loro buone abitudini.</div>
+        <div class="pf-promo-benefit"><b>Un futuro più sereno</b>Regali loro sicurezza e consapevolezza.</div>
+      </div>
+      <div class="pf-promo-security">
+        <h3>Accesso riservato ai genitori</h3>
+        <p>Soltanto chi ha un account, dopo avere effettuato il login, può entrare nel pannello di controllo dei figli.</p>
+      </div>
+      <p class="pf-promo-developer">Studiata, scritta e progettata dallo sviluppatore<strong>Marco <span>D’Adamo</span></strong></p>
+    </section>
     <div class="pf-landing-more-actions" aria-label="Azioni dopo la presentazione">
       <button type="button" class="pf-landing-link pf-landing-more-login" id="pf-landing-more-login">Accedi</button>
       <button type="button" class="pf-landing-link" id="pf-landing-more-register">Registrati</button>
@@ -3602,6 +3662,7 @@ function persistChildren(){
 
 /* v70 landing desktop pre-login */
 var pfLandingDismissed = false;
+var pfLandingWasActive = false; // v84: apertura landing sempre dall'alto
 var pfGuestAllowed = false;   // v83: ospite solo da landing (Registrati/Recupera/Privacy)
 var pfPendingScheda = null;   // scheda richiesta con sessione da rinnovare
 function pfHasValidSession(){ return pfSessionValid(session, Math.floor(Date.now()/1000)); }
@@ -3610,6 +3671,11 @@ function pfUpdateLanding(){
   document.body.classList.toggle("pf-guest", !valid && !recoveryToken);
   var active = pfLandingEligible(window.innerWidth, valid, !!recoveryToken, pfLandingDismissed);
   document.body.classList.toggle("pf-landing-active", active);
+  if (active && !pfLandingWasActive) {
+    var landingEl = $("pf-landing");
+    if (landingEl) landingEl.scrollTop = 0;
+  }
+  pfLandingWasActive = active;
   if (active) {
     var splash = $("pf-splash");
     if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
@@ -3621,6 +3687,8 @@ function pfLandingStatus(text, kind){
   var el = $("pf-landing-status"); if (!el) return;
   el.textContent = text || "";
   el.className = "pf-landing-status" + (text ? " show " + (kind || "") : "");
+  var landingEl = $("pf-landing");
+  if (landingEl) landingEl.classList.toggle("pf-landing-has-status", !!text);
 }
 function pfLeaveLanding(panel, tab, guideId){
   pfGuestAllowed = true;
@@ -3660,10 +3728,10 @@ $("pf-landing-recover").addEventListener("click", function(){
 $("pf-landing-privacy").addEventListener("click", function(){
   pfLeaveLanding("linee-guida", null, "guida-privacy");
 });
-/* v82: azioni pagina mobile completa sotto la grafica informativa */
+/* v84: azioni pagina mobile pubblicitaria/informativa ordinata */
 $("pf-landing-scroll-hint").addEventListener("click", function(){
-  var info = $("pf-landing-info");
-  if (info) info.scrollIntoView({behavior:"smooth", block:"start"});
+  var promo = $("pf-landing-promo") || $("pf-landing-info");
+  if (promo) promo.scrollIntoView({behavior:"smooth", block:"start"});
 });
 $("pf-landing-more-login").addEventListener("click", function(){
   var landing = $("pf-landing");
