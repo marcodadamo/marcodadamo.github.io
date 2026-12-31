@@ -1146,11 +1146,11 @@ window.pfLandingImgLoad = function () {
     <div class="dash-summary" id="dash-summary" aria-live="polite">In attesa dei dati…</div>
     <div class="loc-box" id="dash-location" aria-live="polite">
       <p class="loc-title">📌 Posizione del figlio</p>
-      <div id="dash-location-body"><p class="muted small">In attesa della 3.17 sul telefono figlio.</p></div>
+      <div id="dash-location-body"><p class="muted small">In attesa della 3.18 sul telefono figlio.</p></div>
       <span class="pf-location-pin" aria-hidden="true"><svg viewBox="0 0 48 64"><path d="M24 62S6 43 6 25a18 18 0 1 1 36 0c0 18-18 37-18 37z" fill="#0870d8"/><circle cx="24" cy="25" r="8" fill="#fff"/><ellipse cx="24" cy="61" rx="17" ry="3" fill="none" stroke="#39a7ff" stroke-width="2.5"/></svg></span>
     </div>
     <div class="row" data-requires-login>
-      <button type="button" class="btn-download-apk" data-status="apk-status-home">⬇ Scarica l’app Android figlio 3.17 (APK)</button>
+      <button type="button" class="btn-download-apk" data-status="apk-status-home">⬇ Scarica l’app Android figlio 3.18 (APK)</button>
     </div>
     <p class="small muted" id="apk-status-home" aria-live="polite"></p>
     <div class="view-home-only pf-home-quick" aria-label="Accessi rapidi Home">
@@ -1866,16 +1866,16 @@ grant execute on function public.pf_get_rules(text, text) to anon, authenticated
   </div>
   <div class="yt-box" id="calc-youtube" aria-live="polite">
     <p class="yt-title">▶️ Cronologia YouTube</p>
-    <div id="calc-youtube-body"><p class="muted small">In attesa della 3.17 sul telefono figlio.</p></div>
+    <div id="calc-youtube-body"><p class="muted small">In attesa della 3.18 sul telefono figlio.</p></div>
     <div class="row"><button type="button" id="btn-yt-refresh" class="secondary">Aggiorna cronologia</button></div>
   </div>
   <div class="yt-box" id="calc-whatsapp" aria-live="polite">
     <p class="yt-title">💬 WhatsApp — ultimi contatti</p>
-    <div id="calc-whatsapp-body"><p class="muted small">In attesa della 3.17 sul telefono figlio.</p></div>
+    <div id="calc-whatsapp-body"><p class="muted small">In attesa della 3.18 sul telefono figlio.</p></div>
   </div>
   <div class="yt-box" id="calc-calls" aria-live="polite">
     <p class="yt-title">📞 Ultime chiamate</p>
-    <div id="calc-calls-body"><p class="muted small">In attesa della 3.17 sul telefono figlio.</p></div>
+    <div id="calc-calls-body"><p class="muted small">In attesa della 3.18 sul telefono figlio.</p></div>
   </div>
   <div class="week-box" id="calc-week" aria-live="polite">
     <p class="week-title">📊 Ultimi 7 giorni</p>
@@ -2072,13 +2072,13 @@ grant execute on function public.pf_report_usage(text, text, date, integer, json
 <!-- DOWNLOAD APK: solo dopo il login, dentro il pannello genitori (v72) -->
 <section class="card download-card hidden" id="download-apk-card" data-requires-login aria-labelledby="download-apk-title">
   <h2 id="download-apk-title">App Android per il telefono del figlio</h2>
-  <p class="muted"><img class="bovser-icon-lg" data-bovser-icon alt="Bovser" width="64" height="64">Scarica qui l’app <strong>Protezione Figli</strong> da installare sullo smartphone di tuo figlio. <strong>Versione 3.17</strong> — Novità: <strong>con il blocco attivo YouTube non continua più in finestra piccola (Picture-in-Picture) sopra la schermata di blocco</strong>: la riproduzione viene fermata (pausa media e audio focus), la finestra miniatura viene chiusa/riassorbita sotto lo scudo e i pulsanti «Chiedi più tempo» e PIN restano visibili e tappabili; diagnosi «Guardia video/PiP» sul telefono figlio. Dalla 3.10: <strong>Bovser, il browser interno all’app Protezione Figli, con design moderno e leggero</strong> (barra indirizzo a pillola con lucchetto/ricerca e Vai integrato, pagina iniziale pulita con ricerca grande e scorciatoie ai siti già autorizzati, navigazione fissa in fondo, richiesta autorizzazione a card chiara) e <strong>scelta del browser preferito del figlio dentro l’app</strong>: tuo figlio sceglie tra i browser installati (incluso Bovser) e tu vedi la scelta in Regole → Browser, con nome, pacchetto e ora. Le regole non cambiano: in <strong>Sotto controllo</strong> naviga da Bovser con autorizzazione per i siti nuovi e gli altri browser restano bloccati anche se scelti; in <strong>Libero</strong> può aprire il browser scelto. Nessuna impostazione browser di sistema Android viene modificata. Dalla 3.9: <strong>barra orizzontale fissa in fondo all’app figlio</strong> con i pulsanti principali uno a fianco all’altro (🔄 Aggiorna, 🌐 Browser, 📲 Installa, 🔑 Genitore), sempre visibili mentre scorri; stesse azioni, niente doppioni nelle card. Dalla 3.8: <strong>ricezione telefono figlio rilevata in modo robusto</strong> (tutte le reti presenti, fallback RSSI Wi-Fi senza leggere SSID/BSSID, niente permessi posizione/telefono; se il telefono è connesso ma non fornisce il livello, la Home lo dice chiaramente) <strong>statistica ultimi 7 giorni nel Calcolatore</strong> (grafico giornaliero, media, giorno massimo e principali app per giorno, stesso metodo credibile) e <strong>memoria del telefono figlio in Home</strong> (utilizzata, disponibile e totale in GB con barra; solo totali aggregati, nessun nome file). Dalla 3.7: <strong>app utilizzata adesso in cima al Calcolatore</strong> (nome app, pacchetto e ora di aggiornamento, solo al tuo account genitore), <strong>apertura sempre dalla scheda Home</strong> anche dalla vecchia icona installata e <strong>funzionamento offline</strong>: sul telefono del figlio tutti i blocchi restano attivi con le ultime regole ricevute anche in modalità aereo e dopo riavvio senza internet, le richieste create offline partono da sole al ritorno della connessione; nella webapp Genitori offline vedi gli ultimi dati con avviso e le modifiche restano in coda fino al ritorno online. Dalla 3.6: <strong>«Chiedi più tempo» vera</strong> (dalla schermata di blocco tuo figlio invia la richiesta al genitore: niente codice da dire a voce, ti arriva la notifica e approvi <strong>+15 o +30 minuti extra per oggi</strong> oppure rifiuti; serve eseguire una volta il <strong>SQL aggiornato 3.6</strong> dal pannello in scheda Regole, non cancella dati) e <strong>schermata di blocco fissa senza scorrimento</strong> (trascinando su/giù non si muove, contenuto dimensionato per stare tutto nello schermo); dalla 3.5: <strong>autorizzazione installazione immediata per una sola app</strong> (confermi e tuo figlio installa subito quell’app: niente finestra a minuti, per un’altra app serve un’altra richiesta; puoi annullare l’autorizzazione in corso da Oggi/Regole) e <strong>elenco app sincronizzato</strong> (un’app disinstallata sparisce dalla scheda App del genitore; minuti di oggi nel Calcolatore come «disinstallata», limite salvato si riapplica alla reinstallazione); dalla 3.4: <strong>tastiere in elenco genitore</strong> (anche senza icona in Home, badge ⌨️ Tastiera, minuti non conteggiati) <strong>batteria e ricezione del telefono figlio</strong> in Dashboard e Oggi, <strong>ricerca diretta app Google coperta da scudo</strong> in Browser Sotto controllo e <strong>scheda Play traslucida coperta da scudo</strong> (la scheda di installazione suggerita dal cassetto app non salta più Protezione Figli; diagnosi guardia con pacchetto/classe e motivo); restano test comunicazione bidirezionale figlio ↔ PF Genitori, campi richiesta leggibili, notifica richiesta corretta e diagnosi canale avvisi; restano <strong>avvisi anche a webapp chiusa via ntfy</strong> (attivali in scheda Oggi) e richiesta in attesa evidente con nome app. Prima: <strong>tap veloce su Installa non basta più</strong>: con Installazioni Sotto controllo il controllo gira ogni <strong>250 ms</strong> e lo scudo compare subito appena Play Store o un installatore viene in primo piano (prima il controllo da Home era ogni 1,5 secondi). Se attivi la <strong>protezione forte Device Owner</strong> (guida con avvisi in Area genitore del telefono figlio: può richiedere reset di fabbrica o rimozione account/ADB, backup prima, non farlo alla cieca), è Android stesso a vietare le installazioni senza un’autorizzazione attiva per una specifica app. Senza Device Owner resta la protezione standard: scudo rapido + quarantena, ma un download già partito in background non è fermabile in assoluto. Restano: l’autorizzazione vale solo per l’app richiesta e per installarla subito (si chiude a installazione avvenuta, se viene installata un’app diversa o se tuo figlio esce dall’installer senza installarla), un’app diversa o senza autorizzazione va in <strong>quarantena bloccata</strong> finché non la riconosci/limiti/blocchi in scheda App, watchdog che riavvia il servizio e diagnosi con ultimo segnale. Resta il <strong>blocco permanente</strong>: la schermata di blocco è uno scudo fisso sopra l’app bloccata e la Home (permesso «Mostra sopra altre app»): swipe, Home, Recents e Indietro non la tolgono e l’app sotto non è visibile né toccabile finché il blocco è attivo. Senza quel permesso si usa la schermata classica: concedilo sul telefono del figlio in Area genitore → Guida permessi. Restano <strong>📲 Installazioni app Libere o Sotto controllo</strong> (scheda Regole): in Sotto controllo tuo figlio scrive il nome esatto dell’app da installare e invia la richiesta: la notifica ti mostra quel nome e l’installazione non può partire finché non confermi; la tua conferma autorizza solo quell’app, da installare subito in quella sessione; per un’altra app serve un’altra richiesta. Diagnosi visibile su telefono figlio e webapp (versione app, modalità installazioni, sblocco PIN). Se non lo hai ancora fatto, esegui una volta il SQL aggiornato 3.6 dal pannello in scheda Regole (non cancella dati): senza, «Chiedi più tempo» non è attivo sul server. Browser libero o sotto controllo con autorizzazione per ogni nuovo sito; vedi tutte le app installate nella scheda App con badge 🆕 Nuova — il download è disponibile solo dopo il login, dentro il pannello di controllo genitori.</p>
+  <p class="muted"><img class="bovser-icon-lg" data-bovser-icon alt="Bovser" width="64" height="64">Scarica qui l’app <strong>Protezione Figli</strong> da installare sullo smartphone di tuo figlio. <strong>Versione 3.18</strong> — Novità: <strong>con il blocco attivo YouTube non continua più in finestra piccola (Picture-in-Picture) sopra la schermata di blocco</strong>: la riproduzione viene fermata (pausa media e audio focus), la finestra miniatura viene chiusa/riassorbita sotto lo scudo e i pulsanti «Chiedi più tempo» e PIN restano visibili e tappabili; diagnosi «Guardia video/PiP» sul telefono figlio. Dalla 3.10: <strong>Bovser, il browser interno all’app Protezione Figli, con design moderno e leggero</strong> (barra indirizzo a pillola con lucchetto/ricerca e Vai integrato, pagina iniziale pulita con ricerca grande e scorciatoie ai siti già autorizzati, navigazione fissa in fondo, richiesta autorizzazione a card chiara) e <strong>scelta del browser preferito del figlio dentro l’app</strong>: tuo figlio sceglie tra i browser installati (incluso Bovser) e tu vedi la scelta in Regole → Browser, con nome, pacchetto e ora. Le regole non cambiano: in <strong>Sotto controllo</strong> naviga da Bovser con autorizzazione per i siti nuovi e gli altri browser restano bloccati anche se scelti; in <strong>Libero</strong> può aprire il browser scelto. Nessuna impostazione browser di sistema Android viene modificata. Dalla 3.9: <strong>barra orizzontale fissa in fondo all’app figlio</strong> con i pulsanti principali uno a fianco all’altro (🔄 Aggiorna, 🌐 Browser, 📲 Installa, 🔑 Genitore), sempre visibili mentre scorri; stesse azioni, niente doppioni nelle card. Dalla 3.8: <strong>ricezione telefono figlio rilevata in modo robusto</strong> (tutte le reti presenti, fallback RSSI Wi-Fi senza leggere SSID/BSSID, niente permessi posizione/telefono; se il telefono è connesso ma non fornisce il livello, la Home lo dice chiaramente) <strong>statistica ultimi 7 giorni nel Calcolatore</strong> (grafico giornaliero, media, giorno massimo e principali app per giorno, stesso metodo credibile) e <strong>memoria del telefono figlio in Home</strong> (utilizzata, disponibile e totale in GB con barra; solo totali aggregati, nessun nome file). Dalla 3.7: <strong>app utilizzata adesso in cima al Calcolatore</strong> (nome app, pacchetto e ora di aggiornamento, solo al tuo account genitore), <strong>apertura sempre dalla scheda Home</strong> anche dalla vecchia icona installata e <strong>funzionamento offline</strong>: sul telefono del figlio tutti i blocchi restano attivi con le ultime regole ricevute anche in modalità aereo e dopo riavvio senza internet, le richieste create offline partono da sole al ritorno della connessione; nella webapp Genitori offline vedi gli ultimi dati con avviso e le modifiche restano in coda fino al ritorno online. Dalla 3.6: <strong>«Chiedi più tempo» vera</strong> (dalla schermata di blocco tuo figlio invia la richiesta al genitore: niente codice da dire a voce, ti arriva la notifica e approvi <strong>+15 o +30 minuti extra per oggi</strong> oppure rifiuti; serve eseguire una volta il <strong>SQL aggiornato 3.6</strong> dal pannello in scheda Regole, non cancella dati) e <strong>schermata di blocco fissa senza scorrimento</strong> (trascinando su/giù non si muove, contenuto dimensionato per stare tutto nello schermo); dalla 3.5: <strong>autorizzazione installazione immediata per una sola app</strong> (confermi e tuo figlio installa subito quell’app: niente finestra a minuti, per un’altra app serve un’altra richiesta; puoi annullare l’autorizzazione in corso da Oggi/Regole) e <strong>elenco app sincronizzato</strong> (un’app disinstallata sparisce dalla scheda App del genitore; minuti di oggi nel Calcolatore come «disinstallata», limite salvato si riapplica alla reinstallazione); dalla 3.4: <strong>tastiere in elenco genitore</strong> (anche senza icona in Home, badge ⌨️ Tastiera, minuti non conteggiati) <strong>batteria e ricezione del telefono figlio</strong> in Dashboard e Oggi, <strong>ricerca diretta app Google coperta da scudo</strong> in Browser Sotto controllo e <strong>scheda Play traslucida coperta da scudo</strong> (la scheda di installazione suggerita dal cassetto app non salta più Protezione Figli; diagnosi guardia con pacchetto/classe e motivo); restano test comunicazione bidirezionale figlio ↔ PF Genitori, campi richiesta leggibili, notifica richiesta corretta e diagnosi canale avvisi; restano <strong>avvisi anche a webapp chiusa via ntfy</strong> (attivali in scheda Oggi) e richiesta in attesa evidente con nome app. Prima: <strong>tap veloce su Installa non basta più</strong>: con Installazioni Sotto controllo il controllo gira ogni <strong>250 ms</strong> e lo scudo compare subito appena Play Store o un installatore viene in primo piano (prima il controllo da Home era ogni 1,5 secondi). Se attivi la <strong>protezione forte Device Owner</strong> (guida con avvisi in Area genitore del telefono figlio: può richiedere reset di fabbrica o rimozione account/ADB, backup prima, non farlo alla cieca), è Android stesso a vietare le installazioni senza un’autorizzazione attiva per una specifica app. Senza Device Owner resta la protezione standard: scudo rapido + quarantena, ma un download già partito in background non è fermabile in assoluto. Restano: l’autorizzazione vale solo per l’app richiesta e per installarla subito (si chiude a installazione avvenuta, se viene installata un’app diversa o se tuo figlio esce dall’installer senza installarla), un’app diversa o senza autorizzazione va in <strong>quarantena bloccata</strong> finché non la riconosci/limiti/blocchi in scheda App, watchdog che riavvia il servizio e diagnosi con ultimo segnale. Resta il <strong>blocco permanente</strong>: la schermata di blocco è uno scudo fisso sopra l’app bloccata e la Home (permesso «Mostra sopra altre app»): swipe, Home, Recents e Indietro non la tolgono e l’app sotto non è visibile né toccabile finché il blocco è attivo. Senza quel permesso si usa la schermata classica: concedilo sul telefono del figlio in Area genitore → Guida permessi. Restano <strong>📲 Installazioni app Libere o Sotto controllo</strong> (scheda Regole): in Sotto controllo tuo figlio scrive il nome esatto dell’app da installare e invia la richiesta: la notifica ti mostra quel nome e l’installazione non può partire finché non confermi; la tua conferma autorizza solo quell’app, da installare subito in quella sessione; per un’altra app serve un’altra richiesta. Diagnosi visibile su telefono figlio e webapp (versione app, modalità installazioni, sblocco PIN). Se non lo hai ancora fatto, esegui una volta il SQL aggiornato 3.6 dal pannello in scheda Regole (non cancella dati): senza, «Chiedi più tempo» non è attivo sul server. Browser libero o sotto controllo con autorizzazione per ogni nuovo sito; vedi tutte le app installate nella scheda App con badge 🆕 Nuova — il download è disponibile solo dopo il login, dentro il pannello di controllo genitori.</p>
   <div class="row">
-    <button type="button" class="btn-download-apk" data-status="apk-status-public">⬇ Scarica l’app Android figlio 3.17 (APK)</button>
+    <button type="button" class="btn-download-apk" data-status="apk-status-public">⬇ Scarica l’app Android figlio 3.18 (APK)</button>
   </div>
   <p class="small muted" id="apk-status-public" aria-live="polite"></p>
 <p class="small muted" style="margin:16px 0 0"><strong>Le app che puoi limitare, con i loro loghi:</strong></p><div class="logo-strip" aria-label="App limitabili"><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo YouTube"><use href="#pf-youtube"></use></svg><figcaption>YouTube</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo TikTok"><use href="#pf-tiktok"></use></svg><figcaption>TikTok</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Instagram"><use href="#pf-instagram"></use></svg><figcaption>Instagram</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo WhatsApp"><use href="#pf-whatsapp"></use></svg><figcaption>WhatsApp</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Telegram"><use href="#pf-telegram"></use></svg><figcaption>Telegram</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Chrome"><use href="#pf-chrome"></use></svg><figcaption>Chrome</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Roblox"><use href="#pf-roblox"></use></svg><figcaption>Roblox</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Minecraft"><use href="#pf-minecraft"></use></svg><figcaption>Minecraft</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Snapchat"><use href="#pf-snapchat"></use></svg><figcaption>Snapchat</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Facebook"><use href="#pf-facebook"></use></svg><figcaption>Facebook</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Netflix"><use href="#pf-netflix"></use></svg><figcaption>Netflix</figcaption></figure></div>
-  <p class="small muted">Dopo il download tocca il file <strong>ProtezioneFigli-3.17.apk</strong> e installalo. Se Android chiede di consentire l’installazione da questa fonte, è normale per un’app fuori dal Play Store: consenti e continua. Si installa anche sopra una versione precedente, conservando permessi e regole.</p>
+  <p class="small muted">Dopo il download tocca il file <strong>ProtezioneFigli-3.18.apk</strong> e installalo. Se Android chiede di consentire l’installazione da questa fonte, è normale per un’app fuori dal Play Store: consenti e continua. Si installa anche sopra una versione precedente, conservando permessi e regole.</p>
   <h3>Installa la webapp Genitori su questo telefono</h3>
   <div class="row"><button type="button" class="green btn-install-pwa hidden">Installa webapp Genitori</button></div>
   <p class="small muted"><strong>Android (Chrome):</strong> tocca «Installa webapp Genitori» se compare, oppure menu ⋮ → «Installa app» / «Aggiungi a schermata Home». <strong>iPhone (Safari):</strong> tocca Condividi → «Aggiungi alla schermata Home». Si aprirà come «PF Genitori», a tutto schermo, sulla scheda Home (Dashboard).</p>
@@ -2099,7 +2099,7 @@ grant execute on function public.pf_report_usage(text, text, date, integer, json
   <h3>App per il telefono del figlio</h3>
   <p class="muted">Scarica l’app Android da installare sul telefono di tuo figlio. Il download è disponibile qui, dentro il pannello di controllo genitori, dopo il login: scaricala qui e passagliela sul suo telefono.</p>
   <div class="row">
-    <button type="button" class="btn-download-apk" data-status="apk-status">⬇ Scarica l’app Android figlio 3.17 (APK)</button>
+    <button type="button" class="btn-download-apk" data-status="apk-status">⬇ Scarica l’app Android figlio 3.18 (APK)</button>
   </div>
   <p class="small muted" id="apk-status" aria-live="polite"></p>
 
@@ -2157,7 +2157,7 @@ grant execute on function public.pf_report_usage(text, text, date, integer, json
     <li><strong>Crea il profilo del figlio e le regole:</strong> limite giornaliero (giorni di scuola/lavoro e weekend), fascia notte automatica, pausa immediata manuale, eventuali limiti per singola app e PIN genitore.</li>
     <li id="step-sync-activation" class="hidden"><strong>Attiva la sincronizzazione (una volta sola):</strong> copia il codice SQL del pannello di attivazione qui sopra ed eseguilo in Supabase → SQL Editor, poi tocca «Sincronizza ora».</li>
     <li><strong>Genera il codice di collegamento PF2</strong> per quel figlio e copialo: serve una volta sola per collegare il suo telefono; dopo, le modifiche arrivano da sole.</li>
-    <li><strong>Scarica e installa l’app</strong> «Protezione Figli» sul telefono del figlio con il pulsante «Scarica l’app Android figlio 3.17 (APK)» in Home o in ⚙️ Impostazioni, dentro il pannello di controllo genitori dopo il login. Android potrebbe chiedere di consentire l’installazione da questa fonte: è normale per un’app scaricata fuori dal Play Store.</li>
+    <li><strong>Scarica e installa l’app</strong> «Protezione Figli» sul telefono del figlio con il pulsante «Scarica l’app Android figlio 3.18 (APK)» in Home o in ⚙️ Impostazioni, dentro il pannello di controllo genitori dopo il login. Android potrebbe chiedere di consentire l’installazione da questa fonte: è normale per un’app scaricata fuori dal Play Store.</li>
     <li><strong>Incolla il codice</strong> nell’app sul telefono del figlio, insieme a lui, e conferma l’attivazione delle regole.</li>
     <li><strong>Concedi i permessi</strong> che l’app chiede sul telefono del figlio: <em>Accesso ai dati di utilizzo</em>, <em>Visualizza sopra altre app</em> e l’esenzione dall’ottimizzazione della <em>batteria</em>. L’app non usa l’Accessibilità e usa internet per sincronizzare regole, calcolatore ed eventuali richieste browser. Senza questi permessi il blocco non può funzionare.</li>
     <li><strong>Attiva Device Admin (opzionale ma consigliato):</strong> rende più difficile disinstallare l’app senza il PIN genitore.</li>
@@ -2216,11 +2216,11 @@ grant execute on function public.pf_report_usage(text, text, date, integer, json
     </ol>
   </div></details>
 
-  <details class="guide-item" id="guida-installazione"><summary>Installazione dell’app sul telefono del figlio (3.17)</summary><div class="guide-body">
+  <details class="guide-item" id="guida-installazione"><summary>Installazione dell’app sul telefono del figlio (3.18)</summary><div class="guide-body">
     <ol>
-      <li>Dopo il login, scarica l’app Android figlio <strong>3.17</strong> dai pulsanti in Home o in Impostazioni, dentro il pannello di controllo genitori, e installala sul telefono del figlio <strong>sopra la versione attuale, senza disinstallare</strong>: impostazioni e collegamento restano.</li>
+      <li>Dopo il login, scarica l’app Android figlio <strong>3.18</strong> dai pulsanti in Home o in Impostazioni, dentro il pannello di controllo genitori, e installala sul telefono del figlio <strong>sopra la versione attuale, senza disinstallare</strong>: impostazioni e collegamento restano.</li>
       <li>Se il file arriva da un’app di messaggistica e risulta rinominato o generico, scaricalo di nuovo dal sito sul telefono del figlio: il nome deve restare quello dell’app installabile.</li>
-      <li><strong>Play Protect</strong> può bloccare l’installazione perché l’app usa permessi sensibili (accesso alle notifiche, posizione sempre, registro chiamate) fuori dal Play Store. In quel caso: metti temporaneamente <strong>Installazioni Libere</strong> in PF Genitori, sul telefono del figlio disattiva temporaneamente <strong>«Analizza le app con Play Protect»</strong> (Play Store → profilo → Play Protect → ingranaggio), installa la 3.17, poi <strong>riattiva Play Protect e rimetti Installazioni Sotto controllo</strong>.</li>
+      <li><strong>Play Protect</strong> può bloccare l’installazione perché l’app usa permessi sensibili (accesso alle notifiche, posizione sempre, registro chiamate) fuori dal Play Store. In quel caso: metti temporaneamente <strong>Installazioni Libere</strong> in PF Genitori, sul telefono del figlio disattiva temporaneamente <strong>«Analizza le app con Play Protect»</strong> (Play Store → profilo → Play Protect → ingranaggio), installa la 3.18, poi <strong>riattiva Play Protect e rimetti Installazioni Sotto controllo</strong>.</li>
       <li>Android può chiedere di consentire l’installazione da questa fonte: è normale per un’app scaricata fuori dal Play Store.</li>
       <li>Dopo l’installazione concedi i permessi con il PIN genitore (vedi «Permessi»).</li>
     </ol>
@@ -2327,8 +2327,8 @@ grant execute on function public.pf_report_usage(text, text, date, integer, json
   <details class="guide-item" id="guida-posizione"><summary>Posizione del figlio: precisione e aggiornamento</summary><div class="guide-body">
     <ul>
       <li>La card <strong>«📍 Posizione del figlio»</strong> in Home mostra luogo, coordinate, precisione in metri, fonte (GPS o rete), ora e storico 24 ore, con «Apri nella mappa» e «Aggiorna posizione». I dati vanno solo al tuo account genitore.</li>
-      <li>«Aggiorna posizione» cerca la posizione reale precisa fino a 3 minuti (obiettivo entro 30 metri, accettata entro 50): all’aperto o vicino a una finestra ci si aspetta circa 20–30 metri. Se imprecisa riprova automaticamente ogni 90 secondi.</li>
-      <li>La <strong>via è mostrata come certa solo con precisione entro 50 metri</strong>; un fix largo (es. 200 metri) non viene mai mostrato come posizione del figlio: resta l’ultima posizione precisa nota con la sua ora, con ricerca in corso e causa. Dentro gli edifici il GPS può non agganciare i satelliti: l’app continua a cercare e lo dichiara, non inventa la precisione.</li>
+      <li>«Aggiorna posizione» cerca la posizione <strong>entro 5 metri</strong> fino a 5 minuti, campionando GPS ogni mezzo secondo e stimando la posizione da fermo con più fix: all’aperto con cielo libero, fermo 2–5 minuti, 5 metri sono raggiungibili. Se resta oltre 5 metri riprova automaticamente ogni 90 secondi e la card mostra il miglior tentativo finora, senza dichiararlo posizione precisa.</li>
+      <li>La <strong>via è mostrata come certa solo con precisione entro 5 metri</strong>; un tentativo da 14 o 200 metri non viene mai mostrato come posizione precisa finale: resta l’ultima posizione entro 5 metri nota con la sua ora, con ricerca in corso, satelliti usati/visti e causa. Dentro gli edifici il GPS può restare oltre 5 metri nonostante la ricerca: l’app continua a cercare e dichiara il migliore reale, non falsifica il raggio.</li>
       <li>«Attuale» solo entro 2 minuti; oltre è <strong>«ultima posizione nota»</strong> con ora, età e causa (permesso solo approssimativa o solo durante l’uso, posizione spenta, GPS che non aggancia in interni, telefono offline o spento) e ora dell’ultimo tentativo.</li>
       <li>Servono permesso <strong>posizione precisa + «Consenti sempre»</strong> e posizione del telefono attiva, concessi con il PIN nell’app del figlio.</li>
     </ul>
@@ -2373,7 +2373,7 @@ grant execute on function public.pf_report_usage(text, text, date, integer, json
   <details class="guide-item" id="guida-problemi"><summary>Problemi frequenti: controlli in ordine</summary><div class="guide-body">
     <ol>
       <li><strong>Tempo fermo o dati vecchi</strong>: guarda in Home la card Comunicazione (versione app figlio, ultimo contatto, causa). Controlla che sul telefono del figlio l’app sia aggiornata e i permessi attivi; la diagnosi nell’app figlio dice versione, ultimo sync ed eventuali permessi mancanti.</li>
-      <li><strong>Posizione imprecisa o vecchia</strong>: «Aggiorna posizione» all’aperto o vicino a una finestra, attendi fino a 3 minuti; verifica posizione precisa + «Consenti sempre», posizione del telefono attiva, scansione Wi-Fi attiva (Impostazioni → Posizione → Servizi di localizzazione) e batteria Senza restrizioni. La card indica causa e ultimo tentativo.</li>
+      <li><strong>Posizione imprecisa o vecchia</strong>: «Aggiorna posizione» all’aperto o vicino a una finestra, attendi fino a 5 minuti; verifica posizione precisa + «Consenti sempre», posizione del telefono attiva, scansione Wi-Fi attiva (Impostazioni → Posizione → Servizi di localizzazione) e batteria Senza restrizioni. La card indica causa e ultimo tentativo.</li>
       <li><strong>Installazione bloccata</strong>: Play Protect e Installazioni Sotto controllo possono coprire l’installer; segui i passaggi nella sezione Installazione e riattiva tutto dopo.</li>
       <li><strong>Richiesta non arrivata</strong>: controlla campanella/Notifiche e sezione Richieste in Oggi; verifica avvisi a webapp chiusa attivi e connessione di entrambi i telefoni.</li>
       <li><strong>App assente dall’elenco</strong>: «Aggiorna elenco» in scheda App e telefono del figlio acceso e online; un’app disinstallata sparisce correttamente.</li>
@@ -4557,7 +4557,7 @@ function renderWhatsappContacts(){
   var info = pfWhatsappContacts(meta);
   if (!info) {
     body.innerHTML = '<p class="muted small">Installa Protezione ' +
-      'Figli 3.17 sul telefono figlio: qui compaiono gli ultimi 5 ' +
+      'Figli 3.18 sul telefono figlio: qui compaiono gli ultimi 5 ' +
       'contatti WhatsApp con cui ha chattato.</p>';
     return;
   }
@@ -4650,7 +4650,7 @@ function renderCallLog(){
   var info = pfCallLog(meta);
   if (!info) {
     body.innerHTML = '<p class="muted small">Installa Protezione ' +
-      'Figli 3.17 sul telefono figlio: qui compaiono le ultime 10 ' +
+      'Figli 3.18 sul telefono figlio: qui compaiono le ultime 10 ' +
       'chiamate telefoniche ricevute, avviate e perse.</p>';
     return;
   }
@@ -4726,17 +4726,17 @@ function pfLocationInfo(meta, nowMs){
         acc: Number(attemptRaw.acc) || 0,
         at: Number(attemptRaw.at),
         provider: String(attemptRaw.provider || "") } : null;
-  // 3.17: locLast vecchio (3.16) da 200 m non e' posizione reale:
-  // diventa solo tentativo diagnostico, mai mostrato come luogo.
-  if (last && !(last.acc > 0 && last.acc <= 50 &&
-      ["gps","fused","network"].indexOf(last.provider) >= 0)) {
+  // 3.18: raggio richiesto 5 metri. locLast oltre 5 m (es. 14 m
+  // foto Marco 31/12) e' solo miglior tentativo, mai posizione
+  // precisa finale mostrata al genitore.
+  if (last && !(last.acc > 0 && last.acc <= 5 &&
+      ["gps","fused"].indexOf(last.provider) >= 0)) {
     if (!attempt) attempt = {acc: last.acc, at: last.at,
       provider: last.provider};
     last = null;
   }
   var approx = false;
-  // 3.17: via come certa solo GPS/combinata entro 50 m. A 162 m
-  // (foto Marco 30/12) «Vico Ticino» in grande era fuorviante.
+  // 3.18: via come certa solo entro 5 m.
   var streetReliable = !!last;
   return {
     permLevel: String(meta.locPermLevel || "none"),
@@ -4745,7 +4745,7 @@ function pfLocationInfo(meta, nowMs){
     coarseOnly: meta.locCoarseOnly === true,
     gpsEnabled: meta.locGpsEnabled !== false,
     searching: meta.locSearching === true &&
-      nowMs - (Number(meta.locSearchAt) || 0) < 210000,
+      nowMs - (Number(meta.locSearchAt) || 0) < 360000,
     diag: String(meta.locDiag || ""),
     staleCause: String(meta.locStaleCause || ""),
     lastAttemptAt: Number(meta.locLastAttemptAt) || 0,
@@ -4761,6 +4761,9 @@ function pfLocationInfo(meta, nowMs){
     satsUsed: Number(meta.locSatsUsed),
     satsSeen: Number(meta.locSatsSeen),
     providerFixes: String(meta.locProviderFixes || ""),
+    cn0: Number(meta.locCn0),
+    constellations: Number(meta.locConstellations),
+    dualFreq: meta.locDualFreq === true,
     historyCount: Array.isArray(meta.locHistory)
       ? meta.locHistory.length : 0
   };
@@ -4780,14 +4783,14 @@ function pfLocationCauseText(info){
     coarse_only: "permesso solo «approssimativa», manca la precisa",
     while_in_use: "permesso solo «durante l’uso», manca «Consenti sempre»: in background non si aggiorna",
     gps_off: "GPS spento sul telefono figlio",
-    searching: "ricerca GPS in corso",
-    no_fix: "ultima ricerca senza fix preciso (interni o satelliti deboli): riprovo ogni 90 secondi",
+    searching: "ricerca posizione entro 5 m in corso",
+    no_fix: "ultima ricerca senza posizione entro 5 m (interni o satelliti deboli): riprovo ogni 90 secondi",
     attempt_overdue: "tentativo in ritardo: telefono spento, offline o servizio fermato dalla batteria",
     no_fix_yet: "nessun fix ancora ricevuto",
     wifi_scan_off: "scansione Wi-Fi spenta sul telefono figlio: attivala in Impostazioni → Posizione → Servizi di localizzazione → Scansione Wi-Fi",
     battery_restricted: "batteria limitata per Protezione Figli: imposta Batteria → Senza restrizioni sul telefono figlio",
-    no_precise_fix: "nessuna posizione precisa ancora: GPS non agganciato o fix troppo largo (interni/satelliti deboli), riprovo ogni 90 secondi",
-    waiting_next: "posizione precisa nota, prossimo aggiornamento automatico entro circa 10 minuti"
+    no_precise_fix: "nessuna posizione entro 5 m ancora: GPS non agganciato o precisione oltre 5 m (interni/satelliti deboli), riprovo ogni 90 secondi",
+    waiting_next: "posizione entro 5 m nota, prossimo aggiornamento automatico entro circa 10 minuti"
   };
   return map[c] || "";
 }
@@ -4826,7 +4829,7 @@ function renderLocationCard(meta, child){
   var info = pfLocationInfo(meta);
   if (!info) {
     body.innerHTML = '<p class="muted small">Installa Protezione ' +
-      'Figli 3.17 sul telefono figlio e attiva la posizione ' +
+      'Figli 3.18 sul telefono figlio e attiva la posizione ' +
       '«Consenti sempre» (card «📍 Posizione per il genitore» → ' +
       'pulsante genitore con PIN).</p>';
     return;
@@ -4877,23 +4880,24 @@ function renderLocationCard(meta, child){
   }
   if (info.searching) {
     html += '<p class="small"><strong>⏳ Ricerca posizione ' +
-      'reale in corso…</strong> fino a 3 minuti, obiettivo entro ' +
-      '30 m' +
-      (info.satsSeen >= 0 ? ' · satelliti ' +
+      'entro 5 m in corso…</strong> fino a 5 minuti' +
+      (info.bestAcc > 0 ? ' · migliore finora circa ' +
+        Math.max(1, Math.round(info.bestAcc)) + ' m' : '') +
+      (info.satsSeen >= 0 ? ' · satelliti usati/visti ' +
         Math.max(0, info.satsUsed) + '/' + info.satsSeen : '') +
-      (info.bestAcc > 0 ? ' · migliore precisione finora circa ' +
-        Math.round(info.bestAcc) + ' m' : '') +
+      (info.cn0 > 0 ? ' · segnale C/N0 circa ' +
+        Math.round(info.cn0) + ' dB-Hz' : '') +
       '. Questa card si aggiorna da sola.</p>';
   }
   if (info.last) {
     var l = info.last;
     var maps = "https://www.google.com/maps?q=" +
       encodeURIComponent(l.lat + "," + l.lon) +
-      "&z=" + (l.acc <= 30 ? "18" : "17");
+      "&z=19";
     var ageMin = Math.max(0, Math.round((Date.now() - l.at) / 60000));
     var status = info.current
-      ? '🟢 Posizione reale attuale delle ' + fmtTime(l.at)
-      : '⚠ Ultima posizione precisa nota delle ' + fmtTime(l.at) +
+      ? '🟢 Posizione entro 5 m attuale delle ' + fmtTime(l.at)
+      : '⚠ Ultima posizione entro 5 m nota delle ' + fmtTime(l.at) +
         ' (' + ageMin + ' min fa)';
     html += '<div class="loc-place" id="dash-location-place">' +
       esc(l.lat.toFixed(5) + ", " + l.lon.toFixed(5)) + '</div>' +
@@ -4909,9 +4913,10 @@ function renderLocationCard(meta, child){
       esc(l.lat.toFixed(5) + ", " + l.lon.toFixed(5)) +
       (info.diag ? ' · diagnosi: ' + esc(info.diag) : '') + '</p>' +
       '<p class="small muted">Indirizzo ricavato da ' +
-          'OpenStreetMap Nominatim dalle coordinate precise; ' +
+          'OpenStreetMap Nominatim dalle coordinate entro 5 m; ' +
           'cerchio di precisione circa ' +
-          Math.max(1, Math.round(l.acc)) + ' m.</p>' +
+          Math.max(1, Math.round(l.acc)) + ' m (raggio richiesto ' +
+          '5 m).</p>' +
       (!info.current && pfLocationCauseText(info)
         ? '<p class="small"><strong>Perché non è attuale:</strong> ' +
           esc(pfLocationCauseText(info)) +
@@ -4925,11 +4930,11 @@ function renderLocationCard(meta, child){
       '<button type="button" class="secondary" ' +
       'id="btn-loc-refresh">📍 Aggiorna posizione</button></div>';
   } else {
-    html += '<p class="small"><strong>Posizione precisa non ' +
-      'ancora agganciata.</strong> Non mostro una zona ' +
-      'approssimativa come se fosse la posizione reale' +
+    html += '<p class="small"><strong>Posizione entro 5 m non ' +
+      'ancora agganciata.</strong> Non mostro un tentativo oltre ' +
+      '5 m come se fosse la posizione precisa finale' +
       (info.attempt && info.attempt.acc > 0
-        ? ': miglior tentativo circa ' +
+        ? ': miglior tentativo finora circa ' +
           Math.round(info.attempt.acc) + ' m (' +
           esc(pfLocationProviderLabel(info.attempt.provider)) +
           ', ' + fmtTime(info.attempt.at) + ')' : '') +
@@ -4952,11 +4957,11 @@ function renderLocationCard(meta, child){
       window.pfLocRefreshAt = Date.now();
       persistChildren();
       btn.disabled = true;
-      btn.textContent = "⏳ Ricerca posizione reale…";
+      btn.textContent = "⏳ Ricerca entro 5 m…";
       syncChild(child);
-      showMsg("Ricerca posizione precisa avviata: il telefono " +
-        "figlio cerca la posizione reale fino a 3 minuti e questa card si " +
-        "aggiorna da sola con esito e ora.", "ok");
+      showMsg("Ricerca posizione entro 5 m avviata: il telefono " +
+        "figlio cerca fino a 5 minuti e questa card si aggiorna da " +
+        "sola con migliore precisione, satelliti ed esito.", "ok");
     });
   }
 }
@@ -5510,12 +5515,12 @@ setInterval(function(){
     renderCurrentApp();
     loadUsage(true);
   }
-  // 3.17: durante la ricerca posizione (o 3 min dopo il tocco)
+  // 3.18: durante la ricerca posizione entro 5 m (o 5 min dopo il tocco)
   // la Home si aggiorna da sola finche' arriva l'esito.
   if (typeof currentScheda !== "undefined" &&
       (currentScheda === "home" || currentScheda === "dashboard") && session && !document.hidden &&
       window.pfLocRefreshAt &&
-      Date.now() - window.pfLocRefreshAt < 180000) {
+      Date.now() - window.pfLocRefreshAt < 330000) {
     loadUsage(true);
   }
 }, 12000);
@@ -7872,10 +7877,10 @@ btn.addEventListener("click", function(){
       var blob = new Blob(chunks, {type: "application/vnd.android.package-archive"});
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
-      a.href = url; a.download = "ProtezioneFigli-3.17.apk";
+      a.href = url; a.download = "ProtezioneFigli-3.18.apk";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
-      status.textContent = "Download avviato: ProtezioneFigli-3.17.apk. Se Android chiede conferma per installare da questa fonte, consenti l’installazione.";
+      status.textContent = "Download avviato: ProtezioneFigli-3.18.apk. Se Android chiede conferma per installare da questa fonte, consenti l’installazione.";
     })
     .catch(function(e){
       status.textContent = "Download non riuscito: " + e.message + ". Se il file dell’app non è ancora stato pubblicato, riprova più tardi.";

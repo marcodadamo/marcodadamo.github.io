@@ -1,3 +1,18 @@
+## Protezione Figli 3.18 / webapp v75 — 2026-12-31: posizione entro 5 metri
+
+Foto Marco 11:02: Via Torre Covino, precisione 14 m GPS, media 4 fix.
+Ora il raggio richiesto e' 5 metri: 14/25/30/50 m non chiudono la
+ricerca e non sono mostrati come posizione precisa finale, solo come
+miglior tentativo finora. Ricerca manuale fino a 5 minuti, campioni
+GPS/combinata ogni 500 ms, stima statistica da fermo (media pesata,
+scarto outlier, dispersione e bias correlato: pochi fix da 14 m o
+dispersione alta non dichiarano 5 m), retry ogni 90 s finche oltre
+5 m, poi 5/10 minuti con verifica. Diagnosi satelliti usati/visti,
+C/N0, costellazioni, permesso, Wi-Fi, batteria. Limite onesto:
+aperto cielo libero fermo 2-5 minuti 5 m raggiungibili; in interni
+puo restare oltre 5 m, continua a cercare senza falsificare raggio.
+Verifica: ?v=75, version.json 3.18/39.
+
 ## Protezione Figli 3.17 / webapp v74 — 2026-12-31: posizione reale precisa
 
 Foto Marco: zona approssimativa Ascoli Satriano, 200 m fused, dato
