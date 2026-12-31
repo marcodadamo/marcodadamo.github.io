@@ -357,14 +357,28 @@ input:disabled{background:#eef2f7;color:var(--muted)}
 .clock-note{text-align:center}
 
 /* ===== Header fisso + Dashboard Home + Impostazioni ===== */
-:root{--pf-header-h:88px}
-@media(max-width:560px){:root{--pf-header-h:78px}}
-@media(min-width:900px){:root{--pf-header-h:96px}}
+:root{--pf-header-h:142px}
+@media(max-width:560px){:root{--pf-header-h:158px}}
+@media(min-width:900px){:root{--pf-header-h:150px}}
 header{position:sticky;top:8px;z-index:60;padding:12px 14px;gap:12px}
 header .logo{width:60px;height:60px;flex:0 0 60px;border-radius:16px}
 header h1{font-size:clamp(1.2rem,4.5vw,1.9rem)}
 header .subtitle{margin-top:3px;font-size:.9rem}
 .header-actions{margin-left:auto;display:flex;gap:8px;flex:0 0 auto;align-items:center}
+header{flex-wrap:wrap}
+/* v76: ricerca posizione figlio + barra avanzamento nella barra
+   orizzontale fissa superiore (header sticky), post-login. */
+.pf-locbar{flex:1 1 100%;display:flex;align-items:center;gap:10px;min-width:0}
+.pf-locbar[hidden]{display:none}
+#btn-header-loc{flex:0 0 auto;padding:8px 12px;border-radius:999px;font-size:.92rem;font-weight:850;background:rgba(255,255,255,.16);border:1.5px solid rgba(242,183,5,.85);color:#fff;box-shadow:none;white-space:nowrap}
+#btn-header-loc:hover{background:rgba(255,255,255,.3);transform:none}
+#btn-header-loc:disabled{opacity:.75}
+.pf-loc-progress{flex:1 1 auto;min-width:60px;height:12px;border-radius:999px;background:rgba(255,255,255,.28);overflow:hidden}
+.pf-loc-progress-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#ffd400,#ffb300);transition:width .6s ease}
+.pf-loc-progress-fill.is-done{background:linear-gradient(90deg,#2eaf5f,#57d977)}
+.pf-loc-progress-fill.is-fail{background:linear-gradient(90deg,#ff8a65,#e53935)}
+.pf-locbar-text{flex:0 1 auto;min-width:0;font-size:.86rem;font-weight:750;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:560px){.pf-locbar{gap:6px 8px;flex-wrap:wrap}#btn-header-loc{padding:7px 9px;font-size:.82rem}.pf-locbar-text{font-size:.78rem;flex:1 1 auto}.pf-loc-progress{order:3;flex:1 1 100%}}
 .header-btn{position:relative;width:46px;height:46px;padding:0;border-radius:50%;background:rgba(255,255,255,.16);border:1.5px solid rgba(242,183,5,.75);box-shadow:none;font-size:1.28rem;line-height:1;display:grid;place-items:center;color:#fff}
 .header-btn:hover{background:rgba(255,255,255,.3);transform:none}
 .header-btn.is-on{background:var(--gold);color:#3a2a00}
@@ -1074,6 +1088,11 @@ window.pfLandingImgLoad = function () {
   <div class="header-actions">
     <button type="button" class="header-btn" id="btn-header-bell" aria-label="Richieste in attesa: nessuna richiesta. Tocca per aprire le richieste da approvare" title="Richieste in attesa"><span class="header-emoji" aria-hidden="true">🔔</span><svg class="header-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.5 2.5 0 0 0 2.5-2.5h-5A2.5 2.5 0 0 0 12 22zm7-6v-5c0-3.1-1.6-5.6-4.5-6.7V4a2.5 2.5 0 1 0-5 0v.3C6.6 5.4 5 7.9 5 11v5l-2 2v1h18v-1l-2-2z" fill="currentColor"/></svg><span class="header-badge hidden" id="header-bell-badge" aria-hidden="true">0</span></button>
     <button type="button" class="header-btn" id="btn-header-settings" aria-label="Impostazioni" title="Impostazioni"><span class="header-emoji" aria-hidden="true">⚙️</span><svg class="header-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L14.9 3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.4 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 1.7-1l2.4 1 2-3.4-2-1.6zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z" fill="currentColor"/></svg></button>
+  </div>
+  <div class="pf-locbar" id="pf-locbar" hidden>
+    <button type="button" id="btn-header-loc">📍 Ricerca posizione figlio</button>
+    <div class="pf-loc-progress" role="progressbar" aria-label="Avanzamento ricerca posizione entro 5 metri" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="pf-loc-progress"><div class="pf-loc-progress-fill" id="pf-loc-progress-fill"></div></div>
+    <span class="pf-locbar-text" id="pf-locbar-text" aria-live="polite"></span>
   </div>
 </header>
 
@@ -1864,14 +1883,18 @@ grant execute on function public.pf_get_rules(text, text) to anon, authenticated
     <div class="calc-now-pkg" id="calc-now-pkg"></div>
     <div class="calc-now-fresh small" id="calc-now-fresh">Con l’app figlio 3.8 qui compare in tempo reale l’applicazione utilizzata adesso.</div>
   </div>
-  <div class="yt-box" id="calc-youtube" aria-live="polite">
-    <p class="yt-title">▶️ Cronologia YouTube</p>
-    <div id="calc-youtube-body"><p class="muted small">In attesa della 3.18 sul telefono figlio.</p></div>
-    <div class="row"><button type="button" id="btn-yt-refresh" class="secondary">Aggiorna cronologia</button></div>
+  <div class="pf-fold yt-box" id="calc-youtube" data-fold="calc-youtube" data-fold-default="closed" aria-live="polite">
+    <h3 class="pf-fold-head"><button type="button" class="pf-fold-btn" id="fold-btn-calc-youtube" aria-expanded="false" aria-controls="fold-body-calc-youtube"><span class="pf-fold-text"><span class="pf-fold-title">▶️ Cronologia YouTube</span><span class="pf-fold-summary" id="fold-summary-calc-youtube">tocca per aprire</span></span><span class="pf-fold-arrow" aria-hidden="true">▸</span></button></h3>
+    <div class="pf-fold-body" id="fold-body-calc-youtube" role="region" aria-labelledby="fold-btn-calc-youtube" hidden>
+      <div id="calc-youtube-body"><p class="muted small">In attesa della 3.18 sul telefono figlio.</p></div>
+      <div class="row"><button type="button" id="btn-yt-refresh" class="secondary">Aggiorna cronologia</button></div>
+    </div>
   </div>
-  <div class="yt-box" id="calc-whatsapp" aria-live="polite">
-    <p class="yt-title">💬 WhatsApp — ultimi contatti</p>
-    <div id="calc-whatsapp-body"><p class="muted small">In attesa della 3.18 sul telefono figlio.</p></div>
+  <div class="pf-fold yt-box" id="calc-whatsapp" data-fold="calc-whatsapp" data-fold-default="closed" aria-live="polite">
+    <h3 class="pf-fold-head"><button type="button" class="pf-fold-btn" id="fold-btn-calc-whatsapp" aria-expanded="false" aria-controls="fold-body-calc-whatsapp"><span class="pf-fold-text"><span class="pf-fold-title">💬 WhatsApp — ultimi contatti</span><span class="pf-fold-summary" id="fold-summary-calc-whatsapp">tocca per aprire</span></span><span class="pf-fold-arrow" aria-hidden="true">▸</span></button></h3>
+    <div class="pf-fold-body" id="fold-body-calc-whatsapp" role="region" aria-labelledby="fold-btn-calc-whatsapp" hidden>
+      <div id="calc-whatsapp-body"><p class="muted small">In attesa della 3.18 sul telefono figlio.</p></div>
+    </div>
   </div>
   <div class="yt-box" id="calc-calls" aria-live="polite">
     <p class="yt-title">📞 Ultime chiamate</p>
@@ -4481,6 +4504,16 @@ function renderYoutubeHistory(){
     lastUsage.childId === child.id)
     ? (lastUsage.meta || pfChildMeta(lastUsage.apps)) : null;
   var hist = pfYoutubeHistory(meta);
+  if (typeof pfFoldSummary === "function") {
+    pfFoldSummary("calc-youtube", !hist
+      ? "in attesa dei dati dal telefono figlio"
+      : hist.entries.length + (hist.entries.length === 1
+          ? " video" : " video") + " · oggi " +
+          fmtMinutes(hist.todayMinutes) +
+          (lastUsage && lastUsage.updatedAt
+            ? " · aggiornato alle " + fmtTime(lastUsage.updatedAt)
+            : ""));
+  }
   if (!hist) {
     body.innerHTML = '<p class="muted small">Installa Protezione Figli ' +
       '3.15 sul telefono figlio: qui compaiono i video YouTube ' +
@@ -4555,6 +4588,18 @@ function renderWhatsappContacts(){
     lastUsage.childId === child.id)
     ? (lastUsage.meta || pfChildMeta(lastUsage.apps)) : null;
   var info = pfWhatsappContacts(meta);
+  if (typeof pfFoldSummary === "function") {
+    pfFoldSummary("calc-whatsapp", !info
+      ? "in attesa dei dati dal telefono figlio"
+      : info.contacts.length + (info.contacts.length === 1
+          ? " contatto" : " contatti") +
+          (info.contacts.length
+            ? " · ultimo " + info.contacts[0].name + " " +
+              fmtTime(info.contacts[0].lastAt) : "") +
+          (lastUsage && lastUsage.updatedAt
+            ? " · aggiornato alle " + fmtTime(lastUsage.updatedAt)
+            : ""));
+  }
   if (!info) {
     body.innerHTML = '<p class="muted small">Installa Protezione ' +
       'Figli 3.18 sul telefono figlio: qui compaiono gli ultimi 5 ' +
@@ -4823,7 +4868,101 @@ function pfLocationPlace(lat, lon, el, townOnly){
       }
     }).catch(function(){});
 }
+/* v76: avanzamento verso precisione 5 m. Percentuale da migliore
+   precisione reale (scala log: 200 m=0%, 5 m=100%) e, durante la
+   ricerca, dal tempo trascorso su 5 minuti. Mai 100% oltre 5 m. */
+function pfLocProgress(info, nowMs){
+  nowMs = nowMs || Date.now();
+  if (!info) return {pct: 0, state: "none",
+    text: "Posizione entro 5 m non ancora agganciata"};
+  if (info.last && info.last.acc <= 5) {
+    return {pct: 100, state: "done",
+      text: "Posizione entro 5 m · circa " +
+        Math.max(1, Math.round(info.last.acc)) + " m · " +
+        fmtTime(info.last.at)};
+  }
+  var best = info.bestAcc > 0 ? info.bestAcc
+    : (info.attempt && info.attempt.acc > 0 ? info.attempt.acc : 0);
+  var accPct = best > 5
+    ? Math.max(0, Math.min(95, Math.round(100 *
+        (1 - Math.log(best / 5) / Math.log(200 / 5))))) : 0;
+  var optimistic = typeof window !== "undefined" &&
+    window.pfLocRefreshAt &&
+    nowMs - window.pfLocRefreshAt < 330000;
+  if (info.searching || optimistic) {
+    var started = info.searching && info.searchAt
+      ? info.searchAt : (window.pfLocRefreshAt || nowMs);
+    var timePct = Math.max(0, Math.min(100,
+      Math.round(100 * (nowMs - started) / 300000)));
+    var pct = Math.min(97, Math.round(accPct * 0.8 + timePct * 0.2));
+    return {pct: pct, state: "searching",
+      text: "Ricerca posizione… " +
+        (best > 0 ? Math.round(best) + " m → obiettivo 5 m · "
+          : "obiettivo 5 m · ") + pct + "%"};
+  }
+  if (best > 5) {
+    return {pct: accPct, state: "fail",
+      text: "Miglior tentativo " + Math.round(best) +
+        " m → obiettivo 5 m · " + accPct + "% · riprovo tra 90 s"};
+  }
+  return {pct: 0, state: "none",
+    text: "Posizione entro 5 m non ancora agganciata · 0%"};
+}
+function pfRenderHeaderLocation(meta, child){
+  var bar = $("pf-locbar");
+  if (!bar) return;
+  var logged = typeof session !== "undefined" && !!session;
+  if (!logged || !child) { bar.hidden = true; return; }
+  bar.hidden = false;
+  var info = pfLocationInfo(meta);
+  if (info) info.searchAt = meta ? Number(meta.locSearchAt) || 0 : 0;
+  var prog = pfLocProgress(info);
+  var fill = $("pf-loc-progress-fill");
+  var track = $("pf-loc-progress");
+  var text = $("pf-locbar-text");
+  var btn = $("btn-header-loc");
+  if (fill && fill.style) {
+    fill.style.width = prog.pct + "%";
+    fill.className = "pf-loc-progress-fill" +
+      (prog.state === "done" ? " is-done"
+        : prog.state === "fail" ? " is-fail" : "");
+  }
+  if (track) track.setAttribute("aria-valuenow", String(prog.pct));
+  if (text) text.textContent = prog.text;
+  if (btn) {
+    btn.disabled = prog.state === "searching";
+    btn.textContent = prog.state === "searching"
+      ? "⏳ Ricerca posizione…" : "📍 Ricerca posizione figlio";
+  }
+}
+function pfHeaderLocInit(){
+  var btn = $("btn-header-loc");
+  if (!btn || btn.__pfLocBound) return;
+  btn.__pfLocBound = true;
+  btn.addEventListener("click", function(){
+    var child = typeof selectedChild === "function"
+      ? selectedChild() : null;
+    if (!child) {
+      showMsg("Crea prima un profilo figlio nella scheda Regole.",
+        "err");
+      return;
+    }
+    child.locRequestAt = Date.now();
+    window.pfLocRefreshAt = Date.now();
+    persistChildren();
+    syncChild(child);
+    pfRenderHeaderLocation(
+      (typeof lastUsage !== "undefined" && lastUsage &&
+        lastUsage.childId === child.id)
+        ? (lastUsage.meta || pfChildMeta(lastUsage.apps)) : null,
+      child);
+    showMsg("Ricerca posizione entro 5 m avviata: guarda la " +
+      "barra di avanzamento in alto.", "ok");
+  });
+}
 function renderLocationCard(meta, child){
+  pfHeaderLocInit();
+  pfRenderHeaderLocation(meta, child);
   var body = $("dash-location-body");
   if (!body) return;
   var info = pfLocationInfo(meta);

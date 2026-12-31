@@ -1,3 +1,19 @@
+## Webapp v76 — 2026-12-31: barra posizione in header + YouTube/WhatsApp a comparsa
+
+Solo webapp, app figlio invariata 3.18. Nella barra orizzontale
+fissa superiore post-login (mobile e desktop): pulsante
+«Ricerca posizione figlio» che avvia la ricerca entro 5 m e barra
+di avanzamento orizzontale sempre visibile durante la ricerca, con
+testo «Ricerca posizione… 14 m → obiettivo 5 m · 62%» (percentuale
+da migliore precisione reale e tempo, mai 100% oltre 5 m; entro
+5 m 100% verde, tentativo fallito con retry dichiarato). Logo,
+campanella e Impostazioni non coperti; card posizione resta con i
+dettagli. Nel Calcolatore, Cronologia YouTube e WhatsApp ultimi
+contatti sono due sezioni comprimibili a comparsa separate,
+chiuse di default con stato conservato, riassunto conteggio e
+ultimo aggiornamento, contenuto completo dentro.
+Verifica: ?v=76.
+
 ## Protezione Figli 3.18 / webapp v75 — 2026-12-31: posizione entro 5 metri
 
 Foto Marco 11:02: Via Torre Covino, precisione 14 m GPS, media 4 fix.
