@@ -1,3 +1,20 @@
+## Webapp v72 — 2026-12-31: download app figlio solo dopo il login
+
+Solo webapp, cache **v72**, app figlio invariata **3.16**, nessun SQL.
+Richiesta Marco: solo dopo il login, dentro il pannello di controllo
+genitori, si puo' scaricare l'applicazione Figli. Rimossi pulsante/link
+APK dalla landing mobile v71 e desktop v70 (restano Registrati e
+Privacy e termini), dalle viste ospite Home/Dashboard/Oggi e dalla card
+pubblica in Impostazioni (ora solo dopo login). Dopo il login il
+download app figlio 3.16 e' in Home e in Impostazioni (Collegamento e
+app figlio + card App Android), mobile e desktop; il gestore download
+rifiuta senza sessione e il file scaricato si chiama
+ProtezioneFigli-3.16.apk. Testi guida aggiornati (niente piu' "senza
+login" per l'APK figlio; Bovser invariato). Nota: il file su GitHub
+Pages resta tecnicamente raggiungibile da URL diretto noto, la UI non
+lo offre prima del login (nessuna protezione server).
+Verifica: ?v=72, ricaricare/Ctrl+F5 se cache vecchia.
+
 ## Webapp v71 — 2026-12-31: landing mobile pre-login come foto Marco
 
 Solo webapp, cache **v71**, app figlio invariata **3.16**, nessun APK/SQL.

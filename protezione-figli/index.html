@@ -989,9 +989,7 @@ details.guide-item ul,details.guide-item ol{padding-left:1.3em}
     <button type="button" class="pf-landing-recover" id="pf-landing-recover"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="4" fill="currentColor"/><path d="M2.5 21c.7-4 3.5-6.1 7.5-6.1 2.2 0 4 .7 5.3 2" fill="currentColor"/><path d="M17 15v6M14 18h6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Recupera password</button>
     <div class="pf-landing-links" aria-label="Altre azioni">
       <button type="button" class="pf-landing-link" id="pf-landing-register">Registrati</button>
-      <button type="button" class="pf-landing-link btn-download-apk" data-status="pf-landing-apk-status">⬇ App figlio 3.16 (APK)</button>
       <button type="button" class="pf-landing-link" id="pf-landing-privacy">Privacy e termini</button>
-      <span class="pf-sr-only" id="pf-landing-apk-status" aria-live="polite"></span>
     </div>
   </div>
 </section>
@@ -1087,20 +1085,16 @@ details.guide-item ul,details.guide-item ol{padding-left:1.3em}
       <div class="row pf-home-access">
         <button type="button" data-goto="impostazioni">Accedi / Registrati</button>
         <button type="button" class="secondary" data-goto="dashboard">📊 Dashboard dettagliata</button>
-        <button type="button" class="btn-download-apk" data-status="apk-status-dash">⬇ Scarica l’app Android figlio 3.16 (APK)</button>
         <button type="button" class="green btn-install-pwa hidden">Installa webapp Genitori</button>
       </div>
-      <p class="small muted" id="apk-status-dash" aria-live="polite"></p>
     </div>
     <div class="view-dashboard-only">
       <p>Accedi con l’account genitore per vedere la Dashboard dettagliata: stato adesso, tempo usato oggi, app più usate, richieste in attesa, batteria, memoria e comunicazione con il telefono del figlio.</p>
       <div class="row pf-home-access">
         <button type="button" data-goto="impostazioni">Accedi / Registrati</button>
         <button type="button" class="secondary" data-goto="home">🏠 Torna alla Home</button>
-        <button type="button" class="btn-download-apk" data-status="apk-status-dash-detail">⬇ Scarica l’app Android figlio 3.16 (APK)</button>
         <button type="button" class="green btn-install-pwa hidden">Installa webapp Genitori</button>
       </div>
-      <p class="small muted" id="apk-status-dash-detail" aria-live="polite"></p>
     </div>
   </div>
   <div id="dash-main" class="hidden">
@@ -1116,6 +1110,10 @@ details.guide-item ul,details.guide-item ol{padding-left:1.3em}
       <div id="dash-location-body"><p class="muted small">In attesa della 3.16 sul telefono figlio.</p></div>
       <span class="pf-location-pin" aria-hidden="true"><svg viewBox="0 0 48 64"><path d="M24 62S6 43 6 25a18 18 0 1 1 36 0c0 18-18 37-18 37z" fill="#0870d8"/><circle cx="24" cy="25" r="8" fill="#fff"/><ellipse cx="24" cy="61" rx="17" ry="3" fill="none" stroke="#39a7ff" stroke-width="2.5"/></svg></span>
     </div>
+    <div class="row" data-requires-login>
+      <button type="button" class="btn-download-apk" data-status="apk-status-home">⬇ Scarica l’app Android figlio 3.16 (APK)</button>
+    </div>
+    <p class="small muted" id="apk-status-home" aria-live="polite"></p>
     <div class="view-home-only pf-home-quick" aria-label="Accessi rapidi Home">
       <h3>⚡ Accessi rapidi</h3>
       <div class="row">
@@ -1144,10 +1142,8 @@ details.guide-item ul,details.guide-item ol{padding-left:1.3em}
     <p>Accedi con l’account genitore per vedere lo stato di oggi e usare le azioni rapide (pausa, minuti extra, blocco per stasera).</p>
     <div class="row">
       <button type="button" data-goto="impostazioni">Accedi / Registrati</button>
-      <button type="button" class="btn-download-apk" data-status="apk-status-oggi">⬇ Scarica l’app Android figlio 3.16 (APK)</button>
       <button type="button" class="green btn-install-pwa hidden">Installa webapp Genitori</button>
     </div>
-    <p class="small muted" id="apk-status-oggi" aria-live="polite"></p>
   </div>
   <div id="oggi-main" class="hidden">
     <label for="oggi-child">Profilo figlio</label>
@@ -1224,7 +1220,7 @@ details.guide-item ul,details.guide-item ol{padding-left:1.3em}
   <div class="row"><button type="button" data-goto="impostazioni">Vai ad Accedi / Registrati</button></div>
 </section>
 <!-- DASHBOARD -->
-<section class="card" id="dashboard" data-requires-login aria-labelledby="dash-title">
+<section class="card hidden" id="dashboard" data-requires-login aria-labelledby="dash-title">
   <h2 id="dash-title">Regole</h2>
   <p class="muted">Crea un profilo per ogni figlio e imposta i limiti: salvando, le regole si sincronizzano automaticamente sul suo telefono. Il codice di collegamento si incolla una volta sola, al primo collegamento.</p>
 
@@ -1780,7 +1776,7 @@ grant execute on function public.pf_get_rules(text, text) to anon, authenticated
   <p class="muted">Questa scheda richiede l’accesso con l’account genitore.</p>
   <div class="row"><button type="button" data-goto="impostazioni">Vai ad Accedi / Registrati</button></div>
 </section>
-<section class="card" data-requires-login aria-labelledby="app-title">
+<section class="card hidden" data-requires-login aria-labelledby="app-title">
   <h2 id="app-title">Limiti per app</h2>
   <p class="muted">Qui vedi <strong>solo le app attualmente installate sul telefono di tuo figlio</strong>, sincronizzate con l’app Protezione Figli (dalla 1.9): quando ne installa una nuova compare in elenco con il badge <strong>🆕 Nuova</strong>, anche se non l’ha ancora usata, e puoi limitarla o bloccarla subito. Se le installazioni sono <strong>Sotto controllo</strong> e un’app risulta installata senza autorizzazione, compare il badge <strong>⚠️ Installata senza autorizzazione</strong> e l’app resta <strong>bloccata in quarantena</strong> sul telefono del figlio finché non la riconosci, la limiti o la blocchi qui (il riconoscimento si sincronizza subito). Cerca un’app, ordinala e usa le scorciatoie Libera / 15 / 30 / 60 / Bloccata: segnano la modifica, poi salva e sincronizza con il pulsante ben visibile qui sotto. Vuoto = nessun limite specifico; 0 = bloccata. Un’app <strong>disinstallata sparisce da questo elenco</strong> (i minuti di oggi restano nel Calcolatore come «disinstallata»); un limite già impostato per quell’app resta salvato e si riapplica se viene reinstallata. Anche le <strong>tastiere</strong> installate compaiono in elenco con badge <strong>⌨️ Tastiera</strong> (anche senza icona in Home) e puoi limitarle o bloccarle: il blocco agisce sull’app/impostazioni della tastiera quando viene aperta, non sul pannello tastiera già aperto sopra un’altra app; i minuti delle tastiere non vengono conteggiati.</p>
   <p class="note small" id="apps-installed-note" aria-live="polite">Elenco app installate: in attesa dei dati dal telefono del figlio.</p>
@@ -1821,7 +1817,7 @@ grant execute on function public.pf_get_rules(text, text) to anon, authenticated
   <p class="muted">Questa scheda richiede l’accesso con l’account genitore.</p>
   <div class="row"><button type="button" data-goto="impostazioni">Vai ad Accedi / Registrati</button></div>
 </section>
-<section class="card" data-requires-login aria-labelledby="calc-title">
+<section class="card hidden" data-requires-login aria-labelledby="calc-title">
   <h2 id="calc-title">Calcolatore</h2>
   <div class="calc-now is-stale" id="calc-now" aria-live="polite">
     <div class="calc-now-label">📱 Adesso sta usando</div>
@@ -2034,22 +2030,22 @@ grant execute on function public.pf_report_usage(text, text, date, integer, json
   </div>
 </section>
 
-<!-- DOWNLOAD APK PUBBLICO (senza login) -->
-<section class="card download-card" id="download-apk-card" aria-labelledby="download-apk-title">
+<!-- DOWNLOAD APK: solo dopo il login, dentro il pannello genitori (v72) -->
+<section class="card download-card hidden" id="download-apk-card" data-requires-login aria-labelledby="download-apk-title">
   <h2 id="download-apk-title">App Android per il telefono del figlio</h2>
-  <p class="muted"><img class="bovser-icon-lg" data-bovser-icon alt="Bovser" width="64" height="64">Scarica qui l’app <strong>Protezione Figli</strong> da installare sullo smartphone di tuo figlio. <strong>Versione 3.11</strong> — Novità: <strong>con il blocco attivo YouTube non continua più in finestra piccola (Picture-in-Picture) sopra la schermata di blocco</strong>: la riproduzione viene fermata (pausa media e audio focus), la finestra miniatura viene chiusa/riassorbita sotto lo scudo e i pulsanti «Chiedi più tempo» e PIN restano visibili e tappabili; diagnosi «Guardia video/PiP» sul telefono figlio. Dalla 3.10: <strong>Bovser, il browser interno all’app Protezione Figli, con design moderno e leggero</strong> (barra indirizzo a pillola con lucchetto/ricerca e Vai integrato, pagina iniziale pulita con ricerca grande e scorciatoie ai siti già autorizzati, navigazione fissa in fondo, richiesta autorizzazione a card chiara) e <strong>scelta del browser preferito del figlio dentro l’app</strong>: tuo figlio sceglie tra i browser installati (incluso Bovser) e tu vedi la scelta in Regole → Browser, con nome, pacchetto e ora. Le regole non cambiano: in <strong>Sotto controllo</strong> naviga da Bovser con autorizzazione per i siti nuovi e gli altri browser restano bloccati anche se scelti; in <strong>Libero</strong> può aprire il browser scelto. Nessuna impostazione browser di sistema Android viene modificata. Dalla 3.9: <strong>barra orizzontale fissa in fondo all’app figlio</strong> con i pulsanti principali uno a fianco all’altro (🔄 Aggiorna, 🌐 Browser, 📲 Installa, 🔑 Genitore), sempre visibili mentre scorri; stesse azioni, niente doppioni nelle card. Dalla 3.8: <strong>ricezione telefono figlio rilevata in modo robusto</strong> (tutte le reti presenti, fallback RSSI Wi-Fi senza leggere SSID/BSSID, niente permessi posizione/telefono; se il telefono è connesso ma non fornisce il livello, la Home lo dice chiaramente) <strong>statistica ultimi 7 giorni nel Calcolatore</strong> (grafico giornaliero, media, giorno massimo e principali app per giorno, stesso metodo credibile) e <strong>memoria del telefono figlio in Home</strong> (utilizzata, disponibile e totale in GB con barra; solo totali aggregati, nessun nome file). Dalla 3.7: <strong>app utilizzata adesso in cima al Calcolatore</strong> (nome app, pacchetto e ora di aggiornamento, solo al tuo account genitore), <strong>apertura sempre dalla scheda Home</strong> anche dalla vecchia icona installata e <strong>funzionamento offline</strong>: sul telefono del figlio tutti i blocchi restano attivi con le ultime regole ricevute anche in modalità aereo e dopo riavvio senza internet, le richieste create offline partono da sole al ritorno della connessione; nella webapp Genitori offline vedi gli ultimi dati con avviso e le modifiche restano in coda fino al ritorno online. Dalla 3.6: <strong>«Chiedi più tempo» vera</strong> (dalla schermata di blocco tuo figlio invia la richiesta al genitore: niente codice da dire a voce, ti arriva la notifica e approvi <strong>+15 o +30 minuti extra per oggi</strong> oppure rifiuti; serve eseguire una volta il <strong>SQL aggiornato 3.6</strong> dal pannello in scheda Regole, non cancella dati) e <strong>schermata di blocco fissa senza scorrimento</strong> (trascinando su/giù non si muove, contenuto dimensionato per stare tutto nello schermo); dalla 3.5: <strong>autorizzazione installazione immediata per una sola app</strong> (confermi e tuo figlio installa subito quell’app: niente finestra a minuti, per un’altra app serve un’altra richiesta; puoi annullare l’autorizzazione in corso da Oggi/Regole) e <strong>elenco app sincronizzato</strong> (un’app disinstallata sparisce dalla scheda App del genitore; minuti di oggi nel Calcolatore come «disinstallata», limite salvato si riapplica alla reinstallazione); dalla 3.4: <strong>tastiere in elenco genitore</strong> (anche senza icona in Home, badge ⌨️ Tastiera, minuti non conteggiati) <strong>batteria e ricezione del telefono figlio</strong> in Dashboard e Oggi, <strong>ricerca diretta app Google coperta da scudo</strong> in Browser Sotto controllo e <strong>scheda Play traslucida coperta da scudo</strong> (la scheda di installazione suggerita dal cassetto app non salta più Protezione Figli; diagnosi guardia con pacchetto/classe e motivo); restano test comunicazione bidirezionale figlio ↔ PF Genitori, campi richiesta leggibili, notifica richiesta corretta e diagnosi canale avvisi; restano <strong>avvisi anche a webapp chiusa via ntfy</strong> (attivali in scheda Oggi) e richiesta in attesa evidente con nome app. Prima: <strong>tap veloce su Installa non basta più</strong>: con Installazioni Sotto controllo il controllo gira ogni <strong>250 ms</strong> e lo scudo compare subito appena Play Store o un installatore viene in primo piano (prima il controllo da Home era ogni 1,5 secondi). Se attivi la <strong>protezione forte Device Owner</strong> (guida con avvisi in Area genitore del telefono figlio: può richiedere reset di fabbrica o rimozione account/ADB, backup prima, non farlo alla cieca), è Android stesso a vietare le installazioni senza un’autorizzazione attiva per una specifica app. Senza Device Owner resta la protezione standard: scudo rapido + quarantena, ma un download già partito in background non è fermabile in assoluto. Restano: l’autorizzazione vale solo per l’app richiesta e per installarla subito (si chiude a installazione avvenuta, se viene installata un’app diversa o se tuo figlio esce dall’installer senza installarla), un’app diversa o senza autorizzazione va in <strong>quarantena bloccata</strong> finché non la riconosci/limiti/blocchi in scheda App, watchdog che riavvia il servizio e diagnosi con ultimo segnale. Resta il <strong>blocco permanente</strong>: la schermata di blocco è uno scudo fisso sopra l’app bloccata e la Home (permesso «Mostra sopra altre app»): swipe, Home, Recents e Indietro non la tolgono e l’app sotto non è visibile né toccabile finché il blocco è attivo. Senza quel permesso si usa la schermata classica: concedilo sul telefono del figlio in Area genitore → Guida permessi. Restano <strong>📲 Installazioni app Libere o Sotto controllo</strong> (scheda Regole): in Sotto controllo tuo figlio scrive il nome esatto dell’app da installare e invia la richiesta: la notifica ti mostra quel nome e l’installazione non può partire finché non confermi; la tua conferma autorizza solo quell’app, da installare subito in quella sessione; per un’altra app serve un’altra richiesta. Diagnosi visibile su telefono figlio e webapp (versione app, modalità installazioni, sblocco PIN). Se non lo hai ancora fatto, esegui una volta il SQL aggiornato 3.6 dal pannello in scheda Regole (non cancella dati): senza, «Chiedi più tempo» non è attivo sul server. Browser libero o sotto controllo con autorizzazione per ogni nuovo sito; vedi tutte le app installate nella scheda App con badge 🆕 Nuova — non serve accedere per scaricarla: puoi farlo da questo telefono e passargliela, oppure aprire questa pagina direttamente sul suo telefono.</p>
+  <p class="muted"><img class="bovser-icon-lg" data-bovser-icon alt="Bovser" width="64" height="64">Scarica qui l’app <strong>Protezione Figli</strong> da installare sullo smartphone di tuo figlio. <strong>Versione 3.16</strong> — Novità: <strong>con il blocco attivo YouTube non continua più in finestra piccola (Picture-in-Picture) sopra la schermata di blocco</strong>: la riproduzione viene fermata (pausa media e audio focus), la finestra miniatura viene chiusa/riassorbita sotto lo scudo e i pulsanti «Chiedi più tempo» e PIN restano visibili e tappabili; diagnosi «Guardia video/PiP» sul telefono figlio. Dalla 3.10: <strong>Bovser, il browser interno all’app Protezione Figli, con design moderno e leggero</strong> (barra indirizzo a pillola con lucchetto/ricerca e Vai integrato, pagina iniziale pulita con ricerca grande e scorciatoie ai siti già autorizzati, navigazione fissa in fondo, richiesta autorizzazione a card chiara) e <strong>scelta del browser preferito del figlio dentro l’app</strong>: tuo figlio sceglie tra i browser installati (incluso Bovser) e tu vedi la scelta in Regole → Browser, con nome, pacchetto e ora. Le regole non cambiano: in <strong>Sotto controllo</strong> naviga da Bovser con autorizzazione per i siti nuovi e gli altri browser restano bloccati anche se scelti; in <strong>Libero</strong> può aprire il browser scelto. Nessuna impostazione browser di sistema Android viene modificata. Dalla 3.9: <strong>barra orizzontale fissa in fondo all’app figlio</strong> con i pulsanti principali uno a fianco all’altro (🔄 Aggiorna, 🌐 Browser, 📲 Installa, 🔑 Genitore), sempre visibili mentre scorri; stesse azioni, niente doppioni nelle card. Dalla 3.8: <strong>ricezione telefono figlio rilevata in modo robusto</strong> (tutte le reti presenti, fallback RSSI Wi-Fi senza leggere SSID/BSSID, niente permessi posizione/telefono; se il telefono è connesso ma non fornisce il livello, la Home lo dice chiaramente) <strong>statistica ultimi 7 giorni nel Calcolatore</strong> (grafico giornaliero, media, giorno massimo e principali app per giorno, stesso metodo credibile) e <strong>memoria del telefono figlio in Home</strong> (utilizzata, disponibile e totale in GB con barra; solo totali aggregati, nessun nome file). Dalla 3.7: <strong>app utilizzata adesso in cima al Calcolatore</strong> (nome app, pacchetto e ora di aggiornamento, solo al tuo account genitore), <strong>apertura sempre dalla scheda Home</strong> anche dalla vecchia icona installata e <strong>funzionamento offline</strong>: sul telefono del figlio tutti i blocchi restano attivi con le ultime regole ricevute anche in modalità aereo e dopo riavvio senza internet, le richieste create offline partono da sole al ritorno della connessione; nella webapp Genitori offline vedi gli ultimi dati con avviso e le modifiche restano in coda fino al ritorno online. Dalla 3.6: <strong>«Chiedi più tempo» vera</strong> (dalla schermata di blocco tuo figlio invia la richiesta al genitore: niente codice da dire a voce, ti arriva la notifica e approvi <strong>+15 o +30 minuti extra per oggi</strong> oppure rifiuti; serve eseguire una volta il <strong>SQL aggiornato 3.6</strong> dal pannello in scheda Regole, non cancella dati) e <strong>schermata di blocco fissa senza scorrimento</strong> (trascinando su/giù non si muove, contenuto dimensionato per stare tutto nello schermo); dalla 3.5: <strong>autorizzazione installazione immediata per una sola app</strong> (confermi e tuo figlio installa subito quell’app: niente finestra a minuti, per un’altra app serve un’altra richiesta; puoi annullare l’autorizzazione in corso da Oggi/Regole) e <strong>elenco app sincronizzato</strong> (un’app disinstallata sparisce dalla scheda App del genitore; minuti di oggi nel Calcolatore come «disinstallata», limite salvato si riapplica alla reinstallazione); dalla 3.4: <strong>tastiere in elenco genitore</strong> (anche senza icona in Home, badge ⌨️ Tastiera, minuti non conteggiati) <strong>batteria e ricezione del telefono figlio</strong> in Dashboard e Oggi, <strong>ricerca diretta app Google coperta da scudo</strong> in Browser Sotto controllo e <strong>scheda Play traslucida coperta da scudo</strong> (la scheda di installazione suggerita dal cassetto app non salta più Protezione Figli; diagnosi guardia con pacchetto/classe e motivo); restano test comunicazione bidirezionale figlio ↔ PF Genitori, campi richiesta leggibili, notifica richiesta corretta e diagnosi canale avvisi; restano <strong>avvisi anche a webapp chiusa via ntfy</strong> (attivali in scheda Oggi) e richiesta in attesa evidente con nome app. Prima: <strong>tap veloce su Installa non basta più</strong>: con Installazioni Sotto controllo il controllo gira ogni <strong>250 ms</strong> e lo scudo compare subito appena Play Store o un installatore viene in primo piano (prima il controllo da Home era ogni 1,5 secondi). Se attivi la <strong>protezione forte Device Owner</strong> (guida con avvisi in Area genitore del telefono figlio: può richiedere reset di fabbrica o rimozione account/ADB, backup prima, non farlo alla cieca), è Android stesso a vietare le installazioni senza un’autorizzazione attiva per una specifica app. Senza Device Owner resta la protezione standard: scudo rapido + quarantena, ma un download già partito in background non è fermabile in assoluto. Restano: l’autorizzazione vale solo per l’app richiesta e per installarla subito (si chiude a installazione avvenuta, se viene installata un’app diversa o se tuo figlio esce dall’installer senza installarla), un’app diversa o senza autorizzazione va in <strong>quarantena bloccata</strong> finché non la riconosci/limiti/blocchi in scheda App, watchdog che riavvia il servizio e diagnosi con ultimo segnale. Resta il <strong>blocco permanente</strong>: la schermata di blocco è uno scudo fisso sopra l’app bloccata e la Home (permesso «Mostra sopra altre app»): swipe, Home, Recents e Indietro non la tolgono e l’app sotto non è visibile né toccabile finché il blocco è attivo. Senza quel permesso si usa la schermata classica: concedilo sul telefono del figlio in Area genitore → Guida permessi. Restano <strong>📲 Installazioni app Libere o Sotto controllo</strong> (scheda Regole): in Sotto controllo tuo figlio scrive il nome esatto dell’app da installare e invia la richiesta: la notifica ti mostra quel nome e l’installazione non può partire finché non confermi; la tua conferma autorizza solo quell’app, da installare subito in quella sessione; per un’altra app serve un’altra richiesta. Diagnosi visibile su telefono figlio e webapp (versione app, modalità installazioni, sblocco PIN). Se non lo hai ancora fatto, esegui una volta il SQL aggiornato 3.6 dal pannello in scheda Regole (non cancella dati): senza, «Chiedi più tempo» non è attivo sul server. Browser libero o sotto controllo con autorizzazione per ogni nuovo sito; vedi tutte le app installate nella scheda App con badge 🆕 Nuova — non serve accedere per scaricarla: puoi farlo da questo telefono e passargliela, oppure aprire questa pagina direttamente sul suo telefono.</p>
   <div class="row">
-    <button type="button" class="btn-download-apk" data-status="apk-status-public">⬇ Scarica l’app Android figlio (APK)</button>
+    <button type="button" class="btn-download-apk" data-status="apk-status-public">⬇ Scarica l’app Android figlio 3.16 (APK)</button>
   </div>
   <p class="small muted" id="apk-status-public" aria-live="polite"></p>
 <p class="small muted" style="margin:16px 0 0"><strong>Le app che puoi limitare, con i loro loghi:</strong></p><div class="logo-strip" aria-label="App limitabili"><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo YouTube"><use href="#pf-youtube"></use></svg><figcaption>YouTube</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo TikTok"><use href="#pf-tiktok"></use></svg><figcaption>TikTok</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Instagram"><use href="#pf-instagram"></use></svg><figcaption>Instagram</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo WhatsApp"><use href="#pf-whatsapp"></use></svg><figcaption>WhatsApp</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Telegram"><use href="#pf-telegram"></use></svg><figcaption>Telegram</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Chrome"><use href="#pf-chrome"></use></svg><figcaption>Chrome</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Roblox"><use href="#pf-roblox"></use></svg><figcaption>Roblox</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Minecraft"><use href="#pf-minecraft"></use></svg><figcaption>Minecraft</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Snapchat"><use href="#pf-snapchat"></use></svg><figcaption>Snapchat</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Facebook"><use href="#pf-facebook"></use></svg><figcaption>Facebook</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Netflix"><use href="#pf-netflix"></use></svg><figcaption>Netflix</figcaption></figure></div>
-  <p class="small muted">Dopo il download tocca il file <strong>ProtezioneFigli-3.11.apk</strong> e installalo. Se Android chiede di consentire l’installazione da questa fonte, è normale per un’app fuori dal Play Store: consenti e continua. Si installa anche sopra una versione precedente, conservando permessi e regole.</p>
+  <p class="small muted">Dopo il download tocca il file <strong>ProtezioneFigli-3.16.apk</strong> e installalo. Se Android chiede di consentire l’installazione da questa fonte, è normale per un’app fuori dal Play Store: consenti e continua. Si installa anche sopra una versione precedente, conservando permessi e regole.</p>
   <h3>Installa la webapp Genitori su questo telefono</h3>
   <div class="row"><button type="button" class="green btn-install-pwa hidden">Installa webapp Genitori</button></div>
   <p class="small muted"><strong>Android (Chrome):</strong> tocca «Installa webapp Genitori» se compare, oppure menu ⋮ → «Installa app» / «Aggiungi a schermata Home». <strong>iPhone (Safari):</strong> tocca Condividi → «Aggiungi alla schermata Home». Si aprirà come «PF Genitori», a tutto schermo, sulla scheda Home (Dashboard).</p>
 </section>
 
-<section class="card" data-requires-login aria-labelledby="impostazioni-code-title">
+<section class="card hidden" data-requires-login aria-labelledby="impostazioni-code-title">
   <h2 id="impostazioni-code-title">Collegamento e app figlio</h2>
 <h3>Codice di collegamento (primo collegamento e riserva)</h3>
   <p class="muted" id="code-hint">Seleziona un figlio nella scheda Regole (o in Oggi), poi genera qui il codice PF2 e incollalo una volta sola nell’app Protezione Figli sul suo telefono: da quel momento le modifiche salvate qui arrivano da sole entro circa un minuto, senza nuovi codici. Nell’app del figlio le regole sono in sola lettura: si modificano solo da questa piattaforma genitore, e codice, regole manuali e permessi stanno nell’Area genitore protetta da PIN.</p>
@@ -2062,9 +2058,9 @@ grant execute on function public.pf_report_usage(text, text, date, integer, json
   <p class="small muted">Il codice contiene le regole e la chiave segreta di sincronizzazione (il PIN viaggia solo come codice hash): trattalo come una password e non condividerlo con altre persone. Generare un nuovo codice non cambia la chiave: per revocarla elimina il profilo.</p>
 
   <h3>App per il telefono del figlio</h3>
-  <p class="muted">Scarica l’app Android da installare sul telefono di tuo figlio. Puoi scaricarla qui e passargliela, oppure aprire questa pagina direttamente sul suo telefono e scaricarla da lì.</p>
+  <p class="muted">Scarica l’app Android da installare sul telefono di tuo figlio. Il download è disponibile qui, dentro il pannello di controllo genitori, dopo il login: scaricala qui e passagliela sul suo telefono.</p>
   <div class="row">
-    <button type="button" class="btn-download-apk" data-status="apk-status">⬇ Scarica l’app Android figlio (APK)</button>
+    <button type="button" class="btn-download-apk" data-status="apk-status">⬇ Scarica l’app Android figlio 3.16 (APK)</button>
   </div>
   <p class="small muted" id="apk-status" aria-live="polite"></p>
 
@@ -2122,7 +2118,7 @@ grant execute on function public.pf_report_usage(text, text, date, integer, json
     <li><strong>Crea il profilo del figlio e le regole:</strong> limite giornaliero (giorni di scuola/lavoro e weekend), fascia notte automatica, pausa immediata manuale, eventuali limiti per singola app e PIN genitore.</li>
     <li id="step-sync-activation" class="hidden"><strong>Attiva la sincronizzazione (una volta sola):</strong> copia il codice SQL del pannello di attivazione qui sopra ed eseguilo in Supabase → SQL Editor, poi tocca «Sincronizza ora».</li>
     <li><strong>Genera il codice di collegamento PF2</strong> per quel figlio e copialo: serve una volta sola per collegare il suo telefono; dopo, le modifiche arrivano da sole.</li>
-    <li><strong>Scarica e installa l’app</strong> «Protezione Figli» sul telefono del figlio con il pulsante «Scarica l’app Android figlio (APK)» in ⚙️ Impostazioni (o in Home/Oggi senza accesso). Android potrebbe chiedere di consentire l’installazione da questa fonte: è normale per un’app scaricata fuori dal Play Store.</li>
+    <li><strong>Scarica e installa l’app</strong> «Protezione Figli» sul telefono del figlio con il pulsante «Scarica l’app Android figlio 3.16 (APK)» in Home o in ⚙️ Impostazioni, dentro il pannello di controllo genitori dopo il login. Android potrebbe chiedere di consentire l’installazione da questa fonte: è normale per un’app scaricata fuori dal Play Store.</li>
     <li><strong>Incolla il codice</strong> nell’app sul telefono del figlio, insieme a lui, e conferma l’attivazione delle regole.</li>
     <li><strong>Concedi i permessi</strong> che l’app chiede sul telefono del figlio: <em>Accesso ai dati di utilizzo</em>, <em>Visualizza sopra altre app</em> e l’esenzione dall’ottimizzazione della <em>batteria</em>. L’app non usa l’Accessibilità e usa internet per sincronizzare regole, calcolatore ed eventuali richieste browser. Senza questi permessi il blocco non può funzionare.</li>
     <li><strong>Attiva Device Admin (opzionale ma consigliato):</strong> rende più difficile disinstallare l’app senza il PIN genitore.</li>
@@ -2183,7 +2179,7 @@ grant execute on function public.pf_report_usage(text, text, date, integer, json
 
   <details class="guide-item" id="guida-installazione"><summary>Installazione dell’app sul telefono del figlio (3.16)</summary><div class="guide-body">
     <ol>
-      <li>Scarica l’app Android figlio <strong>3.16</strong> dai pulsanti in Home o in Impostazioni, anche senza login, e installala sul telefono del figlio <strong>sopra la versione attuale, senza disinstallare</strong>: impostazioni e collegamento restano.</li>
+      <li>Dopo il login, scarica l’app Android figlio <strong>3.16</strong> dai pulsanti in Home o in Impostazioni, dentro il pannello di controllo genitori, e installala sul telefono del figlio <strong>sopra la versione attuale, senza disinstallare</strong>: impostazioni e collegamento restano.</li>
       <li>Se il file arriva da un’app di messaggistica e risulta rinominato o generico, scaricalo di nuovo dal sito sul telefono del figlio: il nome deve restare quello dell’app installabile.</li>
       <li><strong>Play Protect</strong> può bloccare l’installazione perché l’app usa permessi sensibili (accesso alle notifiche, posizione sempre, registro chiamate) fuori dal Play Store. In quel caso: metti temporaneamente <strong>Installazioni Libere</strong> in PF Genitori, sul telefono del figlio disattiva temporaneamente <strong>«Analizza le app con Play Protect»</strong> (Play Store → profilo → Play Protect → ingranaggio), installa la 3.16, poi <strong>riattiva Play Protect e rimetti Installazioni Sotto controllo</strong>.</li>
       <li>Android può chiedere di consentire l’installazione da questa fonte: è normale per un’app scaricata fuori dal Play Store.</li>
@@ -7771,10 +7767,14 @@ $("btn-notify-guided-test").addEventListener("click",function(){
   loadBrowserRequests();
 });
 
-/* ---------- Download APK figlio ---------- */
+/* ---------- Download APK figlio: solo dopo il login (v72) ---------- */
 document.querySelectorAll(".btn-download-apk").forEach(function(btn){
 btn.addEventListener("click", function(){
   var status = $(btn.getAttribute("data-status"));
+  if (!session || recoveryToken) {
+    if (status) status.textContent = "Accedi con l’account genitore: il download dell’app figlio è disponibile solo dentro il pannello di controllo genitori, dopo il login.";
+    return;
+  }
   btn.disabled = true;
   status.textContent = "Preparazione del download in corso…";
   fetch("ProtezioneFigli.apk.b64?t=" + Date.now(), {cache: "no-store"})
@@ -7796,10 +7796,10 @@ btn.addEventListener("click", function(){
       var blob = new Blob(chunks, {type: "application/vnd.android.package-archive"});
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
-      a.href = url; a.download = "ProtezioneFigli-3.11.apk";
+      a.href = url; a.download = "ProtezioneFigli-3.16.apk";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
-      status.textContent = "Download avviato: ProtezioneFigli-3.11.apk. Se Android chiede conferma per installare da questa fonte, consenti l’installazione.";
+      status.textContent = "Download avviato: ProtezioneFigli-3.16.apk. Se Android chiede conferma per installare da questa fonte, consenti l’installazione.";
     })
     .catch(function(e){
       status.textContent = "Download non riuscito: " + e.message + ". Se il file dell’app non è ancora stato pubblicato, riprova più tardi.";
