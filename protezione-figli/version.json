@@ -1,6 +1,6 @@
 {
   "downloadUrl": "https://marcodadamo.github.io/protezione-figli/",
-  "message": "Versione 3.23: posizione con tecnologia Google Maps. Mappa ricerca in PF Genitori Google Maps incorporata ufficiale con marker Google e legenda precisione/obiettivo; indirizzo e localita dal geocoder Google/Android sul telefono figlio inviati al genitore con le coordinate, fallback coordinate e Apri in Google Maps. Coordinate dai sensori GPS/rete del telefono e provider combinato Android/Google Play services quando disponibile. Installazione sopra 3.22 senza disinstallare; Play Protect puo bloccare: Installazioni Libere temporanee e disattiva Analizza le app con Play Protect, installa, poi riattiva entrambi; permessi dietro PIN: posizione Precisa + Consenti sempre, scansione Wi-Fi attiva, batteria Senza restrizioni.",
-  "versionCode": 44,
-  "versionName": "3.23"
+  "message": "Versione 3.24: aggiornamenti figlio frequenti e chiari. App adesso e minuti inviati ogni 30 secondi a schermo acceso e al cambio app/sblocco/ritorno rete; heartbeat anche a schermo bloccato ogni 3 minuti; watchdog auto-riparazione ogni 3 minuti; finestra permessi di sistema non mostrata come app usata. PF Genitori si aggiorna ogni 5 secondi nel Calcolatore, pulsante Aggiorna ora, ultimo contatto con minuti trascorsi, causa probabile e versione app figlio. Installazione sopra 3.23 senza disinstallare; Play Protect puo bloccare: Installazioni Libere temporanee e disattiva Analizza le app con Play Protect, installa, poi riattiva entrambi; batteria Senza restrizioni consigliata.",
+  "versionCode": 45,
+  "versionName": "3.24"
 }

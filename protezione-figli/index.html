@@ -1387,7 +1387,7 @@ window.pfLandingImgLoad = function () {
       <span class="pf-location-pin" aria-hidden="true"><svg viewBox="0 0 48 64"><path d="M24 62S6 43 6 25a18 18 0 1 1 36 0c0 18-18 37-18 37z" fill="#0870d8"/><circle cx="24" cy="25" r="8" fill="#fff"/><ellipse cx="24" cy="61" rx="17" ry="3" fill="none" stroke="#39a7ff" stroke-width="2.5"/></svg></span>
     </div>
     <div class="row" data-requires-login>
-      <button type="button" class="btn-download-apk" data-status="apk-status-home">⬇ Scarica l’app Android figlio 3.23 (APK)</button>
+      <button type="button" class="btn-download-apk" data-status="apk-status-home">⬇ Scarica l’app Android figlio 3.24 (APK)</button>
     </div>
     <p class="small muted" id="apk-status-home" aria-live="polite"></p>
     <div class="view-home-only pf-home-quick" aria-label="Accessi rapidi Home">
@@ -2099,7 +2099,8 @@ grant execute on function public.pf_get_rules(text, text) to anon, authenticated
     <div class="calc-now-label">📱 Adesso sta usando</div>
     <div class="calc-now-name" id="calc-now-name">In attesa dei dati…</div>
     <div class="calc-now-pkg" id="calc-now-pkg"></div>
-    <div class="calc-now-fresh small" id="calc-now-fresh">Con l’app figlio 3.8 qui compare in tempo reale l’applicazione utilizzata adesso.</div>
+    <div class="calc-now-fresh small" id="calc-now-fresh">Con l’app figlio 3.24 qui compare in tempo reale l’applicazione utilizzata adesso.</div>
+    <div class="row"><button type="button" id="btn-calc-now-refresh" class="secondary">🔄 Aggiorna ora</button></div>
   </div>
   <div class="pf-fold yt-box" id="calc-youtube" data-fold="calc-youtube" data-fold-default="closed" aria-live="polite">
     <h3 class="pf-fold-head"><button type="button" class="pf-fold-btn" id="fold-btn-calc-youtube" aria-expanded="false" aria-controls="fold-body-calc-youtube"><span class="pf-fold-text"><span class="pf-fold-title">▶️ Cronologia YouTube</span><span class="pf-fold-summary" id="fold-summary-calc-youtube">tocca per aprire</span></span><span class="pf-fold-arrow" aria-hidden="true">▸</span></button></h3>
@@ -2316,11 +2317,11 @@ grant execute on function public.pf_report_usage(text, text, date, integer, json
   <h2 id="download-apk-title">App Android per il telefono del figlio</h2>
   <p class="muted"><img class="bovser-icon-lg" data-bovser-icon alt="Bovser" width="64" height="64">Scarica qui l’app <strong>Protezione Figli</strong> da installare sullo smartphone di tuo figlio. <strong>Versione 3.23</strong> — Novità: <strong>con il blocco attivo YouTube non continua più in finestra piccola (Picture-in-Picture) sopra la schermata di blocco</strong>: la riproduzione viene fermata (pausa media e audio focus), la finestra miniatura viene chiusa/riassorbita sotto lo scudo e i pulsanti «Chiedi più tempo» e PIN restano visibili e tappabili; diagnosi «Guardia video/PiP» sul telefono figlio. Dalla 3.10: <strong>Bovser, il browser interno all’app Protezione Figli, con design moderno e leggero</strong> (barra indirizzo a pillola con lucchetto/ricerca e Vai integrato, pagina iniziale pulita con ricerca grande e scorciatoie ai siti già autorizzati, navigazione fissa in fondo, richiesta autorizzazione a card chiara) e <strong>scelta del browser preferito del figlio dentro l’app</strong>: tuo figlio sceglie tra i browser installati (incluso Bovser) e tu vedi la scelta in Regole → Browser, con nome, pacchetto e ora. Le regole non cambiano: in <strong>Sotto controllo</strong> naviga da Bovser con autorizzazione per i siti nuovi e gli altri browser restano bloccati anche se scelti; in <strong>Libero</strong> può aprire il browser scelto. Nessuna impostazione browser di sistema Android viene modificata. Dalla 3.9: <strong>barra orizzontale fissa in fondo all’app figlio</strong> con i pulsanti principali uno a fianco all’altro (🔄 Aggiorna, 🌐 Browser, 📲 Installa, 🔑 Genitore), sempre visibili mentre scorri; stesse azioni, niente doppioni nelle card. Dalla 3.8: <strong>ricezione telefono figlio rilevata in modo robusto</strong> (tutte le reti presenti, fallback RSSI Wi-Fi senza leggere SSID/BSSID, niente permessi posizione/telefono; se il telefono è connesso ma non fornisce il livello, la Home lo dice chiaramente) <strong>statistica ultimi 7 giorni nel Calcolatore</strong> (grafico giornaliero, media, giorno massimo e principali app per giorno, stesso metodo credibile) e <strong>memoria del telefono figlio in Home</strong> (utilizzata, disponibile e totale in GB con barra; solo totali aggregati, nessun nome file). Dalla 3.7: <strong>app utilizzata adesso in cima al Calcolatore</strong> (nome app, pacchetto e ora di aggiornamento, solo al tuo account genitore), <strong>apertura sempre dalla scheda Home</strong> anche dalla vecchia icona installata e <strong>funzionamento offline</strong>: sul telefono del figlio tutti i blocchi restano attivi con le ultime regole ricevute anche in modalità aereo e dopo riavvio senza internet, le richieste create offline partono da sole al ritorno della connessione; nella webapp Genitori offline vedi gli ultimi dati con avviso e le modifiche restano in coda fino al ritorno online. Dalla 3.6: <strong>«Chiedi più tempo» vera</strong> (dalla schermata di blocco tuo figlio invia la richiesta al genitore: niente codice da dire a voce, ti arriva la notifica e approvi <strong>+15 o +30 minuti extra per oggi</strong> oppure rifiuti; serve eseguire una volta il <strong>SQL aggiornato 3.6</strong> dal pannello in scheda Regole, non cancella dati) e <strong>schermata di blocco fissa senza scorrimento</strong> (trascinando su/giù non si muove, contenuto dimensionato per stare tutto nello schermo); dalla 3.5: <strong>autorizzazione installazione immediata per una sola app</strong> (confermi e tuo figlio installa subito quell’app: niente finestra a minuti, per un’altra app serve un’altra richiesta; puoi annullare l’autorizzazione in corso da Oggi/Regole) e <strong>elenco app sincronizzato</strong> (un’app disinstallata sparisce dalla scheda App del genitore; minuti di oggi nel Calcolatore come «disinstallata», limite salvato si riapplica alla reinstallazione); dalla 3.4: <strong>tastiere in elenco genitore</strong> (anche senza icona in Home, badge ⌨️ Tastiera, minuti non conteggiati) <strong>batteria e ricezione del telefono figlio</strong> in Dashboard e Oggi, <strong>ricerca diretta app Google coperta da scudo</strong> in Browser Sotto controllo e <strong>scheda Play traslucida coperta da scudo</strong> (la scheda di installazione suggerita dal cassetto app non salta più Protezione Figli; diagnosi guardia con pacchetto/classe e motivo); restano test comunicazione bidirezionale figlio ↔ PF Genitori, campi richiesta leggibili, notifica richiesta corretta e diagnosi canale avvisi; restano <strong>avvisi anche a webapp chiusa via ntfy</strong> (attivali in scheda Oggi) e richiesta in attesa evidente con nome app. Prima: <strong>tap veloce su Installa non basta più</strong>: con Installazioni Sotto controllo il controllo gira ogni <strong>250 ms</strong> e lo scudo compare subito appena Play Store o un installatore viene in primo piano (prima il controllo da Home era ogni 1,5 secondi). Se attivi la <strong>protezione forte Device Owner</strong> (guida con avvisi in Area genitore del telefono figlio: può richiedere reset di fabbrica o rimozione account/ADB, backup prima, non farlo alla cieca), è Android stesso a vietare le installazioni senza un’autorizzazione attiva per una specifica app. Senza Device Owner resta la protezione standard: scudo rapido + quarantena, ma un download già partito in background non è fermabile in assoluto. Restano: l’autorizzazione vale solo per l’app richiesta e per installarla subito (si chiude a installazione avvenuta, se viene installata un’app diversa o se tuo figlio esce dall’installer senza installarla), un’app diversa o senza autorizzazione va in <strong>quarantena bloccata</strong> finché non la riconosci/limiti/blocchi in scheda App, watchdog che riavvia il servizio e diagnosi con ultimo segnale. Resta il <strong>blocco permanente</strong>: la schermata di blocco è uno scudo fisso sopra l’app bloccata e la Home (permesso «Mostra sopra altre app»): swipe, Home, Recents e Indietro non la tolgono e l’app sotto non è visibile né toccabile finché il blocco è attivo. Senza quel permesso si usa la schermata classica: concedilo sul telefono del figlio in Area genitore → Guida permessi. Restano <strong>📲 Installazioni app Libere o Sotto controllo</strong> (scheda Regole): in Sotto controllo tuo figlio scrive il nome esatto dell’app da installare e invia la richiesta: la notifica ti mostra quel nome e l’installazione non può partire finché non confermi; la tua conferma autorizza solo quell’app, da installare subito in quella sessione; per un’altra app serve un’altra richiesta. Diagnosi visibile su telefono figlio e webapp (versione app, modalità installazioni, sblocco PIN). Se non lo hai ancora fatto, esegui una volta il SQL aggiornato 3.6 dal pannello in scheda Regole (non cancella dati): senza, «Chiedi più tempo» non è attivo sul server. Browser libero o sotto controllo con autorizzazione per ogni nuovo sito; vedi tutte le app installate nella scheda App con badge 🆕 Nuova — il download è disponibile solo dopo il login, dentro il pannello di controllo genitori.</p>
   <div class="row">
-    <button type="button" class="btn-download-apk" data-status="apk-status-public">⬇ Scarica l’app Android figlio 3.23 (APK)</button>
+    <button type="button" class="btn-download-apk" data-status="apk-status-public">⬇ Scarica l’app Android figlio 3.24 (APK)</button>
   </div>
   <p class="small muted" id="apk-status-public" aria-live="polite"></p>
 <p class="small muted" style="margin:16px 0 0"><strong>Le app che puoi limitare, con i loro loghi:</strong></p><div class="logo-strip" aria-label="App limitabili"><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo YouTube"><use href="#pf-youtube"></use></svg><figcaption>YouTube</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo TikTok"><use href="#pf-tiktok"></use></svg><figcaption>TikTok</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Instagram"><use href="#pf-instagram"></use></svg><figcaption>Instagram</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo WhatsApp"><use href="#pf-whatsapp"></use></svg><figcaption>WhatsApp</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Telegram"><use href="#pf-telegram"></use></svg><figcaption>Telegram</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Chrome"><use href="#pf-chrome"></use></svg><figcaption>Chrome</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Roblox"><use href="#pf-roblox"></use></svg><figcaption>Roblox</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Minecraft"><use href="#pf-minecraft"></use></svg><figcaption>Minecraft</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Snapchat"><use href="#pf-snapchat"></use></svg><figcaption>Snapchat</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Facebook"><use href="#pf-facebook"></use></svg><figcaption>Facebook</figcaption></figure><figure><svg class="app-logo app-logo-sm" role="img" aria-label="Logo Netflix"><use href="#pf-netflix"></use></svg><figcaption>Netflix</figcaption></figure></div>
-  <p class="small muted">Dopo il download tocca il file <strong>ProtezioneFigli-3.23.apk</strong> e installalo. Se Android chiede di consentire l’installazione da questa fonte, è normale per un’app fuori dal Play Store: consenti e continua. Si installa anche sopra una versione precedente, conservando permessi e regole.</p>
+  <p class="small muted">Dopo il download tocca il file <strong>ProtezioneFigli-3.24.apk</strong> e installalo. Se Android chiede di consentire l’installazione da questa fonte, è normale per un’app fuori dal Play Store: consenti e continua. Si installa anche sopra una versione precedente, conservando permessi e regole.</p>
   <h3>Installa la webapp Genitori su questo telefono</h3>
   <div class="row"><button type="button" class="green btn-install-pwa hidden">Installa webapp Genitori</button></div>
   <p class="small muted"><strong>Android (Chrome):</strong> tocca «Installa webapp Genitori» se compare, oppure menu ⋮ → «Installa app» / «Aggiungi a schermata Home». <strong>iPhone (Safari):</strong> tocca Condividi → «Aggiungi alla schermata Home». Si aprirà come «PF Genitori», a tutto schermo, sulla scheda Home (Dashboard).</p>
@@ -2341,7 +2342,7 @@ grant execute on function public.pf_report_usage(text, text, date, integer, json
   <h3>App per il telefono del figlio</h3>
   <p class="muted">Scarica l’app Android da installare sul telefono di tuo figlio. Il download è disponibile qui, dentro il pannello di controllo genitori, dopo il login: scaricala qui e passagliela sul suo telefono.</p>
   <div class="row">
-    <button type="button" class="btn-download-apk" data-status="apk-status">⬇ Scarica l’app Android figlio 3.23 (APK)</button>
+    <button type="button" class="btn-download-apk" data-status="apk-status">⬇ Scarica l’app Android figlio 3.24 (APK)</button>
   </div>
   <p class="small muted" id="apk-status" aria-live="polite"></p>
 
@@ -2399,7 +2400,7 @@ grant execute on function public.pf_report_usage(text, text, date, integer, json
     <li><strong>Crea il profilo del figlio e le regole:</strong> limite giornaliero (giorni di scuola/lavoro e weekend), fascia notte automatica, pausa immediata manuale, eventuali limiti per singola app e PIN genitore.</li>
     <li id="step-sync-activation" class="hidden"><strong>Attiva la sincronizzazione (una volta sola):</strong> copia il codice SQL del pannello di attivazione qui sopra ed eseguilo in Supabase → SQL Editor, poi tocca «Sincronizza ora».</li>
     <li><strong>Genera il codice di collegamento PF2</strong> per quel figlio e copialo: serve una volta sola per collegare il suo telefono; dopo, le modifiche arrivano da sole.</li>
-    <li><strong>Scarica e installa l’app</strong> «Protezione Figli» sul telefono del figlio con il pulsante «Scarica l’app Android figlio 3.23 (APK)» in Home o in ⚙️ Impostazioni, dentro il pannello di controllo genitori dopo il login. Android potrebbe chiedere di consentire l’installazione da questa fonte: è normale per un’app scaricata fuori dal Play Store.</li>
+    <li><strong>Scarica e installa l’app</strong> «Protezione Figli» sul telefono del figlio con il pulsante «Scarica l’app Android figlio 3.24 (APK)» in Home o in ⚙️ Impostazioni, dentro il pannello di controllo genitori dopo il login. Android potrebbe chiedere di consentire l’installazione da questa fonte: è normale per un’app scaricata fuori dal Play Store.</li>
     <li><strong>Incolla il codice</strong> nell’app sul telefono del figlio, insieme a lui, e conferma l’attivazione delle regole.</li>
     <li><strong>Concedi i permessi</strong> che l’app chiede sul telefono del figlio: <em>Accesso ai dati di utilizzo</em>, <em>Visualizza sopra altre app</em> e l’esenzione dall’ottimizzazione della <em>batteria</em>. L’app non usa l’Accessibilità e usa internet per sincronizzare regole, calcolatore ed eventuali richieste browser. Senza questi permessi il blocco non può funzionare.</li>
     <li><strong>Attiva Device Admin (opzionale ma consigliato):</strong> rende più difficile disinstallare l’app senza il PIN genitore.</li>
@@ -2459,11 +2460,11 @@ grant execute on function public.pf_report_usage(text, text, date, integer, json
     </ol>
   </div></details>
 
-  <details class="guide-item" id="guida-installazione"><summary>Installazione dell’app sul telefono del figlio (3.23)</summary><div class="guide-body">
+  <details class="guide-item" id="guida-installazione"><summary>Installazione dell’app sul telefono del figlio (3.24)</summary><div class="guide-body">
     <ol>
-      <li>Dopo il login, scarica l’app Android figlio <strong>3.23</strong> dai pulsanti in Home o in Impostazioni, dentro il pannello di controllo genitori, e installala sul telefono del figlio <strong>sopra la versione attuale, senza disinstallare</strong>: impostazioni e collegamento restano.</li>
+      <li>Dopo il login, scarica l’app Android figlio <strong>3.24</strong> dai pulsanti in Home o in Impostazioni, dentro il pannello di controllo genitori, e installala sul telefono del figlio <strong>sopra la versione attuale, senza disinstallare</strong>: impostazioni e collegamento restano.</li>
       <li>Se il file arriva da un’app di messaggistica e risulta rinominato o generico, scaricalo di nuovo dal sito sul telefono del figlio: il nome deve restare quello dell’app installabile.</li>
-      <li><strong>Play Protect</strong> può bloccare l’installazione perché l’app usa permessi sensibili (accesso alle notifiche, posizione sempre, registro chiamate) fuori dal Play Store. In quel caso: metti temporaneamente <strong>Installazioni Libere</strong> in PF Genitori, sul telefono del figlio disattiva temporaneamente <strong>«Analizza le app con Play Protect»</strong> (Play Store → profilo → Play Protect → ingranaggio), installa la 3.23, poi <strong>riattiva Play Protect e rimetti Installazioni Sotto controllo</strong>.</li>
+      <li><strong>Play Protect</strong> può bloccare l’installazione perché l’app usa permessi sensibili (accesso alle notifiche, posizione sempre, registro chiamate) fuori dal Play Store. In quel caso: metti temporaneamente <strong>Installazioni Libere</strong> in PF Genitori, sul telefono del figlio disattiva temporaneamente <strong>«Analizza le app con Play Protect»</strong> (Play Store → profilo → Play Protect → ingranaggio), installa la 3.24, poi <strong>riattiva Play Protect e rimetti Installazioni Sotto controllo</strong>.</li>
       <li>Android può chiedere di consentire l’installazione da questa fonte: è normale per un’app scaricata fuori dal Play Store.</li>
       <li>Dopo l’installazione concedi i permessi con il PIN genitore (vedi «Permessi»).</li>
     </ol>
@@ -3137,7 +3138,7 @@ function pfChildDiagText(child){
       (chosenBrowser.pkg ? " (" + chosenBrowser.pkg + ")" : "") +
       " · " + chosenBrowser.modeNote + ".";
   }
-  if (pfVersionLessThan(meta.pfVersion, 3, 14)) {
+  if (pfVersionLessThan(meta.pfVersion, 3, 24)) {
     txt += " ⚠ Aggiorna l’app figlio alla 3.14 (comunicazione continua con heartbeat, tempo mai congelato, recupero minuti di oggi dagli eventi, permessi mancanti segnalati con istruzioni).";
   }
   var healthTxt = pfHealthText(meta, lastUsage.updatedAt);
@@ -4732,13 +4733,14 @@ function iconKeyForApp(a){
 }
 /* Dati calcolatore vecchi (>30 min): usato/residuo non sono attuali. */
 function pfUsageStale(updatedAtMs){
-  return !!updatedAtMs && (Date.now() - updatedAtMs > 30 * 60 * 1000);
+  return !!updatedAtMs && (Date.now() - updatedAtMs > 3 * 60 * 1000);
 }
 function pfStaleText(updatedAtMs){
-  return "⚠ Dati non aggiornati da " + fmtTime(updatedAtMs) +
-    " — il telefono del figlio non comunica: usato e residuo qui sotto " +
-    "sono quelli di allora, non di adesso. Controlla che il suo telefono " +
-    "sia acceso, sbloccato e con connessione, poi apri l’app Protezione Figli.";
+  var ageMin = Math.max(1, Math.round((Date.now() - updatedAtMs) / 60000));
+  return "⚠ Ultimo contatto alle " + fmtTime(updatedAtMs) + " (" + ageMin +
+    " min fa): usato e residuo qui sotto sono di allora. Possibile schermo " +
+    "bloccato/spento, telefono senza rete o servizio fermato dalla batteria. " +
+    "Al ritorno del contatto l’app si auto-ripara e recupera i minuti di oggi.";
 }
 /* --- Non disturbare telefono figlio (3.12) + comunicazione ferma ---
    Lo stato arriva nel meta del report: con zen attivo sync, tempo e
@@ -4761,7 +4763,7 @@ function pfDndText(meta, updatedAtMs, nowMs){
 }
 function pfCommStaleText(updatedAtMs, nowMs){
   nowMs = nowMs || Date.now();
-  if (!updatedAtMs || nowMs - updatedAtMs <= 10 * 60 * 1000) return "";
+  if (!updatedAtMs || nowMs - updatedAtMs <= 3 * 60 * 1000) return "";
   return "🔴 Comunicazione ferma: ultimo contatto con il telefono " +
     "del figlio alle " + fmtTime(updatedAtMs) +
     ". I dati qui sotto sono di allora, non di adesso: controlla " +
@@ -5763,7 +5765,7 @@ function pfPermissionInstructions(codes){
 function pfHealthInfo(meta, updatedAtMs, nowMs){
   nowMs = nowMs || Date.now();
   var at = updatedAtMs ? fmtTime(updatedAtMs) : "—";
-  var stale = !updatedAtMs || nowMs - updatedAtMs > 10 * 60 * 1000;
+  var stale = !updatedAtMs || nowMs - updatedAtMs > 3 * 60 * 1000;
   var codes = meta ? String(meta.permissionsMissing || "") : "";
   if (!codes && meta) {
     var derived = [];
@@ -5799,7 +5801,7 @@ function pfHealthInfo(meta, updatedAtMs, nowMs){
   }
   if (versionOld) {
     alert += (alert ? " " : "") + "⚠ App figlio " + meta.pfVersion +
-      " vecchia: aggiorna alla 3.14 (download qui in PF Genitori) per cronologia YouTube, posizione, heartbeat e auto-riparazione.";
+      " vecchia: aggiorna alla 3.24 (download qui in PF Genitori) per aggiornamenti frequenti, heartbeat e auto-riparazione.";
   }
   return { cause: cause, stale: stale, codes: codes,
     versionOld: versionOld, alert: alert,
@@ -5834,11 +5836,16 @@ function pfCurrentAppState(meta, nowMs, offline){
   var at = meta ? Number(meta.currentAppAt) || 0 : 0;
   var kind = meta ? String(meta.currentAppState || "") : "";
   if (!meta || !at || !kind) {
-    return {kind:"absent", name:"In attesa della 3.8", pkg:"",
+    return {kind:"absent", name:"In attesa della 3.24", pkg:"",
       at:0, ageMs:null, fresh:false, offline:!!offline};
   }
   var ageMs = Math.max(0, nowMs - at);
-  var name = String(meta.currentAppName || "");
+  var pkgNow = String(meta.currentAppPkg || "");
+  if (/permissioncontroller|packageinstaller|documentsui|externalstorage|vpndialogs|printspooler/.test(pkgNow)) {
+    kind = "system"; pkgNow = "";
+  }
+  var name = kind === "system" ? "Finestra di sistema / permessi"
+    : String(meta.currentAppName || "");
   if (!name) {
     name = kind === "locked" ? "Telefono bloccato / schermo spento"
       : kind === "home" ? "Schermata Home"
@@ -5847,12 +5854,15 @@ function pfCurrentAppState(meta, nowMs, offline){
       : String(meta.currentAppPkg || "App");
   }
   return {kind:kind, name:name,
-    pkg:String(meta.currentAppPkg || ""), at:at, ageMs:ageMs,
-    fresh:ageMs <= 120000 && !offline, offline:!!offline};
+    pkg:pkgNow, at:at, ageMs:ageMs,
+    fresh:ageMs <= 90000 && !offline, offline:!!offline,
+    version:String(meta.pfVersion || ""),
+    batteryUnrestricted:meta.batteryUnrestricted,
+    permissionsMissing:String(meta.permissionsMissing || "")};
 }
 function pfCurrentAppFreshText(state){
   if (!state || state.kind === "absent") {
-    return "Installa Protezione Figli 3.8 sul telefono del figlio: " +
+    return "Installa Protezione Figli 3.24 sul telefono del figlio: " +
       "qui compare in tempo reale l’applicazione utilizzata adesso.";
   }
   if (state.fresh) {
@@ -5863,8 +5873,17 @@ function pfCurrentAppFreshText(state){
     return "📴 Offline: ultimo dato delle " + pfFmtTimeSec(state.at) +
       ", non in tempo reale.";
   }
-  return "⚠ Ultimo dato delle " + pfFmtTimeSec(state.at) +
-    ": telefono forse spento o senza internet.";
+  var ageMin = Math.max(1, Math.round(state.ageMs / 60000));
+  var cause = state.kind === "locked"
+    ? "telefono bloccato o schermo spento"
+    : state.permissionsMissing
+      ? "permesso mancante sul telefono figlio (" + state.permissionsMissing + ")"
+      : state.batteryUnrestricted === false
+        ? "possibile servizio fermato dalla batteria (imposta Batteria senza restrizioni)"
+        : "possibile schermo bloccato/spento, telefono senza rete o servizio fermato dalla batteria";
+  return "⚠ Ultimo contatto alle " + pfFmtTimeSec(state.at) + " (" +
+    ageMin + " min fa)" + (state.version ? " · app figlio " + state.version : "") +
+    ": " + cause + ". Aggiornamento automatico e recupero minuti al ritorno del contatto.";
 }
 /* --- Offline (3.7): ultimi dati + coda azioni sul dispositivo --- */
 function pfOfflineBannerText(online, lastDataAt, queueCount){
@@ -6286,6 +6305,18 @@ function loadUsage(quiet){
   });
 }
 $("btn-calc-refresh").addEventListener("click", function(){ loadUsage(); });
+var btnCalcNowRefresh = $("btn-calc-now-refresh");
+if (btnCalcNowRefresh) btnCalcNowRefresh.addEventListener("click", function(){
+  btnCalcNowRefresh.disabled = true;
+  btnCalcNowRefresh.textContent = "⏳ Aggiorno…";
+  loadUsage(true).then(function(){
+    btnCalcNowRefresh.disabled = false;
+    btnCalcNowRefresh.textContent = "🔄 Aggiorna ora";
+  });
+});
+document.addEventListener("visibilitychange", function(){
+  if (!document.hidden && session) loadUsage(true);
+});
 var btnYtRefresh = $("btn-yt-refresh");
 if (btnYtRefresh) btnYtRefresh.addEventListener("click", function(){ loadUsage(); });
 /* 3.7: con la scheda Calcolatore aperta e pagina visibile, aggiorna
@@ -6306,7 +6337,7 @@ setInterval(function(){
       Date.now() - window.pfLocRefreshAt < 330000) {
     loadUsage(true);
   }
-}, 12000);
+}, 5000);
 /* v78 velocita': durante ricerca posizione o mappa aperta,
    aggiornamento ogni 3 secondi (prima 12); si ferma a esito. */
 setInterval(function(){
@@ -8684,10 +8715,10 @@ btn.addEventListener("click", function(){
       var blob = new Blob(chunks, {type: "application/vnd.android.package-archive"});
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
-      a.href = url; a.download = "ProtezioneFigli-3.23.apk";
+      a.href = url; a.download = "ProtezioneFigli-3.24.apk";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
-      status.textContent = "Download avviato: ProtezioneFigli-3.23.apk. Se Android chiede conferma per installare da questa fonte, consenti l’installazione.";
+      status.textContent = "Download avviato: ProtezioneFigli-3.24.apk. Se Android chiede conferma per installare da questa fonte, consenti l’installazione.";
     })
     .catch(function(e){
       status.textContent = "Download non riuscito: " + e.message + ". Se il file dell’app non è ancora stato pubblicato, riprova più tardi.";

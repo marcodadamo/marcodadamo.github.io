@@ -1738,3 +1738,9 @@ Cronologia YouTube: sezione «▶️ Cronologia YouTube» in PF Genitori Calcola
 Posizione: card «📍 Posizione del figlio» in Home PF Genitori con indirizzo Google Maps/Android dichiarato + coordinate, precisione, ora, dato vecchio marcato, «Apri nella mappa» Google Maps, «Aggiorna posizione» (locRequestAt nelle regole sincronizzate, risposta appena il telefono riceve le regole). App figlio LocationManager GPS/rete e provider combinato Android/Google Play services quando disponibile, indirizzo dal geocoder Google/Android, permesso precisa + background «Consenti sempre» guidato dietro PIN (solo «durante l'uso» dichiarato), cadenza 5 min movimento/15 fermo, ultima posizione + storico 24 ore/max 96 punti nel meta esistente, coda offline ultima nota.
 
 Limiti onesti: cronologia interna account YouTube/Google non leggibile, registrazione da ora in avanti, Shorts/navigazione senza riproduzione possono risultare solo sessione app; posizione spenta/permesso negato/telefono spento/offline = ultima nota con ora, precisione GPS variabile, consumo batteria cadenza dichiarata. Nessuna Accessibilità/reset/SQL.
+
+## 3.24 / webapp v88 — aggiornamenti figlio frequenti
+
+- App adesso/minuti ogni 30 s a schermo acceso, cambio app con debounce 3 s, immediato a sblocco/schermo acceso/spento e ritorno rete; heartbeat schermo bloccato ogni 3 minuti; watchdog ogni 3 minuti.
+- Finestra permessi/sistema non mostrata come app usata: resta ultima app reale o «Finestra di sistema / permessi».
+- PF Genitori Calcolatore polling 5 s, pulsante «Aggiorna ora», ultimo contatto con età/causa/versione, soglia comunicazione ferma 3 minuti e recupero retroattivo minuti al ritorno.
