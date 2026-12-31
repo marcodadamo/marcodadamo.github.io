@@ -1,3 +1,19 @@
+## Webapp v73 — 2026-12-31: landing mobile a tutta larghezza
+
+Solo webapp, cache **v73**, app figlio invariata **3.16**, nessun SQL.
+Correzione foto Marco in Bovser con tastiera aperta: la grafica mobile
+pre-login si riduceva con grandi bande blu laterali perche' la larghezza
+era vincolata all'altezza del viewport. Ora la grafica e' sempre larga
+quanto il telefono (100%), altezza proporzionale, nessuna banda
+laterale, nessuna deformazione; se piu' alta dello schermo la pagina
+scorre verticalmente e all'apertura il logo in alto e' intero. Tastiera
+aperta non riduce la grafica, campo focalizzato portato in vista.
+Desktop, dopo login e download APK solo post-login invariati.
+Grafica landing caricata dal file .webp.b64 pubblicato e decodificata in
+pagina: nessuna richiesta .webp (404 al primo caricamento senza service
+worker) e nessuna dipendenza dalla cache.
+Verifica: ?v=73, ricaricare se cache vecchia.
+
 ## Webapp v72 — 2026-12-31: download app figlio solo dopo il login
 
 Solo webapp, cache **v72**, app figlio invariata **3.16**, nessun SQL.

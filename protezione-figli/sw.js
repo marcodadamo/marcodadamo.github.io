@@ -2,7 +2,7 @@
 /* Protezione Figli — Genitori (webapp PWA) — service worker.
    Cache solo dell'app shell statica. Mai in cache: dati di autenticazione,
    chiamate a Supabase, version.json e il file APK (.b64/.apk). */
-var CACHE = "protezione-figli-genitori-v72";
+var CACHE = "protezione-figli-genitori-v73";
 var SHELL = [
   "./",
   "./index.html",
@@ -43,7 +43,7 @@ self.addEventListener("activate", function (event) {
           var bytes = new Uint8Array(bin.length);
           for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
           return cache.put("./icon-192.png",
-            new Response(bytes, { headers: { "Content-Type": /\.webp$/i.test(url.pathname) ? "image/webp" : /\.jpe?g$/i.test(url.pathname) ? "image/jpeg" : "image/png" } }));
+            new Response(bytes, { headers: { "Content-Type": "image/png" } }));
         }).catch(function () {});
       });
     }).then(function () { return self.clients.claim(); })
