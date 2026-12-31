@@ -1,3 +1,7 @@
+
+## 3.22 / v80 (31 dicembre 2026)
+
+Ricerca posizione più veloce: fix entro raggio scelto anche da rete completa subito al 100% (100 m con obiettivo 105 m), selettore/slider coerenti, raccolta richiesta ~5 s schermo acceso/30 s spento, polling 2 s, target larghi senza finestra statistica, retry 20 s e errore provider con miglior posizione visibile.
 ## Protezione Figli 3.21 / webapp v79 — 2026-12-31: posizione visibile durante ricerca
 
 Marco: «Fa sempre il tentativo di ricerca ma non compare mai la
