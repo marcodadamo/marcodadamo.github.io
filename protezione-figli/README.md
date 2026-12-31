@@ -1,3 +1,14 @@
+## Webapp v85 (31 dicembre 2026) — Altre novità mobile
+
+Solo mobile pre-login: il poster «Cosa fa Protezione Figli?» è
+rimosso dalla pagina principale e compare soltanto nella schermata
+separata raggiungibile dal pulsante «✨ Altre novità» sotto il login,
+intero a tutta larghezza con solo il pulsante Indietro; indietro del
+telefono/browser torna alla pagina principale conservando scroll e
+login. Pagina principale ordinata v84, desktop, post-login, guardia
+pannello e app figlio 3.23 invariati. Verifica: ?v=85,
+version.json 3.23/44.
+
 ## Webapp v84 (31 dicembre 2026) — pagina mobile pubblicitaria ordinata
 
 Marco ha segnalato dalla foto mobile che la pagina pre-login era

@@ -852,6 +852,7 @@ details.guide-item ul,details.guide-item ol{padding-left:1.3em}
    sovrapposto ai campi disegnati. Dopo login resta desktop v67-v69. */
 .pf-landing{display:none}
 .pf-landing-more{display:none}
+.pf-news-screen{display:none}
 /* v83: guardia pannello — senza account e login valido niente pannello
    di controllo figli: ospite solo landing, Registrati, Recupera
    password e Privacy. Nav/sidebar/azioni header nascosti da ospite. */
@@ -1009,7 +1010,21 @@ body.pf-guest .pf-guest-back{display:inline-flex;margin:0 0 12px}
   .pf-promo-icon svg{width:25px;height:25px;display:block}
   .pf-promo-feature h3{margin:1px 0 3px;font-size:17px;line-height:1.25;color:#043a86}
   .pf-promo-feature p{margin:0;font-size:14.5px;line-height:1.45;color:#365f87}
-  .pf-landing-info{margin:24px 0 0;width:100%;border-top:3px solid #ffd400;border-bottom:3px solid #ffd400;background:#0870d8}
+  /* v85: poster fuori dalla pagina principale, schermata Altre novità */
+  .pf-news-open{display:flex;align-items:center;justify-content:center;gap:8px;
+    width:calc(100% - 32px);max-width:648px;box-sizing:border-box;margin:16px auto 4px;
+    background:linear-gradient(180deg,#ffd400,#f2b705)!important;border:2px solid #043a86;
+    border-radius:999px;box-shadow:0 8px 20px rgba(3,45,105,.24)!important;color:#043a86;
+    font-size:17px;font-weight:900;padding:14px 18px;cursor:pointer}
+  .pf-news-screen{position:fixed;inset:0;z-index:80;display:none;overflow-y:auto;
+    background:#0870d8;-webkit-overflow-scrolling:touch}
+  .pf-news-screen.open{display:block}
+  .pf-news-back{position:sticky;top:calc(10px + env(safe-area-inset-top));left:12px;z-index:2;
+    display:inline-flex;align-items:center;gap:6px;margin:10px 0 -54px 12px;
+    background:rgba(4,58,134,.92)!important;border:1px solid #ffd400;border-radius:999px;
+    box-shadow:0 6px 16px rgba(3,45,105,.30)!important;color:#fff;font-size:14px;
+    font-weight:850;padding:10px 15px;cursor:pointer}
+  .pf-landing-info{margin:0;width:100%;background:#0870d8}
   .pf-landing-info img{display:block;width:100%;height:auto;aspect-ratio:1211/1299;
     object-fit:contain;user-select:none;-webkit-user-drag:none;background:#0870d8}
   .pf-promo-why{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
@@ -1098,6 +1113,7 @@ body.pf-guest .pf-guest-back{display:inline-flex;margin:0 0 12px}
     </div>
   </div>
   <div class="pf-landing-more" id="pf-landing-more">
+    <button type="button" class="pf-news-open" id="pf-news-open" aria-haspopup="dialog">✨ Altre novità</button>
     <button type="button" class="pf-landing-scroll-hint" id="pf-landing-scroll-hint">Scopri Protezione Figli <span aria-hidden="true">⌄</span></button>
     <section class="pf-promo" id="pf-landing-promo" aria-labelledby="pf-promo-title">
       <span class="pf-promo-eyebrow">Insieme per un mondo più sicuro</span>
@@ -1111,9 +1127,6 @@ body.pf-guest .pf-guest-back{display:inline-flex;margin:0 0 12px}
         <article class="pf-promo-feature"><span class="pf-promo-icon" style="background:#0aa6a6"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3" fill="currentColor"/><circle cx="17" cy="10" r="2.4" fill="currentColor"/><path d="M3.5 20c.6-3.4 2.7-5 5.5-5s4.9 1.6 5.5 5M15.5 15.4c2.4.2 4.2 1.7 4.8 4.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div><h3>Protezione completa</h3><p>Un unico strumento per la loro sicurezza.</p></div></article>
       </div>
     </section>
-    <figure class="pf-landing-info" id="pf-landing-info">
-      <img id="pf-landing-info-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="1211" height="1299" loading="lazy" decoding="async" alt="Cosa fa Protezione Figli? App innovativa per monitorare, proteggere e accompagnare i figli nel mondo digitale: controllo sicuro, geolocalizzazione in tempo reale, monitoraggio attività, gestione del tempo e protezione completa. Perché utilizzarla: proteggi i tuoi figli dai rischi online, accompagni la loro crescita digitale, vivi la tranquillità di sapere che sono al sicuro, costruisci insieme a loro un uso consapevole della tecnologia e regali loro un futuro più sicuro e sereno. Insieme per un mondo più sicuro. Studiata, scritta e progettata dallo sviluppatore Marco D’Adamo.">
-    </figure>
     <section class="pf-promo" aria-labelledby="pf-promo-why-title">
       <span class="pf-promo-eyebrow">Per la famiglia</span>
       <h2 id="pf-promo-why-title">Perché <span>utilizzarla?</span></h2>
@@ -1135,6 +1148,12 @@ body.pf-guest .pf-guest-back{display:inline-flex;margin:0 0 12px}
       <button type="button" class="pf-landing-link" id="pf-landing-more-register">Registrati</button>
       <button type="button" class="pf-landing-link" id="pf-landing-more-privacy">Privacy e termini</button>
     </div>
+  </div>
+  <div class="pf-news-screen" id="pf-news-screen" role="dialog" aria-modal="true" aria-label="Altre novità" hidden>
+    <button type="button" class="pf-news-back" id="pf-news-back">← Indietro</button>
+    <figure class="pf-landing-info" id="pf-landing-info">
+      <img id="pf-landing-info-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="1211" height="1299" loading="lazy" decoding="async" alt="Cosa fa Protezione Figli? App innovativa per monitorare, proteggere e accompagnare i figli nel mondo digitale: controllo sicuro, geolocalizzazione in tempo reale, monitoraggio attività, gestione del tempo e protezione completa. Perché utilizzarla: proteggi i tuoi figli dai rischi online, accompagni la loro crescita digitale, vivi la tranquillità di sapere che sono al sicuro, costruisci insieme a loro un uso consapevole della tecnologia e regali loro un futuro più sicuro e sereno. Insieme per un mondo più sicuro. Studiata, scritta e progettata dallo sviluppatore Marco D’Adamo.">
+    </figure>
   </div>
 </section>
 <script>
@@ -1166,7 +1185,6 @@ window.pfLandingInfoLoad = function () {
 };
 window.pfLandingImgLoad = function () {
   var kind = window.innerWidth < 1024 ? "mobile" : "desktop";
-  if (kind === "mobile") window.pfLandingInfoLoad();
   if (kind === window.pfLandingImgKind) return;
   window.pfLandingImgKind = kind;
   var img = document.getElementById("pf-landing-img");
@@ -3730,8 +3748,34 @@ $("pf-landing-privacy").addEventListener("click", function(){
 });
 /* v84: azioni pagina mobile pubblicitaria/informativa ordinata */
 $("pf-landing-scroll-hint").addEventListener("click", function(){
-  var promo = $("pf-landing-promo") || $("pf-landing-info");
+  var promo = $("pf-landing-promo");
   if (promo) promo.scrollIntoView({behavior:"smooth", block:"start"});
+});
+/* v85: schermata separata Altre novità, soltanto immagine allegata */
+var pfNewsOpen = false;
+function pfShowNews(open){
+  var screen = $("pf-news-screen"); if (!screen) return;
+  pfNewsOpen = open;
+  screen.hidden = !open;
+  screen.classList.toggle("open", open);
+  if (open) {
+    screen.scrollTop = 0;
+    if (window.pfLandingInfoLoad) window.pfLandingInfoLoad();
+    var back = $("pf-news-back"); if (back) back.focus({preventScroll:true});
+  } else {
+    var btn = $("pf-news-open"); if (btn) btn.focus({preventScroll:true});
+  }
+}
+$("pf-news-open").addEventListener("click", function(){
+  try { history.pushState({pfNews:true}, "", "#altre-novita"); } catch(e) {}
+  pfShowNews(true);
+});
+$("pf-news-back").addEventListener("click", function(){
+  if (history.state && history.state.pfNews) history.back();
+  else pfShowNews(false);
+});
+window.addEventListener("popstate", function(){
+  if (pfNewsOpen && !(history.state && history.state.pfNews)) pfShowNews(false);
 });
 $("pf-landing-more-login").addEventListener("click", function(){
   var landing = $("pf-landing");
