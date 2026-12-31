@@ -1,3 +1,14 @@
+## Webapp v86 (31 dicembre 2026) — Altre novità responsive a tutto schermo
+
+Solo schermata mobile «Altre novità»: viewport 100dvh, immagine
+allegata intera senza tagli/deformazioni, centrata e alla massima
+dimensione possibile; sfondo blu/oro a onde riempie ordinatamente
+tutto lo schermo sopra/sotto, pulsante Indietro in overlay sicuro
+senza fascia separata. Responsive portrait e landscape. Pagina principale mobile allineata a tutta
+larghezza/altezza utile (100vw/100dvh, bordi senza bande/tagli),
+desktop, post-login, guardia pannello e app figlio
+3.23 invariati. Verifica: ?v=86, version.json 3.23/44.
+
 ## Webapp v85 (31 dicembre 2026) — Altre novità mobile
 
 Solo mobile pre-login: il poster «Cosa fa Protezione Figli?» è

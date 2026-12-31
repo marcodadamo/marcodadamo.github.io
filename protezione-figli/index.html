@@ -936,11 +936,12 @@ body.pf-guest .pf-guest-back{display:inline-flex;margin:0 0 12px}
   body.pf-landing-active::after{display:none}
   body.pf-landing-active .pf-sidebar,body.pf-landing-active .wrap{display:none!important}
   body.pf-landing-active #pf-splash{display:none!important}
-  body.pf-landing-active .pf-landing{display:flex;flex-direction:column;align-items:center;
-    position:fixed;inset:0;z-index:90;overflow-y:auto;overscroll-behavior:contain;
+  body.pf-landing-active .pf-landing{display:flex;flex-direction:column;align-items:stretch;
+    position:fixed;inset:0;z-index:90;width:100vw;height:100vh;height:100dvh;box-sizing:border-box;
+    overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;
     background:linear-gradient(180deg,#043a86,#0870d8 55%,#043a86);-webkit-overflow-scrolling:touch}
-  .pf-landing-stage{position:relative;flex:none;margin:0;
-    width:100%;aspect-ratio:1024/1536;
+  .pf-landing-stage{position:relative;flex:none;margin:0;align-self:stretch;
+    width:100vw;max-width:100%;aspect-ratio:1024/1536;
     container-type:size;overflow:visible;background:#0870d8}
   .pf-landing-stage picture{position:absolute;inset:0;display:block;overflow:hidden}
   .pf-landing-img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;user-select:none;-webkit-user-drag:none}
@@ -987,7 +988,7 @@ body.pf-guest .pf-guest-back{display:inline-flex;margin:0 0 12px}
   .pf-landing-links .pf-landing-link{flex:1}
   .pf-landing-link{background:#043a86!important;color:#fff!important;box-shadow:none!important;border:1px solid #0a63c9;
     border-radius:999px;padding:10px 14px;font-size:14px;font-weight:800;line-height:1.15;cursor:pointer;white-space:nowrap}
-  .pf-landing-more{display:block;width:100%;flex:none;margin-top:62px;color:#07295e;
+  .pf-landing-more{display:block;width:100vw;max-width:100%;box-sizing:border-box;flex:none;margin-top:62px;color:#07295e;
     background:linear-gradient(180deg,#eaf5ff 0,#ffffff 34%,#eaf5ff 100%)}
   .pf-landing.pf-landing-has-status .pf-landing-more{margin-top:140px}
   .pf-landing-scroll-hint{display:flex;align-items:center;justify-content:center;gap:6px;
@@ -1010,23 +1011,39 @@ body.pf-guest .pf-guest-back{display:inline-flex;margin:0 0 12px}
   .pf-promo-icon svg{width:25px;height:25px;display:block}
   .pf-promo-feature h3{margin:1px 0 3px;font-size:17px;line-height:1.25;color:#043a86}
   .pf-promo-feature p{margin:0;font-size:14.5px;line-height:1.45;color:#365f87}
-  /* v85: poster fuori dalla pagina principale, schermata Altre novità */
+  /* v86: poster fuori dalla pagina principale, schermata Altre novità a tutto schermo */
   .pf-news-open{display:flex;align-items:center;justify-content:center;gap:8px;
     width:calc(100% - 32px);max-width:648px;box-sizing:border-box;margin:16px auto 4px;
     background:linear-gradient(180deg,#ffd400,#f2b705)!important;border:2px solid #043a86;
     border-radius:999px;box-shadow:0 8px 20px rgba(3,45,105,.24)!important;color:#043a86;
     font-size:17px;font-weight:900;padding:14px 18px;cursor:pointer}
-  .pf-news-screen{position:fixed;inset:0;z-index:80;display:none;overflow-y:auto;
-    background:#0870d8;-webkit-overflow-scrolling:touch}
-  .pf-news-screen.open{display:block}
-  .pf-news-back{position:sticky;top:calc(10px + env(safe-area-inset-top));left:12px;z-index:2;
-    display:inline-flex;align-items:center;gap:6px;margin:10px 0 -54px 12px;
+  .pf-news-screen{position:fixed;inset:0;z-index:80;display:none;overflow:hidden;
+    width:100vw;height:100vh;height:100dvh;isolation:isolate;
+    background:
+      radial-gradient(120% 52% at 8% -8%,rgba(71,205,255,.95) 0%,rgba(8,112,216,.55) 42%,transparent 72%),
+      radial-gradient(115% 55% at 96% 108%,rgba(255,212,0,.88) 0%,rgba(8,112,216,.45) 34%,transparent 68%),
+      linear-gradient(180deg,#043a86 0%,#0870d8 34%,#0a86ff 58%,#044a9f 100%)}
+  .pf-news-screen::before,.pf-news-screen::after{content:"";position:absolute;left:-24%;width:148%;
+    height:34%;pointer-events:none;z-index:0}
+  .pf-news-screen::before{top:-24%;height:42%;border-radius:0 0 50% 50%;
+    background:linear-gradient(180deg,#043a86 0%,#0870d8 46%,#47cdff 68%,#ffd400 76%,#f2b705 79%,rgba(10,134,255,.42) 83%,transparent 100%);
+    transform:rotate(-4deg)}
+  .pf-news-screen::after{bottom:-25%;height:43%;border-radius:50% 50% 0 0;
+    background:linear-gradient(0deg,#043a86 0%,#0870d8 46%,#47cdff 68%,#ffd400 76%,#f2b705 79%,rgba(10,134,255,.42) 83%,transparent 100%);
+    transform:rotate(-4deg)}
+  .pf-news-screen.open{display:grid;place-items:center}
+  .pf-news-back{position:absolute;top:calc(12px + env(safe-area-inset-top));
+    left:calc(12px + env(safe-area-inset-left));z-index:3;
+    display:inline-flex;align-items:center;gap:6px;margin:0;
     background:rgba(4,58,134,.92)!important;border:1px solid #ffd400;border-radius:999px;
     box-shadow:0 6px 16px rgba(3,45,105,.30)!important;color:#fff;font-size:14px;
     font-weight:850;padding:10px 15px;cursor:pointer}
-  .pf-landing-info{margin:0;width:100%;background:#0870d8}
-  .pf-landing-info img{display:block;width:100%;height:auto;aspect-ratio:1211/1299;
-    object-fit:contain;user-select:none;-webkit-user-drag:none;background:#0870d8}
+  .pf-landing-info{position:relative;z-index:1;margin:0;display:grid;place-items:center;
+    width:min(100vw,calc(100vh * 1211 / 1299));width:min(100vw,calc(100dvh * 1211 / 1299));
+    height:min(100vh,calc(100vw * 1299 / 1211));height:min(100dvh,calc(100vw * 1299 / 1211));
+    background:transparent;box-shadow:0 18px 48px rgba(2,35,82,.42)}
+  .pf-landing-info img{display:block;width:100%;height:100%;aspect-ratio:1211/1299;
+    object-fit:contain;user-select:none;-webkit-user-drag:none;background:transparent}
   .pf-promo-why{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
   .pf-promo-benefit{background:#eaf5ff;border:1px solid #cfe6ff;border-radius:16px;padding:13px;
     font-size:14.5px;line-height:1.4;font-weight:700;color:#174a7c}
@@ -3751,7 +3768,7 @@ $("pf-landing-scroll-hint").addEventListener("click", function(){
   var promo = $("pf-landing-promo");
   if (promo) promo.scrollIntoView({behavior:"smooth", block:"start"});
 });
-/* v85: schermata separata Altre novità, soltanto immagine allegata */
+/* v86: schermata separata Altre novità responsive a tutto schermo */
 var pfNewsOpen = false;
 function pfShowNews(open){
   var screen = $("pf-news-screen"); if (!screen) return;
