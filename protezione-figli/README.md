@@ -1,3 +1,24 @@
+## Protezione Figli 3.19 / webapp v77 — 2026-12-31: raggio precisione scelto dal genitore
+
+Marco: prima «posizione nell'arco dei 10 metri», poi «Permetti al
+genitore di scegliere la ricerca (5,10,15,20) metri». In PF Genitori,
+nella barra orizzontale fissa superiore vicino a «Ricerca posizione
+figlio» e alla barra di avanzamento, il genitore sceglie il raggio
+5/10/15/20 m (predefinito 10, anche vecchi profili). La scelta e'
+salvata nel profilo nel database (parentProfile in pf_rules), uguale
+su telefono e computer con lo stesso account, sincronizzata nelle
+regole all'app figlio (locTargetM); al cambio parte una nuova ricerca.
+Il figlio non puo' modificarla (sola lettura in app).
+App figlio 3.19: chiusura ricerca, retry 90 s oltre il raggio,
+manuale fino a 5 minuti, stima statistica onesta, diagnosi/testi e
+ultima posizione precisa usano il raggio scelto. PF Genitori v77:
+barra progresso verso il raggio scelto, 100% verde solo entro il
+raggio, card/mappa/cerchio coerenti. Sezioni comprimibili Cronologia
+YouTube e WhatsApp v76 invariate. Limite onesto: in interni il GPS
+puo' restare oltre il raggio scelto; continua a cercare senza
+falsificare la precisione.
+Verifica: ?v=77, version.json 3.19/40.
+
 ## Webapp v76 — 2026-12-31: barra posizione in header + YouTube/WhatsApp a comparsa
 
 Solo webapp, app figlio invariata 3.18. Nella barra orizzontale
